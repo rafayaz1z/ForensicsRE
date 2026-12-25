@@ -1,0 +1,892 @@
+GET start 200
+GET start 200
+GET findings 200
+GET reports 200
+GET board 200
+GET ask 200
+GET finding 200
+GET finding 200
+GET finding 200
+GET finding 200
+GET finding 200
+GET finding 200
+GET finding 200
+GET finding 200
+GET finding 200
+GET not_found 404
+GET not_found 404
+GET not_found 404
+POST ask 200
+FFGET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.GET start 200
+GET start 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET findings 200
+GET findings 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET reports 200
+GET reports 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET board 200
+GET board 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET ask 200
+GET ask 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET finding 200
+GET finding 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET report_file 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET report_file 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET report_file 200
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET report_refused 409
+GET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+FGET not_found 404
+F
+======================================================================
+FAIL: test_every_link_and_button_works (tests.test_serve_links.CrawlTests.test_every_link_and_button_works)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 127, in test_every_link_and_button_works
+    self.assertEqual(broken, {}, "broken links or buttons (status, page they are on)")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('GET', '/KEY/reports/R0001/report.html?'[163 chars]s?')} != {}
++ {}
+- {('GET', '/KEY/reports/R0001/honesty-notes.json?'): (404, '/KEY/reports?'),
+-  ('GET', '/KEY/reports/R0001/report.html?'): (404, '/KEY/reports?'),
+-  ('GET', '/KEY/reports/R0001/report.pdf?'): (404, '/KEY/reports?')} : broken links or buttons (status, page they are on)
+
+======================================================================
+FAIL: test_tls_hello_gets_400_and_the_server_goes_on (tests.test_serve_links.HttpsFirstTests.test_tls_hello_gets_400_and_the_server_goes_on)
+A browser that tries https:// first sends a TLS hello to this plain HTTP port: refused, nothing leaks.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 155, in test_tls_hello_gets_400_and_the_server_goes_on
+    self.assertTrue(answer.startswith(b"HTTP/1.0 400 "), answer[:40])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : b'<!DOCTYPE html>\n<html lang="en">\n<head>\n'
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2007 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4127 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2007 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4127 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2007 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4127 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2007 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4127 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2007 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4127 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[4732 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 7111 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[4732 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 7111 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[4732 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 7111 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[4732 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 7111 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[4732 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 7111 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2575 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4760 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2575 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4760 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2575 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4760 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2575 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4760 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2575 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4760 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='board', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[5584 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 8035 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='board', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[5584 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 8035 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='board', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[5584 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 8035 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='board', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[5584 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 8035 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='board', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[5584 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 8035 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='ask', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2220 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4500 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='ask', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2220 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4500 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='ask', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2220 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4500 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='ask', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2220 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4500 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='ask', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[2220 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 4500 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings/F0001', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[3987 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 6309 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings/F0001', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[3987 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 6309 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings/F0001', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[3987 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 6309 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings/F0001', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[3987 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 6309 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='findings/F0001', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[3987 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 6309 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.html', query='?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[16152 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 19229 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.html', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[16152 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 19229 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.html', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[16152 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 19229 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.html', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[16152 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 19229 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.html', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[16152 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 19229 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.html', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'<!DOCTYPE html>\n<html lang="en">\[16152 chars]>\n')
+
+First differing element 0:
+404
+200
+
+Diff is 19229 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.pdf', query='?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 o[37746 chars]F\n')
+
+First differing element 0:
+404
+200
+
+Diff is 42612 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.pdf', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 o[37746 chars]F\n')
+
+First differing element 0:
+404
+200
+
+Diff is 42612 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.pdf', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 o[37746 chars]F\n')
+
+First differing element 0:
+404
+200
+
+Diff is 42612 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.pdf', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 o[37746 chars]F\n')
+
+First differing element 0:
+404
+200
+
+Diff is 42612 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.pdf', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 o[37746 chars]F\n')
+
+First differing element 0:
+404
+200
+
+Diff is 42612 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/report.pdf', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'%PDF-1.4\n%\xe2\xe3\xcf\xd3\n1 0 o[37746 chars]F\n')
+
+First differing element 0:
+404
+200
+
+Diff is 42612 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/honesty-notes.json', query='?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'{\n  "notes": [\n    {\n      "ori[572 chars]}\n')
+
+First differing element 0:
+404
+200
+
+Diff is 1936 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/honesty-notes.json', query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'{\n  "notes": [\n    {\n      "ori[572 chars]}\n')
+
+First differing element 0:
+404
+200
+
+Diff is 1936 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/honesty-notes.json', query='?a=1&b=2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'{\n  "notes": [\n    {\n      "ori[572 chars]}\n')
+
+First differing element 0:
+404
+200
+
+Diff is 1936 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/honesty-notes.json', query='??')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'{\n  "notes": [\n    {\n      "ori[572 chars]}\n')
+
+First differing element 0:
+404
+200
+
+Diff is 1936 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/honesty-notes.json', query='?/../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'{\n  "notes": [\n    {\n      "ori[572 chars]}\n')
+
+First differing element 0:
+404
+200
+
+Diff is 1936 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_any_query_is_the_same_page (tests.test_serve_links.QueryTests.test_any_query_is_the_same_page) (rest='reports/R0001/honesty-notes.json', query='?x=%2e%2e%2f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 70, in test_any_query_is_the_same_page
+    self.assertEqual((got[0], got[2]), (200, want[2]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (404, b'<!DOCTYPE html>\n<html lang="en">\[1106 chars]>\n') != (200, b'{\n  "notes": [\n    {\n      "ori[572 chars]}\n')
+
+First differing element 0:
+404
+200
+
+Diff is 1936 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_changed_file_is_still_refused_with_a_query (tests.test_serve_links.QueryTests.test_changed_file_is_still_refused_with_a_query) (query='?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 92, in test_changed_file_is_still_refused_with_a_query
+    self.assertEqual(status, 409)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 404 != 409
+
+======================================================================
+FAIL: test_changed_file_is_still_refused_with_a_query (tests.test_serve_links.QueryTests.test_changed_file_is_still_refused_with_a_query) (query='?x=1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 92, in test_changed_file_is_still_refused_with_a_query
+    self.assertEqual(status, 409)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 404 != 409
+
+======================================================================
+FAIL: test_report_file_buttons_as_chrome_sends_them (tests.test_serve_links.QueryTests.test_report_file_buttons_as_chrome_sends_them) (name='report.html')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 61, in test_report_file_buttons_as_chrome_sends_them
+    self.assertEqual(status, 200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 404 != 200
+
+======================================================================
+FAIL: test_report_file_buttons_as_chrome_sends_them (tests.test_serve_links.QueryTests.test_report_file_buttons_as_chrome_sends_them) (name='report.pdf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 61, in test_report_file_buttons_as_chrome_sends_them
+    self.assertEqual(status, 200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 404 != 200
+
+======================================================================
+FAIL: test_report_file_buttons_as_chrome_sends_them (tests.test_serve_links.QueryTests.test_report_file_buttons_as_chrome_sends_them) (name='honesty-notes.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_serve_links.py", line 61, in test_report_file_buttons_as_chrome_sends_them
+    self.assertEqual(status, 200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 404 != 200
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.646s
+
+FAILED (failures=55)

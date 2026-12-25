@@ -1,0 +1,22 @@
+Tests first for demo build item 5 (encrypted-files check), branch encrypted-files, run on Windows 11 on the OLD code (main 496c9f1 plus the new tests/test_encrypted_files.py; no product file changed). The module import fails, so the whole file is one error.
+Python 3.14.6; ran 1, failures 0, errors 1
+
+test_encrypted_files (unittest.loader._FailedTest.test_encrypted_files) ... ERROR
+
+======================================================================
+ERROR: test_encrypted_files (unittest.loader._FailedTest.test_encrypted_files)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_encrypted_files
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "D:\ForensicsRE\tests\test_encrypted_files.py", line 27, in <module>
+    from forensicsre.engines.disk import checks, encrypted  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'encrypted' from 'forensicsre.engines.disk' (D:\ForensicsRE\forensicsre\engines\disk\__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

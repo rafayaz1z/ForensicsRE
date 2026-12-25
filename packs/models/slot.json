@@ -1,0 +1,7 @@
+{
+  "id": "model_packs",
+  "name": "Model packs",
+  "description": "Small learned models, trained offline and tested before release.",
+  "status": "reserved",
+  "stage": 11
+}

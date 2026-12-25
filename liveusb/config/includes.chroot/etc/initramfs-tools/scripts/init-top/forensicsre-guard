@@ -1,0 +1,16 @@
+#!/bin/sh
+# ForensicsRE early write guard (gap G50). Runs in the initramfs right after udev starts (init-top), before
+# live-boot (local-top/live-premount) mounts any disk to look for the live medium: every block device already
+# present is made read-only. Disks that appear later are caught by the same udev rule inside the initramfs.
+PREREQ="udev"
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+    prereqs) prereqs; exit 0 ;;
+esac
+echo "FRE-GUARD initramfs init-top begin" > /dev/kmsg 2>/dev/null || true
+for b in /sys/class/block/*; do
+    [ -e "$b" ] || continue
+    /usr/sbin/forensicsre-setro "${b##*/}"
+done
+echo "FRE-GUARD initramfs init-top end" > /dev/kmsg 2>/dev/null || true
+exit 0

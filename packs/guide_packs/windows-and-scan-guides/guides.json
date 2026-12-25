@@ -1,0 +1,345 @@
+{
+ "format": "forensicsre-guides/1",
+ "guides": [
+  {
+   "id": "event-log-cleared",
+   "title": "A Windows event log was cleared",
+   "trigger": {
+    "finding_tags": [
+     "log-cleared"
+    ]
+   },
+   "meaning": "Windows wrote down that an event log was emptied, by which account and when. What the log held before is not in the file.",
+   "next_steps": [
+    "Write down the log, the account and the time. Then check the computer's clock against a trusted one before you use the time.",
+    "Look for the first event number in the overview finding: a first number above 1 tells how many earlier events are not in this file.",
+    "Look for what happened shortly before: USB devices, new programs, sign-ins and other logs cleared at the same moment.",
+    "Look for copies: backups, a log server, older copies of the disk and the other event logs of the same computer.",
+    "Ask the system owner whether maintenance or a script clears logs at that time."
+   ],
+   "suggests": [
+    "anti_cover_up"
+   ],
+   "teaching": [
+    {
+     "term": "event 104",
+     "meaning": "The System log entry written when a log other than Security is cleared."
+    },
+    {
+     "term": "event record number",
+     "meaning": "A number that goes up by one for each event, so a gap shows that events are missing."
+    }
+   ],
+   "limits": [
+    "Clearing a log can be normal maintenance. The log names an account, not a person, and gives no reason.",
+    "Common mistake: to read the time as correct without checking the clock and the time zone.",
+    "Common mistake: to think no event 1102 means nothing was cleared. Someone can also delete the log file itself."
+   ],
+   "example": {
+    "finding": {
+     "tags": [
+      "log-cleared",
+      "event-log"
+     ],
+     "title": "Windows event log was cleared: Security",
+     "severity": "medium"
+    }
+   },
+   "replaces": [
+    "log-tampering"
+   ]
+  },
+  {
+   "id": "usb-storage",
+   "title": "USB storage in the Windows registry",
+   "trigger": {
+    "finding_tags": [
+     "usb-storage",
+     "registry"
+    ]
+   },
+   "meaning": "The registry keeps a list of USB storage devices that were connected: maker, serial number, drive letter and times.",
+   "next_steps": [
+    "Write down the serial number, the drive letter and the first, last and removed times.",
+    "Look for the same serial number in other computers of the case, and compare it with the stick itself if you have it.",
+    "Look for traces of use between connected and removed: shortcuts, recent files, event logs and file times.",
+    "Check the computer's clock and time zone before you put these times next to times from elsewhere.",
+    "If you have the stick: make a copy first, protect it from writing, and analyze the copy."
+   ],
+   "suggests": [
+    "disk"
+   ],
+   "teaching": [
+    {
+     "term": "registry hive",
+     "meaning": "A file that holds a part of the Windows settings database, for example SYSTEM."
+    },
+    {
+     "term": "serial number",
+     "meaning": "A number that tells one device from another. A serial that Windows made up itself is marked in the finding."
+    }
+   ],
+   "limits": [
+    "The registry does not say that files were copied, and it does not name the person who used the stick.",
+    "Common mistake: to write that data was stolen because a stick was connected. The registry alone cannot show that.",
+    "Common mistake: to think an empty list means no stick was used. Entries can be deleted, and phones are listed elsewhere."
+   ],
+   "example": {
+    "finding": {
+     "tags": [
+      "usb-storage",
+      "registry"
+     ],
+     "title": "USB storage device was connected: example stick",
+     "severity": "low"
+    }
+   }
+  },
+  {
+   "id": "browser-history",
+   "title": "Browser history and downloads",
+   "trigger": {
+    "finding_tags": [
+     "browser-history"
+    ]
+   },
+   "meaning": "The browser keeps its visits, downloads and search terms in one file for each profile.",
+   "next_steps": [
+    "Read the visits in time order and note how each began: typed, link, redirect or reload.",
+    "Look for downloads: the address, the folder they were saved in and the time. Then look for that file on the disk and hash it.",
+    "Look for search terms next to the visits that followed them.",
+    "Look for gaps in the visit numbers; the finding says when numbers are missing.",
+    "Check the computer's clock, then compare with the event logs and the USB times."
+   ],
+   "suggests": [
+    "disk"
+   ],
+   "teaching": [
+    {
+     "term": "redirect",
+     "meaning": "A page that sends the browser on to another address by itself, without a click."
+    },
+    {
+     "term": "browser profile",
+     "meaning": "One set of history, bookmarks and settings. One person can have several, and several people can share one."
+    }
+   ],
+   "limits": [
+    "The file belongs to a profile, not to a person. Private windows are not written to it.",
+    "Common mistake: to call a page visited on purpose when it was opened by a redirect or a start page.",
+    "Common mistake: to take a history without a visit as a sign that the site was never opened. History can be deleted."
+   ],
+   "example": {
+    "finding": {
+     "tags": [
+      "browser-history"
+     ],
+     "title": "Browser history read: 17 visits to 13 addresses",
+     "severity": "info"
+    }
+   }
+  },
+  {
+   "id": "signature-mismatch",
+   "title": "A signed program does not match its signed hash",
+   "trigger": {
+    "finding_tags": [
+     "signature_mismatch"
+    ]
+   },
+   "meaning": "The hash stored in the signature is not the hash of the file now. The file was changed, or the signature came from another file.",
+   "next_steps": [
+    "Write down both hashes from the finding and the SHA-256 of the whole file.",
+    "Look for an original copy of the same version from the maker, and compare the two files byte by byte.",
+    "Look for what changed: a few bytes, a new section, or data added at the end.",
+    "Check where the file came from: the folder, the download and the times on the disk.",
+    "If behaviour must be seen, run it only in an isolated VM (Safe Run Box, planned), never on this computer."
+   ],
+   "suggests": [
+    "code_viewer",
+    "safe_run_box",
+    "threat_intelligence"
+   ],
+   "teaching": [
+    {
+     "term": "digital signature",
+     "meaning": "A hash of the file, signed by its maker, so that later changes can be noticed."
+    },
+    {
+     "term": "certificate chain",
+     "meaning": "The line of certificates from the signer up to a known root. This tool checks the steps that are in the file, not whether the root is trusted."
+    }
+   ],
+   "limits": [
+    "The certificate chain is checked only as far as the file goes; whether to trust the signer is not checked, for a file that matches as well as for one that does not.",
+    "Common mistake: to call the file malware because of the mismatch. Damage while copying looks the same.",
+    "Common mistake: to take the signer name in the file as true. Anyone can copy a name."
+   ],
+   "example": {
+    "finding": {
+     "tags": [
+      "signature",
+      "signature_mismatch"
+     ],
+     "title": "Digital signature: the file does NOT match its signed hash (SHA-256)",
+     "severity": "medium"
+    }
+   }
+  },
+  {
+   "id": "dotnet-code",
+   "title": "Code of a .NET program",
+   "trigger": {
+    "finding_tags": [
+     "code-listing"
+    ],
+    "requires_tags": [
+     "dotnet"
+    ]
+   },
+   "meaning": "The program keeps its class names, method names, texts and instructions, so much of it can be read without running it.",
+   "next_steps": [
+    "Open the full listing named in the finding. Begin at the entry point and follow the calls.",
+    "Look for texts: passwords, addresses, file names, registry keys and messages to the user.",
+    "Look for native functions called by name; they show contact with Windows itself.",
+    "Look for comparisons next to a text: that is often how a password or a licence is checked.",
+    "Write down the class and method name with each point, so that another examiner can find it again."
+   ],
+   "suggests": [
+    "programs_malware",
+    "safe_run_box"
+   ],
+   "teaching": [
+    {
+     "term": "IL",
+     "meaning": "The instruction language of .NET, between the source code and the machine code."
+    },
+    {
+     "term": "ldstr",
+     "meaning": "The IL instruction that loads a fixed text. The text is written next to it in the listing."
+    },
+    {
+     "term": "obfuscation",
+     "meaning": "Renaming and hiding code so that people find it hard to read."
+    }
+   ],
+   "limits": [
+    "This is IL, not the source code. Renamed names and hidden texts stay as they are.",
+    "Common mistake: to say the program did something because the code is there. The listing shows what it could do, not what it did.",
+    "Common mistake: to call every text a password. Show where the code uses it."
+   ],
+   "example": {
+    "finding": {
+     "tags": [
+      "code-listing",
+      "dotnet"
+     ],
+     "title": ".NET code listing: 4 types, 11 methods",
+     "severity": "info"
+    }
+   }
+  },
+  {
+   "id": "vulnerability-list",
+   "title": "A list of CVE and exploit ids from a scan",
+   "trigger": {
+    "finding_tags": [
+     "cve-list",
+     "exploit-list",
+     "cve-match"
+    ]
+   },
+   "meaning": "A scan saw a service version, and a database lists these ids for that version. Nothing was tested on the target.",
+   "next_steps": [
+    "Check that you had written permission for this scan, and note its date and who ran it.",
+    "Look for the exact package version on the target, for example with dpkg -l, not only the version the service shows.",
+    "Compare that package version with the security notices of the distribution for each id, highest score first.",
+    "Look for which ids the notices call fixed, not affected or still open, and write that next to each id.",
+    "Report the open ones with the fix, usually an update, and scan again after the update."
+   ],
+   "suggests": [],
+   "teaching": [
+    {
+     "term": "CVE",
+     "meaning": "A public number for one known weakness in a product."
+    },
+    {
+     "term": "CVSS score",
+     "meaning": "A number from 0 to 10 for how severe a weakness can be in general, not for this computer."
+    },
+    {
+     "term": "backport",
+     "meaning": "A repair added to an older version without changing the version number. Ubuntu and Debian do this."
+    }
+   ],
+   "limits": [
+    "The list is a version match. It does not show that the target has the weakness, or that it has not.",
+    "Common mistake: to report every listed id as a weakness of the target.",
+    "Common mistake: to try an exploit to find out. That needs its own written permission and can break the service."
+   ],
+   "example": {
+    "finding": {
+     "tags": [
+      "cve-list",
+      "version-match"
+     ],
+     "title": "28 CVE ids for ssh, listed by version match",
+     "severity": "low"
+    }
+   }
+  },
+  {
+   "id": "windows-program",
+   "title": "Windows program (PE file)",
+   "trigger": {
+    "finding_tags": [
+     "pe"
+    ],
+    "evidence_types": [
+     "pe_program"
+    ]
+   },
+   "meaning": "The evidence is a Windows program or library. Its headers, sections, imports and resources describe what it was built to do.",
+   "next_steps": [
+    "Read the program summary: 32 or 64 bit, GUI or console, protections (ASLR, DEP, CFG).",
+    "Look for imported functions and libraries that do not fit what the program should do.",
+    "Check the structure notes (odd section names, high entropy, writable and executable sections).",
+    "Read the signature findings: the file is compared with the hash stored in the signature, and the certificates in the file are checked step by step.",
+    "Check the signer, the timestamp and a possible revocation with a second tool, for example signtool on Windows. This tool does not check them."
+   ],
+   "suggests": [
+    "programs_malware",
+    "code_viewer"
+   ],
+   "teaching": [
+    {
+     "term": "catalog signature",
+     "meaning": "A signature kept in a separate Windows file instead of in the program. Many Windows system files use it; this tool does not look it up."
+    },
+    {
+     "term": "signature timestamp",
+     "meaning": "A signed note of when a file was signed. Windows uses it to accept a signature after the certificate has expired."
+    }
+   ],
+   "limits": [
+    "Not checked for a signature: the timestamp, the Windows trust store, and whether a certificate was revoked.",
+    "Only programs packed by UPX are unpacked (in memory, when both UPX checksums fit). Other packed programs are not, so their real imports are not seen.",
+    "Common mistake: to take a matching signature as a statement about what the program does. It only says that the file still fits the hash stored in the signature."
+   ],
+   "example": {
+    "finding": {
+     "tags": [
+      "summary",
+      "pe",
+      "attention:none"
+     ],
+     "title": "Program summary: a 64-bit Windows program (EXE)",
+     "severity": "info"
+    }
+   },
+   "replaces": [
+    "pe-analysis"
+   ]
+  }
+ ]
+}

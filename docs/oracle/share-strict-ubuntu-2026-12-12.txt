@@ -1,0 +1,11 @@
+Session 2026-12-12c task 1 (strict share path rule): full tests on Ubuntu 26.04.1 over ssh forensicsre-vm.
+Zip of 06bbe14 made with: git -c core.autocrlf=false archive --format=zip; 283 files, 0 files with CR bytes, SHA-256 a7e1558abcd9464ec5faf04a34291d7d8b488fbbaddb32f9c60431a79a91fafd (checked on the VM below); new folder ~/forensicsre-6e3/src-c1; no sudo.
+
+== checksum
+a7e1558abcd9464ec5faf04a34291d7d8b488fbbaddb32f9c60431a79a91fafd  src-c1.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 695 tests in 26.456s
+
+OK (skipped=2)

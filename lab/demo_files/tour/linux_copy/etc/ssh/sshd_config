@@ -1,0 +1,4 @@
+# made for the demo: two weak settings on purpose
+PermitRootLogin yes
+PasswordAuthentication yes
+Ciphers aes256-ctr,3des-cbc

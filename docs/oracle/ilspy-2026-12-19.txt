@@ -1,0 +1,19 @@
+re-18 (2026-12-19): our rebuilt C#-like source against ILSpy 11.3.0.10298, Ubuntu VM.
+ilspycmd itself comes from nuget.org only: api.nuget.org and globalcdn.nuget.org time out from both machines. Used instead: ICSharpCode.Decompiler.dll,
+the decompiler library of the same project, from https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_linux-x64_11.3.0.10298.zip
+(54,883,591 bytes, SHA-256 bad4899f0b3830874569d8a238ba92b2996142553619999ea5a1e33362a0c807), called by lab/ilspy_oracle.cs.
+
+Two decompilers never write the same text, so facts of each method are compared (lab/oracle_ilspy.py). Programs: DLL files of the .NET SDK 10.0.116.
+                 24 programs      60 others
+methods compared    4,166          12,069      (not rebuilt by us: 41 and 69; by ILSpy: 0)
+all facts equal     89.94%         91.92%
+texts in quotes    100.00%         99.88%
+called names        90.93%         92.79%      mostly foreach, using and lock written out by us, and the way delegates are called
+loops               99.78%         99.80%      we write a goto where ILSpy finds the loop
+catch, throw       100.00%        100.00%
+finally             96.90%         96.51%      using and lock
+switch              98.92%         99.24%      we write if and goto
+Only a sample of the differences was looked at. The operators, the order of the statements and the local variables are not compared.
+
+Found and corrected: a test of an enum was written as "x != null"; enums were written as classes. After that lab/roundtrip.cs got an enum: 4 of 4 builds,
+rebuilt and compiled again, print the same.

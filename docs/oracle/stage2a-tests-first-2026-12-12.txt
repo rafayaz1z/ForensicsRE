@@ -1,0 +1,457 @@
+Tests first for Stage 2a (picture containers), session 2026-12-12d task 1.
+Run on Windows 11, Python 3.14, on a copy of the OLD code (git archive of HEAD 2dc0f3f, which has no forensicsre/engines/image) in lab/out/old-2a/, with the new tests/image_builders.py and tests/test_stage2a_images.py copied in. Command: py -3.14 -m unittest discover -s tests (inside lab/out/old-2a).
+Note: test_standard_library_only passed on the old code because the package folder did not exist yet (an empty loop).
+
+.......................................................................................................................................................................................................................................................................................................................................EEEEEEE.EEEEEEEEEEEEEEEEEEEE............GET findings 200
+.GET report_refused 409
+.GET report_refused 409
+GET reports 200
+.GET reports 200
+GET report_file 200
+.GET report_refused 409
+GET report_file 200
+GET reports 200
+.GET report_refused 409
+GET reports 200
+.GET report_file 200
+GET report_file 200
+GET report_file 200
+GET reports 200
+....GET findings 200
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.................................................................................................................................................................................................................................................................................s.....s.....................................................................................POST ask 413
+.POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask 200
+POST ask 200
+.POST ask 411
+POST ask 400
+POST not_found 404
+.other error 414
+.GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET findings 200
+GET findings 200
+GET findings 200
+.GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.....GET findings 200
+GET finding 200
+.POST ask 200
+POST ask 200
+POST ask 200
+POST ask 200
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+GET report_file 200
+GET report_file 200
+GET report_file 200
+GET not_found 404
+GET wrong_host 421
+POST ask 200
+POST ask_forbidden 403
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+POST ask 200
+POST ask 200
+.GET report_file 200
+GET report_file 200
+GET report_file 200
+GET not_found 404
+.POST ask 200
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+POST ask 200
+GET not_found 404
+GET wrong_host 421
+POST ask_forbidden 403
+other error 414
+GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+.POST ask 200
+POST ask 200
+POST ask 200
+POST ask 200
+.........----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63517)
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage3j_ai.py", line 93, in do_POST
+    self.wfile.write(out)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+----------------------------------------
+.........
+======================================================================
+ERROR: test_name_says_jpg_content_says_pe_or_zip (test_stage2a_images.DetectTests.test_name_says_jpg_content_says_pe_or_zip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 41, in test_name_says_jpg_content_says_pe_or_zip
+    m = img()
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_types_by_content (test_stage2a_images.DetectTests.test_types_by_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 30, in test_types_by_content
+    d = img().detect.detect
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_full_walk (test_stage2a_images.JpegTests.test_full_walk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 110, in test_full_walk
+    r = img().parse(data, name="x.jpg")
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_progressive_and_second_soi (test_stage2a_images.JpegTests.test_progressive_and_second_soi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 130, in test_progressive_and_second_soi
+    r = img().parse(B.jpeg(progressive=True))
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_two_gb_claimed_segment_length_is_impossible (test_stage2a_images.JpegTests.test_two_gb_claimed_segment_length_is_impossible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 140, in test_two_gb_claimed_segment_length_is_impossible
+    r = img().parse(bad)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_gif_bmp_webp (test_stage2a_images.OtherFormatTests.test_gif_bmp_webp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 187, in test_gif_bmp_webp
+    m = img()
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_every_parser_has_a_budget (test_stage2a_images.OwnCodeTests.test_every_parser_has_a_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 280, in test_every_parser_has_a_budget
+    src = (PKG / name).read_text(encoding="utf-8")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\lab\\out\\old-2a\\forensicsre\\engines\\image\\jpeg.py'
+
+======================================================================
+ERROR: test_bad_crc_and_order (test_stage2a_images.PngTests.test_bad_crc_and_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 162, in test_bad_crc_and_order
+    r = img().parse(B.png(bad_crc=True, plte_after_idat=True, extra=[(b"zzZz", b"x")]))
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_full_walk (test_stage2a_images.PngTests.test_full_walk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 150, in test_full_walk
+    r = img().parse(data, name="x.png")
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_two_gb_claimed_chunk (test_stage2a_images.PngTests.test_two_gb_claimed_chunk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 171, in test_two_gb_claimed_chunk
+    r = img().parse(bad)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_zip_bomb_text_is_capped (test_stage2a_images.PngTests.test_zip_bomb_text_is_capped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 180, in test_zip_bomb_text_is_capped
+    r = img().parse(data)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_mutated_files (test_stage2a_images.RobustnessTests.test_mutated_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 234, in test_mutated_files
+    m = img()
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_random_bytes_after_a_valid_header (test_stage2a_images.RobustnessTests.test_random_bytes_after_a_valid_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 222, in test_random_bytes_after_a_valid_header
+    m = img()
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_time_limit_is_honest (test_stage2a_images.RobustnessTests.test_time_limit_is_honest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 246, in test_time_limit_is_honest
+    m = img()
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_too_large_is_refused (test_stage2a_images.RobustnessTests.test_too_large_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 254, in test_too_large_is_refused
+    m = img()
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_truncated_at_every_position (test_stage2a_images.RobustnessTests.test_truncated_at_every_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 213, in test_truncated_at_every_position
+    m = img()
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_bad_headers (test_stage2a_images.TiffTests.test_bad_headers) (data=b'')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 100, in test_bad_headers
+    r = img().tiff.parse(data)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_bad_headers (test_stage2a_images.TiffTests.test_bad_headers) (data=b'II')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 100, in test_bad_headers
+    r = img().tiff.parse(data)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_bad_headers (test_stage2a_images.TiffTests.test_bad_headers) (data=b'XX*\x00\x08\x00\x00\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 100, in test_bad_headers
+    r = img().tiff.parse(data)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_bad_headers (test_stage2a_images.TiffTests.test_bad_headers) (data=b'II+\x00\x08\x00\x00\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 100, in test_bad_headers
+    r = img().tiff.parse(data)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_bad_headers (test_stage2a_images.TiffTests.test_bad_headers) (data=b'II*\x00\xff\xff\xff\x7f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 100, in test_bad_headers
+    r = img().tiff.parse(data)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_both_byte_orders_and_all_ifds (test_stage2a_images.TiffTests.test_both_byte_orders_and_all_ifds) (order='II')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 58, in test_both_byte_orders_and_all_ifds
+    r = img().tiff.parse(block)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_both_byte_orders_and_all_ifds (test_stage2a_images.TiffTests.test_both_byte_orders_and_all_ifds) (order='MM')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 58, in test_both_byte_orders_and_all_ifds
+    r = img().tiff.parse(block)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_huge_entry_count_and_value_outside (test_stage2a_images.TiffTests.test_huge_entry_count_and_value_outside)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 83, in test_huge_entry_count_and_value_outside
+    r = img().tiff.parse(B.tiff(huge_count=True))
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_ifd_loops_are_reported_not_followed (test_stage2a_images.TiffTests.test_ifd_loops_are_reported_not_followed) (loop='ifd1_next')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 77, in test_ifd_loops_are_reported_not_followed
+    r = img().tiff.parse(block)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_ifd_loops_are_reported_not_followed (test_stage2a_images.TiffTests.test_ifd_loops_are_reported_not_followed) (loop='interop_to_ifd0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 77, in test_ifd_loops_are_reported_not_followed
+    r = img().tiff.parse(block)
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+======================================================================
+ERROR: test_limits_exist (test_stage2a_images.TiffTests.test_limits_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 92, in test_limits_exist
+    t = img().tiff
+        ~~~^^
+  File "D:\ForensicsRE\lab\out\old-2a\tests\test_stage2a_images.py", line 24, in img
+    import forensicsre.engines.image as m
+ModuleNotFoundError: No module named 'forensicsre.engines.image'
+
+----------------------------------------------------------------------
+Ran 772 tests in 176.458s
+
+FAILED (errors=27, skipped=2)

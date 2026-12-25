@@ -1,0 +1,3 @@
+V1 NTFS: 40 documents + photo, 2 deleted, 8 retimed, photo edited
+V2 FAT32: 40 copies, 10 deleted, 5 renamed
+image scenario1.img 2147483648 bytes sha256 3a3323bcce89948d57c21da08a2e307d712d68cf2cc972374b5b2d4751b8c761; 92 ground-truth items

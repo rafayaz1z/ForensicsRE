@@ -1,0 +1,112 @@
+Sleuth Kit 4.12.1
+$ mmls IMAGE
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
+
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000002047   0000002048   Unallocated
+002:  000:000   0000002048   0001230847   0001228800   Win95 FAT32 (0x0c)
+003:  000:001   0001230848   0002869247   0001638400   NTFS / exFAT (0x07)
+004:  000:002   0002869248   0004507647   0001638400   Linux (0x83)
+005:  -------   0004507648   0005242879   0000735232   Unallocated
+
+partition at sector 2048: fsstat exit 0, type FAT32
+$ fls -r -p -o 2048 IMAGE (exit 0)
+r/r 3:	DEMOFAT     (Volume Label Entry)
+d/d 5:	Projects
+d/d 134:	Projects/Falcon
+d/d 261:	Projects/Falcon/2024
+d/d 389:	Projects/Falcon/2024/Q4
+r/r 518:	Projects/Falcon/2024/Q4/plan.txt
+r/r * 520:	Projects/Falcon/2024/Q4/budget.csv
+r/r 264:	Projects/Falcon/notes with spaces.txt
+d/d 136:	Projects/اردو
+r/r 1030:	Projects/اردو/فائل.txt
+d/d 7:	Docs
+r/r * 1286:	Docs/report.pdf
+r/r 1288:	Docs/archive.zip
+r/r 1290:	Docs/big.bin
+d/d 9:	Pictures
+r/r 198278:	Pictures/photo.jpg
+r/r * 198280:	Pictures/diagram.png
+r/r 198282:	Pictures/anim.gif
+v/v 19621123:	$MBR
+v/v 19621124:	$FAT1
+v/v 19621125:	$FAT2
+V/V 19621126:	$OrphanFiles
+
+left out at sector 2048: {'virtual or orphan': 4, 'volume label': 1, 'named stream': 0}
+partition at sector 1230848: fsstat exit 0, type NTFS
+$ fls -r -p -o 1230848 IMAGE (exit 0)
+r/r 4-128-1:	$AttrDef
+r/r 8-128-2:	$BadClus
+r/r 8-128-1:	$BadClus:$Bad
+r/r 6-128-1:	$Bitmap
+r/r 7-128-1:	$Boot
+d/d 11-144-2:	$Extend
+r/r 25-144-2:	$Extend/$ObjId:$O
+r/r 24-144-3:	$Extend/$Quota:$O
+r/r 24-144-2:	$Extend/$Quota:$Q
+r/r 26-144-2:	$Extend/$Reparse:$R
+r/r 2-128-1:	$LogFile
+r/r 0-128-1:	$MFT
+r/r 1-128-1:	$MFTMirr
+r/r 9-128-2:	$Secure:$SDS
+r/r 9-144-3:	$Secure:$SDH
+r/r 9-144-4:	$Secure:$SII
+r/r 10-128-1:	$UpCase
+r/r 10-128-2:	$UpCase:$Info
+r/r 3-128-3:	$Volume
+d/d 73-144-2:	Docs
+r/r 75-128-2:	Docs/archive.zip
+r/r 76-128-2:	Docs/big.bin
+-/r * 74-128-2:	Docs/report.pdf
+d/d 77-144-2:	Pictures
+r/r 80-128-2:	Pictures/anim.gif
+r/r 78-128-2:	Pictures/photo.jpg
+-/r * 79-128-2:	Pictures/diagram.png
+d/d 64-144-2:	Projects
+d/d 65-144-2:	Projects/Falcon
+d/d 66-144-2:	Projects/Falcon/2024
+d/d 67-144-2:	Projects/Falcon/2024/Q4
+r/r 68-128-2:	Projects/Falcon/2024/Q4/plan.txt
+-/r * 69-128-2:	Projects/Falcon/2024/Q4/budget.csv
+r/r 70-128-2:	Projects/Falcon/notes with spaces.txt
+d/d 71-144-2:	Projects/اردو
+r/r 72-128-2:	Projects/اردو/فائل.txt
+V/V 81:	$OrphanFiles
+-/r * 16:	$OrphanFiles/OrphanFile-16
+-/r * 17:	$OrphanFiles/OrphanFile-17
+-/r * 18:	$OrphanFiles/OrphanFile-18
+-/r * 19:	$OrphanFiles/OrphanFile-19
+-/r * 20:	$OrphanFiles/OrphanFile-20
+-/r * 21:	$OrphanFiles/OrphanFile-21
+-/r * 22:	$OrphanFiles/OrphanFile-22
+-/r * 23:	$OrphanFiles/OrphanFile-23
+
+left out at sector 1230848: {'virtual or orphan': 9, 'volume label': 0, 'named stream': 9}
+partition at sector 2869248: fsstat exit 0, type Ext4
+$ fls -r -p -o 2869248 IMAGE (exit 0)
+d/d 11:	lost+found
+d/d 13:	Projects
+d/d 14:	Projects/Falcon
+d/d 15:	Projects/Falcon/2024
+d/d 16:	Projects/Falcon/2024/Q4
+r/r 17:	Projects/Falcon/2024/Q4/plan.txt
+r/r 19:	Projects/Falcon/notes with spaces.txt
+d/d 20:	Projects/اردو
+r/r 21:	Projects/اردو/فائل.txt
+d/d 7329:	Docs
+r/r 23:	Docs/archive.zip
+r/r 24:	Docs/big.bin
+d/d 7330:	Pictures
+r/r 25:	Pictures/photo.jpg
+r/r 27:	Pictures/anim.gif
+V/V 51297:	$OrphanFiles
+-/r * 18:	$OrphanFiles/OrphanFile-18
+-/r * 22:	$OrphanFiles/OrphanFile-22
+-/r * 26:	$OrphanFiles/OrphanFile-26
+
+left out at sector 2869248: {'virtual or orphan': 4, 'volume label': 0, 'named stream': 0}

@@ -1,0 +1,520 @@
+{
+  "image_sha256": "20a8f72a14df1cfbde33ec3b5839ee0843f3b640e4bde555620ed8be5983c635",
+  "passphrase": "forensicsre-demo-b-2026",
+  "actions": [
+    {
+      "time": "2026-12-14T13:53:26Z",
+      "step": 1,
+      "action": "60 documents and lab marker files written"
+    },
+    {
+      "time": "2026-12-14T13:53:26Z",
+      "step": 2,
+      "action": "lab/demo/ransom_sim.py: archive, upload log line, AES encryption to .locked, originals deleted, ransom notes, archive deleted",
+      "result": {
+        "archive": {
+          "name": "x.zip",
+          "sha256": "6aeb488b7982284cc2fb11c997ecb207066e6e8c3e8e2244eba6053c5c43cdc9",
+          "size": 21346,
+          "deleted": true
+        },
+        "log_line": "2026-12-14T13:53:26Z transfer: upload x.zip (21346 bytes) to http://203.0.113.50/upload with curl -T, status 200",
+        "log_file": "~/forensicsre-6e3/demo-b-10fb72c/mnt_share/logs/transfer.log",
+        "encrypted": [
+          {
+            "original": "finance/bundle_03.zip",
+            "original_sha256": "020b9a3d14afc401046cdad8f3fa3e61565136896843ef778f92f5ea02abae9e",
+            "size": 3154,
+            "locked": "finance/bundle_03.zip.locked",
+            "locked_sha256": "862d7cee4f74a27c8d891884ffb542ed0d56aa0002fc6d54f8fb7cf9ce09c7c1",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_09.zip",
+            "original_sha256": "7c90cdcc64e3e236cc58a3b179c3daf5be3a8285a30ecbee8cecd2211f9d1fe0",
+            "size": 3154,
+            "locked": "finance/bundle_09.zip.locked",
+            "locked_sha256": "0786db8b5ad72dabb12ecfb2403eb213034ea46056cf4ac62f2640b7c738158a",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_15.zip",
+            "original_sha256": "8355bdb5ceb601f84f53a0455aa96f58f371c8538a5a485fcc5ad3a59099a231",
+            "size": 3154,
+            "locked": "finance/bundle_15.zip.locked",
+            "locked_sha256": "15ebdcab741e1288d9a1bdee9747d5a7b75589e1b28a48efdf568c03bcf414fa",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_21.zip",
+            "original_sha256": "126e58af6c0eaaedc70250597382c15ea0892db46427b86a9aeb333396b381b9",
+            "size": 3154,
+            "locked": "finance/bundle_21.zip.locked",
+            "locked_sha256": "1d1835b77d09ef656cc1e1915313eb7c8fd83c17ef2e83e7fd93e0d42f92bcfb",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_27.zip",
+            "original_sha256": "17bde30cded824114d65616eea960f32ac99f5ea2fe4d8cd6d6a1342ea882da1",
+            "size": 3154,
+            "locked": "finance/bundle_27.zip.locked",
+            "locked_sha256": "98fd82a39c24bd4618fe1f8c408bc506b0fe99b47388361d5831d8862f7d2984",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_33.zip",
+            "original_sha256": "c2b219d9ffcdf389c71487cf3d34ac07798e3737d27b316bd15fa16ecbb9f491",
+            "size": 3154,
+            "locked": "finance/bundle_33.zip.locked",
+            "locked_sha256": "ae17b9ef5f6868a4f4399af16be052fdb926bf8c1fac90fa5ba611c7d9b8c8be",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_39.zip",
+            "original_sha256": "2aa199d37bc9fb72a634e1329590eb9fab4d2182974d26e38633cf872ca83109",
+            "size": 3154,
+            "locked": "finance/bundle_39.zip.locked",
+            "locked_sha256": "ff050b542d9d95ff42879160adbd60ac5a56bffe75a283407dacfac1fa3a86c1",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_45.zip",
+            "original_sha256": "9b7466b36d96f1ade9ee12fe1c42b957973bacf4aafd2129d8cec2441f9ecf40",
+            "size": 3154,
+            "locked": "finance/bundle_45.zip.locked",
+            "locked_sha256": "5e55d19e437bace9f7bc31a24fc3b49cb5fb91e9877ddc57d04862b722d40c65",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_51.zip",
+            "original_sha256": "1d392b96b03aad70a4ae411887355a2fde62ff116b0f37668c09fbe4273ed4a0",
+            "size": 3154,
+            "locked": "finance/bundle_51.zip.locked",
+            "locked_sha256": "c0cad01f32d11983d785f2923a6afb4ffa8b4618f67d785f6f376d1909320bb6",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/bundle_57.zip",
+            "original_sha256": "4e17c56b186b8380150baee22c6c099199c701b3e5694fc9f7af96bf6969877d",
+            "size": 3154,
+            "locked": "finance/bundle_57.zip.locked",
+            "locked_sha256": "8982d8efd1463a9a26ef467f4cfb21fca192d9fd226878f0545e9c87eef4b923",
+            "locked_size": 3184
+          },
+          {
+            "original": "finance/memo_06.txt",
+            "original_sha256": "92fee3b714849face719e86b71d823b5e1fa46363852bcd910fa48234ff9004c",
+            "size": 2200,
+            "locked": "finance/memo_06.txt.locked",
+            "locked_sha256": "66d57a31864342bf88e45ca81e8206905403ebfd6ea6a716cb622896f7bae8a6",
+            "locked_size": 2224
+          },
+          {
+            "original": "finance/memo_12.txt",
+            "original_sha256": "d4cfecbde2d12eb4389f242f507ff0fe1bb8fe59bbc193d78948868fd08d07c0",
+            "size": 2240,
+            "locked": "finance/memo_12.txt.locked",
+            "locked_sha256": "4211399dbe460d4b8798778ab9145cddd60f44bea716e7dbefd31cc0875691af",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_18.txt",
+            "original_sha256": "0231f64dbeb165688a09cf93b484e4315abfdcd48b86beeb98f3e8f402612ccf",
+            "size": 2240,
+            "locked": "finance/memo_18.txt.locked",
+            "locked_sha256": "03d5d87f64e81ef8cec8da5849b123e8885f5a816c5ae710ad6dee5a3cab5462",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_24.txt",
+            "original_sha256": "d17e371505f40dd4a7c73c60b0bfb9d27132fcef87523e097078ea205778099a",
+            "size": 2240,
+            "locked": "finance/memo_24.txt.locked",
+            "locked_sha256": "597e5eb278f0d4400588b502972922211d7820e630d3595f1f3703b20929f2d8",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_30.txt",
+            "original_sha256": "13099d8198fef146fd15bfa8529b28c730543e7af961b5eccc226a8bca1e7708",
+            "size": 2240,
+            "locked": "finance/memo_30.txt.locked",
+            "locked_sha256": "5bbf8d7a92b63860ec7215ef7222d7a2db4133a15a9dc38885d3470cc68c7c27",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_36.txt",
+            "original_sha256": "61010c80d79c9ba392ff7153f1800208903609f978f7c95022ab4ab4652a33f6",
+            "size": 2240,
+            "locked": "finance/memo_36.txt.locked",
+            "locked_sha256": "39fb0ec95b8b25ea5cc95166654a4f7bf56b615d97d6afb907b846cbb3e5ca06",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_42.txt",
+            "original_sha256": "1b060add7efe9e9df6ce2e3a3743881421b9f8dbbf2f45d39d6974b5d17efadd",
+            "size": 2240,
+            "locked": "finance/memo_42.txt.locked",
+            "locked_sha256": "2171852a7ac4a1ccd94bc6f41fb44acc4d9fc8a79a92f5d8ab4fe2ff4c6d6efd",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_48.txt",
+            "original_sha256": "6a3c021e16e3196a4ef65e302a4185ac785aae36d21d91a8a2bc7522f7fe7b17",
+            "size": 2240,
+            "locked": "finance/memo_48.txt.locked",
+            "locked_sha256": "d3e3b7093566430ad3c755675aa9eb7ee56c2ebd6de9f8e5e0a2cafb980c6430",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_54.txt",
+            "original_sha256": "c3b96a648db499f1946423c164b0c1cd6c5ba7a19f08c696a90449267a19f585",
+            "size": 2240,
+            "locked": "finance/memo_54.txt.locked",
+            "locked_sha256": "ea21a4e657a4af7e1155d41a03e34768275f7739453dbc044dc479c4b97a7d63",
+            "locked_size": 2272
+          },
+          {
+            "original": "finance/memo_60.txt",
+            "original_sha256": "3e63f6d6dd15af365f829eb74b4388d7849c4d3291a7806b3830fc6feba0b269",
+            "size": 2240,
+            "locked": "finance/memo_60.txt.locked",
+            "locked_sha256": "80a94d3b4ab0a7947bbb0ec5015ca8f63d52a3b62f02dc35eb97e2aa8f1d866c",
+            "locked_size": 2272
+          },
+          {
+            "original": "hr/ledger_01.csv",
+            "original_sha256": "4ad2bf360425874e88c2ccb77f28fe0464551cf50be4c446e59d409309ab8077",
+            "size": 1551,
+            "locked": "hr/ledger_01.csv.locked",
+            "locked_sha256": "1d6f1df434c3c854183a8becff0da4400d65d5637e3ce9c002d623a9ca97e27c",
+            "locked_size": 1568
+          },
+          {
+            "original": "hr/ledger_07.csv",
+            "original_sha256": "5ecc4af9feb937e652f3a3f37e094afdf877a901ac8f2ecb0e392f9cd3ef7965",
+            "size": 1549,
+            "locked": "hr/ledger_07.csv.locked",
+            "locked_sha256": "38cf4ba129844a183fb4fe19d84ce20a886df35487f5b4a40571278ead716e17",
+            "locked_size": 1568
+          },
+          {
+            "original": "hr/ledger_13.csv",
+            "original_sha256": "4b11261890773a6a9957cdf0489a34fe61a5b07cee27cf5a32d59a6413b5ef84",
+            "size": 1559,
+            "locked": "hr/ledger_13.csv.locked",
+            "locked_sha256": "fb362f2848abbd7638aa45dbf0ee57a9faf0b4d37148ec9be2eb1631db3f94e3",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/ledger_19.csv",
+            "original_sha256": "cadb831e65995c52fddf34abb6b71d51f525c068607be50a67548522a84658b4",
+            "size": 1557,
+            "locked": "hr/ledger_19.csv.locked",
+            "locked_sha256": "beec619d48fbdc3e9c9e0b5f1f2cb273a28febbd19498a11c16636e990418b35",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/ledger_25.csv",
+            "original_sha256": "76fb2be0a98080b82e91b9c85ff72af162c85270a30fb1e7ebe973059d3edb38",
+            "size": 1566,
+            "locked": "hr/ledger_25.csv.locked",
+            "locked_sha256": "3ec0c836deb59e655cfb634ecd2853e46e9e3bcc37b46dec17d25a83ca875600",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/ledger_31.csv",
+            "original_sha256": "51cd2b8238462f28e6471b1d27d5179e84146ec22ab34dc08de7efef619e0e0a",
+            "size": 1557,
+            "locked": "hr/ledger_31.csv.locked",
+            "locked_sha256": "93a7b625ccef343824621e13f3ea549c5279373f226d2e3ba6957d6f64d5a274",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/ledger_37.csv",
+            "original_sha256": "8d69ee22608f1bb776afe7b7c3ec3e7b16526031f77c4eba90492c0bf4cd5c42",
+            "size": 1554,
+            "locked": "hr/ledger_37.csv.locked",
+            "locked_sha256": "ddaded0d2884f45fedf535a8f57362ae247fe4cd3bfc121b24c0ea6286407aa7",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/ledger_43.csv",
+            "original_sha256": "3900d37706b1dbe92a68252cfd2b76cb4b14fedfb812e20fe1abc5178bd8c44d",
+            "size": 1555,
+            "locked": "hr/ledger_43.csv.locked",
+            "locked_sha256": "c0ca076df4705c9b858e024e4858232d105df4854ef5daa96eaa2b0048cadf06",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/ledger_49.csv",
+            "original_sha256": "1734043e8da60bb86188d8101efa879de73c0376c9ff24fd2dc264aa620b6701",
+            "size": 1565,
+            "locked": "hr/ledger_49.csv.locked",
+            "locked_sha256": "06156752f150e43bccffe2e31e390b97737331fcd0027acbb3d7dec2da94d1b9",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/ledger_55.csv",
+            "original_sha256": "5321be0f6873faf3a66bfd535e05729a4263c78f3f05cfc2a15a81881839ebb7",
+            "size": 1552,
+            "locked": "hr/ledger_55.csv.locked",
+            "locked_sha256": "436089807fe618165df76bf9fa3ba900a4304a33403de491372d6065b2def056",
+            "locked_size": 1584
+          },
+          {
+            "original": "hr/scan_04.jpg",
+            "original_sha256": "39d0bf74b87700f51538df639e2566678f21a2e7cc6c5b19759050454c61d021",
+            "size": 623,
+            "locked": "hr/scan_04.jpg.locked",
+            "locked_sha256": "3dc4896de73658c877fc555a02a1e354e1d1b905ba5e55b58553f87f381aeb92",
+            "locked_size": 640
+          },
+          {
+            "original": "hr/scan_10.jpg",
+            "original_sha256": "4e11e8b82a84be33ee202a836822ffb36e53270a9ee18347a658b5a725311216",
+            "size": 683,
+            "locked": "hr/scan_10.jpg.locked",
+            "locked_sha256": "e8432c91be2cce050b0ceebe7cf98a6e27ace60c90c724afb6d261668433b8b1",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_16.jpg",
+            "original_sha256": "0325f015f605a0f0257b99b47c716bd3e8934e0989e009949f27081c5cc365ec",
+            "size": 683,
+            "locked": "hr/scan_16.jpg.locked",
+            "locked_sha256": "9c9bb5d2b462d191eb3c532205eda6960c914638483315d912b41fbf3457feed",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_22.jpg",
+            "original_sha256": "d7590e940aedeae54f9a563da29b287eb26b381caf8ede3bcedd08176025e7e5",
+            "size": 683,
+            "locked": "hr/scan_22.jpg.locked",
+            "locked_sha256": "e3d8d83ac66de8d0d680060e315e5e0c6d292c8f4cfafae02cf1e0b47b853e29",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_28.jpg",
+            "original_sha256": "8866be7209fc6a527e0e111e7ff98028621d0da8f792e542c08901fb67f696ba",
+            "size": 683,
+            "locked": "hr/scan_28.jpg.locked",
+            "locked_sha256": "f6b797af2593e65d642ad4cdc98efe6b72740e7d4fd9d5ea50cefda1e6d21177",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_34.jpg",
+            "original_sha256": "282fec185d45788900765f7e100f4d35cf17c3b3272eb000f5ce4b8f71aa29b8",
+            "size": 683,
+            "locked": "hr/scan_34.jpg.locked",
+            "locked_sha256": "1239bba1433cb77e0c4d71d417b4e3c415648994f5030615b2a598a6568180bd",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_40.jpg",
+            "original_sha256": "b37f8f54e68f188a8366424cbeeb27f0f5f5bd85299194344a3b1cf4d725a678",
+            "size": 683,
+            "locked": "hr/scan_40.jpg.locked",
+            "locked_sha256": "a1ee90c18d9d91ba8c72e026c0d7d8dc6e02856bac0c1eec6b60113bea7cba50",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_46.jpg",
+            "original_sha256": "8d4454fc97ea487e5591046fa57206602531f0e4b7a28bd2e816507a60259edc",
+            "size": 683,
+            "locked": "hr/scan_46.jpg.locked",
+            "locked_sha256": "d931db6ee4e3b0ad3a48fa6bc0822e4ace007348b83328bf872d74141bbe55e0",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_52.jpg",
+            "original_sha256": "e869cd1e595a12c8c3a0522b4223dee38f9b65f2a04d5714a8d5930eb6cc6b57",
+            "size": 683,
+            "locked": "hr/scan_52.jpg.locked",
+            "locked_sha256": "2d059e04bec7b7683622ab3e975639d1372c0b704a3cc37dbd03de5880e4cdd6",
+            "locked_size": 704
+          },
+          {
+            "original": "hr/scan_58.jpg",
+            "original_sha256": "9fb3a4913ca72278e851e08fe12fac79e434ca77304d13eb8bf95dff2e54e767",
+            "size": 683,
+            "locked": "hr/scan_58.jpg.locked",
+            "locked_sha256": "990f5059b5d3f04fab65f27dac4841afbb61f10202b71c79e6f9a6253583060c",
+            "locked_size": 704
+          },
+          {
+            "original": "projects/chart_05.png",
+            "original_sha256": "10aaee597bc8e72afdf1d1267c61803606475045a46b23253a81ce85c3a94022",
+            "size": 1175,
+            "locked": "projects/chart_05.png.locked",
+            "locked_sha256": "12a59b522bf1cc879d464f052db9d167360e84ee242ac90b29dcabfc5ef12f1d",
+            "locked_size": 1200
+          },
+          {
+            "original": "projects/chart_11.png",
+            "original_sha256": "0d1b806a46a6a6e146536a17caff1320b832a126902ecaa94c629ad719d125b1",
+            "size": 1217,
+            "locked": "projects/chart_11.png.locked",
+            "locked_sha256": "01f33070030248d16efcd41342d5083969f6f00e73a12b79e80eafe95da78b05",
+            "locked_size": 1248
+          },
+          {
+            "original": "projects/chart_17.png",
+            "original_sha256": "18053e5da312a00619c96cbdbb463e055d70a6792048276cefacd1dabdfe39c6",
+            "size": 1220,
+            "locked": "projects/chart_17.png.locked",
+            "locked_sha256": "53424220714b00e836ffd573d665cfcd2f42b70ecec583dc62faaa0dc26b8826",
+            "locked_size": 1248
+          },
+          {
+            "original": "projects/chart_23.png",
+            "original_sha256": "df33247901464117513dd4049cab054ca4a6cfaa1022abe5af27c938b0e8fc91",
+            "size": 1222,
+            "locked": "projects/chart_23.png.locked",
+            "locked_sha256": "9e0cf8930c85726387c352f9d69f1891140a32de6128f2edde2ada5ad8477570",
+            "locked_size": 1248
+          },
+          {
+            "original": "projects/chart_29.png",
+            "original_sha256": "95201b1c7db5f2d316e6edca84fcfb12e1639bdcacbb295ab3819cae14d24791",
+            "size": 1223,
+            "locked": "projects/chart_29.png.locked",
+            "locked_sha256": "3d951abd69ca7045ec99654a0b072da9c94523631d65fc6f161e80bc3ef0064b",
+            "locked_size": 1248
+          },
+          {
+            "original": "projects/chart_35.png",
+            "original_sha256": "04cab071fcc062d7c10f07a884309eae4f026af563929eb6b658ba2dc195411d",
+            "size": 1226,
+            "locked": "projects/chart_35.png.locked",
+            "locked_sha256": "25ceb09930e2cccfc07bfbd6426b54c03963bc523b2d21b8d403acf4b809ad1d",
+            "locked_size": 1248
+          },
+          {
+            "original": "projects/chart_41.png",
+            "original_sha256": "04781bbe5ac5710062ada077bff72d19f40279c3ea96bdaa2da62077ea4936ad",
+            "size": 1228,
+            "locked": "projects/chart_41.png.locked",
+            "locked_sha256": "76e4f0ca0e6a8aa637298e27fb470d0df062691fb48157917a109b1ee3147a9e",
+            "locked_size": 1248
+          },
+          {
+            "original": "projects/chart_47.png",
+            "original_sha256": "b6ca995acd31ea1f9eb222ef2fe6d56830d9c306ca98d8b423021134fd37a5bd",
+            "size": 1230,
+            "locked": "projects/chart_47.png.locked",
+            "locked_sha256": "32cfa833258f9bf14a4a40801c436713c392f219eaa9a73931a12df8c02b1249",
+            "locked_size": 1248
+          },
+          {
+            "original": "projects/chart_53.png",
+            "original_sha256": "9ad74b96a75c3a7522c80950e9b995ad0efedbcb1645b95f92b28a436b76b40a",
+            "size": 1232,
+            "locked": "projects/chart_53.png.locked",
+            "locked_sha256": "84ed2b9ce060d50cb4605fbd668e47015d9ae44a26440899e60a642785d906bb",
+            "locked_size": 1264
+          },
+          {
+            "original": "projects/chart_59.png",
+            "original_sha256": "c0c527556c445ab068c7f71deea2c4b8525f01d6732372bc42190d1b26138dd8",
+            "size": 1234,
+            "locked": "projects/chart_59.png.locked",
+            "locked_sha256": "b6859196525e343ea0da603c3e893d3adc33975f09aaab7cbc971f121fae7855",
+            "locked_size": 1264
+          },
+          {
+            "original": "projects/contract_02.pdf",
+            "original_sha256": "c5d09f4f305bdb0220c6d7161ad486af04b4f6d5517ede2aaf33a6cf40d07916",
+            "size": 1359,
+            "locked": "projects/contract_02.pdf.locked",
+            "locked_sha256": "509ab10b59aec5497cf991031aa1c330bfc2d702f595f1c358f844a53514763c",
+            "locked_size": 1376
+          },
+          {
+            "original": "projects/contract_08.pdf",
+            "original_sha256": "937f6837f318345f770edf2559a89b30458608c1fb1d223afb4cf53169e2ee93",
+            "size": 1359,
+            "locked": "projects/contract_08.pdf.locked",
+            "locked_sha256": "97637de83586204d238d1259d27fb8f94c3c7b19ec6723e81443cda19f4c2864",
+            "locked_size": 1376
+          },
+          {
+            "original": "projects/contract_14.pdf",
+            "original_sha256": "4e335ae19305405fc2c2c507fa7a46f97561bab9f441dfd71849dfe9ebe2562b",
+            "size": 1360,
+            "locked": "projects/contract_14.pdf.locked",
+            "locked_sha256": "d2823b08e0f0ae406bc197b1783f20da10f76c4cc684ff349c46a5c1750427ea",
+            "locked_size": 1392
+          },
+          {
+            "original": "projects/contract_20.pdf",
+            "original_sha256": "cc18424a7f6c1f66ac3bb79364e2a424311ff6dc2dd212876d8be62bc9731177",
+            "size": 1360,
+            "locked": "projects/contract_20.pdf.locked",
+            "locked_sha256": "5b1abe3f722dfa764e0b4a54e0335f44d1b32bd5fdda05b12b83ed7c648ee58c",
+            "locked_size": 1392
+          },
+          {
+            "original": "projects/contract_26.pdf",
+            "original_sha256": "973a434af44448e7d93aadbefdaf4a0cf62ccdc0aebbaf360b0317ad33c7efd9",
+            "size": 1360,
+            "locked": "projects/contract_26.pdf.locked",
+            "locked_sha256": "cf3c176f227b4143924ad6fe63ee81fcba6ef191bf65e4951113f2f52561a8c7",
+            "locked_size": 1392
+          },
+          {
+            "original": "projects/contract_32.pdf",
+            "original_sha256": "9c6015b8577be9ea0a3778a3baa724bb8bf6995746785286aee86e9556caec38",
+            "size": 1360,
+            "locked": "projects/contract_32.pdf.locked",
+            "locked_sha256": "da5bdb6059bac7125516998a54af9e731377c9ac3a03d9a0e7b5c2b6f0625648",
+            "locked_size": 1392
+          },
+          {
+            "original": "projects/contract_38.pdf",
+            "original_sha256": "6a6233a6b8ee0d676e53b3fe02c521330f0a4359075d6d7d0b6e1b265599f9e8",
+            "size": 1360,
+            "locked": "projects/contract_38.pdf.locked",
+            "locked_sha256": "4addc45a962b27b915d265f45bc051ab197b2cafb4034fedf6da65eb6d019a7e",
+            "locked_size": 1392
+          },
+          {
+            "original": "projects/contract_44.pdf",
+            "original_sha256": "e0ee9fdc4a9e343814c0b5f2fa5eccc46ce007886c18ecf5a5029bd059daa751",
+            "size": 1360,
+            "locked": "projects/contract_44.pdf.locked",
+            "locked_sha256": "b437884d5ab14ce6d160b253071014601f98a058e5002f0840545f019e043742",
+            "locked_size": 1392
+          },
+          {
+            "original": "projects/contract_50.pdf",
+            "original_sha256": "23cbe74df634738440e7c072e413033514c0bad4a42a9440ae7c91bb28fee63d",
+            "size": 1360,
+            "locked": "projects/contract_50.pdf.locked",
+            "locked_sha256": "64c6a5e31da63cca3f991ed6c9737c15dbe2e60bd83f6ab1230304ee84e0940a",
+            "locked_size": 1392
+          },
+          {
+            "original": "projects/contract_56.pdf",
+            "original_sha256": "b5fc56b853a812584d5f8fba211ff4c790850e7199eea2f066ebc37efa995c51",
+            "size": 1360,
+            "locked": "projects/contract_56.pdf.locked",
+            "locked_sha256": "0b3ad445bd99aa9258ceea242990f390d78a4c7ab7d6ae51ba1948c3489ecf5d",
+            "locked_size": 1392
+          }
+        ],
+        "notes": [
+          "finance/README_RESTORE.txt",
+          "hr/README_RESTORE.txt",
+          "projects/README_RESTORE.txt"
+        ],
+        "note_sha256": "d54d72643ecdf71e61ca2f175022790705525bfe6eb0ef01fe98560fbdb67f24",
+        "cipher": "AES-256-CBC (openssl enc -pbkdf2 -salt)",
+        "passphrase": "forensicsre-demo-b-2026"
+      }
+    }
+  ],
+  "not_scored": [
+    "the upload itself (no network recording in this build; the log line is scored as a file and as indicator I-EXFIL)",
+    "the lab marker files (lab labels, not part of the story)"
+  ]
+}

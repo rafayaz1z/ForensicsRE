@@ -1,0 +1,82 @@
+rx-26 (G55, G20; code_viewer 0.25.0, programs_malware 0.47.0): more C# in the rebuilt source, and the owner's Q4 decision on dates
+Date: 2026-12-22. Code: forensicsre/engines/binary/dotnet_attrs.py (MarshalAs, DeclSecurity, parameters, AssemblyVersion,
+TypeForwardedTo), dotnet_source.py (where they are written; fixed buffers; explicit interface members; indexers; lambdas and local
+functions), dotnet_undo.async_iterator (a yield inside a try block), dotnet.py (the Param rows of each method), pe.py (Q4).
+
+0. Q4 (owner's decision, 2026-12-22): with a reproducible-build (REPRO) debug entry the note says the date field holds "a hash, not a
+   date" and does not use it; without one, a compile date in the future is a LOW sign: "it may have been changed, or the PC clock was
+   wrong when the program was built" (was medium, "likely faked"). Tests: tests/test_dotnet_checks.py, tests/test_rx26_csharp.py.
+
+1. Round trip of our own program lab/roundtrip_attrs2.cs (lab/dotnet_roundtrip3.py WORKDIR lab/roundtrip_attrs2.cs, Ubuntu VM,
+   .NET SDK 10.0.116): compiled in release and debug mode -> source rebuilt by our tool -> compiled again -> both programs run.
+   The program prints what reflection sees of: [assembly:] and [module:] attributes; [return:] attributes and MarshalAs on a return
+   value; attributes, In, Out, Optional and MarshalAs(LPWStr) on parameters; MarshalAs(ByValTStr, SizeConst), (ByValArray, SizeConst,
+   ArraySubType) and (Bool) on fields; a fixed buffer (element type, length, size of the struct, values written through it); an
+   explicit interface property, event, method and indexer; a public indexer; SecurityPermission(Demand); attributes on a lambda, its
+   return value and parameter, and on a local function and its parameter; an async iterator with await and yield inside try/finally,
+   walked with await foreach.
+     attrs2-opt    44 methods rebuilt, 0 not, helper classes left 0, names of the compiler left 0, same output: yes
+     attrs2-debug  45 methods rebuilt, 0 not, helper classes left 0, names of the compiler left 0, same output: yes
+   2 of 2 the same. The rx-21 program (lab/roundtrip_attrs.cs): 2 of 2, unchanged. The older round trip (lab/dotnet_roundtrip2.py,
+   Windows, .NET Framework and Roslyn compilers): 6 of 6, unchanged.
+   Before rx-26 the attrs2 builds did not compile again: the async iterator was shown as its helper class, the fixed buffer as its
+   helper struct with "FixedElementField + (nint)2 * 4" in the code, and the explicit members as "private virtual int IShape.get_Size()".
+   lab/roundtrip_attrs.csproj now sets GenerateAssemblyInfo and GenerateTargetFrameworkAttribute to false, because the rebuilt text
+   carries the assembly attributes itself (else they stand twice).
+
+2. ILSpy 11.3 (decompiler library; lab/ilspy_types.cs, now also with one row of assembly and module attributes from
+   DecompileModuleAndAssemblyAttributesToString) against our text: the 40 SDK libraries of the rx-08 list plus attrs2-opt.dll
+   (lab/oracle_rx26.py; names counted kind by kind, two decompilers never write the same text).
+                         ILSpy    ours   equal
+     assembly/module       790     727     727
+     return                 42      40      40
+     parameter             671     661     661
+     MarshalAs              31      31      31
+     security                1       1       1
+     fixed buffers          14      14      14
+     explicit members      659     688     658
+     compiler-made         131       0       0   (CompilationRelaxations(8), RuntimeCompatibility(WrapNonExceptionThrows),
+                                                   Debuggable, UnverifiableCode, SecurityPermission(RequestMinimum,
+                                                   SkipVerification): the compiler writes them itself; left out on purpose)
+   Own program alone: every kind equal (assembly 2 of ILSpy 4: RefSafetyRules and AssemblyVersion("0.0.0.0"), see below).
+   Differences looked at:
+     only ILSpy  module RefSafetyRules 41, NullablePublicOnly 21   compiler-made, hidden by us since rx-21 (HIDDEN list)
+                 AssemblyVersion 1      "0.0.0.0", the default; we leave it out (writing it changed 5 saved reference texts)
+                 parameter Cdecl 4      not an attribute: "delegate* unmanaged[Cdecl]" read by the counting script
+                 parameter In 4, Out 1, EnumeratorCancellation 1; return DynamicallyAccessedMembers 2
+                                        not looked at one by one (8 of 713)
+                 explicit IO.FileStream 1   the counting script reads "System.IO.X" as an interface name (I + capital)
+     only ours   explicit IValueTaskSource.*, IAsyncEnumerable.*, IAsyncEnumerator.*, IAsyncDisposable.* (20)
+                                        the helper classes of the 3 async iterators we still keep (see 4)
+                 explicit IO.* 7, ISO2022Encoding 1, IValidationEntry 2   the same fault of the counting script (System.IO.Error ...)
+   The rx-08 method check (lab/oracle_ilspy.py --undo, same 40 libraries): await and yield return equal in 848 of 848, loops 843,
+   catch 845, throw 845, switch 837, finally 672, lambdas 820 (all as before); texts 810 -> 811.
+
+3. 348 ordinary .NET programs of this PC (lab/out/rt8/net.jsonl shuffled with seed 13, the first 350, 2 not .NET-readable; one process
+   per program, no time limit), code of main aa73aa5 (rx-25 did not change .NET) against rx-26:
+                                   before       after
+     methods rebuilt              150,012     150,012
+     not rebuilt                       38          38
+     still with a goto              3,357       3,357
+     helper classes put back        2,132       2,132
+     helper classes left               25          25
+     get_Item/set_Item as methods   1,061         155   (indexers now written as this[...])
+     [assembly:]/[module:] lines        0      12,207
+     [return: ...] lines                1         208
+   No program got worse (rebuilt, not rebuilt, helper classes left).
+
+4. Async iterators of the 40 SDK libraries: 5. rx-21 rebuilt 2; the other 3 (System.Net.Http.Json, yield inside await foreach inside
+   try/finally) are still kept: their end also disposes the combined cancellation source of an [EnumeratorCancellation] token and
+   empties the kept fields, and the ordinary way out of the body is "throw null" behind a stop test. That end is not taken apart
+   ("a stop of another shape (inside try or finally)"). A rule that let a stop go to any place the ordinary way also reaches was
+   tried, did not rebuild them, was not proven by any sample and was taken out again.
+
+Does NOT check / not done:
+  - the 3 async iterators of point 4 (an [EnumeratorCancellation] token with await foreach inside try)
+  - DeclSecurity written as XML (old .NET Framework 1.x form): only a comment with its size and action
+  - attributes on generic parameters; DefaultParameterValue; the source of ordinary programs is compared by counts, not compiled again
+  - enum values of other programs as numbers ((System.Security.Permissions.SecurityPermissionFlag)2), as in rx-21
+  - fixed buffers of a type that is not a plain number (bool, char and the number types only); the element access is rewritten only in
+    the form "x.F.FixedElementField + (nint)i * size" and that statement is put in its own unsafe block
+  - an indexer whose get and set take different index parameters stays two methods; an indexer with another name than Item
+    (IndexerName) stays methods

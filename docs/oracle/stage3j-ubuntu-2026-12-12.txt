@@ -1,0 +1,16 @@
+Session 2026-12-12c task 3 (checkpoint 3j): full tests and the 3j proof on Ubuntu 26.04.1 over ssh forensicsre-vm (fake AI server and run.py ask --ai both inside the VM).
+Zip of 3d5a975 made with: git -c core.autocrlf=false archive --format=zip; 298 files, 0 files with CR bytes, SHA-256 8341e0eff64de392b369d5701c5fc7d7f8d3ec672a5310a4f3174e74a684e9b4 (checked on the VM below); new folder ~/forensicsre-6e3/src-3j; no sudo. Full proof output: docs/oracle/stage3j-proof-ubuntu-2026-12-12.txt.
+
+== checksum
+8341e0eff64de392b369d5701c5fc7d7f8d3ec672a5310a4f3174e74a684e9b4  src-3j.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 731 tests in 43.813s
+
+OK (skipped=2)
+== 3j proof
+proof exit 0
+
+Checks: 35 of 35 passed
+RESULT: all checks passed

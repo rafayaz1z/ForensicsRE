@@ -1,0 +1,33 @@
+Throw-away case T3B in lab\out\share-strict-proof\20261212T212247
+run.py report --share: exit 0
+  | Report R0001 saved in <base>\cases\T3B\reports\R0001
+  |   report.html  15127 bytes  sha256 787ae2405250b7f9ee199bb5136663c3b2a03d5efa1d3c880bfabccc289d5dea
+  |   honesty-notes.json  301 bytes  sha256 56b4ef2538c7b381d506aa9198911a1bb806a946aa8d9f3e2f83b13c7b79ec56
+  | Custody entry report_created added (seq 8).
+  | Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+  | Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+  | Honesty notes (1): wording from modules or the examiner that uses a listed word; review it:
+  |   - module text in section finding:F0002 uses harmless: 'The reverse-shell or bind-shell combination in a program with at most 40 importe...' (shown as written; review it)
+
+Hostile values in every known field (data of the same case, NOW fixed):
+  '/root/.cache/a.elf'                     -> 'a.elf'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  '/tmp/x/a.elf'                           -> 'a.elf'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  '/var/lib/docker/a.bin'                  -> 'a.bin'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  '/mnt/usb/case/a.img'                    -> 'a.img'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  '\\\\?\\C:\\Evidence\\a.exe'             -> 'a.exe'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  '\\\\?\\UNC\\server\\share\\a.exe'       -> 'a.exe'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  'C:/Users/bob/Desktop/a.exe'             -> 'a.exe'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  'C:\\PROGRA~1\\Tool\\a.exe'              -> 'a.exe'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  'C:\\PROGRA~1\\APPLIC~1.EXE'             -> '(file name left out for sharing)'     rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  'APPLIC~1.EXE'                           -> '(file name left out for sharing)'     rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a ~ (home folder or 8.3 short name)))
+  'file:///C:/Evidence/a.exe'              -> 'a.exe'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  'FILE:a.exe'                             -> '(file name left out for sharing)'     rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a file: URL))
+  '~/samples/a.elf'                        -> 'a.elf'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  '~bob'                                   -> '(file name left out for sharing)'     rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a ~ (home folder or 8.3 short name)))
+  'C:a.exe'                                -> 'a.exe'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a drive-letter prefix))
+  'relative/dir/a.elf'                     -> 'a.elf'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  '..\\..\\a.exe'                          -> 'a.exe'                                rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a path separator))
+  'D:'                                     -> '(file name left out for sharing)'     rendered ok=True; raw value back: REFUSED (shared report: evidence E001 is not only a file name (a drive-letter prefix))
+
+Checks: 40 of 40 passed
+RESULT: all checks passed

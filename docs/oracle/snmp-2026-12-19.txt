@@ -1,0 +1,4 @@
+va-20 (2026-12-19), lab/oracle_snmp.py against net-snmp 5.9.4.pre2 (snmpget), our own snmpd on 127.0.0.1:47161 in the lab VM (lab/snmp_server.sh, test names)
+versions 1 and 2c with public, labtest (answer) and private (silence): 6/6 equal
+version 3: user without password, MD5, SHA, SHA-256 with password, wrong password, missing password, unknown user with and without password: 8/8 equal
+(first run: the number of the report was read one place too far, and a refusal stopped the reader; both corrected)

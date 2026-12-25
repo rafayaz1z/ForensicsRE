@@ -1,0 +1,1099 @@
+0000: new-instance v0, Ljava/lang/StringBuilder; // type@0016
+0002: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+0005: sput-object v0, LJavaRound2;.log:Ljava/lang/StringBuilder; // field@0004
+0007: return-void
+0000: invoke-direct {v1}, Ljava/lang/Object;.<init>:()V // method@0038
+0003: new-instance v0, Ljava/util/ArrayList; // type@001e
+0005: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@004b
+0008: iput-object v0, v1, LJavaRound2;.items:Ljava/util/List; // field@0002
+000a: new-instance v0, Ljava/lang/Object; // type@0013
+000c: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0038
+000f: iput-object v0, v1, LJavaRound2;.lock:Ljava/lang/Object; // field@0003
+0011: return-void
+0000: if-nez v2, 000e // +000e
+0002: invoke-static {v3}, LJavaRound2;.plain:(Ljava/lang/String;)I // method@0011
+0005: move-result v1
+0006: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0009: move-result-object v1
+000a: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+000d: return-void
+000e: const/4 v1, #int 1 // #1
+000f: if-ne v2, v1, 001a // +000b
+0011: invoke-static {v3}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+0014: move-result v1
+0015: invoke-static {v1}, LJavaRound2;.early:(I)I // method@000a
+0018: move-result v1
+0019: goto 0006 // -0013
+001a: const/4 v1, #int 2 // #2
+001b: if-ne v2, v1, 0022 // +0007
+001d: invoke-static {v3}, LJavaRound2;.both:(Ljava/lang/String;)I // method@0005
+0020: move-result v1
+0021: goto 0006 // -001b
+0022: invoke-static {v3}, LJavaRound2;.three:(Ljava/lang/String;)I // method@0013
+0025: move-result v1
+0026: goto 0006 // -0020
+0027: move-exception v0
+0028: invoke-virtual {v0}, Ljava/lang/RuntimeException;.getMessage:()Ljava/lang/String; // method@003a
+002b: move-result-object v1
+002c: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+002f: goto 000d // -0022
+0000: const/4 v1, #int 5 // #5
+0001: invoke-static {v5}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+0004: move-result v1
+0005: const/16 v3, #int 100 // #64
+0007: if-le v1, v3, 0014 // +000d
+0009: add-int/lit16 v2, v1, #int 1000 // #03e8
+000b: invoke-static {v2}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+000e: move-result-object v3
+000f: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0012: move v3, v1
+0013: return v3
+0014: add-int/lit16 v1, v1, #int 1000 // #03e8
+0016: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0019: move-result-object v3
+001a: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+001d: move v2, v1
+001e: move v3, v1
+001f: goto 0013 // -000c
+0020: move-exception v0
+0021: const/4 v1, #int -1 // #ff
+0022: const-string v3, "nfe" // string@00c4
+0024: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0027: add-int/lit16 v1, v1, #int 1000 // #03e8
+0029: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+002c: move-result-object v3
+002d: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0030: goto 001d // -0013
+0031: move-exception v3
+0032: add-int/lit16 v1, v1, #int 1000 // #03e8
+0034: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0037: move-result-object v4
+0038: invoke-static {v4}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+003b: throw v3
+0000: const/4 v3, #int 3 // #3
+0001: invoke-static {v4}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0004: move-result-object v1
+0005: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0008: const/4 v0, #int 0 // #0
+0009: if-ge v0, v4, 000d // +0004
+000b: if-ne v0, v3, 0010 // +0005
+000d: mul-int/lit8 v1, v4, #int 2 // #02
+000f: return v1
+0010: mul-int v1, v0, v0
+0012: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0015: move-result-object v1
+0016: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0019: add-int/lit8 v0, v0, #int 1 // #01
+001b: goto 0009 // -0012
+001c: move-exception v1
+001d: const/4 v0, #int 0 // #0
+001e: if-ge v0, v4, 0022 // +0004
+0020: if-ne v0, v3, 0023 // +0003
+0022: throw v1
+0023: mul-int v2, v0, v0
+0025: invoke-static {v2}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0028: move-result-object v2
+0029: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+002c: add-int/lit8 v0, v0, #int 1 // #01
+002e: goto 001e // -0010
+0000: const/16 v4, #int 50 // #32
+0002: const/4 v1, #int 0 // #0
+0003: const/4 v2, #int 3 // #3
+0004: if-le v5, v2, 0022 // +001e
+0006: new-instance v2, Ljava/lang/RuntimeException; // type@0014
+0008: const-string v3, "x" // string@00ec
+000a: invoke-direct {v2, v3}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/String;)V // method@0039
+000d: throw v2
+000e: move-exception v2
+000f: add-int/lit8 v1, v1, #int 10 // #0a
+0011: const-string v3, "in" // string@00a6
+0013: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0016: throw v2
+0017: move-exception v0
+0018: add-int/lit16 v1, v1, #int 5000 // #1388
+001a: if-le v1, v4, 003a // +0020
+001c: const-string v2, "big" // string@0085
+001e: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0021: return v1
+0022: const/4 v1, #int 1 // #1
+0023: add-int/lit8 v1, v1, #int 10 // #0a
+0025: const-string v2, "in" // string@00a6
+0027: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+002a: add-int/lit8 v1, v1, #int 100 // #64
+002c: if-le v1, v4, 0034 // +0008
+002e: const-string v2, "big" // string@0085
+0030: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0033: goto 0021 // -0012
+0034: const-string v2, "small" // string@00db
+0036: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0039: goto 0021 // -0018
+003a: const-string v2, "small" // string@00db
+003c: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+003f: goto 0021 // -001e
+0040: move-exception v2
+0041: if-le v1, v4, 0049 // +0008
+0043: const-string v3, "big" // string@0085
+0045: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0048: throw v2
+0049: const-string v3, "small" // string@00db
+004b: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+004e: goto 0048 // -0006
+0000: const/4 v0, #int 1 // #1
+0001: if-ne v3, v0, 001d // +001c
+0003: const/16 v0, #int 10 // #a
+0005: new-instance v1, Ljava/lang/StringBuilder; // type@0016
+0007: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+000a: const-string v2, "end" // string@0096
+000c: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+000f: move-result-object v1
+0010: invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0013: move-result-object v1
+0014: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0017: move-result-object v1
+0018: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+001b: move v3, v0
+001c: return v3
+001d: const/4 v0, #int 2 // #2
+001e: if-ne v3, v0, 0040 // +0022
+0020: new-instance v0, Ljava/lang/IllegalStateException; // type@000d
+0022: const-string v1, "two" // string@00e5
+0024: invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;.<init>:(Ljava/lang/String;)V // method@002e
+0027: throw v0
+0028: move-exception v0
+0029: new-instance v1, Ljava/lang/StringBuilder; // type@0016
+002b: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+002e: const-string v2, "end" // string@0096
+0030: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0033: move-result-object v1
+0034: invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0037: move-result-object v1
+0038: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+003b: move-result-object v1
+003c: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+003f: throw v0
+0040: const-string v0, "body" // string@0086
+0042: invoke-static {v0}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0045: new-instance v0, Ljava/lang/StringBuilder; // type@0016
+0047: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+004a: const-string v1, "end" // string@0096
+004c: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+004f: move-result-object v0
+0050: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0053: move-result-object v0
+0054: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0057: move-result-object v0
+0058: invoke-static {v0}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+005b: goto 001c // -003f
+0000: invoke-interface {v3}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@0050
+0003: move-result-object v1
+0004: invoke-interface {v1}, Ljava/util/Iterator;.hasNext:()Z // method@004d
+0007: move-result v2
+0008: if-eqz v2, 000f // +0007
+000a: invoke-interface {v1}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@004e
+000d: move-result-object v0
+000e: return-object v0
+000f: move-object v0, v4
+0010: goto 000e // -0002
+0000: invoke-interface {v1, v2}, Ljava/util/Map;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@0052
+0003: move-result-object v0
+0004: check-cast v0, Ljava/util/List; // type@0021
+0006: if-nez v0, 0010 // +000a
+0008: new-instance v0, Ljava/util/ArrayList; // type@001e
+000a: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@004b
+000d: invoke-interface {v1, v2, v0}, Ljava/util/Map;.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; // method@0053
+0010: invoke-interface {v0, v3}, Ljava/util/List;.add:(Ljava/lang/Object;)Z // method@004f
+0013: return-object v1
+0000: const/4 v1, #int 0 // #0
+0001: const/4 v0, #int 0 // #0
+0002: if-ge v0, v3, 0011 // +000f
+0004: const/4 v2, #int 2 // #2
+0005: if-ne v0, v2, 000c // +0007
+0007: add-int/lit8 v1, v1, #int 100 // #64
+0009: add-int/lit8 v0, v0, #int 1 // #01
+000b: goto 0002 // -0009
+000c: const/4 v2, #int 5 // #5
+000d: if-ne v0, v2, 0012 // +0005
+000f: add-int/lit8 v1, v1, #int 100 // #64
+0011: return v1
+0012: add-int/2addr v1, v0
+0013: add-int/lit8 v1, v1, #int 100 // #64
+0015: goto 0009 // -000c
+0000: const/4 v13, #int 3 // #3
+0001: const/4 v12, #int 2 // #2
+0002: const/4 v11, #int 1 // #1
+0003: const/4 v7, #int 0 // #0
+0004: const/4 v10, #int 4 // #4
+0005: const/4 v5, #int 0 // #0
+0006: if-ge v5, v10, 002e // +0028
+0008: const/4 v6, #int 5 // #5
+0009: new-array v8, v6, [Ljava/lang/String; // type@002b
+000b: const-string v6, "1" // string@0006
+000d: aput-object v6, v8, v7
+000f: const-string v6, "2" // string@0008
+0011: aput-object v6, v8, v11
+0013: const-string v6, "0" // string@0005
+0015: aput-object v6, v8, v12
+0017: const-string v6, "x" // string@00ec
+0019: aput-object v6, v8, v13
+001b: const-string v6, "500" // string@000b
+001d: aput-object v6, v8, v10
+001f: array-length v9, v8
+0020: move v6, v7
+0021: if-ge v6, v9, 002b // +000a
+0023: aget-object v4, v8, v6
+0025: invoke-static {v5, v4}, LJavaRound2;.attempt:(ILjava/lang/String;)V // method@0003
+0028: add-int/lit8 v6, v6, #int 1 // #01
+002a: goto 0021 // -0009
+002b: add-int/lit8 v5, v5, #int 1 // #01
+002d: goto 0006 // -0027
+002e: const/4 v2, #int 0 // #0
+002f: const/16 v6, #int 8 // #8
+0031: if-ge v2, v6, 0064 // +0033
+0033: invoke-static {v2}, LJavaRound2;.looped:(I)I // method@000f
+0036: move-result v6
+0037: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+003a: move-result-object v6
+003b: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+003e: invoke-static {v2}, LJavaRound2;.deep:(I)I // method@0009
+0041: move-result v6
+0042: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0045: move-result-object v6
+0046: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0049: invoke-static {v2}, LJavaRound2;.choice:(I)I // method@0006
+004c: move-result v6
+004d: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0050: move-result-object v6
+0051: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0054: const-string v6, "k" // string@00ad
+0056: invoke-static {v6, v2}, LJavaRound2;.twice:(Ljava/lang/Object;I)I // method@0015
+0059: move-result v6
+005a: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+005d: move-result-object v6
+005e: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0061: add-int/lit8 v2, v2, #int 1 // #01
+0063: goto 002f // -0034
+0064: new-instance v0, LJavaRound2; // type@0005
+0066: invoke-direct {v0}, LJavaRound2;.<init>:()V // method@0001
+0069: new-instance v1, LJavaRound2; // type@0005
+006b: invoke-direct {v1}, LJavaRound2;.<init>:()V // method@0001
+006e: const-string v6, "pear" // string@00cd
+0070: invoke-virtual {v0, v6}, LJavaRound2;.add:(Ljava/lang/Comparable;)LJavaRound2; // method@0002
+0073: move-result-object v6
+0074: const-string v7, "zebra" // string@00ee
+0076: invoke-virtual {v6, v7}, LJavaRound2;.add:(Ljava/lang/Comparable;)LJavaRound2; // method@0002
+0079: move-result-object v6
+007a: const-string v7, "apple" // string@007d
+007c: invoke-virtual {v6, v7}, LJavaRound2;.add:(Ljava/lang/Comparable;)LJavaRound2; // method@0002
+007f: const-string v6, "one" // string@00c8
+0081: invoke-virtual {v1, v6}, LJavaRound2;.add:(Ljava/lang/Comparable;)LJavaRound2; // method@0002
+0084: invoke-virtual {v0}, LJavaRound2;.best:()Ljava/lang/Comparable; // method@0004
+0087: move-result-object v6
+0088: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+008b: invoke-virtual {v0}, LJavaRound2;.best:()Ljava/lang/Comparable; // method@0004
+008e: move-result-object v6
+008f: check-cast v6, Ljava/lang/String; // type@0015
+0091: invoke-virtual {v6}, Ljava/lang/String;.length:()I // method@003d
+0094: move-result v6
+0095: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0098: move-result-object v6
+0099: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+009c: invoke-virtual {v0, v1}, LJavaRound2;.compareTo:(LJavaRound2;)I // method@0007
+009f: move-result v6
+00a0: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00a3: move-result-object v6
+00a4: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+00a7: invoke-virtual {v0, v10}, LJavaRound2;.locked:(I)I // method@000e
+00aa: move-result v6
+00ab: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00ae: move-result-object v6
+00af: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+00b2: const/4 v6, #int 7 // #7
+00b3: invoke-virtual {v0, v6}, LJavaRound2;.locked:(I)I // method@000e
+00b6: move-result v6
+00b7: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00ba: move-result-object v6
+00bb: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+00be: const-string v6, "12" // string@0007
+00c0: invoke-virtual {v0, v6}, LJavaRound2;.guarded:(Ljava/lang/String;)I // method@000d
+00c3: move-result v6
+00c4: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00c7: move-result-object v6
+00c8: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+00cb: const-string v6, "q" // string@00d3
+00cd: invoke-virtual {v0, v6}, LJavaRound2;.guarded:(Ljava/lang/String;)I // method@000d
+00d0: move-result v6
+00d1: invoke-static {v6}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00d4: move-result-object v6
+00d5: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+00d8: new-instance v3, Ljava/util/TreeMap; // type@0023
+00da: invoke-direct {v3}, Ljava/util/TreeMap;.<init>:()V // method@0054
+00dd: const-string v6, "a" // string@0079
+00df: invoke-static {v11}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00e2: move-result-object v7
+00e3: invoke-static {v3, v6, v7}, LJavaRound2;.group:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Number;)Ljava/util/Map; // method@000c
+00e6: const-string v6, "b" // string@0082
+00e8: invoke-static {v12}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00eb: move-result-object v7
+00ec: invoke-static {v3, v6, v7}, LJavaRound2;.group:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Number;)Ljava/util/Map; // method@000c
+00ef: const-string v6, "a" // string@0079
+00f1: invoke-static {v13}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+00f4: move-result-object v7
+00f5: invoke-static {v3, v6, v7}, LJavaRound2;.group:(Ljava/util/Map;Ljava/lang/Object;Ljava/lang/Number;)Ljava/util/Map; // method@000c
+00f8: move-result-object v6
+00f9: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+00fc: const-string v6, "a" // string@0079
+00fe: invoke-interface {v3, v6}, Ljava/util/Map;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@0052
+0101: move-result-object v6
+0102: check-cast v6, Ljava/util/List; // type@0021
+0104: const/16 v7, #int 9 // #9
+0106: invoke-static {v7}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+0109: move-result-object v7
+010a: invoke-static {v6, v7}, LJavaRound2;.first:(Ljava/util/List;Ljava/lang/Object;)Ljava/lang/Object; // method@000b
+010d: move-result-object v6
+010e: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0111: new-instance v6, Ljava/util/ArrayList; // type@001e
+0113: invoke-direct {v6}, Ljava/util/ArrayList;.<init>:()V // method@004b
+0116: const/16 v7, #int 9 // #9
+0118: invoke-static {v7}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+011b: move-result-object v7
+011c: invoke-static {v6, v7}, LJavaRound2;.first:(Ljava/util/List;Ljava/lang/Object;)Ljava/lang/Object; // method@000b
+011f: move-result-object v6
+0120: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0123: const-string v6, "a" // string@0079
+0125: invoke-interface {v3, v6}, Ljava/util/Map;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@0052
+0128: move-result-object v6
+0129: check-cast v6, Ljava/util/Collection; // type@001f
+012b: invoke-static {v6}, LJavaRound2;.total:(Ljava/util/Collection;)J // method@0014
+012e: move-result-wide v6
+012f: invoke-static {v6, v7}, Ljava/lang/Long;.valueOf:(J)Ljava/lang/Long; // method@0034
+0132: move-result-object v6
+0133: invoke-static {v6}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0136: sget-object v6, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@000b
+0138: sget-object v7, LJavaRound2;.log:Ljava/lang/StringBuilder; // field@0004
+013a: invoke-virtual {v6, v7}, Ljava/io/PrintStream;.println:(Ljava/lang/Object;)V // method@002a
+013d: return-void
+0000: const/4 v0, #int 0 // #0
+0001: invoke-static {v4}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+0004: move-result v0
+0005: new-instance v1, Ljava/lang/StringBuilder; // type@0016
+0007: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+000a: const-string v2, "f" // string@0098
+000c: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+000f: move-result-object v1
+0010: invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0013: move-result-object v1
+0014: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0017: move-result-object v1
+0018: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+001b: return v0
+001c: move-exception v1
+001d: new-instance v2, Ljava/lang/StringBuilder; // type@0016
+001f: invoke-direct {v2}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+0022: const-string v3, "f" // string@0098
+0024: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0027: move-result-object v2
+0028: invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+002b: move-result-object v2
+002c: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+002f: move-result-object v2
+0030: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0033: throw v1
+0000: sget-object v0, LJavaRound2;.log:Ljava/lang/StringBuilder; // field@0004
+0002: invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@0045
+0005: move-result-object v0
+0006: const/16 v1, #int 32 // #20
+0008: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(C)Ljava/lang/StringBuilder; // method@0040
+000b: return-void
+0000: invoke-virtual {v3}, Ljava/lang/String;.length:()I // method@003d
+0003: move-result v1
+0004: invoke-static {v3}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+0007: move-result v2
+0008: div-int/2addr v1, v2
+0009: const-string v2, "3" // string@0009
+000b: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+000e: return v1
+000f: move-exception v0
+0010: const/4 v1, #int -1 // #ff
+0011: const-string v2, "3" // string@0009
+0013: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0016: goto 000e // -0008
+0017: move-exception v0
+0018: const-string v1, "div" // string@0093
+001a: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+001d: throw v0
+001e: move-exception v1
+001f: const-string v2, "3" // string@0009
+0021: invoke-static {v2}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+0024: throw v1
+0000: const-wide/16 v2, #int 0 // #0
+0002: invoke-interface {v6}, Ljava/util/Collection;.iterator:()Ljava/util/Iterator; // method@004c
+0005: move-result-object v1
+0006: invoke-interface {v1}, Ljava/util/Iterator;.hasNext:()Z // method@004d
+0009: move-result v4
+000a: if-eqz v4, 0018 // +000e
+000c: invoke-interface {v1}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@004e
+000f: move-result-object v0
+0010: check-cast v0, Ljava/lang/Number; // type@0011
+0012: invoke-virtual {v0}, Ljava/lang/Number;.longValue:()J // method@0037
+0015: move-result-wide v4
+0016: add-long/2addr v2, v4
+0017: goto 0006 // -0011
+0018: return-wide v2
+0000: move v0, v4
+0001: monitor-enter v3
+0002: const-class v2, LJavaRound2; // type@0005
+0004: monitor-enter v2
+0005: mul-int/lit8 v0, v0, #int 3 // #03
+0007: monitor-exit v2
+0008: add-int/lit8 v0, v0, #int 1 // #01
+000a: monitor-exit v3
+000b: return v0
+000c: move-exception v1
+000d: monitor-exit v2
+000e: throw v1
+000f: move-exception v1
+0010: monitor-exit v3
+0011: throw v1
+0000: iget-object v0, v1, LJavaRound2;.items:Ljava/util/List; // field@0002
+0002: invoke-interface {v0, v2}, Ljava/util/List;.add:(Ljava/lang/Object;)Z // method@004f
+0005: iget-object v0, v1, LJavaRound2;.best:Ljava/lang/Comparable; // field@0000
+0007: if-eqz v0, 0011 // +000a
+0009: iget-object v0, v1, LJavaRound2;.best:Ljava/lang/Comparable; // field@0000
+000b: invoke-interface {v2, v0}, Ljava/lang/Comparable;.compareTo:(Ljava/lang/Object;)I // method@002c
+000e: move-result v0
+000f: if-lez v0, 0013 // +0004
+0011: iput-object v2, v1, LJavaRound2;.best:Ljava/lang/Comparable; // field@0000
+0013: return-object v1
+0000: iget-object v0, v1, LJavaRound2;.best:Ljava/lang/Comparable; // field@0000
+0002: return-object v0
+0000: iget-object v0, v2, LJavaRound2;.items:Ljava/util/List; // field@0002
+0002: invoke-interface {v0}, Ljava/util/List;.size:()I // method@0051
+0005: move-result v0
+0006: iget-object v1, v3, LJavaRound2;.items:Ljava/util/List; // field@0002
+0008: invoke-interface {v1}, Ljava/util/List;.size:()I // method@0051
+000b: move-result v1
+000c: invoke-static {v0, v1}, Ljava/lang/Integer;.compare:(II)I // method@0030
+000f: move-result v0
+0010: return v0
+0000: check-cast v2, LJavaRound2; // type@0005
+0002: invoke-virtual {v1, v2}, LJavaRound2;.compareTo:(LJavaRound2;)I // method@0007
+0005: move-result v0
+0006: return v0
+0000: monitor-enter v3
+0001: iget v1, v3, LJavaRound2;.count:I // field@0001
+0003: invoke-static {v4}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+0006: move-result v2
+0007: add-int/2addr v1, v2
+0008: iput v1, v3, LJavaRound2;.count:I // field@0001
+000a: iget v1, v3, LJavaRound2;.count:I // field@0001
+000c: add-int/lit8 v1, v1, #int 1 // #01
+000e: iput v1, v3, LJavaRound2;.count:I // field@0001
+0010: monitor-exit v3
+0011: iget v1, v3, LJavaRound2;.count:I // field@0001
+0013: return v1
+0014: move-exception v0
+0015: const/4 v1, #int 0 // #0
+0016: iput v1, v3, LJavaRound2;.count:I // field@0001
+0018: iget v1, v3, LJavaRound2;.count:I // field@0001
+001a: add-int/lit8 v1, v1, #int 1 // #01
+001c: iput v1, v3, LJavaRound2;.count:I // field@0001
+001e: goto 0010 // -000e
+001f: move-exception v1
+0020: monitor-exit v3
+0021: throw v1
+0022: move-exception v1
+0023: iget v2, v3, LJavaRound2;.count:I // field@0001
+0025: add-int/lit8 v2, v2, #int 1 // #01
+0027: iput v2, v3, LJavaRound2;.count:I // field@0001
+0029: throw v1
+0000: iget-object v1, v3, LJavaRound2;.lock:Ljava/lang/Object; // field@0003
+0002: monitor-enter v1
+0003: iget v0, v3, LJavaRound2;.count:I // field@0001
+0005: add-int/2addr v0, v4
+0006: iput v0, v3, LJavaRound2;.count:I // field@0001
+0008: iget v0, v3, LJavaRound2;.count:I // field@0001
+000a: const/16 v2, #int 10 // #a
+000c: if-le v0, v2, 0013 // +0007
+000e: iget v0, v3, LJavaRound2;.count:I // field@0001
+0010: neg-int v0, v0
+0011: monitor-exit v1
+0012: return v0
+0013: iget v0, v3, LJavaRound2;.count:I // field@0001
+0015: add-int/lit8 v0, v0, #int 1 // #01
+0017: iput v0, v3, LJavaRound2;.count:I // field@0001
+0019: monitor-exit v1
+001a: iget v0, v3, LJavaRound2;.count:I // field@0001
+001c: goto 0012 // -000a
+001d: move-exception v0
+001e: monitor-exit v1
+001f: throw v0
+0000: invoke-direct {v2}, Ljava/lang/Object;.<init>:()V // method@0038
+0003: const/high16 v0, #int 1069547520 // #3fc0
+0005: iput v0, v2, LJavaRound;.part:F // field@0009
+0007: new-instance v0, Ljava/lang/StringBuilder; // type@0016
+0009: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+000c: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+000f: move-result-object v0
+0010: const-string v1, "!" // string@0001
+0012: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0015: move-result-object v0
+0016: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0019: move-result-object v0
+001a: iput-object v0, v2, LJavaRound;.name:Ljava/lang/String; // field@0007
+001c: iput v4, v2, LJavaRound;.count:I // field@0005
+001e: return-void
+0000: sget v0, LJavaRound;.log:I // field@0006
+0002: mul-int/lit8 v1, v0, #int 2 // #02
+0004: if-eqz v3, 0010 // +000c
+0006: const/4 v0, #int 1 // #1
+0007: add-int/2addr v0, v1
+0008: sput v0, LJavaRound;.log:I // field@0006
+000a: sget-object v0, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@000b
+000c: invoke-virtual {v0, v2}, Ljava/io/PrintStream;.print:(Ljava/lang/String;)V // method@0029
+000f: return v3
+0010: const/4 v0, #int 0 // #0
+0011: goto 0007 // -000a
+0000: const/4 v9, #int 3 // #3
+0001: const/4 v8, #int 2 // #2
+0002: const/4 v4, #int 0 // #0
+0003: const/4 v5, #int 1 // #1
+0004: new-array v0, v10, [I // type@002a
+0006: const/4 v2, #int 0 // #0
+0007: array-length v6, v0
+0008: if-ge v2, v6, 0011 // +0009
+000a: sub-int v6, v10, v2
+000c: aput v6, v0, v2
+000e: add-int/lit8 v2, v2, #int 1 // #01
+0010: goto 0007 // -0009
+0011: aget v6, v0, v5
+0013: add-int/lit8 v6, v6, #int 5 // #05
+0015: aput v6, v0, v5
+0017: aget v6, v0, v8
+0019: add-int/lit8 v6, v6, #int 1 // #01
+001b: aput v6, v0, v8
+001d: filled-new-array {v8, v9}, [I // type@002a
+0020: move-result-object v6
+0021: sget-object v7, Ljava/lang/Integer;.TYPE:Ljava/lang/Class; // field@000a
+0023: invoke-static {v7, v6}, Ljava/lang/reflect/Array;.newInstance:(Ljava/lang/Class;[I)Ljava/lang/Object; // method@004a
+0026: move-result-object v3
+0027: check-cast v3, [[I // type@002c
+0029: aput-object v0, v3, v4
+002b: new-array v1, v9, [B // type@0028
+002d: fill-array-data v1, 00000044 // +00000017
+0030: aget-object v6, v3, v4
+0032: aget v6, v6, v5
+0034: mul-int/lit8 v6, v6, #int 100 // #64
+0036: aget v7, v0, v8
+0038: add-int/2addr v6, v7
+0039: aget-object v7, v3, v5
+003b: if-nez v7, 003e // +0003
+003d: move v4, v5
+003e: add-int/2addr v4, v6
+003f: aget-byte v5, v1, v5
+0041: add-int/2addr v4, v5
+0042: return v4
+0043: nop // spacer
+0044: array-data (6 units)
+0000: instance-of v0, v1, Ljava/lang/String; // type@0015
+0002: if-eqz v0, 000f // +000d
+0004: check-cast v1, Ljava/lang/String; // type@0015
+0006: invoke-virtual {v1}, Ljava/lang/String;.length:()I // method@003d
+0009: move-result v0
+000a: invoke-static {v0}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+000d: move-result-object v0
+000e: return-object v0
+000f: instance-of v0, v1, Ljava/lang/Integer; // type@000e
+0011: if-eqz v0, 0020 // +000f
+0013: check-cast v1, Ljava/lang/Integer; // type@000e
+0015: invoke-virtual {v1}, Ljava/lang/Integer;.intValue:()I // method@0031
+0018: move-result v0
+0019: add-int/lit8 v0, v0, #int 1 // #01
+001b: invoke-static {v0}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+001e: move-result-object v0
+001f: goto 000e // -0011
+0020: const-string v0, "none" // string@00c5
+0022: goto 000e // -0014
+0000: invoke-virtual {v4}, Ljava/lang/String;.toCharArray:()[C // method@003e
+0003: move-result-object v0
+0004: const/4 v1, #int 0 // #0
+0005: array-length v2, v0
+0006: if-ge v1, v2, 002b // +0025
+0008: aget-char v2, v0, v1
+000a: const/16 v3, #int 97 // #61
+000c: if-lt v2, v3, 0020 // +0014
+000e: aget-char v2, v0, v1
+0010: const/16 v3, #int 122 // #7a
+0012: if-gt v2, v3, 0020 // +000e
+0014: aget-char v2, v0, v1
+0016: add-int/lit8 v2, v2, #int -97 // #9f
+0018: add-int/lit8 v2, v2, #int 65 // #41
+001a: int-to-char v2, v2
+001b: aput-char v2, v0, v1
+001d: add-int/lit8 v1, v1, #int 1 // #01
+001f: goto 0005 // -001a
+0020: aget-char v2, v0, v1
+0022: const/16 v3, #int 32 // #20
+0024: if-ne v2, v3, 001d // -0007
+0026: const/16 v2, #int 95 // #5f
+0028: aput-char v2, v0, v1
+002a: goto 001d // -000d
+002b: new-instance v2, Ljava/lang/String; // type@0015
+002d: invoke-direct {v2, v0}, Ljava/lang/String;.<init>:([C)V // method@003b
+0030: return-object v2
+0000: const/4 v0, #int 0 // #0
+0001: add-int/lit8 v0, v0, #int 3 // #03
+0003: if-le v0, v2, 0006 // +0003
+0005: return v0
+0006: const/16 v1, #int 9 // #9
+0008: if-ne v0, v1, 0001 // -0007
+000a: add-int/lit8 v0, v0, #int 1 // #01
+000c: goto 0001 // -000b
+0000: if-eqz v2, 0007 // +0007
+0002: rem-int v0, v1, v2
+0004: move v1, v2
+0005: move v2, v0
+0006: goto 0000 // -0006
+0007: return v1
+0000: const v0, #float -2.87659e-38 // #811c9dc5
+0003: const/4 v1, #int 0 // #0
+0004: invoke-virtual {v4}, Ljava/lang/String;.length:()I // method@003d
+0007: move-result v2
+0008: if-ge v1, v2, 001c // +0014
+000a: invoke-virtual {v4, v1}, Ljava/lang/String;.charAt:(I)C // method@003c
+000d: move-result v2
+000e: xor-int/2addr v0, v2
+000f: const v2, #float 2.3511e-38 // #01000193
+0012: mul-int/2addr v0, v2
+0013: shl-int/lit8 v2, v0, #int 5 // #05
+0015: ushr-int/lit8 v3, v0, #int 27 // #1b
+0017: or-int v0, v2, v3
+0019: add-int/lit8 v1, v1, #int 1 // #01
+001b: goto 0004 // -0017
+001c: return v0
+0000: if-gez v2, 0005 // +0005
+0002: const-string v0, "negative" // string@00c1
+0004: return-object v0
+0005: if-nez v2, 000a // +0005
+0007: const-string v0, "zero" // string@00ef
+0009: goto 0004 // -0005
+000a: const/16 v0, #int 10 // #a
+000c: if-ge v2, v0, 0016 // +000a
+000e: rem-int/lit8 v0, v2, #int 2 // #02
+0010: const/4 v1, #int 1 // #1
+0011: if-ne v0, v1, 0016 // +0005
+0013: const-string v0, "small odd" // string@00dc
+0015: goto 0004 // -0011
+0016: const/16 v0, #int 1000 // #3e8
+0018: if-gt v2, v0, 001e // +0006
+001a: const/16 v0, #int 500 // #1f4
+001c: if-ne v2, v0, 0021 // +0005
+001e: const-string v0, "big" // string@0085
+0020: goto 0004 // -001c
+0021: const-string v0, "plain" // string@00cf
+0023: goto 0004 // -001f
+0000: invoke-custom {v4}, call_site@0000
+0003: move-result-object v0
+0004: invoke-custom {}, call_site@0001
+0007: move-result-object v1
+0008: const/4 v2, #int 4 // #4
+0009: invoke-interface {v0, v2}, Ljava/util/function/IntUnaryOperator;.applyAsInt:(I)I // method@0056
+000c: move-result v2
+000d: const/4 v3, #int 7 // #7
+000e: invoke-interface {v1, v4, v3}, Ljava/util/function/IntBinaryOperator;.applyAsInt:(II)I // method@0055
+0011: move-result v3
+0012: add-int/2addr v2, v3
+0013: return v2
+0000: mul-int v0, v2, v1
+0002: return v0
+0000: const/4 v2, #int 0 // #0
+0001: const/4 v1, #int 1 // #1
+0002: const-string v3, "a" // string@0079
+0004: if-le v4, v1, 0030 // +002c
+0006: move v0, v1
+0007: invoke-static {v3, v0}, LJavaRound;.T:(Ljava/lang/String;Z)Z // method@0017
+000a: move-result v0
+000b: if-eqz v0, 0018 // +000d
+000d: const-string v3, "b" // string@0082
+000f: if-le v5, v1, 0032 // +0023
+0011: move v0, v1
+0012: invoke-static {v3, v0}, LJavaRound;.T:(Ljava/lang/String;Z)Z // method@0017
+0015: move-result v0
+0016: if-nez v0, 002e // +0018
+0018: const-string v3, "c" // string@0088
+001a: if-ne v4, v5, 0034 // +001a
+001c: move v0, v1
+001d: invoke-static {v3, v0}, LJavaRound;.T:(Ljava/lang/String;Z)Z // method@0017
+0020: move-result v0
+0021: if-eqz v0, 002f // +000e
+0023: const-string v3, "d" // string@0090
+0025: if-gez v4, 0036 // +0011
+0027: move v0, v1
+0028: invoke-static {v3, v0}, LJavaRound;.T:(Ljava/lang/String;Z)Z // method@0017
+002b: move-result v0
+002c: if-nez v0, 002f // +0003
+002e: move v2, v1
+002f: return v2
+0030: move v0, v2
+0031: goto 0007 // -002a
+0032: move v0, v2
+0033: goto 0012 // -0021
+0034: move v0, v2
+0035: goto 001d // -0018
+0036: move v0, v2
+0037: goto 0028 // -000f
+0000: const/4 v2, #int 0 // #0
+0001: const/4 v0, #int 0 // #0
+0002: if-ge v0, v5, 000e // +000c
+0004: const/4 v3, #int 3 // #3
+0005: if-ne v0, v3, 000a // +0005
+0007: add-int/lit8 v0, v0, #int 1 // #01
+0009: goto 0002 // -0007
+000a: const/16 v3, #int 12 // #c
+000c: if-le v0, v3, 0015 // +0009
+000e: add-int/lit8 v2, v2, #int -7 // #f9
+0010: add-int/lit8 v5, v5, #int -1 // #ff
+0012: if-gtz v5, 000e // -0004
+0014: return v2
+0015: move v1, v0
+0016: if-lez v1, 0007 // -000f
+0018: rem-int/lit8 v3, v1, #int 5 // #05
+001a: const/4 v4, #int 4 // #4
+001b: if-eq v3, v4, 0007 // -0014
+001d: mul-int v3, v1, v0
+001f: add-int/2addr v2, v3
+0020: add-int/lit8 v1, v1, #int -1 // #ff
+0022: goto 0016 // -000c
+0000: const/4 v9, #int 5 // #5
+0001: const/4 v8, #int 4 // #4
+0002: const/4 v2, #int -2 // #fe
+0003: const/16 v4, #int 14 // #e
+0005: if-ge v2, v4, 006d // +0068
+0007: sget-object v4, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@000b
+0009: new-instance v5, Ljava/lang/StringBuilder; // type@0016
+000b: invoke-direct {v5}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+000e: invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0011: move-result-object v5
+0012: const-string v6, " " // string@0000
+0014: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0017: move-result-object v5
+0018: mul-int/lit8 v6, v2, #int 6 // #06
+001a: add-int/lit8 v6, v6, #int 100 // #64
+001c: const/16 v7, #int 36 // #24
+001e: invoke-static {v6, v7}, LJavaRound;.gcd:(II)I // method@001d
+0021: move-result v6
+0022: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0025: move-result-object v5
+0026: invoke-static {v2}, LJavaRound;.kind:(I)Ljava/lang/String; // method@001f
+0029: move-result-object v6
+002a: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+002d: move-result-object v5
+002e: invoke-static {v2}, LJavaRound;.loops:(I)I // method@0023
+0031: move-result v6
+0032: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0035: move-result-object v5
+0036: invoke-static {v2}, LJavaRound;.pick:(I)Ljava/lang/String; // method@0025
+0039: move-result-object v6
+003a: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+003d: move-result-object v5
+003e: int-to-long v6, v2
+003f: invoke-static {v6, v7}, LJavaRound;.wide:(J)J // method@0028
+0042: move-result-wide v6
+0043: invoke-virtual {v5, v6, v7}, Ljava/lang/StringBuilder;.append:(J)Ljava/lang/StringBuilder; // method@0044
+0046: move-result-object v5
+0047: const-string v6, " " // string@0000
+0049: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+004c: move-result-object v5
+004d: invoke-static {v2}, LJavaRound;.endless:(I)I // method@001c
+0050: move-result v6
+0051: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0054: move-result-object v5
+0055: const-string v6, " " // string@0000
+0057: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+005a: move-result-object v5
+005b: invoke-static {v2}, LJavaRound;.lam:(I)I // method@0020
+005e: move-result v6
+005f: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0062: move-result-object v5
+0063: invoke-virtual {v5}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0066: move-result-object v5
+0067: invoke-virtual {v4, v5}, Ljava/io/PrintStream;.println:(Ljava/lang/String;)V // method@002b
+006a: add-int/lit8 v2, v2, #int 1 // #01
+006c: goto 0003 // -0069
+006d: sget-object v4, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@000b
+006f: new-instance v5, Ljava/lang/StringBuilder; // type@0016
+0071: invoke-direct {v5}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+0074: const/16 v6, #int 500 // #1f4
+0076: invoke-static {v6}, LJavaRound;.kind:(I)Ljava/lang/String; // method@001f
+0079: move-result-object v6
+007a: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+007d: move-result-object v5
+007e: const/16 v6, #int 2000 // #7d0
+0080: invoke-static {v6}, LJavaRound;.kind:(I)Ljava/lang/String; // method@001f
+0083: move-result-object v6
+0084: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0087: move-result-object v5
+0088: const/16 v6, #int 40 // #28
+008a: invoke-static {v6}, LJavaRound;.loops:(I)I // method@0023
+008d: move-result v6
+008e: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0091: move-result-object v5
+0092: const/16 v6, #int 1000 // #3e8
+0094: invoke-static {v6}, LJavaRound;.pick:(I)Ljava/lang/String; // method@0025
+0097: move-result-object v6
+0098: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+009b: move-result-object v5
+009c: const-string v6, "12" // string@0007
+009e: invoke-static {v6}, LJavaRound;.safe:(Ljava/lang/String;)I // method@0027
+00a1: move-result v6
+00a2: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+00a5: move-result-object v5
+00a6: const-string v6, "x" // string@00ec
+00a8: invoke-static {v6}, LJavaRound;.safe:(Ljava/lang/String;)I // method@0027
+00ab: move-result v6
+00ac: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+00af: move-result-object v5
+00b0: const-string v6, "5" // string@000a
+00b2: invoke-static {v6}, LJavaRound;.safe:(Ljava/lang/String;)I // method@0027
+00b5: move-result v6
+00b6: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+00b9: move-result-object v5
+00ba: const-string v6, " " // string@0000
+00bc: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+00bf: move-result-object v5
+00c0: const-string v6, "ForensicsRE ا" // string@0022
+00c2: invoke-static {v6}, LJavaRound;.hash:(Ljava/lang/String;)I // method@001e
+00c5: move-result v6
+00c6: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+00c9: move-result-object v5
+00ca: const-string v6, " " // string@0000
+00cc: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+00cf: move-result-object v5
+00d0: invoke-static {v9}, LJavaRound;.arr:(I)I // method@0019
+00d3: move-result v6
+00d4: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+00d7: move-result-object v5
+00d8: invoke-virtual {v5}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+00db: move-result-object v5
+00dc: invoke-virtual {v4, v5}, Ljava/io/PrintStream;.println:(Ljava/lang/String;)V // method@002b
+00df: sget-object v4, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@000b
+00e1: new-instance v5, Ljava/lang/StringBuilder; // type@0016
+00e3: invoke-direct {v5}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+00e6: const-wide/high16 v6, #long 4611686018427387904 // #4000
+00e8: invoke-static {v6, v7}, LJavaRound;.real:(D)D // method@0026
+00eb: move-result-wide v6
+00ec: invoke-virtual {v5, v6, v7}, Ljava/lang/StringBuilder;.append:(D)Ljava/lang/StringBuilder; // method@0041
+00ef: move-result-object v5
+00f0: const-string v6, " " // string@0000
+00f2: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+00f5: move-result-object v5
+00f6: const-wide/high16 v6, #long 4607182418800017408 // #3ff0
+00f8: invoke-static {v6, v7}, LJavaRound;.real:(D)D // method@0026
+00fb: move-result-wide v6
+00fc: invoke-virtual {v5, v6, v7}, Ljava/lang/StringBuilder;.append:(D)Ljava/lang/StringBuilder; // method@0041
+00ff: move-result-object v5
+0100: const-string v6, " " // string@0000
+0102: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0105: move-result-object v5
+0106: const-wide/high16 v6, #long 4598175219545276416 // #3fd0
+0108: invoke-static {v6, v7}, LJavaRound;.real:(D)D // method@0026
+010b: move-result-wide v6
+010c: invoke-virtual {v5, v6, v7}, Ljava/lang/StringBuilder;.append:(D)Ljava/lang/StringBuilder; // method@0041
+010f: move-result-object v5
+0110: const-string v6, " " // string@0000
+0112: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0115: move-result-object v5
+0116: const-wide/high16 v6, #long 9221120237041090560 // #7ff8
+0118: invoke-static {v6, v7}, LJavaRound;.real:(D)D // method@0026
+011b: move-result-wide v6
+011c: invoke-virtual {v5, v6, v7}, Ljava/lang/StringBuilder;.append:(D)Ljava/lang/StringBuilder; // method@0041
+011f: move-result-object v5
+0120: invoke-virtual {v5}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0123: move-result-object v5
+0124: invoke-virtual {v4, v5}, Ljava/io/PrintStream;.println:(Ljava/lang/String;)V // method@002b
+0127: const/4 v0, #int 0 // #0
+0128: if-ge v0, v8, 0155 // +002d
+012a: const/4 v1, #int 0 // #0
+012b: if-ge v1, v8, 0152 // +0027
+012d: sget-object v4, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@000b
+012f: new-instance v5, Ljava/lang/StringBuilder; // type@0016
+0131: invoke-direct {v5}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+0134: invoke-static {v0, v1}, LJavaRound;.logic:(II)Z // method@0022
+0137: move-result v6
+0138: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Z)Ljava/lang/StringBuilder; // method@0047
+013b: move-result-object v5
+013c: const-string v6, " " // string@0000
+013e: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0141: move-result-object v5
+0142: sget v6, LJavaRound;.log:I // field@0006
+0144: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0147: move-result-object v5
+0148: invoke-virtual {v5}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+014b: move-result-object v5
+014c: invoke-virtual {v4, v5}, Ljava/io/PrintStream;.println:(Ljava/lang/String;)V // method@002b
+014f: add-int/lit8 v1, v1, #int 1 // #01
+0151: goto 012b // -0026
+0152: add-int/lit8 v0, v0, #int 1 // #01
+0154: goto 0128 // -002c
+0155: new-instance v3, LJavaRound; // type@0006
+0157: const-string v4, "n" // string@00bf
+0159: const/4 v5, #int 3 // #3
+015a: invoke-direct {v3, v4, v5}, LJavaRound;.<init>:(Ljava/lang/String;I)V // method@0016
+015d: sget-object v4, Ljava/lang/System;.out:Ljava/io/PrintStream; // field@000b
+015f: new-instance v5, Ljava/lang/StringBuilder; // type@0016
+0161: invoke-direct {v5}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+0164: invoke-virtual {v3, v8}, LJavaRound;.add:(I)I // method@0018
+0167: move-result v6
+0168: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+016b: move-result-object v5
+016c: const-string v6, " " // string@0000
+016e: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0171: move-result-object v5
+0172: invoke-virtual {v3, v9}, LJavaRound;.add:(I)I // method@0018
+0175: move-result v6
+0176: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0179: move-result-object v5
+017a: iget-object v6, v3, LJavaRound;.name:Ljava/lang/String; // field@0007
+017c: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+017f: move-result-object v5
+0180: iget v6, v3, LJavaRound;.part:F // field@0009
+0182: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(F)Ljava/lang/StringBuilder; // method@0042
+0185: move-result-object v5
+0186: const-string v6, "hello World {x}" // string@00a4
+0188: invoke-static {v6}, LJavaRound;.chars:(Ljava/lang/String;)Ljava/lang/String; // method@001b
+018b: move-result-object v6
+018c: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+018f: move-result-object v5
+0190: const-string v6, "abc" // string@007a
+0192: invoke-static {v6}, LJavaRound;.cast:(Ljava/lang/Object;)Ljava/lang/Object; // method@001a
+0195: move-result-object v6
+0196: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@0045
+0199: move-result-object v5
+019a: invoke-static {v8}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+019d: move-result-object v6
+019e: invoke-static {v6}, LJavaRound;.cast:(Ljava/lang/Object;)Ljava/lang/Object; // method@001a
+01a1: move-result-object v6
+01a2: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@0045
+01a5: move-result-object v5
+01a6: const-wide/high16 v6, #long 4612811918334230528 // #4004
+01a8: invoke-static {v6, v7}, Ljava/lang/Double;.valueOf:(D)Ljava/lang/Double; // method@002d
+01ab: move-result-object v6
+01ac: invoke-static {v6}, LJavaRound;.cast:(Ljava/lang/Object;)Ljava/lang/Object; // method@001a
+01af: move-result-object v6
+01b0: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@0045
+01b3: move-result-object v5
+01b4: invoke-virtual {v5}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+01b7: move-result-object v5
+01b8: invoke-virtual {v4, v5}, Ljava/io/PrintStream;.println:(Ljava/lang/String;)V // method@002b
+01bb: return-void
+0000: const-string v0, "x" // string@00ec
+0002: sparse-switch v3, 00000046 // +00000044
+0005: const-string v0, "def" // string@0092
+0007: new-instance v1, Ljava/lang/StringBuilder; // type@0016
+0009: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+000c: invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+000f: move-result-object v1
+0010: invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+0013: move-result-object v1
+0014: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0017: move-result-object v1
+0018: return-object v1
+0019: const-string v0, "a" // string@0079
+001b: goto 0007 // -0014
+001c: new-instance v1, Ljava/lang/StringBuilder; // type@0016
+001e: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+0021: invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+0024: move-result-object v1
+0025: const-string v2, "bc" // string@0083
+0027: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+002a: move-result-object v1
+002b: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+002e: move-result-object v0
+002f: goto 0007 // -0028
+0030: const-string v1, "ret" // string@00d6
+0032: goto 0018 // -001a
+0033: new-instance v1, Ljava/lang/StringBuilder; // type@0016
+0035: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+0038: invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@0046
+003b: move-result-object v1
+003c: invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@0043
+003f: move-result-object v1
+0040: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@0048
+0043: move-result-object v0
+0044: goto 0007 // -003d
+0045: nop // spacer
+0046: sparse-switch-data (22 units)
+0000: const-wide/high16 v0, #long 4609434218613702656 // #3ff8
+0002: cmpl-double v0, v4, v0
+0004: if-ltz v0, 0008 // +0004
+0006: neg-double v0, v4
+0007: return-wide v0
+0008: const-wide/high16 v0, #long 4602678819172646912 // #3fe0
+000a: cmpg-double v0, v4, v0
+000c: if-ltz v0, 0013 // +0007
+000e: const-wide/high16 v0, #long 4613937818241073152 // #4008
+0010: div-double v0, v4, v0
+0012: goto 0007 // -000b
+0013: invoke-static {v4, v5}, Ljava/lang/Math;.sqrt:(D)D // method@0036
+0016: move-result-wide v0
+0017: const-wide/high16 v2, #long 4636737291354636288 // #4059
+0019: mul-double/2addr v2, v4
+001a: double-to-int v2, v2
+001b: int-to-double v2, v2
+001c: add-double/2addr v0, v2
+001d: double-to-float v2, v4
+001e: float-to-double v2, v2
+001f: add-double/2addr v0, v2
+0020: goto 0007 // -0019
+0000: const/4 v1, #int 1 // #1
+0001: invoke-static {v4}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+0004: move-result v1
+0005: const/4 v2, #int 5 // #5
+0006: if-ne v1, v2, 0012 // +000c
+0008: new-instance v2, Ljava/lang/IllegalStateException; // type@000d
+000a: const-string v3, "five" // string@009a
+000c: invoke-direct {v2, v3}, Ljava/lang/IllegalStateException;.<init>:(Ljava/lang/String;)V // method@002e
+000f: throw v2
+0010: move-exception v0
+0011: const/4 v1, #int -1 // #ff
+0012: return v1
+0013: move-exception v0
+0014: invoke-virtual {v0}, Ljava/lang/IllegalStateException;.getMessage:()Ljava/lang/String; // method@002f
+0017: move-result-object v2
+0018: invoke-virtual {v2}, Ljava/lang/String;.length:()I // method@003d
+001b: move-result v1
+001c: goto 0012 // -000a
+0000: const-wide/16 v2, #int 3 // #3
+0002: mul-long/2addr v2, v6
+0003: const-wide/16 v4, #int 10 // #a
+0005: sub-long v0, v2, v4
+0007: const-wide v2, #double 1.81077e-312 // #0000005555555555
+000c: xor-long/2addr v0, v2
+000d: const/4 v2, #int 3 // #3
+000e: shr-long v2, v0, v2
+0010: const-wide/16 v4, #int -8 // #fff8
+0012: and-long/2addr v4, v2
+0013: const-wide/16 v2, #int 5 // #5
+0015: cmp-long v2, v0, v2
+0017: if-lez v2, 001d // +0006
+0019: const/4 v2, #int 1 // #1
+001a: int-to-long v2, v2
+001b: or-long/2addr v2, v4
+001c: return-wide v2
+001d: const/4 v2, #int 0 // #0
+001e: goto 001a // -0004
+0000: iget v0, v1, LJavaRound;.count:I // field@0005
+0002: add-int/2addr v0, v2
+0003: iput v0, v1, LJavaRound;.count:I // field@0005
+0005: iget-boolean v0, v1, LJavaRound;.on:Z // field@0008
+0007: if-nez v0, 0013 // +000c
+0009: const/4 v0, #int 1 // #1
+000a: iput-boolean v0, v1, LJavaRound;.on:Z // field@0008
+000c: iget-boolean v0, v1, LJavaRound;.on:Z // field@0008
+000e: if-eqz v0, 0015 // +0007
+0010: iget v0, v1, LJavaRound;.count:I // field@0005
+0012: return v0
+0013: const/4 v0, #int 0 // #0
+0014: goto 000a // -000a
+0015: iget v0, v1, LJavaRound;.count:I // field@0005
+0017: neg-int v0, v0
+0018: goto 0012 // -0006

@@ -1,0 +1,11 @@
+{
+  "id": "content_review",
+  "name": "Content Review",
+  "description": "Safe handling around authorized hash lists. Slot only: no detector is built or trained by us. Added later with proper permission",
+  "short": "A reserved place for approved hash lists. No detector is built, and nothing can run here yet",
+  "level": "3",
+  "status": "reserved",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": []
+}

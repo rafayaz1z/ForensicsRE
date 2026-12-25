@@ -1,0 +1,7 @@
+  Win10.hive: Windows 10 or 11, ours 350, tool 350, different 0, notes []
+  Win10Creators.hive: Windows 10 or 11, ours 506, tool 506, different 0, notes []
+  Win80.hive: Windows 8.0, ours 104, tool 104, different 0, notes []
+  Win81.hive: Windows 8.1, ours 1024, tool 1024, different 0, notes []
+  win7x64.hive: refused by us (the ShimCache has the layout of Windows 7 or Server 2008 R2, which is not supported); the tool has 304 rows; not counted
+  SYSTEM: Windows 10 or 11, ours 359, tool 359, different 0, notes []
+TOTAL 4691 checks (number of entries, path, date), 0 different

@@ -1,0 +1,207 @@
+Tests first, rule pack 0.3.0 still installed (before the 0.4.0 changes), 2026-12-12 04:31, py -3.14 -m unittest discover -s tests
+Note: after this run, rule pack 0.4.0 was applied. Three tests that only check the version number (test_g6_rules_0_2_0 and test_g6_rules_0_3_0 test_pack_version, test_stage0 test_custody_records_pack_versions) were then changed from 0.3.0 to 0.4.0, as at 0.3.0. Afterwards: 291 tests, OK.
+
+FF...FFF........................F...................F...........F.FFEFF.F..FF..F..F.............................................................................................FF...................................................................................................................
+======================================================================
+ERROR: test_severities (test_g6_rules_0_4_0.PackVersionTests.test_severities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 127, in test_severities
+    self.assertEqual(META["elf.exec.compact_remote_shell"]["severity"], "high")
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'elf.exec.compact_remote_shell'
+======================================================================
+FAIL: test_attention_level (test_detection_guard.DetectionGuardTests.test_attention_level) (sample='exec_helper_names_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 312, in test_attention_level
+    self.assertIsNone(problem, problem)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'exec_helper_names_elf: attention HIGH, required NONE FOUND (today HIGH)' is not None : exec_helper_names_elf: attention HIGH, required NONE FOUND (today HIGH)
+======================================================================
+FAIL: test_attention_level (test_detection_guard.DetectionGuardTests.test_attention_level) (sample='big_program_shell_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 312, in test_attention_level
+    self.assertIsNone(problem, problem)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'big_program_shell_elf: attention HIGH, required MEDIUM (today HIGH)' is not None : big_program_shell_elf: attention HIGH, required MEDIUM (today HIGH)
+======================================================================
+FAIL: test_must_fire_rules_still_fire (test_detection_guard.DetectionGuardTests.test_must_fire_rules_still_fire) (sample='reverse_shell_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 304, in test_must_fire_rules_still_fire
+    self.assertEqual(must - fired, set(), f"{name}: rules that stopped firing")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.exec.compact_remote_shell' : reverse_shell_elf: rules that stopped firing
+======================================================================
+FAIL: test_must_fire_rules_still_fire (test_detection_guard.DetectionGuardTests.test_must_fire_rules_still_fire) (sample='bind_shell_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 304, in test_must_fire_rules_still_fire
+    self.assertEqual(must - fired, set(), f"{name}: rules that stopped firing")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.exec.compact_remote_shell' : bind_shell_elf: rules that stopped firing
+======================================================================
+FAIL: test_must_not_fire (test_detection_guard.DetectionGuardTests.test_must_not_fire) (sample='exec_helper_names_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 359, in test_must_not_fire
+    self.assertEqual(banned & {c["id"] for c in caps["capabilities"]}, set())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.exec.reverse_shell'
+======================================================================
+FAIL: test_exactly_the_agreed_rules (test_g6_rules_0_2_0.AloneIsEnoughFieldTests.test_exactly_the_agreed_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_2_0.py", line 173, in test_exactly_the_agreed_rules
+    self.assertEqual(marked, ALONE_IS_ENOUGH)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.exec.reverse_shell'
+'elf.exec.bind_shell'
+Items in the second set but not the first:
+'elf.exec.compact_remote_shell'
+======================================================================
+FAIL: test_alone_is_enough_set_unchanged (test_g6_rules_0_3_0.RulePack030Tests.test_alone_is_enough_set_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_3_0.py", line 108, in test_alone_is_enough_set_unchanged
+    self.assertEqual(ALONE, {"win.impact.ransomware_pattern", "any.impact.delete_backups",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             "any.impact.cryptominer", "elf.exec.compact_remote_shell",
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             "win.credentials.lsass_dump"})
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.exec.reverse_shell'
+'elf.exec.bind_shell'
+Items in the second set but not the first:
+'elf.exec.compact_remote_shell'
+======================================================================
+FAIL: test_mention_fires_as_medium (test_g6_rules_0_4_0.L1aPreloadMentionTests.test_mention_fires_as_medium)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 224, in test_mention_fires_as_medium
+    self.assertEqual(META["elf.persist.ld_preload"]["severity"], "medium")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'high' != 'medium'
+- high
++ medium
+======================================================================
+FAIL: test_alone_is_enough_set (test_g6_rules_0_4_0.PackVersionTests.test_alone_is_enough_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 122, in test_alone_is_enough_set
+    self.assertEqual({i for i, m in META.items() if m["alone_is_enough"]}, ALONE_IS_ENOUGH_0_4_0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.exec.reverse_shell'
+'elf.exec.bind_shell'
+Items in the second set but not the first:
+'elf.exec.compact_remote_shell'
+======================================================================
+FAIL: test_installed_version (test_g6_rules_0_4_0.PackVersionTests.test_installed_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 119, in test_installed_version
+    self.assertEqual(json.loads((INSTALLED / "pack.json").read_text(encoding="utf-8"))["version"], "0.4.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.3.0' != '0.4.0'
+- 0.3.0
+?   ^
++ 0.4.0
+?   ^
+======================================================================
+FAIL: test_every_real_exec_function_counts (test_g6_rules_0_4_0.S1RealExecTests.test_every_real_exec_function_counts) (function='fexecve')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 136, in test_every_real_exec_function_counts
+    self.assertIn("elf.exec.reverse_shell", fired(SH, ["dup2", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.reverse_shell' not found in set()
+======================================================================
+FAIL: test_own_helper_names_do_not_count (test_g6_rules_0_4_0.S1RealExecTests.test_own_helper_names_do_not_count)
+systemd-executor: exec_context_done and friends start with "exec" but start no program.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 148, in test_own_helper_names_do_not_count
+    self.assertEqual(ids & {"elf.exec.reverse_shell", "elf.exec.bind_shell", "elf.exec.compact_remote_shell"},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     set())
+                     ^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.exec.reverse_shell'
+'elf.exec.bind_shell'
+======================================================================
+FAIL: test_spawn_helper_names_do_not_count (test_g6_rules_0_4_0.S1RealExecTests.test_spawn_helper_names_do_not_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 153, in test_spawn_helper_names_do_not_count
+    self.assertNotIn("elf.exec.reverse_shell", ids)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.reverse_shell' unexpectedly found in {'elf.exec.reverse_shell'}
+======================================================================
+FAIL: test_no_shell_path_no_bind_shell (test_g6_rules_0_4_0.S2BindNeedsShellTests.test_no_shell_path_no_bind_shell)
+The 0.3.0 known-positive (imports only) no longer fires: 21 Ubuntu bind hits had no shell path.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 169, in test_no_shell_path_no_bind_shell
+    self.assertNotIn("elf.exec.bind_shell", fired(b"", self.BIND))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.bind_shell' unexpectedly found in {'any.net.sockets', 'elf.exec.bind_shell'}
+======================================================================
+FAIL: test_attention (test_g6_rules_0_4_0.S3CompactShellTests.test_attention)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 208, in test_attention
+    self.assertEqual(lvl, "medium")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 'high' != 'medium'
+- high
++ medium
+======================================================================
+FAIL: test_limit_is_40_imports (test_g6_rules_0_4_0.S3CompactShellTests.test_limit_is_40_imports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 182, in test_limit_is_40_imports
+    self.assertIn("elf.exec.compact_remote_shell", fired(SH, self.REV, count=40))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.compact_remote_shell' not found in {'any.net.sockets', 'elf.exec.reverse_shell'}
+======================================================================
+FAIL: test_small_reverse_and_bind_shells (test_g6_rules_0_4_0.S3CompactShellTests.test_small_reverse_and_bind_shells)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 178, in test_small_reverse_and_bind_shells
+    self.assertIn("elf.exec.compact_remote_shell", fired(SH, self.REV))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.compact_remote_shell' not found in {'any.net.sockets', 'elf.exec.reverse_shell'}
+======================================================================
+FAIL: test_every_rule_fires_on_its_example (test_stage1_capabilities.PackTests.test_every_rule_fires_on_its_example) (rule='elf.exec.compact_remote_shell')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage1_capabilities.py", line 94, in test_every_rule_fires_on_its_example
+    self.assertIn(rid, fired(scope, data, feats))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.compact_remote_shell' not found in {'elf.exec.reverse_shell'}
+======================================================================
+FAIL: test_every_rule_has_a_known_answer (test_stage1_capabilities.PackTests.test_every_rule_has_a_known_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage1_capabilities.py", line 89, in test_every_rule_has_a_known_answer
+    self.assertEqual(sorted(EXAMPLES), sorted(r.meta["id"] for r in RULES.rules))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['any[352 chars]exec.compact_remote_shell', 'elf.exec.reverse_[919 chars]ass'] != ['any[352 chars]exec.reverse_shell', 'elf.net.download_exec', [886 chars]ass']
+First differing element 14:
+'elf.exec.compact_remote_shell'
+'elf.exec.reverse_shell'
+First list contains 1 additional elements.
+First extra element 52:
+'win.privilege.uac_bypass'
+Diff is 1486 characters long. Set self.maxDiff to None to see it.
+----------------------------------------------------------------------
+Ran 291 tests in 10.898s
+FAILED (failures=19, errors=1)

@@ -1,0 +1,253 @@
+{
+  "format": "forensicsre-rules/1",
+  "rules": [
+    {
+      "id": "win.inject.remote_thread",
+      "title": "Can inject code into another running program",
+      "description": "Reserves memory inside another process, writes into it and starts a thread there. This is the classic injection pattern. Debuggers and some security tools also do this.",
+      "severity": "high", "confidence": "medium", "attack": ["T1055"], "scope": ["pe"],
+      "condition": "import(\"VirtualAllocEx\") and import(\"WriteProcessMemory\") and (import(\"CreateRemoteThread*\") or import(\"NtCreateThreadEx\") or import(\"RtlCreateUserThread\"))"
+    },
+    {
+      "id": "win.inject.apc",
+      "title": "Can inject code by queuing it to another program's thread (APC)",
+      "severity": "high", "confidence": "medium", "attack": ["T1055.004"], "scope": ["pe"],
+      "condition": "import(\"WriteProcessMemory\") and (import(\"QueueUserAPC\") or import(\"NtQueueApcThread*\"))"
+    },
+    {
+      "id": "win.inject.hollowing",
+      "title": "Can replace the code of another program while it starts (process hollowing)",
+      "severity": "high", "confidence": "medium", "attack": ["T1055.012"], "scope": ["pe"],
+      "condition": "(import(\"NtUnmapViewOfSection\") or import(\"ZwUnmapViewOfSection\")) and import(\"*SetThreadContext\") and import(\"WriteProcessMemory\")"
+    },
+    {
+      "id": "win.persist.run_key",
+      "title": "Can start itself automatically at log-on (Run key or Startup folder)",
+      "description": "Mentions the Run registry key together with registry-writing functions, or the Startup folder. Installers and updaters do this legitimately.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1547.001"], "scope": ["pe"],
+      "strings": {
+        "$run": {"text": "Software\\Microsoft\\Windows\\CurrentVersion\\Run", "nocase": true, "wide": true},
+        "$regadd": {"text": "reg add", "nocase": true, "wide": true},
+        "$startup": {"text": "\\Start Menu\\Programs\\Startup", "nocase": true, "wide": true}
+      },
+      "condition": "($run and (import(\"RegSetValueEx*\") or import(\"RegCreateKey*\") or $regadd)) or $startup"
+    },
+    {
+      "id": "win.persist.service",
+      "title": "Can create a Windows service",
+      "severity": "medium", "confidence": "medium", "attack": ["T1543.003"], "scope": ["pe"],
+      "strings": {"$sc": {"text": "sc create", "nocase": true, "wide": true}},
+      "condition": "import(\"CreateService*\") or $sc"
+    },
+    {
+      "id": "win.persist.scheduled_task",
+      "title": "Can create a scheduled task",
+      "severity": "medium", "confidence": "medium", "attack": ["T1053.005"], "scope": ["pe"],
+      "strings": {
+        "$schtasks": {"text": "schtasks", "nocase": true, "wide": true},
+        "$create": {"text": "/create", "nocase": true, "wide": true},
+        "$com": {"text": "Schedule.Service", "nocase": true, "wide": true}
+      },
+      "condition": "($schtasks and $create) or $com"
+    },
+    {
+      "id": "win.net.http",
+      "title": "Can talk to web servers (HTTP)",
+      "severity": "info", "confidence": "high", "attack": ["T1071.001"], "scope": ["pe"],
+      "condition": "import(\"InternetOpen*\") or import(\"InternetConnect*\") or import(\"HttpSendRequest*\") or import(\"WinHttpOpen\") or import(\"WinHttpSendRequest\")"
+    },
+    {
+      "id": "win.net.download",
+      "title": "Can download files from the internet",
+      "severity": "medium", "confidence": "medium", "attack": ["T1105"], "scope": ["pe"],
+      "strings": {
+        "$urlcache": {"text": "-urlcache", "nocase": true, "wide": true},
+        "$bits": {"text": "bitsadmin", "nocase": true, "wide": true},
+        "$transfer": {"text": "/transfer", "nocase": true, "wide": true},
+        "$iwr": {"text": "Invoke-WebRequest", "nocase": true, "wide": true},
+        "$dlfile": {"text": "DownloadFile(", "nocase": true, "wide": true}
+      },
+      "condition": "import(\"URLDownloadToFile*\") or $urlcache or ($bits and $transfer) or $iwr or $dlfile"
+    },
+    {
+      "id": "win.crypto.api",
+      "title": "Uses Windows encryption functions",
+      "description": "Common in normal software (HTTPS, passwords). It matters together with other signs, see the ransomware rule.",
+      "severity": "info", "confidence": "high", "scope": ["pe"],
+      "condition": "import(\"CryptEncrypt\") or import(\"CryptGenKey\") or import(\"CryptImportKey\") or import(\"CryptAcquireContext*\") or import(\"BCryptEncrypt\") or import(\"BCryptGenerateSymmetricKey\")"
+    },
+    {
+      "id": "win.discovery.files",
+      "title": "Can list files and folders",
+      "severity": "info", "confidence": "high", "attack": ["T1083"], "scope": ["pe"],
+      "condition": "import(\"FindFirstFile*\") and import(\"FindNextFile*\")"
+    },
+    {
+      "id": "win.impact.ransomware_pattern",
+      "title": "Has the building blocks of ransomware (encrypt + list files + delete backups or ransom note)",
+      "description": "Encryption functions, file listing, and either shadow-copy deletion commands or ransom-note words in one program.",
+      "severity": "high", "confidence": "medium", "attack": ["T1486", "T1490"], "scope": ["pe"],
+      "strings": {
+        "$vss": {"text": "vssadmin", "nocase": true, "wide": true},
+        "$del": {"text": "delete shadows", "nocase": true, "wide": true},
+        "$wmic": {"text": "shadowcopy delete", "nocase": true, "wide": true},
+        "$note": {"text": "your files have been encrypted", "nocase": true, "wide": true},
+        "$decrypt": {"text": "decrypt", "nocase": true, "wide": true},
+        "$btc": {"text": "bitcoin", "nocase": true, "wide": true},
+        "$onion": {"text": ".onion", "nocase": true, "wide": true}
+      },
+      "condition": "(import(\"CryptEncrypt\") or import(\"BCryptEncrypt\") or import(\"CryptGenKey\") or import(\"CryptImportKey\") or import(\"BCryptGenerateSymmetricKey\")) and import(\"FindFirstFile*\") and import(\"FindNextFile*\") and (($vss and $del) or $wmic or $note or 2 of ($decrypt, $btc, $onion))"
+    },
+    {
+      "id": "win.anti.debug",
+      "title": "Checks whether it is being debugged",
+      "description": "IsDebuggerPresent alone is ignored because compilers add it to almost every program.",
+      "severity": "low", "confidence": "low", "attack": ["T1622"], "scope": ["pe"],
+      "condition": "import(\"CheckRemoteDebuggerPresent\") or import(\"NtSetInformationThread\") or (import(\"IsDebuggerPresent\") and import(\"NtQueryInformationProcess\"))"
+    },
+    {
+      "id": "win.anti.vm",
+      "title": "Looks for signs of a virtual machine or sandbox",
+      "severity": "medium", "confidence": "low", "attack": ["T1497.001"], "scope": ["pe"],
+      "strings": {
+        "$v1": {"text": "VBoxService", "nocase": true, "wide": true},
+        "$v2": {"text": "VBoxTray", "nocase": true, "wide": true},
+        "$v3": {"text": "vmtoolsd", "nocase": true, "wide": true},
+        "$v4": {"text": "SbieDll.dll", "nocase": true, "wide": true},
+        "$v5": {"text": "wine_get_unix_file_name", "nocase": true, "wide": true},
+        "$v6": {"text": "VBOX HARDDISK", "nocase": true, "wide": true},
+        "$v7": {"text": "VMware Virtual", "nocase": true, "wide": true},
+        "$v8": {"text": "QEMU", "wide": true}
+      },
+      "condition": "2 of them"
+    },
+    {
+      "id": "win.collect.keylogger",
+      "title": "Can record key presses",
+      "description": "A keyboard hook plus key-state functions, or polling the key state together with reading the active window title. Games and hot-key tools do this too.",
+      "severity": "medium", "confidence": "low", "attack": ["T1056.001"], "scope": ["pe"],
+      "condition": "(import(\"SetWindowsHookEx*\") and (import(\"GetAsyncKeyState\") or import(\"GetKeyboardState\") or import(\"GetKeyState\") or import(\"MapVirtualKey*\"))) or (import(\"GetAsyncKeyState\") and import(\"GetForegroundWindow\") and import(\"GetWindowText*\"))"
+    },
+    {
+      "id": "win.collect.screen",
+      "title": "Can take screenshots",
+      "severity": "low", "confidence": "low", "attack": ["T1113"], "scope": ["pe"],
+      "condition": "import(\"BitBlt\") and import(\"GetDesktopWindow\") and (import(\"CreateCompatibleBitmap\") or import(\"GetDIBits\"))"
+    },
+    {
+      "id": "win.collect.clipboard",
+      "title": "Can read the clipboard",
+      "description": "Normal for editors and any program with Paste.",
+      "severity": "info", "confidence": "high", "attack": ["T1115"], "scope": ["pe"],
+      "condition": "import(\"OpenClipboard\") and import(\"GetClipboardData\")"
+    },
+    {
+      "id": "win.discovery.processes",
+      "title": "Can list running programs",
+      "severity": "info", "confidence": "high", "attack": ["T1057"], "scope": ["pe"],
+      "condition": "(import(\"CreateToolhelp32Snapshot\") and import(\"Process32First*\")) or import(\"EnumProcesses\") or import(\"K32EnumProcesses\")"
+    },
+    {
+      "id": "win.privilege.debug",
+      "title": "Can give itself the debug privilege (access to other programs' memory)",
+      "severity": "medium", "confidence": "medium", "attack": ["T1134"], "scope": ["pe"],
+      "strings": {"$se": {"text": "SeDebugPrivilege", "nocase": true, "wide": true}},
+      "condition": "$se and import(\"AdjustTokenPrivileges\")"
+    },
+    {
+      "id": "win.credentials.lsass_dump",
+      "title": "Can copy the memory of LSASS (where Windows keeps log-on secrets)",
+      "severity": "high", "confidence": "medium", "attack": ["T1003.001"], "scope": ["pe"],
+      "strings": {
+        "$lsass": {"text": "lsass", "nocase": true, "wide": true},
+        "$mdw": {"text": "MiniDumpWriteDump"},
+        "$comsvcs": {"text": "comsvcs.dll", "nocase": true, "wide": true}
+      },
+      "condition": "$lsass and (import(\"MiniDumpWriteDump\") or $mdw or $comsvcs)"
+    },
+    {
+      "id": "win.evasion.dynamic_api",
+      "title": "Finds most Windows functions while running (hides its real import list)",
+      "severity": "low", "confidence": "low", "attack": ["T1027.007"], "scope": ["pe"],
+      "condition": "import(\"GetProcAddress\") and import(\"LoadLibrary*\") and import_count < 15"
+    },
+    {
+      "id": "win.evasion.packed",
+      "title": "Looks packed or compressed (real code hidden until it runs)",
+      "severity": "medium", "confidence": "medium", "attack": ["T1027.002"], "scope": ["pe"],
+      "condition": "anomaly(\"packer_section_name\") or (max_section_entropy >= 7.2 and import_count < 15) or (anomaly(\"raw_size_zero\") and anomaly(\"writable_executable_section\"))"
+    },
+    {
+      "id": "win.exec.powershell",
+      "title": "Runs PowerShell commands",
+      "severity": "medium", "confidence": "medium", "attack": ["T1059.001"], "scope": ["pe"],
+      "strings": {
+        "$ps": {"text": "powershell", "nocase": true, "wide": true},
+        "$opt1": {"text": "-encodedcommand", "nocase": true, "wide": true},
+        "$opt2": {"text": "-executionpolicy bypass", "nocase": true, "wide": true},
+        "$opt3": {"text": "-windowstyle hidden", "nocase": true, "wide": true},
+        "$opt4": {"text": "Invoke-Expression", "nocase": true, "wide": true},
+        "$opt5": {"text": " -nop ", "nocase": true, "wide": true}
+      },
+      "condition": "$ps and (import(\"CreateProcess*\") or import(\"ShellExecute*\") or import(\"WinExec\") or any of ($opt*))"
+    },
+    {
+      "id": "win.exec.cmd",
+      "title": "Runs Windows command-shell (cmd.exe) commands",
+      "severity": "medium", "confidence": "medium", "attack": ["T1059.003"], "scope": ["pe"],
+      "strings": {
+        "$c1": {"text": "cmd.exe /c", "nocase": true, "wide": true},
+        "$c2": {"text": "cmd /c", "nocase": true, "wide": true},
+        "$c3": {"text": "cmd.exe /k", "nocase": true, "wide": true}
+      },
+      "condition": "any of them and (import(\"CreateProcess*\") or import(\"ShellExecute*\") or import(\"WinExec\") or import(\"system\") or import(\"_wsystem\"))"
+    },
+    {
+      "id": "win.evasion.disable_defender",
+      "title": "Tries to switch off or weaken Microsoft Defender",
+      "severity": "high", "confidence": "medium", "attack": ["T1562.001"], "scope": ["pe"],
+      "strings": {
+        "$d1": {"text": "DisableAntiSpyware", "nocase": true, "wide": true},
+        "$d2": {"text": "DisableRealtimeMonitoring", "nocase": true, "wide": true},
+        "$d3": {"text": "Set-MpPreference", "nocase": true, "wide": true},
+        "$d4": {"text": "Add-MpPreference", "nocase": true, "wide": true}
+      },
+      "condition": "any of them"
+    },
+    {
+      "id": "win.evasion.clear_event_logs",
+      "title": "Can clear Windows event logs",
+      "severity": "high", "confidence": "medium", "attack": ["T1070.001"], "scope": ["pe"],
+      "strings": {
+        "$w": {"text": "wevtutil cl", "nocase": true, "wide": true},
+        "$ps": {"text": "Clear-EventLog", "nocase": true, "wide": true}
+      },
+      "condition": "import(\"ClearEventLog*\") or $w or $ps"
+    },
+    {
+      "id": "win.evasion.self_delete",
+      "title": "Can delete itself after running",
+      "severity": "medium", "confidence": "low", "attack": ["T1070.004"], "scope": ["pe"],
+      "strings": {
+        "$del1": {"text": "/c del ", "nocase": true, "wide": true},
+        "$del2": {"text": "& del ", "nocase": true, "wide": true},
+        "$del3": {"text": "&& del ", "nocase": true, "wide": true},
+        "$ping": {"text": "ping 127.0.0.1", "nocase": true, "wide": true},
+        "$timeout": {"text": "timeout /t", "nocase": true, "wide": true},
+        "$choice": {"text": "choice /c y /n /d y /t", "nocase": true, "wide": true}
+      },
+      "condition": "any of ($del*) and ($ping or $timeout or $choice)"
+    },
+    {
+      "id": "win.privilege.uac_bypass",
+      "title": "Contains a known trick to skip the Windows UAC prompt",
+      "severity": "high", "confidence": "medium", "attack": ["T1548.002"], "scope": ["pe"],
+      "strings": {
+        "$k1": {"text": "ms-settings\\shell\\open\\command", "nocase": true, "wide": true},
+        "$k2": {"text": "mscfile\\shell\\open\\command", "nocase": true, "wide": true},
+        "$k3": {"text": "exefile\\shell\\runas\\command", "nocase": true, "wide": true}
+      },
+      "condition": "any of them"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "ai_connector",
+  "name": "AI Connector",
+  "description": "Optional chat AI such as LM Studio",
+  "level": "2",
+  "status": "partial",
+  "stage": 3,
+  "version": "0.2.0",
+  "suggests_for": [],
+  "note": "Built in Stage 3j as forensicsre/helper/ai.py, used through run.py ask --ai; off by default (ai_config.json, example ai_config.example.json). Wording help only: local addresses unless allow_non_local and a custody entry first (owner decision Q5); the reply is checked and shown in a labelled block above the unchanged rule-made answer, which decides every fact and suggestion. Rewording (--ai) was tested only against a fake local server; the model name is set in ai_config.json (gap G37). EXPERIMENTAL since 0.2.0: run.py ask --ai-chat asks a model on 127.0.0.1 one question about the findings; ids, numbers and words of the answer are checked, not its meaning; the question is stored in custody; tried with one real model (Meta-Llama-3-8B-Instruct in LM Studio, 75 to 126 seconds for a new question); command line only (gap G60)."
+}

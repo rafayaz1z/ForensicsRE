@@ -1,0 +1,127 @@
+===== sudo blockdev --setrw /dev/sdf1
+RC 0
+FLAGS sdf=1 sdf1=1 sdf2=1
+after-settle
+FLAGS sdf=1 sdf1=1 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+===== sudo blockdev --setrw /dev/sdf
+RC 0
+FLAGS sdf=0 sdf1=0 sdf2=1
+after-settle
+FLAGS sdf=0 sdf1=0 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+===== sudo mkdir -p /mnt/t; sudo mount -w /dev/sdf1 /mnt/t; findmnt -n /mnt/t; sudo mkdir /mnt/t/forensicsre; sudo chown 1000:1000 /mnt/t/forensicsre; echo chown $?
+/mnt/t /dev/sdf1 exfat rw,relatime,fmask=0022,dmask=0022,iocharset=utf8,errors=remount-ro
+chown: changing ownership of '/mnt/t/forensicsre': Operation not permitted
+chown 1
+RC 0
+FLAGS sdf=0 sdf1=0 sdf2=1
+after-settle
+FLAGS sdf=0 sdf1=0 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+[   82.477295] exFAT-fs (sdf1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+===== sudo umount /mnt/t
+RC 0
+FLAGS sdf=0 sdf1=0 sdf2=1
+after-settle
+FLAGS sdf=0 sdf1=0 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+===== sudo blockdev --setro /dev/sdf1; sudo blockdev --setro /dev/sdf
+RC 0
+FLAGS sdf=1 sdf1=1 sdf2=1
+after-settle
+FLAGS sdf=1 sdf1=1 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+===== sudo blockdev --setrw /dev/sdf
+RC 0
+FLAGS sdf=0 sdf1=1 sdf2=1
+after-settle
+FLAGS sdf=0 sdf1=1 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+===== sudo blockdev --setrw /dev/sdf1
+RC 0
+FLAGS sdf=0 sdf1=0 sdf2=1
+after-settle
+FLAGS sdf=0 sdf1=0 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+===== sudo mount -w -o uid=1000,gid=1000 /dev/sdf1 /mnt/t; mkdir /mnt/t/forensicsre2; cp -a /opt/forensicsre/. /mnt/t/forensicsre2/; echo cp $?; ls /mnt/t/forensicsre2 | wc -l; python3 /mnt/t/forensicsre2/run.py --help | head -2
+cp 0
+16
+usage: run.py [-h] [--root ROOT]
+              {init,cases,evidence,finding,analyze,timeline,score,custody,report,ask,serve,board,addons,packs} ...
+RC 0
+FLAGS sdf=0 sdf1=0 sdf2=1
+after-settle
+FLAGS sdf=0 sdf1=0 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+[  107.771919] exFAT-fs (sdf1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+===== sudo udevadm trigger --action=change /dev/sdf1 /dev/sdf
+RC 0
+FLAGS sdf=0 sdf1=0 sdf2=1
+after-settle
+FLAGS sdf=1 sdf1=1 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+KERNEL[118.875150] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf (block)
+KERNEL[118.880679] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf1 (block)
+KERNEL[118.880969] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf2 (block)
+UDEV  [118.993367] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf (block)
+UDEV  [119.106595] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf1 (block)
+UDEV  [119.118106] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf2 (block)
+[  119.030670] FRE-GUARD system ro sdf ok
+[  119.142053] FRE-GUARD system ro sdf1 ok
+[  119.150521] FRE-GUARD system ro sdf2 ok
+===== echo x > /mnt/t/forensicsre2/after-change; echo write $?; sync
+write 0
+RC 0
+FLAGS sdf=1 sdf1=1 sdf2=1
+after-settle
+FLAGS sdf=1 sdf1=1 sdf2=1
+EVENTS
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+KERNEL - the kernel uevent
+
+KERNEL[118.875150] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf (block)
+KERNEL[118.880679] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf1 (block)
+KERNEL[118.880969] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf2 (block)
+UDEV  [118.993367] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf (block)
+UDEV  [119.106595] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf1 (block)
+UDEV  [119.118106] change   /devices/pci0000:00/0000:00:03.0/usb2/2-6/2-6:1.0/host7/target7:0:0/7:0:0:0/block/sdf/sdf2 (block)
+[  123.802996] Trying to write to read-only block-device sdf1
+qemu-system-x86_64: terminating on signal 15 from pid 176575 (timeout)

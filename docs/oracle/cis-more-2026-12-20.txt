@@ -1,0 +1,18 @@
+vx-06: the rest of CIS Ubuntu Linux 24.04 LTS Benchmark, Level 1 server, 2026-12-20
+Second tool: OpenSCAP 1.4.3 with SCAP Security Guide (profile cis_level1_server, 405 rules) on the lab VM (Ubuntu 26.04; the guide's release condition
+taken out in a lab copy). Scripts: lab/oracle_cis_more.py (on the machine), lab/oracle_cis_login.py (a saved login).
+
+On the machine itself: 110 of 120 numbers equal. The 10 others, each one a different reading of the same facts:
+  1.1.2.2.2, 1.1.2.2.3  /dev/shm is mounted with nodev and nosuid; OpenSCAP also wants a line in /etc/fstab
+  1.7.10                no Enable=true for XDMCP; OpenSCAP wants Enable=false to be written
+  2.1.13, 14, 15        rsync, Samba and snmpd are installed but not started; the benchmark allows that, OpenSCAP wants the package gone or the unit masked
+  2.3.1.1               exactly one clock program (chrony); OpenSCAP counts the rules for the other program as failed, its own rule for "a single one" passes
+  2.3.3.1               5 pool lines in a file below /etc/chrony; OpenSCAP reads only /etc/chrony/chrony.conf
+  5.2.6                 sudo's built-in 15 minutes; OpenSCAP wants the line to be written
+  7.2.10                OpenSCAP asks for 740 on the settings files of a person; ours takes 644 as the highest value. We did not have the text of the benchmark to settle it.
+
+Over a login with root rights all points of all settings checks together were compared too; the remaining differences are the ones above and
+the ones of docs/oracle/settings-check-2026-12-19.txt and benchmark-more-2026-12-19.txt (built-in default values that are not written).
+
+Single firewall rules: the VM's own firewall is off and was not changed. The test rules come from `ufw --dry-run` 0.36, `nft list ruleset` 1.1 and
+`iptables-save` 1.8.11, the last two run in a network space of their own (unshare -n).

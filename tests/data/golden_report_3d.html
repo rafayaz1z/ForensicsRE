@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForensicsRE case report</title>
+<style>
+body { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;
+       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }
+h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }
+h2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }
+h3 { font-size: 1.05em; margin-bottom: .2em; }
+h1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }
+p { margin: .25em 0; white-space: pre-wrap; }
+section.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }
+section.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }
+@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<section class="header">
+<h1>ForensicsRE case report</h1>
+<p>Tool: ForensicsRE 1.2.0</p>
+<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>
+<p>Report time: 2026-12-12T12:00:00+00:00</p>
+<p>Report number: none (preview, not saved)</p>
+</section>
+</header>
+<main>
+<section class="case">
+<h2>Case</h2>
+<p>Case name: Synthetic case</p>
+<p>Case ID: SYN3D</p>
+<p>Examiner: Test Examiner</p>
+<p>Case created: 2026-12-12T08:00:00+00:00</p>
+<p>Case folder: D:\cases\SYN3D</p>
+<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>
+<p>Statement: I confirm that I am authorized to examine this evidence.</p>
+</section>
+<section class="summary">
+<h2>Summary</h2>
+<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>
+<p>Custody log: chain intact.</p>
+<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>
+<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>
+</section>
+<section class="evidence">
+<h2>Evidence</h2>
+</section>
+<section class="evidence">
+<h3>Evidence E001</h3>
+<p>Path: D:\case\tool.exe</p>
+<p>Note: test file</p>
+<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>
+<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>
+<p>MD5: efefefefefefefefefefefefefefefef</p>
+<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>
+<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>
+</section>
+<section class="findings">
+<h2>Findings in detail</h2>
+</section>
+<section class="finding">
+<h3>Manual note</h3>
+<p>F0002 · Severity: low · Source: manual</p>
+<p>Evidence: E001</p>
+<p>Event time: 2026-12-01T10:00:00+00:00</p>
+<p>Recorded: 2026-12-12T09:05:00+00:00</p>
+<p>Confidence: not recorded</p>
+<p>Not checked: not recorded (this does not mean everything was checked)</p>
+<p>Corrected by: F0003 (read the correction too)</p>
+</section>
+<section class="finding">
+<h3>Correction of the manual note</h3>
+<p>F0003 · Severity: low · Source: manual</p>
+<p>Seen in Downloads.</p>
+<p>Evidence: E001</p>
+<p>Recorded: 2026-12-12T09:06:00+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>who copied it there</p>
+<p>Tags: manual</p>
+<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>
+</section>
+<section class="finding">
+<h3>Program summary: a test program</h3>
+<p>F0001 · Severity: info · Source: programs_malware</p>
+<p>Line one.
+Line two.</p>
+<p>Evidence: E001</p>
+<p>Location: D:\case\tool.exe</p>
+<p>Recorded: 2026-12-12T09:00:00+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>did not run the file</p>
+<p>Tags: summary, attention:none found</p>
+</section>
+<section class="not_checked">
+<h2>Not checked</h2>
+<p>What the modules and the examiner recorded as not checked, for the whole case:</p>
+<p>who copied it there</p>
+<p>(from F0003)</p>
+<p>did not run the file</p>
+<p>(from F0001)</p>
+</section>
+<section class="limits">
+<h2>Limits of this report</h2>
+<p>This report only repeats what is recorded in this case.</p>
+<p>Findings are indicators with a confidence level, not proof.</p>
+<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;. A double quote inside a name from a disk image is shown as &#x27; in findings; the work-file listing keeps the exact name.</p>
+</section>
+<section class="warnings">
+<h2>Warnings</h2>
+<p>Warnings: none</p>
+</section>
+<section class="custody">
+<h2>Chain of custody</h2>
+<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>
+<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>
+<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>
+<p>The custody log is tamper-evident, not tamper-proof.</p>
+</section>
+<section class="work_files">
+<h2>Work files</h2>
+<p>&quot;E001-programs_malware-001.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,270 @@
+#!/bin/bash
+# ForensicsRE live system menu (plain text, docs/LIVE_USB_PLAN.md section 4). Started on tty1 after automatic login.
+# Every disk is read-only from the moment it appears (initramfs guard and udev rule). Only the output drive the
+# examiner picks (for the case folder and copies) is made writable, after a typed confirmation: its partition and the
+# whole disk it is on, because the kernel treats a partition as read-only while its disk is (found on a real PC,
+# 2026-12-16). When anything fails, the drive is unmounted and read-only again. Suspect disks are only ever mounted
+# read-only (ext: ro,noload; NTFS: the kernel driver ntfs3 with ro, which skips the journal replay); every suspect
+# partition of this session and its whole disk are written to a list in a RAM folder, and the menu refuses to make
+# any of them the output drive. The list is gone after power-off.
+set -u
+set -e
+set +e   # interactive menu: a failed command must not end the session
+TOOL=${FRE_TOOL:-/opt/forensicsre}
+SYS=${FRE_SYS:-/sys}
+OUTPUT_MNT=${FRE_OUTPUT_MNT:-/mnt/output-drive}
+ROOT=""
+STATE=${FRE_STATE:-${XDG_RUNTIME_DIR:-/tmp}/forensicsre}
+SUSPECTS=$STATE/suspects-this-session
+RESULT_DIR=${FRE_RESULT_DIR:-/run/forensicsre}      # self-test results (RAM), see forensicsre-selftest
+CMDLINE=${FRE_CMDLINE:-/proc/cmdline}
+
+confirm() {   # confirm "question" -> 0 only when the examiner types YES
+    local answer
+    read -r -p "$1 Type YES to confirm: " answer
+    [ "$answer" = "YES" ]
+}
+
+dev_exists() { [ -b "/dev/$1" ]; }
+
+disk_of() {   # disk_of sdb1 -> sdb; disk_of sdb -> sdb
+    local parent
+    parent=$(lsblk -ndo PKNAME "/dev/$1" 2>/dev/null)
+    echo "${parent:-$1}"
+}
+
+remember_suspect() {
+    mkdir -p "$STATE"
+    { echo "$1"; disk_of "$1"; } >> "$SUSPECTS"
+}
+
+is_suspect() {   # true when the device or its whole disk was chosen as a suspect in this session
+    [ -f "$SUSPECTS" ] || return 1
+    grep -qx -e "$1" -e "$(disk_of "$1")" "$SUSPECTS"
+}
+
+mount_table() { findmnt -rn -o SOURCE,TARGET,OPTIONS 2>/dev/null | grep '^/dev/'; }
+
+mounted_at() {   # mounted_at /mnt/x -> the partition mounted there, for example sdb1 (nothing when there is none)
+    mount_table | while read -r src target _; do [ "$target" = "$1" ] && echo "${src#/dev/}"; done | tail -1
+}
+
+mounts_text() {   # "sdb1 (output, rw), nvme0n1p1 (suspect, ro)"; the live stick itself is not listed
+    local src target opts role mode list=""
+    while read -r src target opts; do
+        [ -n "$src" ] || continue
+        case "$src" in /dev/loop*) continue ;; esac
+        case "$target" in /run/live/*|/usr/lib/live/*) continue ;; esac
+        case "$target" in "$OUTPUT_MNT") role=output ;; /mnt/ro-*) role=suspect ;; *) role="at $target" ;; esac
+        case ",$opts," in *,rw,*) mode=rw ;; *) mode=ro ;; esac
+        list="$list${list:+, }${src#/dev/} ($role, $mode)"
+    done <<< "$(mount_table)"
+    echo "${list:-nothing (the live stick is not listed)}"
+}
+
+ro_flag() { cat "$SYS/class/block/$1/ro" 2>/dev/null; }     # 1 read-only, 0 writable, as the kernel treats it
+
+writable_devices() {   # every disk and partition whose read-only flag is 0 (not loop, RAM, zram, optical)
+    local f n
+    for f in "$SYS"/class/block/*/ro; do
+        n=${f%/ro}; n=${n##*/}
+        case "$n" in loop*|ram*|zram*|sr*|'*') continue ;; esac
+        [ "$(ro_flag "$n")" = "0" ] && echo "$n"
+    done | LC_ALL=C sort       # the same order in every locale: disk, then partitions
+}
+
+release_text() {   # (commit=4d41f57 tag=v1.2.0); a build without a tag shows the commit only
+    echo "($(grep -hE '^(commit|tag)=' "$TOOL/RELEASE" 2>/dev/null | LC_ALL=C sort | tr '\n' ' ' | sed 's/ $//'))"
+}
+
+banner() {
+    local out="" out_disk="" d mine="" other=""
+    out=$(mounted_at "$OUTPUT_MNT")
+    [ -n "$out" ] && out_disk=$(disk_of "$out")
+    for d in $(writable_devices); do
+        if [ -n "$out" ] && { [ "$d" = "$out" ] || [ "$d" = "$out_disk" ]; }; then mine="$mine $d"; else other="$other $d"; fi
+    done
+    echo "ForensicsRE live system  $(release_text)"
+    if [ -n "$mine" ]; then echo "Writable:$mine (output drive). Every other disk is read-only${other:+ except those in the warning below}."
+    elif [ -z "$other" ]; then echo "All disks are read-only."; fi
+    [ -n "$other" ] && echo "WARNING: writable, but not the output drive:$other. Do not open anything; record this and power off."
+    echo "Mounted: $(mounts_text)"
+    echo "This is a software guard, not a hardware write blocker."
+    echo "Case folder: ${ROOT:-not chosen yet (choose an output drive first)}"
+    if [ -s "$SUSPECTS" ]; then echo "Suspect disks this session: $(sort -u "$SUSPECTS" | tr '\n' ' ')"; fi
+}
+
+list_disks() { lsblk -o NAME,MODEL,SERIAL,SIZE,RO,TYPE,FSTYPE,LABEL,MOUNTPOINTS; }
+
+fs_type() {   # file system type as blkid names it
+    local f
+    f=$(lsblk -ndo FSTYPE "/dev/$1" 2>/dev/null)
+    echo "${f:-$(sudo blkid -s TYPE -o value "/dev/$1" 2>/dev/null)}"
+}
+
+set_output_rw() {   # whole disk first, then the partition; then read the kernel's flags back
+    local part=$1 disk d
+    disk=$(disk_of "$part")
+    sudo blockdev --setrw "/dev/$disk"
+    [ "$disk" = "$part" ] || sudo blockdev --setrw "/dev/$part"
+    sudo udevadm settle --timeout=10                # a late event would set the guard's read-only flag again
+    for d in "$disk" "$part"; do
+        if [ "$(ro_flag "$d")" != "0" ]; then
+            echo "ERROR: /dev/$d is still read-only (flag: $(ro_flag "$d")) after blockdev --setrw. Does the stick have a write-protect switch?"
+            return 1
+        fi
+    done
+}
+
+set_output_ro() {   # partition and whole disk read-only again
+    local part=$1 disk d
+    disk=$(disk_of "$part")
+    for d in "$part" "$disk"; do
+        sudo forensicsre-setro "$d"
+        [ "$(ro_flag "$d")" = "1" ] || echo "ERROR: /dev/$d could not be made read-only again. Unplug it or power off."
+    done
+}
+
+release_output() {   # release_output sdb1: unmount the output drive and make it read-only again
+    if [ -n "$(mounted_at "$OUTPUT_MNT")" ] && ! sudo umount "$OUTPUT_MNT"; then
+        echo "ERROR: /dev/$1 is still mounted at $OUTPUT_MNT (in use?). Leave every folder on it, then try again or power off."
+        return 1
+    fi
+    ROOT=""
+    set_output_ro "$1"
+}
+
+dirty_lines() { sudo dmesg 2>/dev/null | grep -c "($1): Volume was not properly unmounted"; }
+
+open_output() {   # open_output sdb1: writable, mounted, ForensicsRE copied; anything else returns 1
+    local part=$1 opts=() before
+    set_output_rw "$part" || return 1
+    case "$(fs_type "$part")" in                    # no Unix owners on these: the examiner becomes the owner at mount
+        exfat) opts=(-t exfat -o "uid=$(id -u),gid=$(id -g)") ;;
+        vfat) opts=(-t vfat -o "uid=$(id -u),gid=$(id -g)") ;;
+        ntfs) opts=(-t ntfs3 -o "uid=$(id -u),gid=$(id -g)") ;;
+    esac
+    sudo mkdir -p "$OUTPUT_MNT"
+    before=$(dirty_lines "$part")
+    sudo mount -w "${opts[@]}" "/dev/$part" "$OUTPUT_MNT" || return 1      # -w: never fall back to read-only
+    if [ "$(dirty_lines "$part")" -gt "$before" ]; then
+        echo "WARNING: /dev/$part was not properly unmounted the last time (dirty flag). Files on it may be damaged."
+        echo "         It is used as it is: nothing was checked or repaired. Check it later on another computer."
+    fi
+    list_disks
+    sudo mkdir -p "$OUTPUT_MNT/forensicsre" || return 1
+    [ -w "$OUTPUT_MNT/forensicsre" ] || sudo chown "$(id -u):$(id -g)" "$OUTPUT_MNT/forensicsre" || return 1
+    cp -a "$TOOL/." "$OUTPUT_MNT/forensicsre/" || return 1
+    ROOT=$OUTPUT_MNT/forensicsre
+}
+
+choose_output_drive() {
+    list_disks
+    local part old live
+    read -r -p "Partition for the case folder and copies (output drive; never a suspect disk): " part
+    dev_exists "$part" || { echo "No such device: /dev/$part"; return; }
+    if is_suspect "$part"; then
+        echo "REFUSED: /dev/$part is on disk $(disk_of "$part"), which was opened as a suspect in this session."
+        return
+    fi
+    live=$(mounted_at /run/live/medium)
+    if [ -n "$live" ] && [ "$(disk_of "$part")" = "$(disk_of "$live")" ]; then
+        echo "REFUSED: /dev/$part is on the live stick itself."
+        return
+    fi
+    if confirm "Make /dev/$part (and its disk $(disk_of "$part")) WRITABLE and mount it at $OUTPUT_MNT? Never choose a suspect disk."; then
+        old=$(mounted_at "$OUTPUT_MNT")
+        if [ -n "$old" ]; then
+            echo "Releasing the output drive in use: /dev/$old"
+            release_output "$old" || return
+        fi
+        if open_output "$part"; then
+            echo "Case folder: $ROOT"
+            save_selftest_results
+        else
+            echo "The output drive could not be used. Unmounting it and making it read-only again."
+            release_output "$part"
+            echo "Case folder: not set (see the error above)"
+        fi
+    else
+        echo "Nothing changed."
+    fi
+}
+
+mount_suspect_ro() {
+    list_disks
+    local part out
+    read -r -p "Suspect partition to look at (mounted read-only, journal not replayed): " part
+    dev_exists "$part" || { echo "No such device: /dev/$part"; return; }
+    out=$(mounted_at "$OUTPUT_MNT")
+    if [ -n "$out" ] && [ "$(disk_of "$part")" = "$(disk_of "$out")" ]; then
+        echo "REFUSED: /dev/$part is on the output drive, which is writable."
+        return
+    fi
+    remember_suspect "$part"
+    sudo mkdir -p "/mnt/ro-$part"
+    if [ "$(fs_type "$part")" = "ntfs" ]; then      # blkid says "ntfs"; kernel 6.12 has only the driver "ntfs3"
+        sudo mount -t ntfs3 -o ro "/dev/$part" "/mnt/ro-$part"
+    else
+        sudo mount -o ro,noload "/dev/$part" "/mnt/ro-$part" 2>/dev/null || sudo mount -o ro "/dev/$part" "/mnt/ro-$part"
+    fi
+    findmnt "/mnt/ro-$part" || echo "Not mounted: /dev/$part"
+}
+
+save_selftest_results() {   # copy the self-test results kept in RAM to the case folder on the output drive
+    compgen -G "$RESULT_DIR/selftest-*.log" > /dev/null || return 0
+    mkdir -p "$ROOT/selftest" && cp -n "$RESULT_DIR"/selftest-*.log "$ROOT/selftest/" &&
+        echo "Self-test results saved in $ROOT/selftest/"
+}
+
+show_boot_selftest() {   # booted with forensicsre.selftest=1: wait for the test, then show its summary
+    grep -qw 'forensicsre.selftest=1' "$CMDLINE" 2>/dev/null || return 0
+    local i log=""
+    for i in $(seq 1 120); do
+        log=$(grep -l "FRE-SELFTEST RESULT" "$RESULT_DIR"/selftest-*.log 2>/dev/null | sort | tail -1)
+        [ -n "$log" ] && break
+        [ "$i" = 1 ] && echo "Waiting for the self-test to finish (up to 10 minutes)..."
+        sleep 5
+    done
+    if [ -z "$log" ]; then echo "The self-test did not finish; see: journalctl -u forensicsre-selftest"; return; fi
+    sed -n '/==== ForensicsRE self-test summary/,$p' "$log"
+    echo "Full result: $log (menu 2 saves it to the output drive)."
+}
+
+run_selftest() {   # option 7: run the self-test again; it never powers off from the menu
+    sudo /usr/local/sbin/forensicsre-selftest --run
+    [ -n "$ROOT" ] && save_selftest_results
+}
+
+run_tool() {
+    [ -n "$ROOT" ] || { echo "Choose an output drive first (the case folder must not live in RAM)."; return; }
+    echo "ForensicsRE commands, for example:"
+    echo "  python3 $ROOT/run.py --root $ROOT init --case-id CASE1 --examiner NAME"
+    echo "  python3 $ROOT/run.py --root $ROOT evidence add /mnt/output-drive/image.dd --case CASE1"
+    echo "  python3 $ROOT/run.py --root $ROOT analyze --case CASE1 --evidence E001 --addon disk"
+    echo "Disk imaging is not built into ForensicsRE yet (Stage 4 evidence copier)."
+    bash --login
+}
+
+main_menu() {
+    local c
+    show_boot_selftest
+    while true; do
+        echo; banner; echo
+        echo "1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)"
+        echo "4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)"
+        read -r -p "Choice: " c || exit 0
+        case "$c" in
+            1) list_disks ;;
+            2) choose_output_drive ;;
+            3) mount_suspect_ro ;;
+            4) run_tool ;;
+            5) bash --login ;;
+            6) sudo systemctl poweroff ;;
+            7) run_selftest ;;
+        esac
+    done
+}
+
+# Sourced (tests): define the functions only. Run: start the menu.
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then main_menu; fi

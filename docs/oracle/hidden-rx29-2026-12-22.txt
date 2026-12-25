@@ -1,0 +1,56 @@
+rx-29 (2026-12-22, gap G5): hidden texts whose key the code builds, and short XOR texts (forensicsre/engines/binary/hidden_deep.py).
+Everything is read from the file; nothing is run.
+
+What is new:
+- keys the x86 code writes onto the stack with constants (the same reading of the code as "written onto the stack" since rx-02): runs of
+  16, 24 or 32 bytes are tried as AES keys on islands of random-looking bytes (32 bytes to 1 KiB) in the parts without code; a run of 32
+  bytes or more is also tried in parts of 16 (a key and a start value side by side); runs of 16 bytes are tried as start values;
+- the constant of an XOR instruction inside a loop (xor al/r8/r32/[mem], imm) is a one-byte key; a 4-byte constant a 4-byte key; runs of
+  2 to 16 bytes on the stack are keys of several bytes;
+- short texts under XOR (under 18 letters, which the older searches leave out): counted only when they are a known name: a Windows
+  function name exactly (data/api_names.json, 6 letters or more), a file name of a program or library, a web address, a known command
+  with arguments (cmd, powershell, rundll32, schtasks ...), a well-known Linux path (/bin/sh, /etc/passwd ...). Texts whose end zero was
+  encoded too are found for every key in one walk (two neighbours of a text differ the same way whatever the key is; the key is the byte
+  after the text): of low confidence, medium when the code has an XOR loop with that key. Texts whose end was not encoded: only with the
+  keys from the code, in the first 1 MiB of data. XOR 0x20 is never tried (it only swaps capitals: "CONNECT" would become "connect");
+- a decoded text that is one short pattern again and again (what a cipher makes of repeated bytes) is no longer a hidden text. This
+  removed false alarms that came with the CFB modes (rx-13, rx-15): "HzCHzCHzC...", rated high, in 4 of 400 Windows files and 2 of
+  600 Linux files.
+
+1. Planted texts (lab/oracle_hidden_rx29.py in the Ubuntu VM: gcc, half -O0 and half -O2, stripped; encryption by the cryptography
+   package 46.0.5, not by our own ciphers; 20 programs of each kind, every answer known). "older" = found by the searches that came
+   before (hidden.py, hidden_more.py), which the program also runs.
+                                                                          before rx-29              after rx-29
+   AES-128-CBC, key written by code, start value and text in the data    10 of 20                  20 of 20
+   AES-256-ECB, key written by code, text in the data                     10 of 20                  20 of 20
+   AES-128-CBC, key and start value written by code, text in the data     10 of 20                  20 of 20
+   short XOR 1, key in the decoding loop (2 texts each)                   0 of 40 (8 older)         40 of 40
+   short XOR 4, key written by code                                        0 of 40 (15 older)        39 of 40 (1 older)
+   short XOR 1, key from outside the program (argv)                       0 of 40 (15 older)        40 of 40
+   texts that were not planted                                             0                         0
+   (The halves found before rx-29 are the -O2 builds: gcc keeps a 16- or 32-byte array in the data and copies it, so the key stood in
+   the file as raw bytes.) The first run of the oracle built each kind with one -O level only; it was corrected before these numbers.
+   Steps on the way (same oracle): the key and the start value side by side as one run (fixed: parts of 16), a letter of the text equal
+   to a one-byte key (fixed: keys from the code also as plain XOR), zero filling in front becoming the key letter, letters in front of
+   the text (fixed: from each capital).
+   Eight of the programs are in tests/data/rx29 with their sources and answers.txt (tests/test_rx29_hidden.py).
+
+2. Ordinary files (lab/falsealarm_deep.py, the same files before and after: random.Random(2) of the file list). Before = the code of
+   rx-28 (4b57931), after = rx-29; run one after the other on an idle computer.
+                                              files with a hit, before         files with a hit, after
+   Windows 11, 400 files (System32, Program Files)   high 4, low 1                   high 0, low 1
+   Ubuntu 26.04, 600 files (/usr/bin, /usr/lib)     high 2, low 4                   high 0, low 4
+   The 4 + 2 high ones were the repeated CFB patterns (MSOXMLMF.DLL and others; gapplication); they are gone. The low ones are the same
+   files before and after (XOR with a key of 2 to 6 bytes over word lists: Microsoft.Excel.ReportingServices..., qemu-microblazeel,
+   pentax.so, arm-linux-gnueabihf-ld.bfd, via.so). No new hit. A first Linux run after showed one more low hit, "Lli.dll" (XOR 0x6C)
+   in Wine's mf.dll: the form of mixed-case library names now needs 4 letters or more before the dot (WinHttp.dll yes, Lli.dll no),
+   and the rerun had no such hit. Logs: lab/out/rx29-fa-win-final-before.log, -after.log; VM ~/rx29-fa-linux-final-before.log,
+   -after2.log.
+
+3. Time of the hidden-text search for one file (not the whole analysis):
+   Windows, 400 files: median 0.40 s before, 0.37 s after; all 220 s and 217 s (8 processes side by side).
+   Ubuntu, the 600 files one tree after the other, time of each file kept: median 0.107 s and 0.076 s, total 733 s and 630 s; files where
+   the time limit stopped the opening of layers: 29 before, 24 after, none new (an earlier run under load counted 14 and 24: the
+   number moves with the load of the computer, so the same files were compared one by one). The slowest files take up to 3 s more
+   (the short-name search has at most 4 s of its own). Less time on the whole, because repeated patterns are dropped before they are
+   decoded further.

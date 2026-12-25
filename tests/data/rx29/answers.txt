@@ -1,0 +1,8 @@
+aes128cbc-keycode-O0	because file money river money door before letter silver file garden green after
+aes128cbc-keycode-O2	message open never key garden quiet morning river people
+xor1-loop-O0	IsDebuggerPresent	WinExec
+xor1-loop-O2	InternetOpenA	RegSetValueExA
+xor1-outside-O0	advapi32.dll	powershell -nop
+xor1-outside-O2	LoadLibraryA	InternetOpenA
+xor4-stack-O0	ShellExecuteW	advapi32.dll
+xor4-stack-O2	RegSetValueExA	VirtualAlloc

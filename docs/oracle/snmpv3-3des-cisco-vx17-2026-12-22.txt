@@ -1,0 +1,32 @@
+vx-17 oracle: SNMPv3 3DES-EDE and Cisco's AES-192/256 (2026-12-22, Ubuntu VM, 127.0.0.1 only, own test agents)
+
+Programs used as answer keys (lab only, never part of the product):
+- net-snmp 5.9.4 (source net-snmp-5.9.4.tar.gz, SHA-256 8b4de01391e74e3c7014beb43961a2d6d6fa03acc34280b9585f4930745b0544),
+  built in /tmp with ./configure --enable-blumenthal-aes (NETSNMP_DRAFT_BLUMENTHAL_AES_04): snmpd and snmpget with AES-192/256
+  (Blumenthal) and AES-192-C/256-C (Reeder, Cisco). net-snmp has no 3DES privacy (only key growth code under NETSNMP_DRAFT_REEDER_3DES,
+  no cipher), so 3DES was checked against:
+- pysnmp 7.1.38 agent (lab/pysnmp_agent.py, venv in /tmp), users with usm3DESEDEPrivProtocol.
+- OpenSSL 3.5.5 enc -des-ede3-cbc for the cipher alone (lab/oracle_snmp_privacy.py).
+
+1. net-snmp snmpget against our own snmpd (users c192sha, c256sha, b192sha, a128sha): 4 of 4 answer
+   "ForensicsRE vx-17 test agent".
+2. Our client (snmpask.user) against the same snmpd:
+   c192sha AES-192-C answers | c256sha AES-256-C answers | c192md5 AES-192-C answers | c256md5 AES-256-C answers
+   b192sha AES-192 answers   | b256sha AES-256 answers   | a128sha AES answers
+   wrong form: c192sha AES-192 no answer | c256sha AES-256 no answer | b192sha AES-192-C no answer
+   (snmpd stays silent when it cannot decrypt; net-snmp's own snmpget behaves the same way)
+   -> 7 of 7 right forms answer, 3 of 3 wrong forms do not.
+3. run.py vuln snmp end to end (case VX17-SNMP in the VM): c256md5 AES-256-C and c192sha AES-192-C answer with the same system page
+   as snmpget; c192sha with AES-192 gives the "ask once more with the other form" note. The two passwords: 0 times in the case folder.
+4. Our client against the pysnmp agent: des3sha 3DES answers, des3md5 3DES answers.
+5. Recorded answers (tests/data/vx17/answers.json, 7: five from net-snmp, two from pysnmp) decrypt with our code to the system page;
+   with the other key form they are refused (test_snmp_privacy_more).
+6. 3DES-EDE-CBC: 200 of 200 equal with OpenSSL (random keys, 8 to 320 bytes).
+
+Side note: the pysnmp 7.1.38 agent's own AES users were refused with "Decryption error" by net-snmp's snmpget too, so pysnmp's agent
+was used for 3DES only.
+Stopped afterwards: snmpd (kill of its pid file), pysnmp agents (stop by themselves after 30 s); pgrep found nothing left.
+
+Does NOT check: a real Cisco device; 3DES against a second agent besides pysnmp; AES-192/256 forms of other makers (only Blumenthal and
+Reeder); SHA-224/256/384/512 with the longer keys (only MD5 and SHA-1 were asked); whether a device also allows weaker kinds for the
+same user.

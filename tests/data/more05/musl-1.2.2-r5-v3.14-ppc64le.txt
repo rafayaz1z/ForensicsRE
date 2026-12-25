@@ -1,0 +1,415 @@
+10000148 exit
+10000194 main
+1000038c _start
+100003b8 _start_c
+10000414 cmp
+10000434 run
+10000470 opendir
+100004f8 readdir readdir64
+100005b4 dummy
+100005c4 __init_ssp dummy1
+100005d4 __init_libc
+100007f8 __libc_start_init libc_start_init
+10000860 libc_start_main_stage2
+100008c8 __libc_start_main
+10000934 ___errno_location __errno_location
+10000948 __funcs_on_exit dummy
+10000958 __libc_exit_fini libc_exit_fini
+100009bc open open64
+10000a7c __syscall_ret
+10000acc ptrace
+10000b58 allzerop
+10000b6c calloc
+10000c78 __simple_malloc
+10000f68 __libc_malloc
+10000fa0 default_malloc malloc
+10000fd8 checkint
+10001034 pow
+100015dc fabs
+100015f0 dummy
+10001600 __mmap mmap mmap64
+100016ec accept
+10001794 bind
+1000182c listen
+100018cc system
+10001b14 waitpid
+10001b74 tre_stack_pop_int
+10001ba0 tre_stack_pop_voidptr
+10001bcc tre_compare_lit
+10001bf4 tre_purge_regset
+10001c44 tre_stack_destroy
+10001c8c tre_stack_push
+10001d44 tre_stack_push_voidptr
+10001d5c tre_match_empty
+10001ef8 tre_stack_push_int
+10001f14 tre_new_lit
+10001fbc tre_ast_new_node
+10002034 tre_ast_new_iter
+100020c8 tre_ast_new_literal
+10002140 tre_add_tag_left
+1000221c tre_add_tag_right
+100022f8 tre_add_tags
+10002e1c tre_set_empty
+10002e78 tre_set_one
+10002efc tre_set_union
+10003254 parse_dup_count.part.0
+1000329c tre_make_trans
+100035e4 tre_ast_to_tnfa
+100036d0 tre_ast_new_union
+1000376c tre_ast_new_catenation
+100037f8 tre_copy_ast
+10003af4 parse_bracket
+10004050 parse_atom
+100045cc regfree
+1000474c regcomp
+100059dc tre_tag_order
+10005a54 tre_fill_pmatch
+10005bec tre_neg_char_classes_match
+10005c98 regexec
+10007458 __tre_mem_new_impl
+100074c0 __tre_mem_destroy
+10007528 __tre_mem_alloc_impl
+10007680 kill
+100076cc __get_handler_set
+10007710 __libc_sigaction
+10007928 __sigaction sigaction
+100079fc sigaddset
+10007a74 sigemptyset
+10007a90 sigprocmask
+10007ae0 __unlist_locked_file dummy
+10007af0 fclose
+10007bf4 fflush fflush_unlocked
+10007dd0 fgets fgets_unlocked
+10007fa8 fopen fopen64
+100080a4 __ofl_lock
+100080ec __ofl_unlock
+1000812c puts
+10008208 __isoc99_sscanf sscanf
+1000825c string_read
+100082f4 __isoc99_vsscanf vsscanf
+1000836c shl
+100083c4 shr
+1000841c cycle
+100084d0 sift
+100085e4 trinkle
+100087a8 qsort
+10008a50 memchr
+10008b2c memcpy
+10008f0c memset
+10009018 strchr
+10009064 __strchrnul strchrnul
+10009144 strlen
+100091c8 strncmp
+10009224 twoway_strstr
+10009520 strstr
+100096bc a_cas
+100096f8 __lock
+10009850 __unlock
+100098f0 __syscall_cp_c sccp
+10009928 __syscall_cp
+10009960 a_cas
+1000999c init_file_lock
+100099c8 __syscall1.isra.0
+100099ec __wake.constprop.0
+10009a58 __acquire_ptc __dl_thread_cleanup __do_orphaned_stdio_locks __membarrier_init __pthread_tsd_run_dtors __release_ptc dummy_0
+10009a68 __tl_lock
+10009af4 __tl_unlock
+10009b58 __tl_sync
+10009be4 __pthread_exit pthread_exit
+10009e54 start
+10009f20 start_c11
+10009f5c __do_cleanup_push
+10009f78 __do_cleanup_pop
+10009f90 __pthread_create pthread_create
+1000a544 dummy1
+1000a554 __pthread_timedjoin_np pthread_timedjoin_np
+1000a674 __pthread_join pthread_join
+1000a690 __pthread_tryjoin_np pthread_tryjoin_np
+1000a6bc __pthread_setcancelstate pthread_setcancelstate
+1000a6fc pthread_sigmask
+1000a76c __testcancel dummy
+1000a77c __pthread_testcancel pthread_testcancel
+1000a7b4 __vm_wait
+1000a818 __vm_lock
+1000a85c __vm_unlock
+1000a908 localtime
+1000a948 __localtime_r localtime_r
+1000aa08 is_leap
+1000aa74 week_num
+1000ab94 __strftime_l strftime_l
+1000ae98 __strftime_fmt_1
+1000b49c strftime
+1000b4b8 time
+1000b508 iswalnum
+1000b560 __iswalnum_l iswalnum_l
+1000b598 iswalpha
+1000b604 __iswalpha_l iswalpha_l
+1000b63c iswctype
+1000b764 wctype
+1000b7e8 __iswctype_l iswctype_l
+1000b820 __wctype_l wctype_l
+1000b858 iswgraph
+1000b8b8 __iswgraph_l iswgraph_l
+1000b8f0 iswlower
+1000b934 __iswlower_l iswlower_l
+1000b96c iswprint
+1000b9f0 __iswprint_l iswprint_l
+1000ba28 iswpunct
+1000ba84 __iswpunct_l iswpunct_l
+1000babc iswspace
+1000bb18 __iswspace_l iswspace_l
+1000bb50 iswupper
+1000bb94 __iswupper_l iswupper_l
+1000bbcc iswxdigit
+1000bc08 __iswxdigit_l iswxdigit_l
+1000bc40 casemap
+1000bdcc towlower
+1000be08 towupper
+1000be44 __towupper_l towupper_l
+1000be7c __towlower_l towlower_l
+1000beb4 __init_tp
+1000bf68 __copy_tls
+1000c02c __init_tls static_init_tls
+1000c240 _Exit
+1000c270 __nl_langinfo_l nl_langinfo_l
+1000c3cc __nl_langinfo nl_langinfo
+1000c408 free
+1000c440 queue
+1000c4a8 get_meta
+1000c608 get_stride
+1000c654 nontrivial_free
+1000c9f0 __libc_free
+1000cc38 queue
+1000cca0 get_stride
+1000ccec enframe
+1000ce50 size_to_class
+1000cf08 rdlock wrlock
+1000cf5c step_seq
+1000cfb4 __malloc_atfork
+1000d01c __malloc_alloc_meta
+1000d37c alloc_slot
+1000da54 __libc_malloc_impl
+1000dcdc __malloc_allzerop
+1000de90 realloc
+1000dec8 __math_invalid
+1000dee0 __math_oflow
+1000df20 __math_uflow
+1000df60 __math_xflow
+1000df90 __madvise madvise
+1000dfdc __mprotect mprotect
+1000e050 dummy
+1000e060 __munmap munmap
+1000e0c4 mbtowc
+1000e240 __syscall1
+1000e264 __syscall2
+1000e28c __syscall3
+1000e2b8 child
+1000e6f0 posix_spawn
+1000e8d4 posix_spawnattr_destroy
+1000e8e8 posix_spawnattr_init
+1000e92c posix_spawnattr_setflags
+1000e958 posix_spawnattr_setsigdefault
+1000e99c posix_spawnattr_setsigmask
+1000e9e0 __block_all_sigs
+1000ea1c __block_app_sigs
+1000ea58 __restore_sigs
+1000ea88 __restore
+1000ea90 __restore_rt
+1000ea98 sigismember
+1000eac8 __fdopen fdopen
+1000ecc0 __fmodeflags
+1000ed98 a_cas
+1000edd4 __lockfile
+1000eecc __unlockfile
+1000ef54 __overflow
+1000f00c __aio_close dummy
+1000f01c __stdio_close
+1000f074 __stdio_read
+1000f170 __stdio_seek
+1000f1ac __stdio_write
+1000f2c8 __stdout_write
+1000f358 __towrite
+1000f3bc __towrite_needs_stdio_exit
+1000f3f4 __uflow
+1000f468 fputs fputs_unlocked
+1000f4c8 __fwritex
+1000f5f0 fwrite fwrite_unlocked
+1000f690 __ofl_add
+1000f6ec snprintf
+1000f73c __isspace
+1000f770 store_int
+1000f7ec arg_n
+1000f854 __isoc99_vfscanf vfscanf
+10010450 sn_write
+10010534 vsnprintf
+1001060c strtox
+100106a4 __strtoull_internal strtoull strtoull.localalias
+100106c0 __strtoll_internal strtoll strtoll.localalias
+100106e0 __strtoul_internal strtoul
+100106f8 __strtol_internal strtol
+10010710 __strtoimax_internal strtoimax
+10010748 __strtoumax_internal strtoumax
+10010780 memcmp
+100107c8 strcmp
+10010800 wcschr
+10010870 wcslen
+100108a0 __timedwait_cp
+10010a04 __timedwait
+10010a80 __wait
+10010b8c __set_thread_area
+10010b98 __unmapself
+10010bac __clone
+10010c00 __secs_to_tm
+10010e70 __tm_to_secs
+10010f40 getint
+10010f84 getoff
+10011058 getrule
+10011140 getname
+100111f4 zi_read32
+10011208 rule_to_secs
+1001135c do_tzset
+10011a28 __secs_to_zone
+10011e84 __tzset tzset
+10011ed4 __tm_to_tzname
+10011f9c __year_to_secs
+10012120 __clock_gettime clock_gettime
+100121c0 _exit
+100121e8 dummy
+100121f8 close
+10012274 __lseek lseek lseek64
+100122e4 __syscall3.constprop.0.isra.0
+10012304 pipe2
+100123e8 read
+10012444 iswblank
+10012480 __iswblank_l iswblank_l
+100124b8 iswcntrl
+10012510 __iswcntrl_l iswcntrl_l
+10012548 getenv
+100125f0 scanexp
+10012818 decfloat
+10013268 __floatscan
+10013b88 __intscan
+10014134 __shlim
+10014178 __shgetc
+1001425c __lctrans_impl dummy
+1001426c __lctrans
+100142a4 __lctrans_cur
+100142e4 set_size
+1001433c __libc_realloc
+10014784 copysignl
+100147bc fabsl
+100147f4 fmodl
+1001482c scalbn
+100148d0 scalbnl
+10014908 dummy
+10014918 __mremap mremap
+100149c8 mbrtowc
+10014b5c mbsinit
+10014b88 execve
+10014bd4 close_file
+10014c7c __stdio_exit __stdio_exit_needed
+10014cf8 __toread
+10014db0 __toread_needs_stdio_exit
+10014de8 pop_arg
+10014ec4 fmt_u
+10014f00 getint
+10014f70 out
+10014fc4 pad
+10015070 printf_core
+100168a8 vfprintf
+10016a54 strnlen
+10016aac __map_file
+10016b80 __month_to_secs
+10016bc8 pipe
+10016c14 isblank
+10016c40 __isblank_l isblank_l
+10016c78 __strerror_l strerror_l
+10016cdc strerror
+10016d18 copysign
+10016d38 fmod
+10016ebc frexpl
+10016ef4 wctomb
+10016f44 frexp frexp.localalias
+10016fdc wcrtomb
+10017134 _savegpr0_14
+10017138 _savegpr0_15
+1001713c _savegpr0_16
+10017140 _savegpr0_17
+10017144 _savegpr0_18
+10017148 _savegpr0_19
+1001714c _savegpr0_20
+10017150 _savegpr0_21
+10017154 _savegpr0_22
+10017158 _savegpr0_23
+1001715c _savegpr0_24
+10017160 _savegpr0_25
+10017164 _savegpr0_26
+10017168 _savegpr0_27
+1001716c _savegpr0_28
+10017170 _savegpr0_29
+10017174 _savegpr0_30
+10017178 _savegpr0_31
+10017184 _restgpr0_14
+10017188 _restgpr0_15
+1001718c _restgpr0_16
+10017190 _restgpr0_17
+10017194 _restgpr0_18
+10017198 _restgpr0_19
+1001719c _restgpr0_20
+100171a0 _restgpr0_21
+100171a4 _restgpr0_22
+100171a8 _restgpr0_23
+100171ac _restgpr0_24
+100171b0 _restgpr0_25
+100171b4 _restgpr0_26
+100171b8 _restgpr0_27
+100171bc _restgpr0_28
+100171c0 _restgpr0_29
+100171d8 _restgpr0_30
+100171dc _restgpr0_31
+100171ec _savegpr1_14
+100171f0 _savegpr1_15
+100171f4 _savegpr1_16
+100171f8 _savegpr1_17
+100171fc _savegpr1_18
+10017200 _savegpr1_19
+10017204 _savegpr1_20
+10017208 _savegpr1_21
+1001720c _savegpr1_22
+10017210 _savegpr1_23
+10017214 _savegpr1_24
+10017218 _savegpr1_25
+1001721c _savegpr1_26
+10017220 _savegpr1_27
+10017224 _savegpr1_28
+10017228 _savegpr1_29
+1001722c _savegpr1_30
+10017230 _savegpr1_31
+10017238 _restgpr1_14
+1001723c _restgpr1_15
+10017240 _restgpr1_16
+10017244 _restgpr1_17
+10017248 _restgpr1_18
+1001724c _restgpr1_19
+10017250 _restgpr1_20
+10017254 _restgpr1_21
+10017258 _restgpr1_22
+1001725c _restgpr1_23
+10017260 _restgpr1_24
+10017264 _restgpr1_25
+10017268 _restgpr1_26
+1001726c _restgpr1_27
+10017270 _restgpr1_28
+10017274 _restgpr1_29
+10017278 _restgpr1_30
+1001727c _restgpr1_31
+10017284 _savefpr_27
+10017288 _savefpr_28
+1001728c _savefpr_29
+10017290 _savefpr_30
+10017294 _savefpr_31
+100172a0 _restfpr_27
+100172a4 _restfpr_28
+100172a8 _restfpr_29
+100172c0 _restfpr_30
+100172c4 _restfpr_31

@@ -1,0 +1,19 @@
+re-38 autoit-mpress, checked 2026-12-19
+
+AutoIt 3.3.18.0, https://www.autoitscript.com/files/autoit3/autoit-v3.zip, 17324391 bytes,
+SHA-256 ceb666a993a9f62621c3a0d4ee602774b2e7f543de1f08ec0380632ee3f89beb; Aut2exe.exe signed by AUTOIT CONSULTING LTD (valid).
+Licence (read on the official site): compiled scripts may be made and passed on freely; AutoIt itself may not be reverse engineered.
+
+Our own script tests/data/packages/hello.au3 (writes one line), compiled four times and never run:
+32-bit program            recognised (already before this step)
+64-bit program            recognised (already before this step)
+32-bit, packed with UPX   recognised (already before this step), UPX header read and unpacked in memory
+bare script (.a3x)        recognised since this step
+Without the new sentence a reader could think that the one-line script records key presses: that ability is in AutoIt itself.
+
+Not done: taking the script out (licence question, owner's decision); MPRESS (matcode.com answers 403 Forbidden).
+
+Added 2026-12-20: the script is taken out of our own files only (forensicsre/data/autoit_own.json)
+hello.au3 in raw.a3x, a32.exe, a64.exe, u32.exe and words.au3 (43 lines, every kind of word, one embedded file) in words.a3x, w32.exe, w64.exe, wu32.exe: 8 of 8 opened,
+equal to the source word by word (tests/test_autoit.py; capitals and comments are not stored; -7 is stored as + -7).
+Layout: AutoIt-Ripper, https://github.com/nazywam/AutoIt-Ripper, branch master, fetched 2026-12-20, MIT licence; read, not run.

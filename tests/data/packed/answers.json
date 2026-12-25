@@ -1,0 +1,152 @@
+{
+ "deflate64.7z": {
+  "long.txt": [
+   20000,
+   "9e149b5406fe1f36c06477d8dacf395c356479c01cc1c48dc5f140ca0895b531"
+  ]
+ },
+ "deflate64.zip": {
+  "code.bin": [
+   60000,
+   "b7f90c9a47d22a05734122518b00599af9d842cc8a9adc080cae6d50981c2348"
+  ],
+  "long.txt": [
+   20000,
+   "9e149b5406fe1f36c06477d8dacf395c356479c01cc1c48dc5f140ca0895b531"
+  ]
+ },
+ "filters5.rar": {
+  "long.txt": [
+   20000,
+   "9e149b5406fe1f36c06477d8dacf395c356479c01cc1c48dc5f140ca0895b531"
+  ],
+  "code.bin": [
+   60000,
+   "b7f90c9a47d22a05734122518b00599af9d842cc8a9adc080cae6d50981c2348"
+  ],
+  "wave.raw": [
+   30000,
+   "a401330f1675a9fa564e8df3169f64d959a51ccd2e5e6d5acdde1d278ec9a196"
+  ]
+ },
+ "ppmd-arm64.7z": {
+  "ppmd-arm64.bin": [
+   13066,
+   "dbbda8fcf7daf3ee8d30417b368cf6ceacdb10773207bb4674d5b1d64fd00066"
+  ]
+ },
+ "ppmd-bcj.7z": {
+  "ppmd-bcj.bin": [
+   2000,
+   "9b9f728b403f18cd9430d839c57a765b3bc6719b7197158623642142f97bb9ff"
+  ]
+ },
+ "ppmd-blocks.7z": {
+  "test0.dat": [
+   1024,
+   "23e674e281b8d58cce6916cd1c0069fb8646ac3f569682d54378632db46a1706"
+  ],
+  "test1.dat": [
+   1024,
+   "c67d4233faf2d7c022154d967700d96cce9802052fa6fbde76a74c7748842609"
+  ],
+  "test2.dat": [
+   1024,
+   "55067f3add294d05677af5f54c2a8d0be5bcfe4188cffc85dd3ccdc7a86de731"
+  ],
+  "test3.dat": [
+   1024,
+   "7ff6a7790bf5a427cb075dd1289621a4121579461cbaaf9448ae5520f884d087"
+  ]
+ },
+ "rar4-filter.rar": {
+  "bsdcat.exe": [
+   204288,
+   "a961532b3a196e0b2c0126ad6f35d511c9fdfeadacbe78a1b15dc221251ad9a2"
+  ]
+ },
+ "rar4-lowdist.rar": {
+  "lowdist-reset.bin": [
+   64,
+   "353d5f7a0789034186922e5834f666f36fa1f98e18f53fb4140b336ba090a923"
+  ]
+ },
+ "rar4-text.rar": {
+  "LibarchiveAddingTest.html": [
+   20111,
+   "ee16390e87152d7dec632ae2b37566da6135966e46b5166e6f40a1c827fa61ad"
+  ],
+  "testlink": [
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "testdir/test.txt": [
+   20,
+   "5a5f16e01faf8adf92eb4499a2d3e93010c4b41dbb7f698f4a8466d9f58e6dd2"
+  ],
+  "testdir/LibarchiveAddingTest.html": [
+   20111,
+   "ee16390e87152d7dec632ae2b37566da6135966e46b5166e6f40a1c827fa61ad"
+  ]
+ },
+ "rar4.rar": {
+  "LibarchiveAddingTest.html": [
+   20111,
+   "ee16390e87152d7dec632ae2b37566da6135966e46b5166e6f40a1c827fa61ad"
+  ],
+  "testlink": [
+   0,
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "testdir/test.txt": [
+   20,
+   "5a5f16e01faf8adf92eb4499a2d3e93010c4b41dbb7f698f4a8466d9f58e6dd2"
+  ],
+  "testdir/LibarchiveAddingTest.html": [
+   20111,
+   "ee16390e87152d7dec632ae2b37566da6135966e46b5166e6f40a1c827fa61ad"
+  ]
+ },
+ "rar5-arm.rar": {
+  "elf-Linux-ARMv7-ls": [
+   90808,
+   "e68c62b49184ed764f324fb4722481d60e1bf321b722238d95247f391960605c"
+  ]
+ },
+ "rar5-blake2.rar": {
+  "cebula.txt": [
+   814,
+   "1e98540238b2b13d1a22f4f4fa8e2eb6c66e24d46115ffdfafd3f3f981b212e7"
+  ]
+ },
+ "rar5-solid.rar": {
+  "test.bin": [
+   1200,
+   "588870a2dade35c2650fbb7898c9a9c7f21fce7c281198604e8d0c9737f2c375"
+  ],
+  "test1.bin": [
+   4096,
+   "7d89f86f9f69d744ffff3fc043e15bf89fc3ffc134ffcbb31d164a99bb8b67b0"
+  ],
+  "test2.bin": [
+   4096,
+   "f81e6fceeeab366306b23466bf6bb3aac2875e0906dc20a8652be0696ceb15a2"
+  ],
+  "test3.bin": [
+   4096,
+   "5e621f2b6ce8fed758c3df8221f994eda55d1e432c7cc4349c34a30ec2e1c43d"
+  ],
+  "test4.bin": [
+   4096,
+   "2627f40180217252956edb9a426e8d3e344adaf89019d3bccbe04f6c3416dcdd"
+  ],
+  "test5.bin": [
+   4096,
+   "b0622b648b174abd9c5f3965155bbcc82c642f997ab8949add0a8632bf94e636"
+  ],
+  "test6.bin": [
+   4096,
+   "0b79ce23670b7c2e5a0d4b62f0de7b0c745522be9ed6a9ec70da6991c2f010f2"
+  ]
+ }
+}

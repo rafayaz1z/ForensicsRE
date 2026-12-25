@@ -1,0 +1,172 @@
+Tests first for demo build item 1 (branch image-limits): new tests/test_image_limits.py run on the OLD code (main 685cdd0, no product file changed), Windows 11.
+Made with: py -3.14 -m unittest -v tests.test_image_limits
+
+Python 3.14.6
+
+test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) ... 
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': 0}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': -5}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': 1099511627776}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': 0}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': -1}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': 1000000000}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': nan}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': 1.5}) ... ERROR
+  test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': True}) ... ERROR
+test_cli_options_and_report (tests.test_image_limits.ImageLimitTests.test_cli_options_and_report) ... FAIL
+test_cli_refuses_bad_values_and_other_addons (tests.test_image_limits.ImageLimitTests.test_cli_refuses_bad_values_and_other_addons) ... FAIL
+test_default_values_unchanged (tests.test_image_limits.ImageLimitTests.test_default_values_unchanged) ... ok
+test_defaults_recorded_in_custody_and_not_flagged (tests.test_image_limits.ImageLimitTests.test_defaults_recorded_in_custody_and_not_flagged) ... ERROR
+test_higher_limits_recorded_and_flagged (tests.test_image_limits.ImageLimitTests.test_higher_limits_recorded_and_flagged) ... ERROR
+test_lower_read_limit_takes_effect (tests.test_image_limits.ImageLimitTests.test_lower_read_limit_takes_effect) ... ERROR
+test_only_one_option_changes_only_that_value (tests.test_image_limits.ImageLimitTests.test_only_one_option_changes_only_that_value) ... ERROR
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_read_mib'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': -5})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_read_mib'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': 1099511627776})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_read_mib'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_seconds'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': -1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_seconds'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': 1000000000})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_seconds'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_seconds': nan})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_seconds'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': 1.5})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_read_mib'
+
+======================================================================
+ERROR: test_bad_values_refused_before_anything_is_logged (tests.test_image_limits.ImageLimitTests.test_bad_values_refused_before_anything_is_logged) (kw={'max_read_mib': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 138, in test_bad_values_refused_before_anything_is_logged
+    module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_read_mib'
+
+======================================================================
+ERROR: test_defaults_recorded_in_custody_and_not_flagged (tests.test_image_limits.ImageLimitTests.test_defaults_recorded_in_custody_and_not_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 84, in test_defaults_recorded_in_custody_and_not_flagged
+    limits = self.started()["limits"]
+             ~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'limits'
+
+======================================================================
+ERROR: test_higher_limits_recorded_and_flagged (tests.test_image_limits.ImageLimitTests.test_higher_limits_recorded_and_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 107, in test_higher_limits_recorded_and_flagged
+    r = self.run_disk(max_read_mib=4096, max_seconds=300)
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 54, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_read_mib'
+
+======================================================================
+ERROR: test_lower_read_limit_takes_effect (tests.test_image_limits.ImageLimitTests.test_lower_read_limit_takes_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 95, in test_lower_read_limit_takes_effect
+    r = self.run_disk(carve=True, max_read_mib=1)
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 54, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_read_mib'
+
+======================================================================
+ERROR: test_only_one_option_changes_only_that_value (tests.test_image_limits.ImageLimitTests.test_only_one_option_changes_only_that_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 125, in test_only_one_option_changes_only_that_value
+    self.run_disk(max_seconds=45)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 54, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'max_seconds'
+
+======================================================================
+FAIL: test_cli_options_and_report (tests.test_image_limits.ImageLimitTests.test_cli_options_and_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 145, in test_cli_options_and_report
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: run.py [-h] [--root ROOT]
+              {init,cases,evidence,finding,analyze,custody,report,ask,serve,board,addons,packs} ...
+run.py: error: unrecognized arguments: --max-read-mib 2048 --max-seconds 120
+
+
+======================================================================
+FAIL: test_cli_refuses_bad_values_and_other_addons (tests.test_image_limits.ImageLimitTests.test_cli_refuses_bad_values_and_other_addons)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_image_limits.py", line 163, in test_cli_refuses_bad_values_and_other_addons
+    self.assertIn("only with --addon disk", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'only with --addon disk' not found in 'usage: run.py [-h] [--root ROOT]\n              {init,cases,evidence,finding,analyze,custody,report,ask,serve,board,addons,packs} ...\nrun.py: error: unrecognized arguments: --max-read-mib 100\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.240s
+
+FAILED (failures=2, errors=13)

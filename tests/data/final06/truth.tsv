@@ -1,0 +1,108 @@
+w00	13583	0x215b8892	0x0	FindWindowA,GetModuleFileNameW,LdrGetProcedureAddress,LeaveCriticalSection,NtOpenSection,NtWriteFile,WriteProcessMemory,wsprintfA
+l00	33653	0xfb34ccc5	0x0	dup2,geteuid,mmap,printf,readlink,stat
+w01	0xa86cf7b5	0x5e7db530	0x0	EnumProcesses,ExitProcess,GetSystemTime,HeapCreate,NetUserEnum,NtOpenSection,RegOpenKeyExA,SystemParametersInfoA,WSAGetLastError,WinHttpQueryDataAvailable
+l01	0xca9f211f	0x97323268	0x0	dlclose,dup2,fputs,fwrite,gethostbyname,isatty,mount,realloc,recvfrom,wait
+w02	0x993e1ff7	0x15136429	0x0	CryptGetHashParam,GetForegroundWindow,LoadResource,MoveFileA,ReleaseDC,Sleep,getaddrinfo
+l02	51961	0x4e068c8e	0x0	dlclose,inet_pton,localtime,mmap,pthread_detach,realloc,sendmsg,sendto
+w03	ROR-18	0xcb8a6e0e	0x0	DeleteFileA,GetTempPathA,HttpSendRequestW,NetShareEnum,Process32FirstW,SetFileAttributesW,WSACleanup
+l03	ROR-3	0x64b4aca8	0x0	chdir,execvp,fcntl,lstat,memset,pclose,pthread_detach,rmdir,strchr,vsnprintf
+w04	ROR-24 with XOR	0x589ccc63	0x0	ExitProcess,GetWindowTextW,PathCombineW,RegCreateKeyExW,SHGetFolderPathW,ShellExecuteW,WaitForSingleObject
+l04	ROR-6 with XOR	0xf350eed8	0x0	accept,access,chown,exit,fclose,puts,rand
+w05	xxHash32	0x2a38e596	0x0	CreateToolhelp32Snapshot,GetComputerNameW,GetDiskFreeSpaceExW,GetKeyboardState,InternetOpenUrlW,LdrLoadDll,MessageBoxW,PeekMessageA,ReadFile,sendto
+l05	xxHash32	0x4b95b657	0x0	closedir,delete_module,ftruncate,pclose,prctl,reboot,srand,strncmp,sysinfo
+w06	xxHash64	0x6e3251f7d5d97679	0x0	CallNextHookEx,CreateProcessW,DeleteFileW,FindNextFileA,NtAllocateVirtualMemory,TranslateMessage,VirtualFree,WSARecv,WinHttpReadData,lstrlenW
+l06	xxHash64	0x102578945a98d95	0x0	daemon,delete_module,fread,isatty,localtime,mprotect,syscall,vsnprintf
+w07	MurmurHash64A	0x7306e5b2a794fcd3	0x0	BCryptOpenAlgorithmProvider,GetSystemDirectoryW,InternetOpenA,QueryPerformanceCounter,RtlFreeHeap,SHGetFolderPathW,VirtualQuery
+l07	MurmurHash64A	0x884d997386b03d3f	0x0	delete_module,fgets,getrandom,localtime,openpty,pthread_mutex_lock,recv,shmget,wait
+w08	0xae65e67f4aa80bb1	0x696fe64f9ae619be	0x0	CryptGenRandom,FreeLibrary,GetAdaptersInfo,GetCurrentProcess,NtReadFile,RegCloseKey,getaddrinfo
+l08	0xe225ff3f8dc2b67d	0xc183e00f7a4e666d	0x0	epoll_create,memcmp,poll,popen,recv,shutdown,strrchr,umount,unlink
+w09	8927	0x9ed69f73	0x0	CopyFileA,CreateDirectoryA,CryptDeriveKey,GetCommandLineA,InternetOpenUrlW,Module32Next,MultiByteToWideChar,NtSetContextThread,NtSetInformationProcess,SetThreadContext
+l09	6221	0x6827db33	0x0	access,dlopen,fread,getcwd,listen,munmap,openat,socket,unlink
+w10	45529	0x654e3d43	0x0	CreateDirectoryW,CreateMutexW,CryptImportKey,GetIpAddrTable,PostMessageA,QueueUserAPC,WSASocketA,WinHttpCloseHandle
+l10	0x9ec9cf7f	0xf9e7b488	0x0	getpwuid,inotify_init,posix_spawn,realpath,sethostname,unlink
+w11	0x91ddd905	0x4b87c556	0x0	FindNextFileA,HttpQueryInfoA,ImpersonateLoggedOnUser,InternetOpenW,SelectObject,WinHttpQueryHeaders,lstrcmpiA
+l11	0xed3353a9	0xf78ab4f0	0x0	abort,epoll_create,execve,fstat,getppid,inet_ntoa,ioctl,pipe,pthread_detach,system
+w12	ROR-20	0x74dc5ca0	0x0	DispatchMessageA,FindWindowW,GetCommandLineW,NtWaitForSingleObject,RegSetValueExW,ShellExecuteExW,ShellExecuteW,TlsAlloc,ntohs,recvfrom
+l12	ROR-22	0x296a4837	0x0	epoll_create,forkpty,freeaddrinfo,ftell,getpid,gettimeofday,process_vm_readv,strcpy,unlink
+w13	ROR-14 with XOR	0x96dea27a	0x0	EtwEventWrite,GetProcessHeap,OpenSCManagerA,TlsSetValue,UnmapViewOfFile,WinHttpSetOption
+l13	ROR-10 with XOR	0x7f8ca7c4	0x0	dladdr,lstat,realloc,setns,setsockopt,snprintf,strncpy,waitpid
+w14	xxHash32	0x61e81877	0x0	CreateEventW,EnumProcessModules,GetCurrentProcessId,LoadLibraryW,NtContinue,RegCloseKey,RegOpenKeyExA,connect,htonl
+l14	xxHash32	0xc04ec3a2	0x0	epoll_create,execvp,getpwuid,openpty,posix_spawn,readdir,send,setns,tcgetattr
+w15	xxHash64	0x4f3dc00fcc739b0c	0x0	CreateDirectoryA,GetCurrentThreadId,InternetConnectW,LdrGetProcedureAddress,OpenSCManagerW,listen
+l15	xxHash64	0x7e47dd3d6e289b30	0x0	accept4,exit,freeaddrinfo,getpid,getpwnam,gettimeofday,process_vm_writev,recvfrom,select,shmat
+w16	MurmurHash64A	0x8fe314f6e6b2b5eb	0x0	DnsQuery_A,GetCommandLineW,NtWriteVirtualMemory,RegisterClassExA,ShellExecuteA,VirtualAllocEx,WNetEnumResourceW,gethostbyname
+l16	MurmurHash64A	0x14cf97a8d44ba293	0x0	connect,dup,freeaddrinfo,munmap,pthread_create,sethostname
+w17	0xeb8180eae023b675	0x1c2041fa58bdff2	0x0	CreatePipe,CryptGenKey,DefWindowProcA,GetKeyboardState,HeapCreate,LdrLoadDll,Module32Next,WSARecv,socket
+l17	0xa46d9cb7e5c7e5ff	0xa9a4c0bbbc873b7d	0x0	ftell,getuid,inotify_add_watch,opendir,vfork,wait
+w18	0x926d531b	0xc22208e4	0x0	CloseClipboard,CoUninitialize,GlobalAlloc,NtQueryVirtualMemory,RegisterClassExA,StrStrIW
+l18	0xf9c830cf	0xe76ed5a3	0x0	epoll_ctl,execl,getrandom,process_vm_writev,pthread_create,read,unsetenv
+w19	0xd512ddbd	0x8d36e04	0x0	DeleteObject,LockResource,RegCloseKey,URLDownloadToFileW,gethostname,lstrcpyA
+l19	0xd6a9dfaf	0x9d1d7e9b	0x0	execv,execvp,munmap,pthread_create,setns,system
+w20	0x99559ced	0x99a3529c	0x0	BCryptDecrypt,CloseClipboard,GetCurrentProcessId,GetSystemTime,GetWindowTextA,Thread32First,ioctlsocket,recv,shutdown,wsprintfA
+l20	25227	0x3f6b3ce2	0x0	abort,capset,epoll_wait,fcntl,inet_ntop,memcpy,readdir,sscanf,strtol,tcsetattr
+w21	ROR-9	0x9052b330	0x0	BCryptOpenAlgorithmProvider,CallNextHookEx,HeapReAlloc,IsDebuggerPresent,MapViewOfFile,NtProtectVirtualMemory,TranslateMessage
+l21	ROR-20	0xd11ff4fd	0x0	access,closedir,free,ftruncate,lstat,snprintf,syscall
+w22	ROR-6 with XOR	0xcd40aa32	0x0	GetAdaptersAddresses,GetStartupInfoA,HttpSendRequestA,LookupPrivilegeValueW,NtFreeVirtualMemory,WaitForSingleObject,getaddrinfo
+l22	ROR-9 with XOR	0x611d838	0x0	closedir,dlopen,gettimeofday,memcpy,process_vm_readv,sendfile,umount,waitpid,write
+w23	xxHash32	0xf26b5e21	0x0	EnumProcessModules,NtProtectVirtualMemory,WSAConnect,WinHttpQueryDataAvailable,closesocket,gethostbyname
+l23	xxHash32	0x91d0c0e7	0x0	fork,getcwd,pthread_mutex_lock,realpath,recv,srand,time,usleep
+w24	xxHash64	0x14cae3258c7285ac	0x0	GetModuleHandleA,GetStartupInfoA,GetTempFileNameW,NtFreeVirtualMemory,NtWriteVirtualMemory,RtlMoveMemory,Thread32Next,WNetOpenEnumW,WinHttpReceiveResponse,WinHttpSendRequest
+l24	xxHash64	0x9c14fb7604e1a5cd	0x0	dup,isatty,mkdir,mprotect,recv,strncmp,umount,wait
+w25	MurmurHash64A	0x36c11031f91fa3a6	0x0	GetCursorPos,GetTickCount,GlobalMemoryStatusEx,InternetReadFile,Process32Next,Process32NextW,SystemFunction036,WSAGetLastError,WaitForSingleObject
+l25	MurmurHash64A	0x6d1a657e968b942b	0x0	ftell,geteuid,htons,inet_addr,realloc,srand,strcmp
+w26	0xc8b884526f687b6b	0xde29cbcc1db42bb5	0x0	GetCurrentProcess,GetCurrentThread,GetFileSizeEx,MiniDumpWriteDump,MoveFileW,OpenMutexW,SystemParametersInfoW,TlsSetValue,WinHttpSetOption
+l26	0x9e9b99ccffc78797	0xbbb860daead7cacc	0x0	calloc,dlclose,fcntl,inet_ntop,posix_spawn,printf,setns,setsockopt
+w27	0xbaf866a5	0x29b37c8f	0x0	CryptEncrypt,CryptStringToBinaryA,EnumProcessModules,GetClipboardData,HeapCreate,NetShareEnum,NtRaiseHardError,SHGetFolderPathA,lstrlenA,select
+l27	0xe2b43a15	0x8b0e18cc	0x0	atoi,fgets,fork,ftruncate,malloc,process_vm_readv,read,setgid,strcpy,unlinkat
+w28	18655	0xcfda63	0x0	BCryptEncrypt,CoUninitialize,CopyFileA,EnumWindows,GetSystemMetrics,LeaveCriticalSection,ResetEvent,StartServiceW
+l28	57939	0xf93fdeb2	0x0	_exit,abort,fputs,memcmp,mprotect,strrchr,strtoul,tcgetattr,uname,waitpid
+w29	14191	0x4b495aa8	0x0	CreateMutexW,ExpandEnvironmentStringsA,GetCommandLineA,GetComputerNameW,InternetConnectA,LoadLibraryExW,Thread32First,connect
+l29	0x85208aa7	0xb8642288	0x0	chmod,exit,getppid,localtime,sigaction,strncmp,unlink
+w30	ROR-14	0x5373878f	0x0	CryptDestroyKey,DefWindowProcA,InternetQueryOptionA,RtlDecompressBuffer,VirtualProtect,WinHttpCloseHandle
+l30	ROR-23	0xf1cbb0d3	0x0	dup2,execve,mmap,openat,opendir,pipe2,sigaction,socket
+w31	ROR-3 with XOR	0x2bc89430	0x0	BCryptDecrypt,ControlService,CryptGenRandom,CryptImportKey,GetMessageA,GlobalAlloc,StrStrIW,Thread32First,URLDownloadToFileW,inet_ntoa
+l31	ROR-24 with XOR	0xd8d464e4	0x0	dl_iterate_phdr,gethostbyname,getpwnam,inet_pton,lstat,mount,prctl,rand,strncpy,usleep
+w32	xxHash32	0x9f724d19	0x0	BCryptOpenAlgorithmProvider,GetThreadContext,InternetQueryOptionA,QueryPerformanceCounter,TlsSetValue,connect,lstrcpyA,ntohs
+l32	xxHash32	0x602cead2	0x0	chdir,chown,dlclose,inet_ntoa,lstat,prctl,process_vm_readv,rmdir,strcpy
+w33	xxHash64	0x8ab0f3b21c383f11	0x0	CryptExportKey,GetEnvironmentVariableW,GetTickCount64,InternetWriteFile,LdrGetDllHandle,MapViewOfFile
+l33	xxHash64	0xdddd1c80ce3b014d	0x0	accept4,chown,fgets,memcmp,nanosleep,pipe2
+w34	MurmurHash64A	0xeeb60063faa73f58	0x0	GetCurrentProcess,GetForegroundWindow,GetWindowsDirectoryW,HttpSendRequestA,NtSetInformationProcess,ShellExecuteExW,StrStrIA,WinHttpReadData
+l34	MurmurHash64A	0xf1588de2f5078680	0x0	execv,fexecve,free,isatty,localtime,poll,system
+w35	0xeaf9cff7ed754dd7	0x759d3ca725a93bc2	0x0	CreateWindowExA,DbgPrint,GetCommandLineA,GetSystemInfo,GetWindowTextA,GlobalAlloc,NtOpenSection,SetEvent,VirtualFree
+l35	0xa4ca5f60591d6d07	0x755f42fb19c5d30e	0x0	chown,fputs,getrandom,localtime,openpty,pthread_mutex_unlock,setuid,signal,srand,vsnprintf
+w36	0xdfa2040f	0xdfddc5a0	0x0	CoCreateInstance,DeviceIoControl,FindResourceA,GetVersionExA,InternetOpenA,NtWriteVirtualMemory,ReadProcessMemory,UnmapViewOfFile,WinExec
+l36	4311	0xf67b87f8	0x0	_exit,access,pclose,pipe,pthread_mutex_unlock,ptrace,puts,realpath,recvmsg,setns
+w37	0xbb327e9d	0x57f5c9af	0x0	CopyFileA,ExitThread,MessageBoxA,NtSetInformationThread,PeekMessageA,Sleep,WaitForSingleObject
+l37	7977	0xc0aec188	0x0	dlopen,execlp,fopen,fork,getaddrinfo,inet_pton,shmget,socket
+w38	0xb1aa6843	0x80ae8320	0x0	CreateMutexW,CreateWindowExA,GetWindowTextA,RegOpenKeyExW,SystemParametersInfoW,Thread32Next,WinHttpOpen
+l38	0x9785233b	0xcda29eeb	0x0	delete_module,fwrite,getaddrinfo,memfd_create,pthread_detach,pthread_mutex_lock,read,strcmp,strlen,wait
+w39	ROR-21	0x63a52e79	0x0	GetFileSizeEx,NtCreateThreadEx,OpenMutexW,RegOpenKeyExW,StartServiceA,VirtualAlloc,WSASocketA,WinHttpReceiveResponse
+l39	ROR-9	0xf42424ae	0x0	epoll_create,execlp,getpid,process_vm_writev,reboot,shmget,strlen,strrchr
+w40	ROR-26 with XOR	0xeaf55cbf	0x0	FindNextFileW,HttpOpenRequestW,InternetOpenUrlW,NtUnmapViewOfSection,RtlInitUnicodeString,SHGetFolderPathW
+l40	ROR-9 with XOR	0x14c89f22	0x0	lseek,popen,printf,send,shmat,tcgetattr
+w41	xxHash32	0x3c37a6f4	0x0	CreateServiceA,CreateWindowExA,CryptGenRandom,GetStartupInfoW,GetSystemInfo,MoveFileA,NtWaitForSingleObject,SHGetFolderPathW,SystemParametersInfoW,WideCharToMultiByte
+l41	xxHash32	0x69c1e1a7	0x0	chown,dup,fopen,fprintf,malloc,openat,setgid,signal,umount
+w42	xxHash64	0xa7e42fadb51ee92f	0x0	CallNextHookEx,CoUninitialize,HttpAddRequestHeadersA,InternetOpenA,LocalFree,MoveFileA,Thread32First,WinHttpOpenRequest
+l42	xxHash64	0x9e101fd4781004e8	0x0	dl_iterate_phdr,epoll_ctl,exit,getpid,openpty,realpath
+w43	MurmurHash64A	0x60172fe34f251af9	0x0	DnsQuery_A,GetEnvironmentVariableA,GetModuleHandleA,GetSystemInfo,InternetReadFile,NtCreateFile,SystemParametersInfoA
+l43	MurmurHash64A	0xdde5ce66ad17d9f9	0x0	mremap,nanosleep,popen,process_vm_readv,sleep,snprintf,write
+w44	0xdbf7fca8896982f5	0xc92d1e3a6e6168c	0x0	CreateProcessAsUserW,CreateThread,EtwEventWrite,GetDesktopWindow,GetEnvironmentVariableA,NtWriteVirtualMemory,RegQueryValueExA,RtlFreeHeap,lstrcmpiW,setsockopt
+l44	0xc3fc106842cad191	0x80eae4774a5a1077	0x0	_exit,execvp,getpid,ioctl,kill,printf,setenv,setsid,snprintf
+w45	0xdd6a2437	0x94ece911	0x0	DeleteService,GetModuleHandleW,Module32First,ReadFile,RegDeleteValueA,WSARecv
+l45	62469	0x123af0cf	0x0	init_module,rand,reboot,sigaction,snprintf,strlen
+w46	0xc8afddcd	0x9114255d	0x0	AdjustTokenPrivileges,CryptHashData,GetWindowTextA,OpenMutexW,TlsGetValue,WriteProcessMemory
+l46	2187	0x58d129a8	0x0	dup3,epoll_wait,fflush,fread,gethostname,getsockopt,openat,unlinkat,write
+w47	0x9037fa1d	0xee5461e1	0x0	CreateProcessAsUserW,ExitThread,GetKeyState,GetSystemMetrics,GetVersionExW,NetUserEnum,NtAllocateVirtualMemory,WinHttpQueryHeaders
+l47	0xbae2a441	0xe2718ff	0x0	accept,clock_gettime,printf,puts,recv,sethostname,setns,socket,strncpy,unlinkat
+w48	ROR-21	0x7c5aa68	0x0	CreateCompatibleDC,DeviceIoControl,EnterCriticalSection,FlushInstructionCache,GetComputerNameW,LoadResource,OpenThread,RegEnumKeyExA
+l48	ROR-14	0x682201f8	0x0	bind,dlclose,execve,openpty,readdir,select,socket,strcmp,vfork,waitpid
+w49	ROR-3 with XOR	0x69795f66	0x0	CoTaskMemFree,CryptDecrypt,DeleteObject,FindResourceW,FindWindowA,GetModuleHandleExW,GetProcessHeap,MultiByteToWideChar,recvfrom
+l49	ROR-6 with XOR	0xdc2c4e65	0x0	access,fflush,getenv,mkdir,posix_spawn,recv,setsid
+w50	xxHash32	0xdd91ea3e	0x0	CreateEventW,FreeLibrary,GetDriveTypeW,InternetOpenUrlA,InternetReadFile,RtlGetVersion,lstrcpyW
+l50	xxHash32	0xe2932d32	0x0	closedir,epoll_create,fseek,getaddrinfo,inet_ntoa,listen,memmove,opendir,strcpy,syscall
+w51	xxHash64	0x9ac3459d73de9a55	0x0	CreateFileMappingA,GetKeyboardState,SHGetKnownFolderPath,StartServiceA,TlsSetValue,WinHttpConnect
+l51	xxHash64	0x6de4e7e9c08e037d	0x0	getsockopt,pipe,popen,process_vm_writev,pthread_mutex_lock,random,reboot,sleep
+w52	MurmurHash64A	0xb92a79e36570a5fc	0x0	CryptHashData,EtwEventWrite,FlushInstructionCache,GetCursorPos,GetDriveTypeW,GetTempPathW,NtQueryInformationProcess,socket,wsprintfW
+l52	MurmurHash64A	0x73fa687cf6fff8c3	0x0	kill,pipe2,rand,sendto,sscanf,unlink,unlinkat,vfork
+w53	0xdd0142ea3cb43dd7	0x2a19a1040ce5fe1e	0x0	CreateMutexA,FindWindowA,GetKeyState,InternetConnectA,LoadLibraryA,LookupPrivilegeValueA,RegQueryValueExW,RtlAllocateHeap,recvfrom
+l53	0xc40273a8d93310b9	0xc7753367bd9c1192	0x0	fexecve,mmap,printf,pthread_join,pthread_mutex_unlock,read,unsetenv,write

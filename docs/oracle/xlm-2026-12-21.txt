@@ -1,0 +1,36 @@
+Oracle check of the Excel 4 (XLM) reader, xlm-01, 2026-12-21. Script: lab/oracle_xlm.py. Samples: lab/demo_files/xlm (our own, lab/make_xlm_samples.ps1).
+Answer keys: (1) the formulas typed into Excel by lab/make_xlm_samples.ps1 (the planted truth);
+(2) olevba 0.60.2 (oletools, Ubuntu VM ~/ole-venv); (3) XLMMacroDeobfuscator 0.2.7, extract only (-x, no emulation;
+Ubuntu VM ~/xlmd-venv, setuptools added because Python 3.14 has no distutils).
+Result: ours equals the typed formulas in 106 of 106 cells (.xls and .xlsm). The .xlsb is not read by ours;
+XLMMacroDeobfuscator reads it, 20 of 20 equal to the typed formulas.
+Differences explained:
+- olevba: A3 drops the $ of $A$10; A6, A12, A14, A18 are not rendered (Python lists or STACKERROR); A7 loses the doubled
+  quote; it names the Auto_Open target Sheet!A1 (the macro sheet is Macro1); it finds no XLM in .xlsm and .xlsb
+  ("No VBA or XLM macros found"). Sheet states (hidden, very hidden) and Auto_Open agree with ours.
+- XLMMacroDeobfuscator: A2 and A6 add brackets and .0 (spelling only); A12 shows 'Sheet1'!$A$1:$B$3 where Excel and ours
+  have Sheet1!A1:B3 (relative); in .xlsm it shows no formula ("None") for the 4 cells with a text result (A2, A7, A11, A13).
+- xlm-plain.xls: no macro sheet; olevba "No VBA or XLM macros found"; ours no sign.
+Limits: 8 small own files made with one Excel; no real malware sample, no obfuscated sheet, no shared formulas.
+
+Comparison output:
+xlm-basic.xls: ours equal to the typed formulas 20/20
+   olevba equal to ours 14/20; differs: A3 olevba '=FORMULA("=1+2",A10)'; A6 olevba "=['SUM(1,2.50000000000000000000,-3.00000000000000000000)', '2', '3']"; A7 olevba '=CONCATENATE("a","b"c",TRUE,FALSE)'; A12 olevba '=[]'; A14 olevba "=['TODAY(NOW())', '*STACKERROR* not enough operands for operator: <>']"; A18 olevba '=[\'1\', \'FWRITELN("line")\']'
+   XLMMacroDeobfuscator equal to ours 17/20; A2 it says '=(CHAR(72.0)&CHAR(105.0))&"!"'; A6 it says '=(SUM(1.0,2.5,-3.0)*2.0^3.0)/4.0%'; A12 it says "=ROUND(AVERAGE('Sheet1'!$A$1:$B$3),2.0)"
+xlm-hidden.xls: ours equal to the typed formulas 20/20
+   olevba equal to ours 14/20; differs: A3 olevba '=FORMULA("=1+2",A10)'; A6 olevba "=['SUM(1,2.50000000000000000000,-3.00000000000000000000)', '2', '3']"; A7 olevba '=CONCATENATE("a","b"c",TRUE,FALSE)'; A12 olevba '=[]'; A14 olevba "=['TODAY(NOW())', '*STACKERROR* not enough operands for operator: <>']"; A18 olevba '=[\'1\', \'FWRITELN("line")\']'
+   XLMMacroDeobfuscator equal to ours 17/20; A2 it says '=(CHAR(72.0)&CHAR(105.0))&"!"'; A6 it says '=(SUM(1.0,2.5,-3.0)*2.0^3.0)/4.0%'; A12 it says "=ROUND(AVERAGE('Sheet1'!$A$1:$B$3),2.0)"
+xlm-veryhidden.xls: ours equal to the typed formulas 20/20
+   olevba equal to ours 14/20; differs: A3 olevba '=FORMULA("=1+2",A10)'; A6 olevba "=['SUM(1,2.50000000000000000000,-3.00000000000000000000)', '2', '3']"; A7 olevba '=CONCATENATE("a","b"c",TRUE,FALSE)'; A12 olevba '=[]'; A14 olevba "=['TODAY(NOW())', '*STACKERROR* not enough operands for operator: <>']"; A18 olevba '=[\'1\', \'FWRITELN("line")\']'
+   XLMMacroDeobfuscator equal to ours 17/20; A2 it says '=(CHAR(72.0)&CHAR(105.0))&"!"'; A6 it says '=(SUM(1.0,2.5,-3.0)*2.0^3.0)/4.0%'; A12 it says "=ROUND(AVERAGE('Sheet1'!$A$1:$B$3),2.0)"
+xlm-noauto.xls: ours equal to the typed formulas 6/6
+   olevba equal to ours 4/6; differs: A3 olevba '=FORMULA("=1+2",A10)'; A6 olevba "=['SUM(1,2.50000000000000000000,-3.00000000000000000000)', '2', '3']"
+   XLMMacroDeobfuscator equal to ours 4/6; A2 it says '=(CHAR(72.0)&CHAR(105.0))&"!"'; A6 it says '=(SUM(1.0,2.5,-3.0)*2.0^3.0)/4.0%'
+xlm-basic.xlsm: ours equal to the typed formulas 20/20
+   olevba equal to ours 0/20; differs: A1 olevba None; A2 olevba None; A3 olevba None; A4 olevba None; A5 olevba None; A6 olevba None; A7 olevba None; A8 olevba None; A9 olevba None; A10 olevba None; A11 olevba None; A12 olevba None; A13 olevba None; A14 olevba None; A15 olevba None; A16 olevba None; A17 olevba None; A18 olevba None; A19 olevba None; A20 olevba None
+   XLMMacroDeobfuscator equal to ours 16/20; A2 it says None; A7 it says None; A11 it says None; A13 it says None
+xlm-veryhidden.xlsm: ours equal to the typed formulas 20/20
+   olevba equal to ours 0/20; differs: A1 olevba None; A2 olevba None; A3 olevba None; A4 olevba None; A5 olevba None; A6 olevba None; A7 olevba None; A8 olevba None; A9 olevba None; A10 olevba None; A11 olevba None; A12 olevba None; A13 olevba None; A14 olevba None; A15 olevba None; A16 olevba None; A17 olevba None; A18 olevba None; A19 olevba None; A20 olevba None
+   XLMMacroDeobfuscator equal to ours 16/20; A2 it says None; A7 it says None; A11 it says None; A13 it says None
+xlm-basic.xlsb (not read by ours): XLMMacroDeobfuscator equal to the typed formulas 20/20
+all: 106/106

@@ -1,0 +1,12 @@
+w00	polynomial 0xbce1268c	0xffec3fee	0x0	CreateServiceA,GetUserNameA,LockResource,MoveFileA,PeekMessageA,SetEvent,SleepEx,lstrcatW
+w01	polynomial 0x89eb3061	0x9866f058	0x0	CreateRemoteThread,ExitThread,ExpandEnvironmentStringsA,GetTickCount,ImpersonateLoggedOnUser,InternetCloseHandle,QueryPerformanceCounter,RegQueryValueExA,SetEvent,TranslateMessage
+l02	polynomial 0xe7b5d71d	0x418bccad	0x0	chdir,epoll_wait,fflush,lstat,mkdir,mremap,read,strtol,unlink
+l03	polynomial 0x169216b3	0x0	0x0	dladdr,execl,fputs,open,opendir,shmget,stat,strchr
+w04	ROL-3	0x0	0x0	CreateServiceA,FindFirstFileA,GetComputerNameW,NtTestAlert,Process32NextW,WriteFile
+l05	times 257	0x1f23f4c1	0x0	_exit,dup2,epoll_wait,fprintf,fwrite,sscanf,symlink,write
+w06	table	0x36fe9245	0x0	CryptCreateHash,GetMessageA,GetSystemDirectoryA,MessageBoxW,OpenMutexW,SetEndOfFile,freeaddrinfo
+w07	djb2	0x776b3010	0x0	CreateMutexW,GetThreadContext,InternetQueryOptionA,SetErrorMode,SetFilePointer,VirtualAllocEx,VirtualFree,recvfrom,sendto,wsprintfW
+l08	FNV-1a	0xffffffff	0x0	daemon,dlsym,dup3,fgets,pipe,pipe2,realloc,strtoul,vsnprintf
+w09	ROR-13	0x0	0x0	CreateDirectoryA,DeleteDC,InternetOpenUrlW,NtRaiseHardError,NtTestAlert,ResumeThread,VirtualQuery
+w34	polynomial 0xd134623d0dd0c2f0	0xffffffffffffffff	0x0	CreateCompatibleDC,CryptGenKey,GetComputerNameW,GetUserNameW,GetWindowsDirectoryA,HttpOpenRequestW,InternetConnectW,NetUserEnum,NtTerminateProcess,ReadFile
+w11	ROL-13	0x0	0x0	CloseServiceHandle,CreateServiceW,RegDeleteKeyA,RegQueryValueExW,WinHttpSetOption,htonl

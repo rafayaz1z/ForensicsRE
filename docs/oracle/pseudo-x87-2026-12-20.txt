@@ -1,0 +1,9 @@
+re-35, 2026-12-20, Ubuntu VM, gcc: is the pseudo-C of x87 and of 32-bit vector code right?
+Method: lab/pseudo_floats.c is compiled, pseudo-C is made from the machine code, compiled again, and both versions get the same 2,000 random inputs per function.
+python3 lab/oracle_pseudo_float.py FOLDER 32    475 of 475 equal (14 kinds of builds: x87, SSE, AVX2; -O0 to -O3, -Os, i386); 1 function keeps an ASM line (i_cmp, -Os -march=i386)
+python3 lab/oracle_pseudo_float.py FOLDER x87   170 of 170 equal
+python3 lab/oracle_pseudo_float.py FOLDER 64    306 of 306 equal (as before)
+python3 lab/oracle_pseudo.py FOLDER             372 of 372 equal (as before)
+Coverage (lab/oracle_pseudo_many.py), whole functions old -> new: 32-bit libm 154 -> 381 of 928; 64-bit libm 691 -> 705 of 1,022; 32-bit msvcrt.dll 1,328 -> 1,392 of 2,057;
+/bin/ls: before, an error stopped the output; now 6,520 whole, 881 with ASM lines, 21 not.
+Found by this check and corrected in the test itself: i_bits used `unsigned long`, which has only 4 bytes in 32-bit programs.

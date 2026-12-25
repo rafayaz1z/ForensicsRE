@@ -1,0 +1,336 @@
+Tests first for Stage 3 checkpoint 3e (own PDF writer), run on 2026-12-12 on Windows 11 on the OLD code (commit 818b091 plus the new tests/test_stage3e_pdf.py; forensicsre/report/pdf.py does not exist yet).
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................EEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_data_is_not_changed (test_stage3e_pdf.SafetyTests.test_data_is_not_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 255, in test_data_is_not_changed
+    self.render(data)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_dishonest_document_is_refused (test_stage3e_pdf.SafetyTests.test_dishonest_document_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 250, in test_dishonest_document_is_refused
+    self.render(synthetic_data())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_rendering_writes_no_file (test_stage3e_pdf.SafetyTests.test_rendering_writes_no_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 262, in test_rendering_writes_no_file
+    self.render(data)
+    ~~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_every_page_has_a_page_number (test_stage3e_pdf.StructureTests.test_every_page_has_a_page_number)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 165, in test_every_page_has_a_page_number
+    pdf, _, info = self.render(build_report_data(self.hostile_case(), now=NOW))
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_no_actions_links_scripts_or_files (test_stage3e_pdf.StructureTests.test_no_actions_links_scripts_or_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 154, in test_no_actions_links_scripts_or_files
+    pdf = self.render(data)[0]
+          ~~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_only_builtin_fonts (test_stage3e_pdf.StructureTests.test_only_builtin_fonts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 159, in test_only_builtin_fonts
+    pdf = self.render(synthetic_data())[0]
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_page_furniture_has_no_verdict_words (test_stage3e_pdf.StructureTests.test_page_furniture_has_no_verdict_words)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 173, in test_page_furniture_has_no_verdict_words
+    mod = pdf_mod()
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_same_data_same_bytes (test_stage3e_pdf.StructureTests.test_same_data_same_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 150, in test_same_data_same_bytes
+    self.assertEqual(self.render(synthetic_data())[0], self.render(synthetic_data())[0])
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_valid_pdf_shape (test_stage3e_pdf.StructureTests.test_valid_pdf_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 141, in test_valid_pdf_shape
+    pdf, result, info = self.render(synthetic_data())
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_hostile_text_stays_text (test_stage3e_pdf.TextTests.test_hostile_text_stays_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 227, in test_hostile_text_stays_text
+    pdf, result, info = self.render(data)
+                        ~~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_latin_text_is_drawn_as_is (test_stage3e_pdf.TextTests.test_latin_text_is_drawn_as_is)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 196, in test_latin_text_is_drawn_as_is
+    self.assertEqual(pdf_mod().pdf_text(PDF_HOSTILE["latin"]), PDF_HOSTILE["latin"])
+                     ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_lines_fit_the_page (test_stage3e_pdf.TextTests.test_lines_fit_the_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 189, in test_lines_fit_the_page
+    pdf = self.render(build_report_data(self.hostile_case(), now=NOW))[0]
+          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_no_placeholder_note_for_latin_report (test_stage3e_pdf.TextTests.test_no_placeholder_note_for_latin_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 208, in test_no_placeholder_note_for_latin_report
+    pdf, _, info = self.render(synthetic_data())
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_non_latin_text_gives_placeholders_and_a_note (test_stage3e_pdf.TextTests.test_non_latin_text_gives_placeholders_and_a_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 215, in test_non_latin_text_gives_placeholders_and_a_note
+    pdf, _, info = self.render(build_report_data(case, now=NOW))
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_placeholders (test_stage3e_pdf.TextTests.test_placeholders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 199, in test_placeholders
+    t = pdf_mod().pdf_text
+        ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+======================================================================
+ERROR: test_text_equals_the_checked_segments (test_stage3e_pdf.TextTests.test_text_equals_the_checked_segments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 184, in test_text_equals_the_checked_segments
+    pdf = self.render(data)[0]
+          ~~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 120, in render
+    return pdf_mod().render_pdf(data)
+           ~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3e_pdf.py", line 35, in pdf_mod
+    return importlib.import_module("forensicsre.report.pdf")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.pdf'
+
+----------------------------------------------------------------------
+Ran 491 tests in 23.696s
+
+FAILED (errors=16)

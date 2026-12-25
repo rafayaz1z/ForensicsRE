@@ -1,0 +1,29 @@
+Function names hidden as numbers with a recipe that uses a table (reva-more-02, G66). Ubuntu 26.04.1 and Windows 11, 2026-12-23.
+
+1. Planted names (lab/seedhash_table_samples.sh, lab/oracle_seedhash.py): 72 sources, 504 programs (clang, gcc, lld-link; -O1 and -Os), compiled only, never run.
+   Recipes: a CRC with an own polynomial (as steps or as a table, lowest or highest bit first, 32 and 64 bits), a turned number joined with an own table of 256 numbers
+   (32 and 64 bits), a multiplied number joined with such a table, an own table used like a CRC table, an own table that swaps the letters before djb2, FNV-1a or ROR-13.
+   Start values: 0, all ones, or random.
+   processor and system      programs   names   found   wrong   recipe and start value right
+   Linux ARM64                  72        590     590      0       72
+   Linux ARM                    72        590     590      0       72
+   Linux x86-64                 72        590     590      0       72
+   Windows ARM64                72        584     584      0       72
+   Windows ARM (Thumb)          72        584     584      0       72
+   Windows x86                  72        584     578      0       72
+   Windows x86-64               72        584     584      0       72
+   together                    504      4,106   4,100      0      504
+   The 6 names not found: 64-bit numbers on a 32-bit processor whose one half looks like an address or a small number.
+
+2. Ordinary programs (lab/falsealarm_seedhash.py; a hit there is most likely wrong):
+   253 of Ubuntu (/usr/bin, /usr/lib): no hit, time limit reached in 8.
+   146 of Windows 11 (System32, SysWOW64): 1 hit, time limit reached in 20. The hit (uexfat.dll: 3 names, ROR-13 with XOR) is a false alarm; main at c3deb60 gives it, too.
+   Repaired: where more than 60 different numbers stand around a group, four different names are needed instead of three. uexfat.dll: no hit any more.
+   The same 40 programs of System32 before and after: median 0.97 s and 1.26 s, time limit reached in 3 (of 36) and 4 (of 40).
+
+3. The older samples of reva-final-06 (756 programs, 6,102 names) after this change: 5,980 found, 0 wrong.
+   CORRECTION of docs/oracle/ownhash-final06-2026-12-23.txt: it says 6,096. That was measured before the same step stopped trying turns by 8, 16 and 24 bits. The 116 names between the two numbers
+   are all names of 14 programs that turn by 24 bits; the code of main (c3deb60) finds none of them either (run again on these 14 programs). So nothing got worse here, the older number was too high.
+
+Not checked: programs made by others; recipes with two or more hashes one after the other; own tables that are filled while the program runs (a CRC polynomial is found in the code then,
+a table of random numbers is not); own turns by 8, 16 or 24 bits stay out (they give invented names); more than 24 possible polynomials are not tried.

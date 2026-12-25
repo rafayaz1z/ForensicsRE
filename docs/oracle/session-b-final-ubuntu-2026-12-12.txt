@@ -1,0 +1,10 @@
+Final full tests of session 2026-12-12b on Ubuntu 26.04.1 (Python 3.14.4), over ssh (alias forensicsre-vm). Zip of commit f61493d (git -c core.autocrlf=false archive), new folder ~/forensicsre-6e3/src-final; no sudo; nothing else run. Windows 11 (Python 3.14.6) on the same commit: Ran 685 tests, OK (skipped=2).
+
+== checksum
+0add9880a1f9ff02ee2ce66453c18e352112d85104856824aaead9b902addda5  src-final.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 685 tests in 15.127s
+
+OK (skipped=2)

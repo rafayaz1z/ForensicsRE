@@ -1,0 +1,603 @@
+internal class Box
+{
+    public int size;
+    public string name;
+
+    public Box(int s, string n)
+    {
+        this.size = s;
+        this.name = n;
+    }
+
+    public override string ToString()
+    {
+        return this.name + ":" + this.size;
+    }
+}
+
+internal class Lambdas
+{
+    private int offset;
+
+    private static int Apply(System.Func<int, int> f, int x)
+    {
+        return f.Invoke(x);
+    }
+
+    private static void Each(int[] a, System.Action<int> act)
+    {
+        int V_0 = default(int);
+        int[] V_1 = default(int[]);
+        int V_2 = default(int);
+        V_1 = a;
+        V_2 = 0;
+        while (V_2 < V_1.Length)
+        {
+            V_0 = V_1[V_2];
+            act(V_0);
+            V_2 = V_2 + 1;
+        }
+    }
+
+    public static void Plain()
+    {
+        System.Func<int, int, int> V_0 = default(System.Func<int, int, int>);
+        System.Func<string> V_1 = default(System.Func<string>);
+        System.Predicate<string> V_2 = default(System.Predicate<string>);
+        System.Console.WriteLine(Lambdas.Apply(new System.Func<int, int>(x => x * 2), 21));
+        V_0 = new System.Func<int, int, int>((a, b) =>
+        {
+            if (a > b)
+            {
+                return a;
+            }
+            return b;
+        });
+        System.Console.WriteLine(V_0.Invoke(3, 9) + V_0.Invoke(8, 2));
+        V_1 = new System.Func<string>(() => "nothing");
+        System.Console.WriteLine(V_1.Invoke());
+        V_2 = new System.Predicate<string>(s => s.Length > 3);
+        System.Console.WriteLine(V_2.Invoke("four") + " " + V_2.Invoke("abc"));
+    }
+
+    public static void Captured(int start, string word)
+    {
+        System.Collections.Generic.List<System.Func<int>> V_0 = default(System.Collections.Generic.List<System.Func<int>>);
+        int V_1 = default(int);
+        System.Func<int> V_3 = default(System.Func<int>);
+        int[] V_5 = default(int[]);
+        System.Collections.Generic.List<System.Func<int>>.Enumerator V_6 = default(System.Collections.Generic.List<System.Func<int>>.Enumerator);
+        int sum = default(int);
+        sum = start;
+        var tmp1 = new int[] { 1, 2, 3 };
+        Lambdas.Each(tmp1, new System.Action<int>(x => sum = sum + x));
+        V_5 = new int[2];
+        V_5[0] = 4;
+        V_5[1] = 5;
+        Lambdas.Each(V_5, new System.Action<int>(x =>
+        {
+            sum = sum - x;
+            System.Console.WriteLine(word + sum);
+        }));
+        System.Console.WriteLine(sum);
+        V_0 = new System.Collections.Generic.List<System.Func<int>>();
+        V_1 = 0;
+        while (V_1 < 3)
+        {
+            int copy = default(int);
+            copy = V_1 * V_1;
+            V_0.Add(new System.Func<int>(() => copy + start));
+            V_1 = V_1 + 1;
+        }
+        V_6 = V_0.GetEnumerator();
+        try
+        {
+            while (V_6.MoveNext())
+            {
+                V_3 = V_6.Current;
+                System.Console.Write(V_3.Invoke() + " ");
+            }
+        }
+        finally
+        {
+            V_6.Dispose();
+        }
+        System.Console.WriteLine();
+    }
+
+    public void Own(int by)
+    {
+        System.Action V_0 = default(System.Action);
+        System.Console.WriteLine(Lambdas.Apply(new System.Func<int, int>(x => x + this.offset), 1));
+        System.Console.WriteLine(Lambdas.Apply(new System.Func<int, int>(x => x + this.offset * by), 1));
+        V_0 = new System.Action(() =>
+        {
+            System.Action V_300 = default(System.Action);
+            V_300 = new System.Action(() => this.offset = this.offset + by);
+            V_300();
+            V_300();
+        });
+        V_0();
+        System.Console.WriteLine(this.offset);
+    }
+
+    public static System.Func<int, System.Func<int, int>> Curry()
+    {
+        return new System.Func<int, System.Func<int, int>>(a => new System.Func<int, int>(b => a * 100 + b));
+    }
+
+    public static int Sorted()
+    {
+        System.Collections.Generic.List<Box> V_0 = default(System.Collections.Generic.List<Box>);
+        Box V_1 = default(Box);
+        System.Collections.Generic.List<Box>.Enumerator V_2 = default(System.Collections.Generic.List<Box>.Enumerator);
+        V_0 = new System.Collections.Generic.List<Box>();
+        V_0.Add(new Box(3, "c"));
+        V_0.Add(new Box(1, "a"));
+        V_0.Add(new Box(2, "b"));
+        V_0.Sort(new System.Comparison<Box>((x, y) => x.size - y.size));
+        V_2 = V_0.GetEnumerator();
+        try
+        {
+            while (V_2.MoveNext())
+            {
+                V_1 = V_2.Current;
+                System.Console.Write(V_1 + " ");
+            }
+        }
+        finally
+        {
+            V_2.Dispose();
+        }
+        System.Console.WriteLine();
+        return V_0.Find(new System.Predicate<Box>(b => b.name == "b")).size;
+    }
+
+    public Lambdas()
+    {
+        this.offset = 10;
+    }
+
+
+
+
+}
+
+internal class Iterators
+{
+    private string tag;
+
+    public static System.Collections.Generic.IEnumerable<int> Count(int from, int to)
+    {
+        int i = default(int);
+        i = from;
+        while (i <= to)
+        {
+            yield return i;
+            i = i + 1;
+        }
+    }
+
+    public static System.Collections.Generic.IEnumerable<string> Words(bool more)
+    {
+        yield return "one";
+        if (more)
+        {
+            yield return "two";
+            yield return "three";
+        }
+    }
+
+    public System.Collections.Generic.IEnumerable<string> Tagged(int n)
+    {
+        int k = default(int);
+        k = 0;
+        while (k < n)
+        {
+            k = k + 1;
+            if (k == 2)
+            {
+                continue;
+            }
+            yield return this.tag + k;
+        }
+    }
+
+    public static System.Collections.Generic.IEnumerator<int> Raw()
+    {
+        yield return 7;
+        yield return 8;
+    }
+
+    public static System.Collections.Generic.IEnumerable<int> Cleaned(int n)
+    {
+        int i = default(int);
+        System.Console.WriteLine("open");
+        try
+        {
+            i = 0;
+            while (i < n)
+            {
+                if (i == 3)
+                {
+                    yield break;
+                }
+                yield return i * 10;
+                i = i + 1;
+            }
+        }
+        finally
+        {
+            System.Console.WriteLine("closed");
+        }
+        System.Console.WriteLine("after");
+    }
+
+    public static System.Collections.Generic.IEnumerable<int> Nested(int[] a, int[] b)
+    {
+        int x = default(int);
+        int y = default(int);
+        int[] it = default(int[]);
+        int it_2 = default(int);
+        int[] it_3 = default(int[]);
+        int it_4 = default(int);
+        try
+        {
+            it = a;
+            it_2 = 0;
+            while (it_2 < it.Length)
+            {
+                x = it[it_2];
+                try
+                {
+                    it_3 = b;
+                    it_4 = 0;
+                    while (it_4 < it_3.Length)
+                    {
+                        y = it_3[it_4];
+                        yield return x * y;
+                        it_4 = it_4 + 1;
+                    }
+                }
+                finally
+                {
+                }
+                it_2 = it_2 + 1;
+            }
+        }
+        finally
+        {
+        }
+    }
+
+    public static System.Collections.Generic.IEnumerable<int> OfList(System.Collections.Generic.List<int> items)
+    {
+        int x = default(int);
+        System.Collections.Generic.List<int>.Enumerator it = default(System.Collections.Generic.List<int>.Enumerator);
+        it = items.GetEnumerator();
+        try
+        {
+            while (it.MoveNext())
+            {
+                x = it.Current;
+                if (x % 2 != 0)
+                {
+                    continue;
+                }
+                yield return x;
+            }
+        }
+        finally
+        {
+            it.Dispose();
+        }
+    }
+
+    public static System.Collections.Generic.IEnumerable<T> Twice<T>(System.Collections.Generic.IEnumerable<T> source)
+    {
+        T x = default(T);
+        System.Collections.Generic.IEnumerator<T> it = default(System.Collections.Generic.IEnumerator<T>);
+        it = source.GetEnumerator();
+        try
+        {
+            while (it.MoveNext())
+            {
+                x = it.Current;
+                yield return x;
+                yield return x;
+            }
+        }
+        finally
+        {
+            if (it != null)
+            {
+                it.Dispose();
+            }
+        }
+    }
+
+    public static System.Collections.Generic.IEnumerable<int> Filtered(System.Collections.Generic.IEnumerable<int> s, System.Func<int, bool> test)
+    {
+        int x = default(int);
+        System.Collections.Generic.IEnumerator<int> it = default(System.Collections.Generic.IEnumerator<int>);
+        it = s.GetEnumerator();
+        try
+        {
+            while (it.MoveNext())
+            {
+                x = it.Current;
+                if (!test.Invoke(x))
+                {
+                    continue;
+                }
+                yield return x;
+            }
+        }
+        finally
+        {
+            if (it != null)
+            {
+                it.Dispose();
+            }
+        }
+    }
+
+    public Iterators()
+    {
+        this.tag = "t";
+    }
+
+
+
+
+
+
+
+
+
+}
+
+internal class Asyncs
+{
+    private int total;
+
+    private static async System.Threading.Tasks.Task<int> Slow(int x)
+    {
+        await System.Threading.Tasks.Task.Delay(1);
+        return x * 2;
+    }
+
+    public static async System.Threading.Tasks.Task Simple()
+    {
+        await System.Threading.Tasks.Task.Delay(1);
+        System.Console.WriteLine("waited");
+    }
+
+    public static async System.Threading.Tasks.Task<int> Sum(int n)
+    {
+        int V_8 = default(int);
+        int s = default(int);
+        int i = default(int);
+        int stack0;
+        s = 0;
+        i = 0;
+        while (i < n)
+        {
+            var tmp1 = s;
+            stack0 = tmp1;
+            var awaited28_4 = await Asyncs.Slow(i);
+            var tmp3 = stack0;
+            var tmp4 = awaited28_4;
+            V_8 = tmp3 + tmp4;
+            s = V_8;
+            i = i + 1;
+        }
+        return s;
+    }
+
+    public static async System.Threading.Tasks.Task<string> Branch(bool yes)
+    {
+        int V_6 = default(int);
+        System.Runtime.CompilerServices.YieldAwaitable V_7 = default(System.Runtime.CompilerServices.YieldAwaitable);
+        int v = default(int);
+        if (yes)
+        {
+            var tmp1 = await Asyncs.Slow(5);
+            V_6 = tmp1;
+            v = V_6;
+            return "yes" + v;
+        }
+        V_7 = System.Threading.Tasks.Task.Yield();
+        await V_7;
+        return "no";
+    }
+
+    public async System.Threading.Tasks.Task Add(int x)
+    {
+        int V_5 = default(int);
+        int more = default(int);
+        this.total = this.total + x;
+        var tmp1 = await Asyncs.Slow(x);
+        V_5 = tmp1;
+        more = V_5;
+        this.total = this.total + more;
+        System.Console.WriteLine("total " + this.total);
+    }
+
+    public static async System.Threading.Tasks.Task<int> Caught(int x)
+    {
+        System.InvalidOperationException V_0 = default(System.InvalidOperationException);
+        int V_9 = default(int);
+        int v = default(int);
+        try
+        {
+            try
+            {
+                var tmp1 = await Asyncs.Slow(x);
+                V_9 = tmp1;
+                v = V_9;
+                if (v > 10)
+                {
+                    throw new System.InvalidOperationException("big");
+                }
+                return v;
+            }
+            catch (System.InvalidOperationException ex)
+            {
+                V_0 = ex;
+                System.Console.WriteLine("caught " + V_0.Message);
+                return -1;
+            }
+        }
+        finally
+        {
+            System.Console.WriteLine("finally " + x);
+        }
+    }
+
+    public static async System.Threading.Tasks.Task<int> Two()
+    {
+        int stack0;
+        var tmp1 = await Asyncs.Slow(1);
+        var tmp2 = await Asyncs.Slow(tmp1);
+        stack0 = tmp2;
+        var awaited29_8 = await Asyncs.Slow(3);
+        var tmp4 = stack0;
+        var tmp5 = awaited29_8;
+        return tmp4 + tmp5;
+    }
+
+    public static async System.Threading.Tasks.Task<int> NoWait(int a)
+    {
+        return a + 1;
+    }
+
+    public static async System.Threading.Tasks.Task WithLambda(int k)
+    {
+        System.Func<int, System.Threading.Tasks.Task<int>> f = default(System.Func<int, System.Threading.Tasks.Task<int>>);
+        f = new System.Func<int, System.Threading.Tasks.Task<int>>(async x =>
+        {
+            int V_106 = default(int);
+            int r = default(int);
+            var tmp101 = await Asyncs.Slow(x);
+            V_106 = tmp101;
+            r = V_106;
+            return r + k;
+        });
+        var tmp1 = await f.Invoke(4);
+        System.Console.WriteLine(tmp1);
+    }
+
+    public Asyncs()
+    {
+    }
+
+
+
+
+
+
+
+
+
+
+}
+
+internal class Program
+{
+
+    private static void Show<T>(System.Collections.Generic.IEnumerable<T> items)
+    {
+        T V_0 = default(T);
+        System.Collections.Generic.IEnumerator<T> V_1 = default(System.Collections.Generic.IEnumerator<T>);
+        V_1 = items.GetEnumerator();
+        try
+        {
+            while (V_1.MoveNext())
+            {
+                V_0 = V_1.Current;
+                System.Console.Write(V_0 + " ");
+            }
+        }
+        finally
+        {
+            if (V_1 != null)
+            {
+                V_1.Dispose();
+            }
+        }
+        System.Console.WriteLine();
+    }
+
+    private static void Main()
+    {
+        System.Collections.Generic.IEnumerator<int> V_0 = default(System.Collections.Generic.IEnumerator<int>);
+        int V_1 = default(int);
+        Asyncs V_2 = default(Asyncs);
+        System.Collections.Generic.IEnumerator<int> V_3 = default(System.Collections.Generic.IEnumerator<int>);
+        int[] V_4 = default(int[]);
+        int[] V_5 = default(int[]);
+        Lambdas.Plain();
+        Lambdas.Captured(100, "w");
+        (new Lambdas()).Own(5);
+        System.Console.WriteLine(Lambdas.Curry().Invoke(3).Invoke(4));
+        System.Console.WriteLine(Lambdas.Sorted());
+        Program.Show<int>(Iterators.Count(3, 6));
+        Program.Show<string>(Iterators.Words(true));
+        Program.Show<string>(Iterators.Words(false));
+        Program.Show<string>((new Iterators()).Tagged(4));
+        V_0 = Iterators.Raw();
+        while (V_0.MoveNext())
+        {
+            System.Console.Write(V_0.Current + ",");
+        }
+        System.Console.WriteLine();
+        Program.Show<int>(Iterators.Cleaned(2));
+        Program.Show<int>(Iterators.Cleaned(5));
+        V_3 = Iterators.Cleaned(5).GetEnumerator();
+        try
+        {
+            while (V_3.MoveNext())
+            {
+                V_1 = V_3.Current;
+                if (V_1 == 10)
+                {
+                    break;
+                }
+                System.Console.WriteLine(V_1);
+            }
+        }
+        finally
+        {
+            if (V_3 != null)
+            {
+                V_3.Dispose();
+            }
+        }
+        V_4 = new int[2];
+        V_4[0] = 1;
+        V_4[1] = 2;
+        var tmp1 = V_4;
+        V_5 = new int[2];
+        V_5[0] = 3;
+        V_5[1] = 4;
+        Program.Show<int>(Iterators.Nested(tmp1, V_5));
+        Program.Show<int>(Iterators.OfList(new System.Collections.Generic.List<int>(Iterators.Count(1, 9))));
+        Program.Show<string>(Iterators.Twice<string>(Iterators.Words(true)));
+        Program.Show<int>(Iterators.Filtered(Iterators.Count(1, 20), new System.Func<int, bool>(x => x % 7 == 0)));
+        Asyncs.Simple().Wait();
+        System.Console.WriteLine(Asyncs.Sum(5).Result);
+        System.Console.WriteLine(Asyncs.Branch(true).Result + Asyncs.Branch(false).Result);
+        V_2 = new Asyncs();
+        V_2.Add(4).Wait();
+        V_2.Add(1).Wait();
+        System.Console.WriteLine(Asyncs.Caught(2).Result + Asyncs.Caught(9).Result);
+        System.Console.WriteLine(Asyncs.Two().Result);
+        System.Console.WriteLine(Asyncs.NoWait(1).Result);
+        Asyncs.WithLambda(1000).Wait();
+    }
+
+    public Program()
+    {
+    }
+}

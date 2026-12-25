@@ -1,0 +1,40 @@
+Stage 3c proof (honesty checks), Windows 11, Python 3.14.6
+Working folder (git-ignored, left in place): lab\out\overnight\3c-20261212T025402Z
+
+A. Hand-built analyzed case (one ELF program, a manual finding and its correction)
+  reference document that follows every rule: ok=True, problems=0, notes=0
+  same, plus every finding's full module text (rule descriptions): ok=True, problems=0, notes=1
+    note: module text in section finding:F0002 uses harmless: 'The reverse-shell or bind-shell combination in a program with at most 40 importe...' (shown as written; review it)
+
+B. Dishonest versions of the same report, each must be refused
+  tool text says 'The file is safe.': ok=False, problems=1, notes=0
+    PROBLEM [R4] verdict or proof word 'safe' in the report maker's own text (section summary): 'The file is safe.'
+    enforce(): refused (HonestyError)
+  tool text says 'This proves the attack.': ok=False, problems=1, notes=0
+    PROBLEM [R4] verdict or proof word 'proves' in the report maker's own text (section summary): 'This proves the attack.'
+    enforce(): refused (HonestyError)
+  the Limits section left out: ok=False, problems=6, notes=0
+    PROBLEM [R3] Limits section is missing (it must be present even when empty)
+    PROBLEM [R3] general limit not shown: 'This report only repeats what is recorded in this case (evidence register, findi...'
+    PROBLEM [R3] general limit not shown: 'Findings are indicators with a confidence level, not proof.'
+    PROBLEM [R3] general limit not shown: '"Not checked" lists come from the modules that wrote the findings. Where a findi...'
+    PROBLEM [R3] general limit not shown: 'No threat-intelligence lookup was made (that add-on is planned for Stage 3b of t...'
+    PROBLEM [R3] general limit not shown: 'The custody log is tamper-evident, not tamper-proof: it shows changes, it cannot...'
+    enforce(): refused (HonestyError)
+  a finding's confidence line left out: ok=False, problems=1, notes=0
+    PROBLEM [R1] finding F0002: confidence not shown
+    enforce(): refused (HonestyError)
+
+C. Hand-built case with a damaged findings line and a broken custody chain
+  reference document (shows both warnings, no final fingerprint): ok=True, problems=0, notes=0
+  same, with the first warning hidden: ok=False, problems=1, notes=0
+    PROBLEM [R8] warning hidden (findings_line_skipped): 'Findings file: could not read line 9: not valid JSON (Expecting value). The line...'
+  same, with a made-up final fingerprint: ok=False, problems=1, notes=0
+    PROBLEM [R8] final fingerprint shown for a custody chain that is not intact
+  data unchanged by the checks: True
+
+D. Rule pack texts that would appear as notes (decision D1: module text is shown, not refused)
+  linux.json elf.exec.compact_remote_shell description: harmless
+  linux.json elf.evasion.libc_hooks description: harmless
+  linux.json elf.evasion.preload_rootkit description: harmless
+  3 rule text(s) with such words (none is refused; each would be listed as a note)

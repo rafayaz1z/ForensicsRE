@@ -1,0 +1,14 @@
+xlm-02 oracle run, 2026-12-21 (Windows 11, py -3.14; XLMMacroDeobfuscator 0.2.7 -x in the Ubuntu VM on xlm-basic.xlsb).
+Command: py -3.14 lab/oracle_xlm.py xlm-basic.xlsb.xlmd=lab/out/xlm-basic.xlsb.xlmd.txt
+The one difference (A12) is by design: a .xlsb sheet part is read alone, so a sheet name inside a formula is shown by its number.
+
+xlm-basic.xls: ours equal to the typed formulas 20/20
+xlm-hidden.xls: ours equal to the typed formulas 20/20
+xlm-veryhidden.xls: ours equal to the typed formulas 20/20
+xlm-noauto.xls: ours equal to the typed formulas 6/6
+xlm-basic.xlsm: ours equal to the typed formulas 20/20
+xlm-veryhidden.xlsm: ours equal to the typed formulas 20/20
+xlm-basic.xlsb: ours equal to the typed formulas 19/20
+   differs A12 =ROUND(AVERAGE(Sheet1!A1:B3),2) =ROUND(AVERAGE([sheet ref 0]!A1:B3),2)
+   XLMMacroDeobfuscator equal to ours 19/20; A12 it says "=ROUND(AVERAGE('Sheet1'!A1:B3), 2)"
+all: 125/126

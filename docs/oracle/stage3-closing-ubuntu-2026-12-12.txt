@@ -1,0 +1,16 @@
+Session 2026-12-12d task 0 (Stage 3 closing fixes): full tests and the closing proof on Ubuntu 26.04.1 over ssh forensicsre-vm (server, clients and fake AI inside the VM).
+Zip of 5f0efdd made with: git -c core.autocrlf=false archive --format=zip; 309 files, 0 files with CR bytes, SHA-256 eb259e9b95e2224f73b71a749521299b481b34c57f97a0a0af2ee28208408c32 (checked on the VM below); new folder ~/forensicsre-6e3/src-d0; no sudo. Full proof output: docs/oracle/stage3-closing-proof-ubuntu-2026-12-12.txt.
+
+== checksum
+eb259e9b95e2224f73b71a749521299b481b34c57f97a0a0af2ee28208408c32  src-d0.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 750 tests in 57.215s
+
+OK (skipped=2)
+== closing proof
+proof exit 0
+
+Checks: 15 of 15 passed
+RESULT: all checks passed

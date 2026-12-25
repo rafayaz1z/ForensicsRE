@@ -1,0 +1,16 @@
+#!/bin/sh
+# forensicsre-setro NAME: make one block device (/dev/NAME) read-only and log the result to the kernel log, so the
+# serial console shows it with a kernel timestamp:  FRE-GUARD <initramfs|system> ro NAME ok|FAIL
+# Called by the udev rule 90-forensicsre-readonly.rules (in the initramfs and in the live system) and by the
+# init-top script forensicsre-guard (initramfs, before live-boot looks for its medium).
+# Loop, RAM, zram and optical devices (loop* ram* zram* sr*) are left alone.
+d=${1:-}
+case "$d" in
+    ""|*/*|loop*|ram*|zram*|sr*) exit 0 ;;
+esac
+[ -b "/dev/$d" ] || exit 0
+if [ -d /scripts/init-top ]; then stage=initramfs; else stage=system; fi
+/usr/sbin/blockdev --setro "/dev/$d" 2>/dev/null
+if [ "$(/usr/sbin/blockdev --getro "/dev/$d" 2>/dev/null)" = "1" ]; then r=ok; else r=FAIL; fi
+echo "FRE-GUARD $stage ro $d $r" > /dev/kmsg 2>/dev/null || true
+exit 0

@@ -1,0 +1,10 @@
+Folders: /usr/bin; /usr/sbin; /usr/lib
+Excluded: /home/labuser/ForensicsRE-6e
+Candidate files: 4229  (ELF magic, any name)
+Total size: 1.96 GiB
+Size bands: under 1 MiB 4021, 1-20 MiB 191, 20-64 MiB 13, 64-256 MiB 4, over 256 MiB 0
+Folders that could not be listed: 0
+Selection: hard_link_already_counted 127, link_broken 1, link_not_elf 2780, link_not_to_a_file 8, link_outside_folders 86, link_to_counted_file 1453, links_seen 4328, not_elf 36156, unreadable_kept_as_candidate 1
+  /usr/bin: 901 files
+  /usr/sbin: 191 files
+  /usr/lib: 3137 files

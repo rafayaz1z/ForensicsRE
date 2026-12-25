@@ -1,0 +1,41 @@
+Deleted file recovery: ForensicsRE run.py recover vs Sleuth Kit icat -r vs planted truth
+recover work file: E001-recover-002.json; Sleuth Kit found list: scenario1-tsk.json (The Sleuth Kit 4.12.1); truth: scenario1.json
+image SHA-256 (Sleuth Kit run): 3a3323bcce89948d57c21da08a2e307d712d68cf2cc972374b5b2d4751b8c761
+
+Per file system (entries ForensicsRE tried = deleted file entries in its listings):
+  FAT: tried 12, recovered 8, same SHA-256 as Sleuth Kit 8, different 0, Sleuth Kit gives bytes where we refused 4, no Sleuth Kit entry 0
+  NTFS: tried 2, recovered 2, same SHA-256 as Sleuth Kit 2, different 0, Sleuth Kit gives bytes where we refused 0, no Sleuth Kit entry 0
+
+Planted deleted files (truth): recovered with the planted SHA-256
+  FAT32: planted 10, ForensicsRE 8, Sleuth Kit 8
+  NTFS: planted 2, ForensicsRE 2, Sleuth Kit 2
+
+File by file (ForensicsRE):
+  [FAT] /Falcon/?ALCON~1.PDF: not recovered (-), - bytes ; vs Sleuth Kit: Sleuth Kit gives 474 bytes, 6d46ac37c16d...; why: 1 of the 1 clusters from cluster 5 are in use by other data now (first: cluster 5): the content was overwritten or the file was not stored in one piece; that space starts the live file /Falcon/old_notes_2.txt now (it may be the same file renamed or moved, or other data: open the live file instead)
+  [FAT] /Falcon/falcon_design_08.txt: not recovered (-), - bytes ; vs Sleuth Kit: Sleuth Kit gives 2744 bytes, 01d5fb406540...; why: 1 of the 1 clusters from cluster 11 are in use by other data now (first: cluster 11): the content was overwritten or the file was not stored in one piece; that space starts the live file /Falcon/backup_8.pdf now (it may be the same file renamed or moved, or other data: open the live file instead)
+  [FAT] /Falcon/falcon_costs_09.csv: recovered, possibly overwritten (low), 1817 bytes 9115be9cddce80be; vs Sleuth Kit: same SHA-256
+  [FAT] /Falcon/falcon_archive_11.zip: not recovered (-), - bytes ; vs Sleuth Kit: Sleuth Kit gives 3154 bytes, 6ef0258cb2ee...; why: 1 of the 1 clusters from cluster 14 are in use by other data now (first: cluster 14): the content was overwritten or the file was not stored in one piece; that space starts the live file /Falcon/x11.txt now (it may be the same file renamed or moved, or other data: open the live file instead)
+  [FAT] /Falcon/falcon_design_12.txt: recovered, possibly overwritten (low), 2752 bytes 9b9052c39fb6b141; vs Sleuth Kit: same SHA-256
+  [FAT] /Falcon/falcon_report_14.pdf: not recovered (-), - bytes ; vs Sleuth Kit: Sleuth Kit gives 475 bytes, dd9245073db1...; why: 1 of the 1 clusters from cluster 17 are in use by other data now (first: cluster 17): the content was overwritten or the file was not stored in one piece; that space starts the live file /Falcon/tmp_14.csv now (it may be the same file renamed or moved, or other data: open the live file instead)
+  [FAT] /Falcon/falcon_archive_15.zip: recovered, possibly overwritten (low), 3154 bytes daa9f69644e7c873; vs Sleuth Kit: same SHA-256
+  [FAT] /Falcon/falcon_report_18.pdf: recovered, possibly overwritten (low), 475 bytes dffe18b5d698bde6; vs Sleuth Kit: same SHA-256
+  [FAT] /Falcon/falcon_costs_21.csv: recovered, possibly overwritten (low), 1816 bytes 659b988bb650d791; vs Sleuth Kit: same SHA-256
+  [FAT] /Falcon/falcon_design_24.txt: recovered, possibly overwritten (low), 2752 bytes dd535216a416546c; vs Sleuth Kit: same SHA-256
+  [FAT] /Falcon/falcon_archive_27.zip: recovered, possibly overwritten (low), 3154 bytes e77325f66c76bf90; vs Sleuth Kit: same SHA-256
+  [FAT] /Falcon/falcon_report_30.pdf: recovered, possibly overwritten (low), 475 bytes 8c91bce6ea44cf4a; vs Sleuth Kit: same SHA-256
+  [NTFS] /Projects/Falcon/falcon_report_38.pdf: recovered, possibly overwritten (medium), 475 bytes 15204ec42d4cde0a; vs Sleuth Kit: same SHA-256
+  [NTFS] /Projects/Falcon/falcon_archive_39.zip: recovered, possibly overwritten (low), 3154 bytes 4c74bd23838a80bb; vs Sleuth Kit: same SHA-256
+
+Planted, file by file (path, size, ForensicsRE has the planted SHA-256, Sleuth Kit has it):
+  [NTFS] /Projects/Falcon/falcon_report_38.pdf (475 bytes): ForensicsRE yes, Sleuth Kit yes
+  [NTFS] /Projects/Falcon/falcon_archive_39.zip (3154 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_archive_03.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [FAT32] /Falcon/falcon_report_06.pdf (474 bytes): ForensicsRE no, Sleuth Kit no
+  [FAT32] /Falcon/falcon_costs_09.csv (1817 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_design_12.txt (2752 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_archive_15.zip (3154 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_report_18.pdf (475 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_costs_21.csv (1816 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_design_24.txt (2752 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_archive_27.zip (3154 bytes): ForensicsRE yes, Sleuth Kit yes
+  [FAT32] /Falcon/falcon_report_30.pdf (475 bytes): ForensicsRE yes, Sleuth Kit yes

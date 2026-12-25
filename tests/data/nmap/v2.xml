@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.98 scan initiated Sat Dec 19 13:20:28 2026 as: nmap -sU -sV -p 53,68,5353 -oX v2.xml 127.0.0.1 127.0.0.53 -->
+<nmaprun scanner="nmap" args="nmap -sU -sV -p 53,68,5353 -oX v2.xml 127.0.0.1 127.0.0.53" start="1797668428" startstr="Sat Dec 19 13:20:28 2026" version="7.98" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="3" services="53,68,5353"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1797668429" endtime="1797668534"><status state="up" reason="localhost-response" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+<hostname name="localhost" type="PTR"/>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="domain" method="table" conf="3"/></port>
+<port protocol="udp" portid="68"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="dhcpc" method="table" conf="3"/></port>
+<port protocol="udp" portid="5353"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="zeroconf" method="table" conf="3"/></port>
+</ports>
+<times srtt="16" rttvar="3753" to="100000"/>
+</host>
+<host starttime="1797668429" endtime="1797668534"><status state="up" reason="localhost-response" reason_ttl="0"/>
+<address addr="127.0.0.53" addrtype="ipv4"/>
+<hostnames>
+<hostname name="_localdnsstub" type="PTR"/>
+</hostnames>
+<ports><port protocol="udp" portid="53"><state state="open" reason="udp-response" reason_ttl="1"/><service name="domain" extrainfo="generic dns response: REFUSED" servicefp="SF-Port53-UDP:V=7.98%I=7%D=12/19%Time=6B263E53%P=x86_64-pc-linux-gnu%r(DNSVersionBindReq,1E,&quot;\0\x06\x85\x85\0\x01\0\0\0\0\0\0\x07version\x04bind\0\0\x10\0\x03&quot;)%r(DNS-SD,2E,&quot;\0\0\x80\x85\0\x01\0\0\0\0\0\0\t_services\x07_dns-sd\x04_udp\x05local\0\0\x0c\0\x01&quot;)%r(NBTStat,32,&quot;\x80\xf0\x80\x95\0\x01\0\0\0\0\0\0\x20CKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\0\0!\0\x01&quot;);" method="probed" conf="10"/></port>
+<port protocol="udp" portid="68"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="dhcpc" method="table" conf="3"/></port>
+<port protocol="udp" portid="5353"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="zeroconf" method="table" conf="3"/></port>
+</ports>
+<times srtt="43" rttvar="3822" to="100000"/>
+</host>
+<runstats><finished time="1797668534" timestr="Sat Dec 19 13:22:14 2026" summary="Nmap done at Sat Dec 19 13:22:14 2026; 2 IP addresses (2 hosts up) scanned in 105.07 seconds" elapsed="105.07" exit="success"/><hosts up="2" down="0" total="2"/>
+</runstats>
+</nmaprun>

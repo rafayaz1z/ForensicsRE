@@ -1,0 +1,39 @@
+vx-19: weak Debian keys of 2008 in TLS (OpenSSL RSA) keys, certificates and requests, and OpenVPN static keys, 2026-12-22
+
+What was built: forensicsre/engines/scan/weaktls.py and the list forensicsre/data/debian_weak_tls.bin (lab/make_weak_tls.py).
+vx-15 covered SSH keys (Debian's openssh-blacklist); this covers the two other lists Debian published after DSA-1571
+(CVE-2008-0166): openssl-blacklist with openssl-blacklist-extra (RSA keys made by OpenSSL, 512, 1024, 2048 and 4096 bits) and
+openvpn-blacklist (OpenVPN static keys). Used in three places:
+  run.py vuln settings (the usual folders of keys and certificates under the system folder; the trust list /etc/ssl/certs left out),
+  run.py vuln login (a read-only script on the computer: certificates, requests and public keys as text, the public number of a
+    private key as that computer's openssl prints it, the MD5 of an OpenVPN static key; private blocks never leave the computer),
+  the TLS check of a service (tlsinfo: the certificate's RSA number; check cert.debian-weak-key, network-checks 0.12.0).
+
+Lists (downloaded 2026-12-22 from archive.debian.org, pool/main/o/, unpacked with dpkg -x in the lab VM; not installed):
+  openssl-blacklist_0.5-3_all.deb        SHA-256 b2117b962f1c20a59a38237a971a5e37d0a5b82b0d900c732e1a7aad8b2bee75
+  openssl-blacklist-extra_0.5-3_all.deb  SHA-256 7d745023c9c77149989a8538703339c24b6de11cdab9c742e87eade2bbe4e991
+  openvpn-blacklist_0.5_all.deb          SHA-256 ad4653a4fc7e2bbdbdb2961cd1f3d59a9873ccdc7204c0183c9b53137757c0f5
+  blacklist.RSA-512, -1024, -2048, -4096: 294,912 values each; openvpn blacklist.RSA-2048: 98,304 values (header lines left out).
+  Each value: the last 20 hex digits (80 bits) of a fingerprint. Ours keeps the last 64 bits; no two values of one list share them
+  (294,912 and 98,304 kept after the cut).
+  The fingerprints, as the lists' own headers say:
+    OpenSSL: openssl rsa -noout -modulus -in KEY | sha1sum (the line "Modulus=HEX" with its line end), first 20 digits removed;
+    OpenVPN: sed '/^[^0-9a-f]/d' KEY | md5sum, first 12 digits removed (openvpn-vulnkey does the same).
+
+1. Answer key: the lists' own way, in the lab VM with OpenSSL 3.5.5 and OpenVPN 2.7.0 (lab/oracle_weak_tls.sh): the fingerprint
+   made by openssl / sed and md5sum, then grep -x in Debian's list file. Files (tests/data/vx19 keeps 12 of them):
+     the examples shipped in the packages: bad_rsa.key (1024), bad_rsa_4096.pem, bad_x509.pem (2048), bad_x509_4096.pem,
+       bad_req.csr (1024), good_rsa.key, good_x509.pem, good_req.csr, openvpn's bad.key;
+     the weak keys in other forms, made with openssl: PKCS #8 (bad_rsa_pkcs8.key), the public key of the 4096-bit key, a new
+       self-signed certificate made with the weak 1024-bit key (bad_selfmade.crt);
+     new keys: 3 each of 512, 1024, 2048 and 4096 bits, a certificate for one of them, 3 new OpenVPN static keys.
+   Result: 28 of 28 files equal (the state and the 80 bits of the fingerprint); 10 weak, 18 not in the list, as the key says.
+   bad_rsa_password_is_pass.key (locked with a password) is named as not read, not judged.
+2. Over a login: the login script run on a folder tree with five of these files in the VM; the answer read back gives the same
+   five states (the two private keys by the number the VM's openssl printed, the OpenVPN keys by the MD5 made there).
+3. The certificate of a server: tlslook.describe on bad_selfmade.crt says weak, on a new certificate "not in the list".
+Not covered (said in the finding): RSA keys of other sizes (the lists hold only 512, 1024, 2048, 4096), EC and DSA keys (no
+list was published for OpenSSL ones), private keys locked with a password, keys outside the usual folders. A key "not in the list"
+is not proven safe: only 64 of 80 bits are compared, and keys made on other processors or with other OpenSSL settings than those the
+lists were made with are not in them.
+Not run: a real TLS service with a weak certificate (only describe() was given the certificate); a computer other than the lab VM.

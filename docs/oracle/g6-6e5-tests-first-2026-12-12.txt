@@ -1,0 +1,451 @@
+Tests first for G6 6e-5 (rule pack 0.5.0 and E2), run on 2026-12-12 on Windows 11, Python 3.14.6, BEFORE any rule or parser change (installed pack 0.4.0, ELF parser of 6e-3). Command: py -3.14 -m unittest discover -s tests
+
+FFF...FF.........................F.................F.F...F.........FF.................F.F.....FFFFFFFFFFFFFF....FFFFFFFFFFFFFEFFF................................................................F............................FFFFF...................................................................................................................
+======================================================================
+ERROR: test_old_rule_same_condition_honest_title (test_g6_rules_0_5_0.N1SocketTests.test_old_rule_same_condition_honest_title)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 214, in test_old_rule_same_condition_honest_title
+    self.assertEqual(META["any.net.sockets"]["condition"], frozen["any.net.sockets"]["condition"])
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'condition'
+======================================================================
+FAIL: test_attention_level (test_detection_guard.DetectionGuardTests.test_attention_level) (sample='readdir_hook_lib_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 346, in test_attention_level
+    self.assertIsNone(problem, problem)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'readdir_hook_lib_elf: attention NONE FOUND, required MEDIUM (today NONE FOUND)' is not None : readdir_hook_lib_elf: attention NONE FOUND, required MEDIUM (today NONE FOUND)
+======================================================================
+FAIL: test_attention_level (test_detection_guard.DetectionGuardTests.test_attention_level) (sample='preload_rootkit_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 346, in test_attention_level
+    self.assertIsNone(problem, problem)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'preload_rootkit_elf: attention MEDIUM, required HIGH (today MEDIUM)' is not None : preload_rootkit_elf: attention MEDIUM, required HIGH (today MEDIUM)
+======================================================================
+FAIL: test_attention_level (test_detection_guard.DetectionGuardTests.test_attention_level) (sample='rodata_noise_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 346, in test_attention_level
+    self.assertIsNone(problem, problem)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'rodata_noise_elf: attention MEDIUM, required LOW (today MEDIUM)' is not None : rodata_noise_elf: attention MEDIUM, required LOW (today MEDIUM)
+======================================================================
+FAIL: test_must_fire_rules_still_fire (test_detection_guard.DetectionGuardTests.test_must_fire_rules_still_fire) (sample='readdir_hook_lib_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 338, in test_must_fire_rules_still_fire
+    self.assertEqual(must - fired, set(), f"{name}: rules that stopped firing")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.evasion.libc_hooks' : readdir_hook_lib_elf: rules that stopped firing
+======================================================================
+FAIL: test_must_fire_rules_still_fire (test_detection_guard.DetectionGuardTests.test_must_fire_rules_still_fire) (sample='preload_rootkit_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 338, in test_must_fire_rules_still_fire
+    self.assertEqual(must - fired, set(), f"{name}: rules that stopped firing")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'elf.evasion.libc_hooks'
+'elf.evasion.preload_rootkit' : preload_rootkit_elf: rules that stopped firing
+======================================================================
+FAIL: test_exactly_the_agreed_rules (test_g6_rules_0_2_0.AloneIsEnoughFieldTests.test_exactly_the_agreed_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_2_0.py", line 175, in test_exactly_the_agreed_rules
+    self.assertEqual(marked, ALONE_IS_ENOUGH)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'elf.evasion.preload_rootkit'
+======================================================================
+FAIL: test_pack_version (test_g6_rules_0_2_0.ChangedRuleTests.test_pack_version)
+The live pack moved on to 0.3.0 (G6 6d-2) and 0.4.0 (G6 6e-3); 0.2.0 is kept frozen in the lab. The
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_2_0.py", line 169, in test_pack_version
+    self.assertEqual(RULES.sources[0]["version"], "0.5.0")      # 0.5.0 since G6 6e-5
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.4.0' != '0.5.0'
+- 0.4.0
+?   ^
++ 0.5.0
+?   ^
+======================================================================
+FAIL: test_alone_is_enough_set_unchanged (test_g6_rules_0_3_0.RulePack030Tests.test_alone_is_enough_set_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_3_0.py", line 110, in test_alone_is_enough_set_unchanged
+    self.assertEqual(ALONE, {"win.impact.ransomware_pattern", "any.impact.delete_backups",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             "any.impact.cryptominer", "elf.exec.compact_remote_shell",
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             "win.credentials.lsass_dump", "elf.evasion.preload_rootkit"})
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'elf.evasion.preload_rootkit'
+======================================================================
+FAIL: test_pack_version (test_g6_rules_0_3_0.RulePack030Tests.test_pack_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_3_0.py", line 87, in test_pack_version
+    self.assertEqual(RULES.sources[0]["version"], "0.5.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.4.0' != '0.5.0'
+- 0.4.0
+?   ^
++ 0.5.0
+?   ^
+======================================================================
+FAIL: test_alone_is_enough_set (test_g6_rules_0_4_0.PackVersionTests.test_alone_is_enough_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 125, in test_alone_is_enough_set
+    self.assertEqual({i for i, m in META.items() if m["alone_is_enough"]}, ALONE_IS_ENOUGH_0_4_0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'elf.evasion.preload_rootkit'
+======================================================================
+FAIL: test_installed_version (test_g6_rules_0_4_0.PackVersionTests.test_installed_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_4_0.py", line 122, in test_installed_version
+    self.assertEqual(json.loads((INSTALLED / "pack.json").read_text(encoding="utf-8"))["version"], "0.5.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.4.0' != '0.5.0'
+- 0.4.0
+?   ^
++ 0.5.0
+?   ^
+======================================================================
+FAIL: test_non_executable_section_gives_a_low_note (test_g6_rules_0_5_0.E2EntropyTests.test_non_executable_section_gives_a_low_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 240, in test_non_executable_section_gives_a_low_note
+    self.assertEqual(notes(data).get("high_entropy_section"), "low")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'medium' != 'low'
+- medium
++ low
+======================================================================
+FAIL: test_text_says_whether_it_is_code (test_g6_rules_0_5_0.E2EntropyTests.test_text_says_whether_it_is_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 261, in test_text_says_whether_it_is_code
+    self.assertIn("not code", texts[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not code' not found in "Section '.rodata' has high entropy (7.96/8): packed, compressed or encrypted?"
+======================================================================
+FAIL: test_attention (test_g6_rules_0_5_0.L1bHookTests.test_attention)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 185, in test_attention
+    self.assertEqual(lvl, "medium")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 'none found' != 'medium'
+- none found
++ medium
+======================================================================
+FAIL: test_combined_rule_needs_hooks_and_the_preload_path (test_g6_rules_0_5_0.L1bHookTests.test_combined_rule_needs_hooks_and_the_preload_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 174, in test_combined_rule_needs_hooks_and_the_preload_path
+    self.assertIn("elf.evasion.preload_rootkit", fired(PRELOAD, ["dlsym"], ["readdir", "readdir64"]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.preload_rootkit' not found in {'elf.persist.ld_preload'}
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='readdir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='readdir64')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='opendir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='fopen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='fopen64')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='open')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='open64')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='stat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='lstat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='__xstat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='accept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_hook_name_counts (test_g6_rules_0_5_0.L1bHookTests.test_every_hook_name_counts) (hook='pam_authenticate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 157, in test_every_hook_name_counts
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=[name, other]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_two_hooks_and_dlsym_fire (test_g6_rules_0_5_0.L1bHookTests.test_two_hooks_and_dlsym_fire)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 151, in test_two_hooks_and_dlsym_fire
+    self.assertIn("elf.evasion.libc_hooks", fired(imports=["dlsym"], exports=["readdir", "readdir64"]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_accept (test_g6_rules_0_5_0.N1SocketTests.test_accept) (function='accept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 208, in test_accept
+    self.assertIn("elf.net.accept", fired(imports=["socket", "bind", "listen", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.accept' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_accept (test_g6_rules_0_5_0.N1SocketTests.test_accept) (function='accept4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 208, in test_accept
+    self.assertIn("elf.net.accept", fired(imports=["socket", "bind", "listen", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.accept' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='getaddrinfo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='gethostbyname')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='gethostbyname2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='gethostbyname_r')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='getnameinfo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='inet_pton')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='inet_aton')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='inet_addr')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_connect_needs_an_address_or_name_function (test_g6_rules_0_5_0.N1SocketTests.test_connect_needs_an_address_or_name_function) (function='inet_ntop')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 199, in test_connect_needs_an_address_or_name_function
+    self.assertIn("elf.net.connect", fired(imports=["socket", "connect", name]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_info_only_no_attention (test_g6_rules_0_5_0.N1SocketTests.test_info_only_no_attention)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 222, in test_info_only_no_attention
+    self.assertTrue({"elf.net.connect", "elf.net.accept", "any.net.sockets"} <= ids)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+======================================================================
+FAIL: test_alone_is_enough_set (test_g6_rules_0_5_0.PackVersionTests.test_alone_is_enough_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 136, in test_alone_is_enough_set
+    self.assertEqual({i for i, m in META.items() if m["alone_is_enough"]}, ALONE_IS_ENOUGH_0_5_0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'elf.evasion.preload_rootkit'
+======================================================================
+FAIL: test_installed_version (test_g6_rules_0_5_0.PackVersionTests.test_installed_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 133, in test_installed_version
+    self.assertEqual(json.loads((INSTALLED / "pack.json").read_text(encoding="utf-8"))["version"], "0.5.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.4.0' != '0.5.0'
+- 0.4.0
+?   ^
++ 0.5.0
+?   ^
+======================================================================
+FAIL: test_new_rules_and_severities (test_g6_rules_0_5_0.PackVersionTests.test_new_rules_and_severities)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_rules_0_5_0.py", line 139, in test_new_rules_and_severities
+    self.assertTrue(NEW_0_5_0 <= set(META))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+======================================================================
+FAIL: test_custody_records_pack_versions (test_stage0.LoaderTests.test_custody_records_pack_versions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage0.py", line 186, in test_custody_records_pack_versions
+    self.assertEqual(case.custody.entries()[0]["packs"],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"starter-guides": "0.1.0", "capabilities-core": "0.5.0"})  # 0.5.0 since G6 6e-5
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'capabilities-core': '0.4.0', 'starter-guides': '0.1.0'} != {'starter-guides': '0.1.0', 'capabilities-core': '0.5.0'}
+- {'capabilities-core': '0.4.0', 'starter-guides': '0.1.0'}
+?                          ^
++ {'capabilities-core': '0.5.0', 'starter-guides': '0.1.0'}
+?                          ^
+======================================================================
+FAIL: test_every_rule_fires_on_its_example (test_stage1_capabilities.PackTests.test_every_rule_fires_on_its_example) (rule='elf.evasion.libc_hooks')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage1_capabilities.py", line 100, in test_every_rule_fires_on_its_example
+    self.assertIn(rid, fired(scope, data, feats))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.libc_hooks' not found in set()
+======================================================================
+FAIL: test_every_rule_fires_on_its_example (test_stage1_capabilities.PackTests.test_every_rule_fires_on_its_example) (rule='elf.evasion.preload_rootkit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage1_capabilities.py", line 100, in test_every_rule_fires_on_its_example
+    self.assertIn(rid, fired(scope, data, feats))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.evasion.preload_rootkit' not found in {'elf.persist.ld_preload'}
+======================================================================
+FAIL: test_every_rule_fires_on_its_example (test_stage1_capabilities.PackTests.test_every_rule_fires_on_its_example) (rule='elf.net.connect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage1_capabilities.py", line 100, in test_every_rule_fires_on_its_example
+    self.assertIn(rid, fired(scope, data, feats))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.connect' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_every_rule_fires_on_its_example (test_stage1_capabilities.PackTests.test_every_rule_fires_on_its_example) (rule='elf.net.accept')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage1_capabilities.py", line 100, in test_every_rule_fires_on_its_example
+    self.assertIn(rid, fired(scope, data, feats))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.net.accept' not found in {'any.net.sockets'}
+======================================================================
+FAIL: test_every_rule_has_a_known_answer (test_stage1_capabilities.PackTests.test_every_rule_has_a_known_answer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage1_capabilities.py", line 95, in test_every_rule_has_a_known_answer
+    self.assertEqual(sorted(EXAMPLES), sorted(r.meta["id"] for r in RULES.rules))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['any[310 chars]sion.libc_hooks', 'elf.evasion.packed', 'elf.e[1055 chars]ass'] != ['any[310 chars]sion.packed', 'elf.exec.bind_shell', 'elf.exec[961 chars]ass']
+First differing element 12:
+'elf.evasion.libc_hooks'
+'elf.evasion.packed'
+First list contains 4 additional elements.
+First extra element 53:
+'win.persist.service'
+Diff is 1592 characters long. Set self.maxDiff to None to see it.
+----------------------------------------------------------------------
+Ran 316 tests in 10.979s
+FAILED (failures=49, errors=1)

@@ -1,0 +1,31 @@
+New instruction forms of ARM and MIPS (reva-more-04, gap G68), 2026-12-23. Ubuntu VM, GNU objdump 2.46 (ARM64), 2.45.90 (MIPS), LLVM 21.1.8, qemu-user 10.2.1.
+Code: arm64_words.py, neon_half.py, mips_words.py (reading); risc_new.py, mips_vectors.py (pseudo-C). Tables: data/arm64_words.txt (4,247 rows), data/mips_words.txt (165 rows).
+
+HONEST NOTE: the two tables were LEARNED from GNU objdump (lab/make_word_table.py asks it which bits mean what). That objdump agrees with them afterwards shows that the table was packed right,
+not that objdump is right. The independent judge is LLVM (llvm-mc), a program by other people.
+
+1. READING
+                               words compared   same as objdump   other text   only objdump reads it   only we read it
+ARM64, every top byte (a)      1,224,936        1,221,695         474          2,496                   745
+ARM 32-bit, half size (b)      54,235 valid     54,235            0            114 (not valid)         132 (95 confirmed by LLVM, 37 "unpredictable")
+MIPS DSP, EVA, $ac, lsa        56,711           56,711            0            0                       0
+Judge LLVM:  ARM64: 1,220,106 the same, 1,232 other spelling, 20,052 only LLVM (mostly forms objdump does not know), 1,576 only we (words LLVM 21 does not know).
+             MIPS: 56,709 the same, 2 other spelling (wrdsp with all notes), 185 only LLVM (words with bits set that must be 0; objdump refuses them, too).
+(a) 12,000 random words per top byte, seed 9. Other text: names of system registers, prfm with an address. Only objdump: unknown system registers (msr, mrs, sys ...). (b) .f16, .bf16 and the fixed-point forms.
+
+2. PSEUDO-C: one small function per instruction; the pseudo-C is compiled again WITHOUT these instructions and gets the same 1,500 random inputs as the real instruction (under qemu)
+ARM64 + ARM 32-bit, new forms (bfloat16, memory tags, half-size, frint32/64, SVE counters ...)   612 of 612
+MIPS DSP, both byte orders, -O0 -O2 -Os                                                           1,122 of 1,122
+MIPS MSA, both byte orders, -O0 -O2 -Os                                                           3,636 of 3,636
+Older checks repeated: ARM rare forms 454 of 454; ARM vector set 1,195 of 1,195 and 3,315 of 3,315; ordinary programs MIPS 825 of 825 and ARM 32-bit 1,175 of 1,175: nothing worse.
+Found and repaired on the way: "madd $ac2" was not read; adds_a at exactly the largest number; mixing bytes on big-endian MIPS; fmin/fmax with a no-number that asks for attention; flog2 of a negative number;
+"ldrab" (load with a checked address) had been taken for a load of one byte.
+MSA: two results that are both "not a number" count as equal; the test program got the mark "newer form of no-number" in its header by hand, because qemu's P5600 starts no other file.
+
+NOT CHECKED OR NOT DONE
+- SVE and SME work on whole vectors of unknown length: READ now, but they stay ASM lines in the pseudo-C. So do FP8, luti, rmif/setf/cfinv, authenticated loads, MIPS EVA (user memory) and the MSA control registers.
+- By unit test only, not run (qemu 10.2.1 does not know them): compare-and-branch (cbgt ...), famax/famin, fscale, conversions between two sizes in vector registers, addpt.
+- DSP instructions of 64-bit MIPS, DSP and MSA in microMIPS, MIPS release 6.
+- Position 64 bits and more, and extp with too few bits: the manual leaves the result open; not compared.
+- No real program of other people with DSP, MSA, SME or bfloat16 code: only our own test functions. qemu is a program, not a processor.
+- Words newer than objdump 2.46.

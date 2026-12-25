@@ -1,0 +1,22 @@
+﻿A1	=ALERT("rx28 lab",2)
+A2	=CHAR(72)&CHAR(105)
+A3	=A1+B$2*$C3
+A4	=SUM(A1:B4)
+A5	=Data!B2*2
+A6	=Data!$A$1:$B$2
+A7	=IF(A1>0,"yes","no")
+A8	=CONCATENATE("a","b",CHAR(99))
+A9	=MID("abcdef",2,3)
+A10	=FORMULA("=1+1",A20)
+A11	=SET.VALUE(B20,5)
+A12	=GOTO(A1)
+A13	=SUM({1,2;3,4})
+A14	=-A1%
+A15	=ROUND(PI(),2)
+A16	=LEN("tab")
+A17	="text with ""quotes"""
+A18	=TRUE
+A19	=#N/A
+A20	=NOW()
+A21	=INDEX({"ab","c";TRUE,#N/A},1,2)
+A22	=RETURN()

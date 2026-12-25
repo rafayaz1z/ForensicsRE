@@ -1,0 +1,60 @@
+Demo runs on final-candidate (2026-12-21, worktree D:\ForensicsRE-work, after ed820f2 and the scenario 7 row update)
+lab/demo_run.py; scenarios 1 to 3 with --image D:/ForensicsRE/lab/demo/scenarioN.img (read only).
+
+Round 1 of 1-3 could not start in the first loop (images not in the worktree): CANNOT START, then run again with --image.
+Scenario 7 failed once in round 1 before the runbook update (finding numbers F0018->F0027, F0007->F0018 and the scope line changed with run 5); after the update it passed twice.
+
+=== round 1 scenario 1 04:14:10
+CANNOT START: image not found: D:\ForensicsRE-work\lab\demo\scenario1.img (copy it from the lab VM; see docs/DEMO_RUNBOOK.md)
+=== round 1 scenario 2 04:14:10
+CANNOT START: image not found: D:\ForensicsRE-work\lab\demo\scenario2.img (copy it from the lab VM; see docs/DEMO_RUNBOOK.md)
+=== round 1 scenario 3 04:14:10
+CANNOT START: image not found: D:\ForensicsRE-work\lab\demo\scenario3.img (copy it from the lab VM; see docs/DEMO_RUNBOOK.md)
+=== round 1 scenario 4 04:14:11
+PASS: scenario 4, case DEMO4-20261221-041411, 3 s; log D:\ForensicsRE-work\lab\out\demo-run-s4-20261221-041411.log
+=== round 1 scenario 4b 04:14:14
+PASS: scenario 4b, case DEMO4b-20261221-041414, 1 s; log D:\ForensicsRE-work\lab\out\demo-run-s4b-20261221-041414.log
+=== round 1 scenario 5 04:14:16
+PASS: scenario 5, case DEMO5-20261221-041416, 12 s; log D:\ForensicsRE-work\lab\out\demo-run-s5-20261221-041416.log
+=== round 1 scenario 6 04:14:27
+PASS: scenario 6, case DEMO6-20261221-041428, 9 s; log D:\ForensicsRE-work\lab\out\demo-run-s6-20261221-041428.log
+=== round 1 scenario 7 04:14:37
+FAIL: scenario 7, case DEMO7-20261221-041437, 56 s; log D:\ForensicsRE-work\lab\out\demo-run-s7-20261221-041437.log
+=== round 1 scenario 7-offline 04:15:34
+PASS: scenario 7-offline, case DEMO7-offline-20261221-041534, 12 s; log D:\ForensicsRE-work\lab\out\demo-run-s7-offline-20261221-041534.log
+=== round 1 scenario tour 04:15:46
+PASS: scenario tour, case DEMOtour-20261221-041546, 510 s; log D:\ForensicsRE-work\lab\out\demo-run-stour-20261221-041546.log
+=== round 2 scenario 1 04:24:16
+CANNOT START: image not found: D:\ForensicsRE-work\lab\demo\scenario1.img (copy it from the lab VM; see docs/DEMO_RUNBOOK.md)
+=== round 2 scenario 2 04:24:17
+CANNOT START: image not found: D:\ForensicsRE-work\lab\demo\scenario2.img (copy it from the lab VM; see docs/DEMO_RUNBOOK.md)
+=== round 2 scenario 3 04:24:17
+CANNOT START: image not found: D:\ForensicsRE-work\lab\demo\scenario3.img (copy it from the lab VM; see docs/DEMO_RUNBOOK.md)
+=== round 2 scenario 4 04:24:17
+PASS: scenario 4, case DEMO4-20261221-042417, 3 s; log D:\ForensicsRE-work\lab\out\demo-run-s4-20261221-042417.log
+=== round 2 scenario 4b 04:24:20
+PASS: scenario 4b, case DEMO4b-20261221-042420, 1 s; log D:\ForensicsRE-work\lab\out\demo-run-s4b-20261221-042420.log
+=== round 2 scenario 5 04:24:22
+PASS: scenario 5, case DEMO5-20261221-042422, 14 s; log D:\ForensicsRE-work\lab\out\demo-run-s5-20261221-042422.log
+=== round 2 scenario 6 04:24:36
+PASS: scenario 6, case DEMO6-20261221-042436, 11 s; log D:\ForensicsRE-work\lab\out\demo-run-s6-20261221-042436.log
+=== round 2 scenario 7 04:24:47
+PASS: scenario 7, case DEMO7-20261221-042447, 56 s; log D:\ForensicsRE-work\lab\out\demo-run-s7-20261221-042447.log
+=== round 2 scenario 7-offline 04:25:43
+PASS: scenario 7-offline, case DEMO7-offline-20261221-042543, 10 s; log D:\ForensicsRE-work\lab\out\demo-run-s7-offline-20261221-042543.log
+=== round 2 scenario tour 04:25:53
+PASS: scenario tour, case DEMOtour-20261221-042554, 509 s; log D:\ForensicsRE-work\lab\out\demo-run-stour-20261221-042554.log
+=== round 1 scenario 1 04:34:34
+PASS: scenario 1, case DEMO1-20261221-043434, 26 s; log D:\ForensicsRE-work\lab\out\demo-run-s1-20261221-043434.log
+=== round 1 scenario 2 04:35:02
+PASS: scenario 2, case DEMO2-20261221-043502, 27 s; log D:\ForensicsRE-work\lab\out\demo-run-s2-20261221-043502.log
+=== round 1 scenario 3 04:35:31
+PASS: scenario 3, case DEMO3-20261221-043531, 34 s; log D:\ForensicsRE-work\lab\out\demo-run-s3-20261221-043531.log
+=== round 2 scenario 1 04:36:08
+PASS: scenario 1, case DEMO1-20261221-043608, 28 s; log D:\ForensicsRE-work\lab\out\demo-run-s1-20261221-043608.log
+=== round 2 scenario 2 04:36:38
+PASS: scenario 2, case DEMO2-20261221-043638, 27 s; log D:\ForensicsRE-work\lab\out\demo-run-s2-20261221-043638.log
+=== round 2 scenario 3 04:37:07
+PASS: scenario 3, case DEMO3-20261221-043707, 35 s; log D:\ForensicsRE-work\lab\out\demo-run-s3-20261221-043707.log
+=== scenario 7 again 04:37:45
+PASS: scenario 7, case DEMO7-20261221-043745, 57 s; log D:\ForensicsRE-work\lab\out\demo-run-s7-20261221-043745.log

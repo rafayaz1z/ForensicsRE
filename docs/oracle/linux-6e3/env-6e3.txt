@@ -1,0 +1,5 @@
+Python 3.14.4
+GNU readelf (GNU Binutils for Ubuntu) 2.46
+7.0.0-48-generic
+Ubuntu 26.04.1 LTS
+commit 7f435e4fb347ee2eed5314643453e2f2e8d6940a

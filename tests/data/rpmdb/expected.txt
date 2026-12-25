@@ -1,0 +1,12 @@
+fre-test-10 2:1.3.10-2.el7 noarch
+fre-test-1 1:1.1.1-2.el7 noarch
+fre-test-11 3:1.4.11-3.el7 noarch
+fre-test-12 0:1.5.12-1.el7 noarch
+fre-test-2 2:1.2.2-3.el7 noarch
+fre-test-3 3:1.3.3-1.el7 noarch
+fre-test-4 0:1.4.4-2.el7 noarch
+fre-test-5 1:1.5.5-3.el7 noarch
+fre-test-6 2:1.6.6-1.el7 noarch
+fre-test-7 3:1.0.7-2.el7 noarch
+fre-test-8 0:1.1.8-3.el7 noarch
+fre-test-9 1:1.2.9-1.el7 noarch

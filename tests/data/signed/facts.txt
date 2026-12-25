@@ -1,0 +1,7 @@
+0e564d7b99089f426a6d4ff1e18dd5acf97ba5ecf52d18560f8810e65832d33b  signed-chain.exe
+3c5d1a3558c097bdc9356646311167ea82370e63a0bc28fbb00502b7038b5603  signed-expired.exe
+4aa7cda37f66f1e0d62b6d41fe5bbb8bb829e4eba7ea5a113d5e97ff114dc6ec  signed-leaf-only.exe
+notBefore=Dec 18 00:22:09 2026 GMT notAfter=Dec 15 00:22:09 2036 GMT serial=44EE557D2ECCF6E77A2DDAB1D8FDD7FD8D6A7CF4 root
+notBefore=Dec 18 00:22:09 2026 GMT notAfter=Dec 17 00:22:09 2031 GMT serial=1001 inter
+notBefore=Dec 18 00:22:09 2026 GMT notAfter=Dec 17 00:22:09 2028 GMT serial=2002 leaf
+notBefore=Jan  1 00:00:00 2020 GMT notAfter=Jan  2 00:00:00 2020 GMT serial=3003 leaf-expired

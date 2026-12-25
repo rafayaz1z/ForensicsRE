@@ -1,0 +1,6 @@
+ERROR: test_scenarios_4_and_5_in_the_owners_order (tests.test_rehearse_runbook.ParseTests.test_scenarios_4_and_5_in_the_owners_order)
+ERROR: test_scenarios_4_and_5_come_from_the_runbook (tests.test_demo_run.DemoRunTests.test_scenarios_4_and_5_come_from_the_runbook)
+FAIL: test_case_suffix_of_scenarios_4_and_5 (tests.test_rehearse_runbook.ParseTests.test_case_suffix_of_scenarios_4_and_5)
+FAIL: test_real_runbook_is_runnable (tests.test_rehearse_runbook.ParseTests.test_real_runbook_is_runnable)
+Ran 11 tests in 0.029s
+FAILED (failures=2, errors=2)

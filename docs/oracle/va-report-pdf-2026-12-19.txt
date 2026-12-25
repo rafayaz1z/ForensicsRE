@@ -1,0 +1,12 @@
+va-13 (2026-12-19): text of the PDF report (pdftotext 26.01.0) against the HTML report and the findings, case with 28 findings of every vuln command run on the lab VM. lab/oracle_va_pdf.py
+R0001 = report --format both, R0002 = the same with --share. White space is left out of the comparison, because the PDF breaks lines.
+== R0001
+23 pages; lines on every page: ['Evidence: none (case-wide finding)', 'Location: /', 'Not checked:'] | letters in the PDF 70938 in the page 72344
+{'title': '28 of 28', 'detail line': '406 of 406', 'not checked': '119 of 119'}
+
+words of the page that the PDF does not hold as often (line breaks cut long words): 0 []
+== R0002
+23 pages; lines on every page: ['Evidence: none (case-wide finding)', 'Location: (file name left out for sharing)', 'Not checked:'] | letters in the PDF 71372 in the page 73376
+{'title': '28 of 28', 'detail line': '406 of 406', 'not checked': '119 of 119'}
+
+words of the page that the PDF does not hold as often (line breaks cut long words): 0 []

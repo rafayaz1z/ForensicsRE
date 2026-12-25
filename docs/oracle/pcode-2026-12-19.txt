@@ -1,0 +1,76 @@
+re-25: P-code of VBA macros. Own opcode table, derived from pairs (compiled line, source line). Date: 2026-12-19.
+Answer key 1: the source text in the same document. Answer key 2: printed output of pcodedmp 1.2.6 (GPL; run as a program in the VM only;
+nothing of its code or table was read or copied). pcodedmp wheel SHA-256 4441f7c0ab4cbda27bd4668db3b14f36261d86e5059ce06c0828602cbe1c4278 (PyPI).
+
+py -3.14 lab/oracle_pcode.py FILES
+{'modules': 453, 'lines': 76834, 'unread': 0, 'names': 14638, 'texts': 6674, 'not_in_source': 0}
+
+python3 lab/oracle_pcodedmp.py ~/ole-venv2/bin/python FILES   (Ubuntu VM)
+{'modules': 444, 'lines': 86403, 'instructions': 243455, 'names': 93403, 'names different': 37072, "modules not in pcodedmp's output": 9}
+files: all names equal 20 | some different {'apache_poi_57181.xlsm': [212, 1044], 'apache_poi_mv-calculator-final-2-20-2013.xlsm': [117, 23852], 'apache_poi_SimpleMacro.pptm': [7, 2], 'cristianbuse_Excel-VBA-ProgressBar_ExcelVBA_ProgressBar_Demo.xlsm': [130, 1066], 'cristianbuse_VBA-FastDictionary_Benchmarking.xlsm': [7882, 5413], 'rubberduck-vba_examples_AmbientContext.xlsm': [12, 384], 'rubberduck-vba_examples_Authentication.xlsm': [16, 203], 'rubberduck-vba_examples_IUndoable.xlsm': [79, 333], 'rubberduck-vba_examples_MVVM.xlsm': [160, 1847], 'rubberduck-vba_examples_RubberduckSwagShop_MVVM-Lite.xlsm': [77, 936], 'sancarn_stdVBA_fullBuild.xlsm': [9482, 2228], 'sancarn_stdVBA_testBuilder.xlsm': [8, 331], 'sancarn_stdVBA_testStdTable.xlsm': [385, 449], 'VBA-tools_VBA-Dictionary_VBA-Dictionary_-_Specs.xlsm': [485, 1617], 'VBA-tools_VBA-JSON_VBA-JSON_-_Specs.xlsm': [1364, 1487], 'VBA-tools_VBA-UTC_VBA-UTC_-_Specs.xlsm': [472, 774], 'VBA-tools_VBA-Web_VBA-Web_-_Blank.xlsm': [2197, 1763], 'VBA-tools_VBA-Web_VBA-Web_-_Example.xlsm': [5950, 4199], 'VBA-tools_VBA-Web_VBA-Web_-_Installer.xlsm': [513, 1091], 'VBA-tools_VBA-Web_VBA-Web_-_Specs_-_Async.xlsm': [2969, 2039], 'VBA-tools_VBA-Web_VBA-Web_-_Specs.xlsm': [4555, 4765]}
+one of ours with more than one of theirs: {'number': {'LitDI2': 15567, 'LitDI4': 173, 'LitDI8': 1}, 'hex': {'LitHI4': 533, 'LitHI2': 383, 'LitHI8': 15}}
+one of theirs with more than one of ours: {'LitVarSpecial': ['Empty', 'False', 'Null', 'True']}
+175 of our names, pairs: #=LbMark #const=LbConst #else=LbElse #elseif=LbElseIf #end-if=LbEndIf #if=LbIf Empty=LitVarSpecial False=LitVarSpecial Null=LitVarSpecial True=LitVarSpecial abs=FnAbs add=Add addressof=MemAddressOf and=And array=ArgsArray brackets=Paren byval=ParamByVal call=ArgsCall call-member=ArgsMemCall case-else=CaseElse case-end=CaseDone case-is-greater=CaseGt case-is-less=CaseLt case-is-not-equal=CaseNe case-range=CaseTo case-value=Case close=Close colon=BoS comment=QuoteRem convert=Coerce currency=LitCy cverr=CoerceVar date=LitDate debug=Debug debug-assert=Assert decimal=LitR8 declare=Reparse default-lower-bound=OptionBase dim=Dim divide=Div divide-whole=IDiv do=Do do-until=DoUnitil do-while=DoWhile else=ElseBlock else-on-same-line=Else elseif=ElseIfBlock end=End end-enum=EndEnum end-function=EndFunc end-if=EndIfBlock end-if-on-same-line=EndIf end-property=EndProp end-select=EndSelect end-sub=EndSub end-type=EndType end-with=EndWith equal=Eq erase=Erase event=EventDecl exit-do=ExitDo exit-for=ExitFor exit-function=ExitFunc exit-property=ExitProp exit-sub=ExitSub field=DimImplicit file-number=Sharp fix=FnFix for=For for-each=ForEach for-step=ForStep get=Ld get-index=IndexLd get-member=MemLd get-member-with-arguments=ArgsMemLd get-with-arguments=ArgsLd gosub=GoSub goto=GoTo greater=Gt greater-or-equal=Ge hex=LitHI4/LitHI2/LitHI8 if=IfBlock if-on-same-line=If implements=Implements instr-2=FnInStr instr-3=FnInStr3 instr-4=FnInStr4 instrb-3=FnInStrB3 instrb-4=FnInStrB4 int=FnInt is=Is join-text=Concat label=Label lbound=FnLBound left-out=ParamOmitted len=FnLen lenb=FnLenB less=Lt less-or-equal=Le let=Let like=Like line-breaks=LineCont line-input=LineInput loop=Loop loop-start=StartForVariable loop-until=LoopUntil loop-variable=EndForVariable loop-while=LoopWhile lset=LSet mid-store=Mid midb-store=MidB mod=Mod multiply=Mul named-argument=ParamNamed negative=UMi new=New next=Next next-variable=NextVar no-record-length=LitDefault not=Not not-equal=Ne nothing=LitNothing number=LitDI2/LitDI4/LitDI8 on-error=OnError open=Open option=Option or=Or parameter-default=ConstFuncExpr power=Pwr print-comma=PrintItemComma print-empty=PrintNL print-end=PrintItemNL print-semicolon=PrintItemSemi print-start=PrintObj print-to-file=PrintChan procedure=FuncDefn raiseevent=RaiseEvent redim=Redim redim-as=RedimAs redim-member=MemRedim resume=Resume return=Return select-case=SelectCase set=Set set-index=Indexset set-member=Memset set-member-with-arguments=ArgsMemSet set-statement=SetStmt set-with-arguments=ArgsSet sgn=FnSgn store=St store-index=IndexSt store-member=MemSt store-member-with-arguments=ArgsMemSt store-with-arguments=ArgsSt strcomp-3=FnStrComp3 subtract=Sub text=LitStr then-on-same-line=BoSImplicit type=Type typeof=TypeOf ubound=FnUBound variable=VarDefn wend=Wend while=While with=With with-call=ArgsMemCallWith with-get=MemLdWith with-get-with-arguments=ArgsMemLdWith with-redim=MemRedimWith with-set=MemSetWith with-start=StartWithExpr with-store=MemStWith with-store-with-arguments=ArgsMemStWith xor=Xor
+
+Names: in 21 files pcodedmp prints other names than ours. The source text decides: 104,795 of 104,795 names of ours stand in the right
+source line (0 wrong). Example apache_poi_57181.xlsm, module Detailed_graph: source 'Set SourceSh = Nothing', ours 'set SourceSh', pcodedmp 'Set LastNotBold'.
+
+Sample files: SHA-256, size, source (downloaded 2026-12-19; licences: Apache POI Apache-2.0; XlsxWriter BSD-2; the others MIT). Not in the repository.
+7deaa76baf7c9900b5fdb91810b0544348dbd75cefcbb713afa184b2b1878604 63166 https://raw.githubusercontent.com/cristianbuse/Excel-VBA-ProgressBar/master/ExcelVBA ProgressBar_Demo.xlsm
+8ca965b0ede9ad74b5ebdb4aea23ed2c9fb7f03c07e22a57d814e6350d006121 593860 https://raw.githubusercontent.com/cristianbuse/VBA-FastDictionary/master/benchmarking/Benchmarking.xlsm
+0ced1464b3677e98f5e3a8c5d80135e18dc98dca39299f1a8cfd2a00999fbf9f 15872 https://raw.githubusercontent.com/jmcnamara/XlsxWriter/main/examples/vbaProject.bin
+858276897e4eb20f7b783e74fbff4df12d65c00da6a56ff78b3a4c08cf0f696d 12335 https://raw.githubusercontent.com/jmcnamara/XlsxWriter/main/xlsxwriter/test/comparison/xlsx_files/button07.xlsm
+09c35d1580eb6d7e678ba8249cdd1cbc0bd245fbb0eed8794981728715944736 11463 https://raw.githubusercontent.com/jmcnamara/XlsxWriter/main/xlsxwriter/test/comparison/xlsx_files/macro01.xlsm
+d7dadab1eefeb3a1a347dc41bb18f03c9de3dffb9974f8ab3cad46f10f2695df 11443 https://raw.githubusercontent.com/jmcnamara/XlsxWriter/main/xlsxwriter/test/comparison/xlsx_files/macro02.xlsm
+74156b631a768cfc15cbdf6b103efe038c281eef9ff36817508f8242145b170b 11449 https://raw.githubusercontent.com/jmcnamara/XlsxWriter/main/xlsxwriter/test/comparison/xlsx_files/macro03.xlsm
+d49e30414b59e66446689d77119fa5b9f4f99fa86dbcade003f4d3fe1b8e225d 11407 https://raw.githubusercontent.com/jmcnamara/XlsxWriter/main/xlsxwriter/test/comparison/xlsx_files/macro04.xlsm
+0582a52219b4ade0543de227dad79b9c7bc897732fbe9be9d2d8e1ac70d77403 81297 https://raw.githubusercontent.com/rubberduck-vba/examples/main/AmbientContext/AmbientContext.xlsm
+460d219724a3bf18acf2c9bf87974b9fec0c1970fe1e90707c8feaea8812f79a 52451 https://raw.githubusercontent.com/rubberduck-vba/examples/main/Authentication/Authentication.xlsm
+cf8e055f7d801eddd9521b929acf884a9219527d20d4127059393b6add105699 31428 https://raw.githubusercontent.com/rubberduck-vba/examples/main/ImmutabilityAndFactoryPattern/CarsProject.xlsm
+28ed84984293767455be29623fc31f01eef8f0faeaa37b5e49b242fc6f157aa4 12940 https://raw.githubusercontent.com/rubberduck-vba/examples/main/ImmutabilityAndFactoryPattern/ReferencingProject.xlsm
+3ed0c72eee9cd8460f23f27d7ffe3c1d190859a56e0a9f338c44d6eae60d68e9 181419 https://raw.githubusercontent.com/rubberduck-vba/examples/main/MVVM-Lite/RubberduckSwagShop_MVVM-Lite.xlsm
+b12cc883ce5cbaed3f99962f5e2721f2e5e812bf5b088f38ad7c6ac85fbc96fe 338300 https://raw.githubusercontent.com/rubberduck-vba/examples/main/MVVM/MVVM.xlsm
+26185ff01acb26ffaa6749012abaed97a6fadac43b2dadebf89e53cb0bb92351 55688 https://raw.githubusercontent.com/rubberduck-vba/examples/main/Undoable/IUndoable.xlsm
+33165d78f9b95d69d4e2ba145417d89c50861118f2b3a3cdaa159c1d47de4270 724814 https://raw.githubusercontent.com/sancarn/stdVBA/master/fullBuild.xlsm
+1df0fdb1dfa33fce07c42c0d4a8df94d6931c9e1c72e029b78b8ca2f434a0cc8 154486 https://raw.githubusercontent.com/sancarn/stdVBA/master/src/WIP/stdTable/testStdTable.xlsm
+466864ec39e80c49973d25873406ada9f33a755acfab0ef6b917019aa0767855 133072 https://raw.githubusercontent.com/sancarn/stdVBA/master/testBuilder.xlsm
+a8bd4439934185fa8e748d115a76ea8edc349f1cedce6008573f68fee3261417 120179 https://raw.githubusercontent.com/VBA-tools/VBA-Dictionary/master/specs/VBA-Dictionary - Specs.xlsm
+c5a4db4d19b2992b2aeb4f9b398ce82aea1c77058b1a369893c8d497857e7cee 130633 https://raw.githubusercontent.com/VBA-tools/VBA-JSON/master/specs/VBA-JSON - Specs.xlsm
+27c9233674b8acdb7685834b1d1b655247aa3b77a39655519e50e752910a52b4 83294 https://raw.githubusercontent.com/VBA-tools/VBA-UTC/master/specs/VBA-UTC - Specs.xlsm
+4f0cd9c4338951708fb80018fbca63cf6c38f1ae202b9ebd595ce6f88e892891 238552 https://raw.githubusercontent.com/VBA-tools/VBA-Web/master/VBA-Web - Blank.xlsm
+e380b3b11f28f932ccf439177ca0da948560d9f6796e98ee602a65f3a4f5daab 97340 https://raw.githubusercontent.com/VBA-tools/VBA-Web/master/VBA-Web - Installer.xlsm
+eb34c6a4b8cd72084dc7e7070cb457b8cd47b8dda2db47121318dc8cd771ee3b 478261 https://raw.githubusercontent.com/VBA-tools/VBA-Web/master/examples/VBA-Web - Example.xlsm
+f3963c008832aff9a829a5e5779e0cd92bb392e8472578093fa7e6909feb8489 287175 https://raw.githubusercontent.com/VBA-tools/VBA-Web/master/specs/VBA-Web - Specs - Async.xlsm
+83fe1c55fdef25542187938372b746ec999369eef579e5b17215a1d16fc2a3be 474762 https://raw.githubusercontent.com/VBA-tools/VBA-Web/master/specs/VBA-Web - Specs.xlsm
+b3adf90b4228d976bf7a5891bed2cf4d0fea97224355eccb9a1dceb25a60aa35 19456 https://raw.githubusercontent.com/apache/poi/trunk/test-data/diagram/SimpleMacro.vsd
+c2ce0edb7d5b53b536af1937068b347817489193de6ae11ae4e51dc8e69447fc 15811 https://raw.githubusercontent.com/apache/poi/trunk/test-data/diagram/SimpleMacro.vsdm
+fb55e9c737e015195fe33f076fabdaca91e44fbdb602e46b6a8d04572ed479f6 49596 https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/45690.docm
+51377b41d9843b9418ef27be036fdbe74fa13c1dfa2b2a501191b1a24ca586b0 15617 https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/60158.docm
+98b991a18dddaebeda8a3efd0951abeb2a4ce4b6065ed6a2f1c7aa13dbb526f8 22528 https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/HeaderWithMacros.doc
+39e9608c711d38f298ed20a5bfae12fcdaed6f4be2be4d26db670475216ca393 36864 https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/SimpleMacro.doc
+fd591958fcf5322f72c0a740e9606309c949254bda4c3d9bd966481ddf220563 15517 https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/SimpleMacro.docm
+e1932cabff103076c8da28b76d6ddd99ad32534876d9ee70d6186a6b7f16b4ce 9216 https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/cpansearch.perl.org_src_tobyink_acme-rundoc-0.001_word-lib_hello_world.docm
+69ed9206b5d117e4a830f2a0689bd7401a9dbf34116bbbfebc72af6197230b8c 61952 https://raw.githubusercontent.com/apache/poi/trunk/test-data/poifs/61300.bin
+c8f9621c78c6d46fe5e6dfcdb28b9f033bc531934843ecf81e1c3e198e8627da 235317 https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/PPTWithAttachments.pptm
+c6755e4c536356082d09ae59185f527e7f8c835b4d99216696d041a024881bba 104960 https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/SimpleMacro.ppt
+8a3573c82fd07a301d7f175b8bee646c0b58eb8a945bd0ff408225b6e2b89b15 41578 https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/SimpleMacro.pptm
+b11f51046ee699b72e29a53adffe71161a59a2bb5f9369839834c974d7690a61 16896 https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/WithMacros.ppt
+d8c6e14116eafecc8c6efa30aa40d755729d4cd3d97550dc9f77fa3c1562eb5b 36541 https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/testPPT.pptm
+8108853394e1ab8964f13d0ee81c122ebabd0c5587a9dfeb934340e7a8d333f1 28479 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/0-www-crossref-org.lib.rivier.edu_education-files_suffix-generator.xlsm
+b3518c4e22f19e14781999fa74f9c849c8548d757a3c5c3d7c6b995371dbc94c 13817 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/45431.xlsm
+d685d5f88a356f2c2c4847efa22d9ad727d3c1338edcf2152fbc454d7bb5bc0d 8203 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/47026.xlsm
+f944e4f0eeeb68bd88dc544c014a9453260c4c2175b102030bb9a494665f9406 17007 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/47089.xlsm
+2cf7459faa9d15c1deef4c410fc05142c4f57ebee622668e2526d7b3e34e08fa 334727 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/57181.xlsm
+bc94f5699255e8c093908e56f909827861b5baeed0b9c13bfc792530e2065268 66151 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/60512.xlsm
+08635e6c25de224844bbcc0167015a48f461e5f2ab76e6ff50e0e10843f487b7 20344 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/61495-test.xlsm
+03350dd3d52c7b8ff8970f40f46e547ab0254ec686c1a6ad6c6adbd8c8e39955 113152 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/62624.bin
+b005a9a16405df93a42ff85025b992079fb39f1dc5fd63e7322fc5e619976d66 52736 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/62625.bin
+45734b66da5ae8c5268129b4ec7272d1850ac649afe1330fcb15b1962877e56c 33015 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/62629_target.xlsm
+a60d8b0163e1d2f0699ab55c588e674dd28a1d31dd666e88af7a62b251c5112b 10062 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/64420.xlsm
+34779a3208c1625d22058ae1f9dbe5afbde9c815785b77b1d883b4ef03ff42ee 62646 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/ExcelWithAttachments.xlsm
+0e92c9bb018abd8a5f9121d65827c9e3bd280777219cb77a2efd70635143c00a 30720 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/SimpleMacro.xls
+f76c986f4ebc25c2cc57c088b2511a1269f4bd61d6223a2ab58db351da348ba6 13796 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/SimpleMacro.xlsm
+3fe72d16a8ffb870e47a5a6724329516661f5d7c1f6d98ee8e3bda20e2edd4a9 25600 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/SquareMacro.xls
+7e7121abc05437469fac86612ee8f3e3118a0ecd5f93f95fe984f4a68d01d73d 603138 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/mv-calculator-final-2-20-2013.xlsm
+2283c7bbffb916e9764b3dd0338a48f2a8b1685e6acc0e93482c3433578fd85f 13290 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/testNames.xlsm
+e9ac8d566a43e3c3b6949e7de538705211b22af3fa1d147762d6ff1383df8092 8768 https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/xlmmacro.xlsm

@@ -1,0 +1,38 @@
+Tests first for the near-token test fix, branch fix-token-test, 2026-12-14, Windows 11, py -3.14 -m unittest tests.test_stage3_closing, before the fix.
+
+.....GET findings 200
+.EGET report_refused 409
+.GET report_refused 409
+GET reports 200
+.GET reports 200
+GET report_file 200
+.GET report_refused 409
+GET report_file 200
+GET reports 200
+.GET report_refused 409
+GET reports 200
+.GET report_file 200
+GET report_file 200
+GET report_file 200
+GET reports 200
+....GET findings 200
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+..
+======================================================================
+ERROR: test_near_tokens_never_contain_the_token (tests.test_stage3_closing.NearTokenHelperTests.test_near_tokens_never_contain_the_token)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_closing.py", line 94, in test_near_tokens_never_contain_the_token
+    near = near_tokens(t)
+           ^^^^^^^^^^^
+NameError: name 'near_tokens' is not defined
+
+----------------------------------------------------------------------
+Ran 18 tests in 17.324s
+
+FAILED (errors=1)

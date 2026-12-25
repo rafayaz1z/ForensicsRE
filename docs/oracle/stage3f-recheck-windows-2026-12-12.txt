@@ -1,0 +1,104 @@
+Stage 3f done-check re-run after the 3f3 custody lock, Windows 11 (Python 3.14.6), session 2026-12-12b, commit 4ac7e0d. Throw-away case DC3F-WIN2 in the git-ignored cases/ folder; C:\Windows\System32\notepad.exe only READ (hashed and parsed), never run. Output copied unchanged from lab/out/recheck-win.txt.
+
+Commit 4ac7e0d
+== notepad.exe SHA-256 before
+468ffe129c395abf6b21a09efdf261910a95fb98aa982ead73caa7b2b684577e
+
+$ py -3.14 run.py init --case-id DC3F-WIN2 --examiner Owner --title 3f re-check after the lock: notepad.exe --authorized
+Case DC3F-WIN2 created at D:\ForensicsRE\cases\DC3F-WIN2
+Authorization recorded in the custody log.
+(exit 0)
+
+$ py -3.14 run.py evidence add C:\Windows\System32\notepad.exe --case DC3F-WIN2
+E001 added: C:\Windows\System32\notepad.exe
+  size   360448 bytes
+  sha256 468ffe129c395abf6b21a09efdf261910a95fb98aa982ead73caa7b2b684577e
+  md5    8a1d8175ccca97054cdb25acbb4cc07e
+(exit 0)
+
+$ py -3.14 run.py analyze --case DC3F-WIN2 --evidence E001
+Analyzing E001 with Programs and Malware v0.1.0 (static: the file is read, never run)...
+
+A 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64). Attention: none found.
+
+What it is: a 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64).
+Built-in protections: ASLR on, DEP on, CFG on.
+No embedded digital signature (Windows system files are often signed through a catalog instead, so this alone means little).
+It asks Windows for 315 functions from 50 libraries, plus 6 libraries loaded on first use.
+Its build date field holds a hash (reproducible build), not a real date.
+No signs of packing were found.
+Text inside mentions 3 web addresses, 2 domain names (kept as indicators for later threat-intelligence lookups).
+
+Abilities found:
+  - Contains web addresses or IP addresses [info]
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0001, F0002, F0003
+Full report:    D:\ForensicsRE\cases\DC3F-WIN2\work\E001-programs_malware-001.json
+(exit 0)
+
+$ py -3.14 run.py report --case DC3F-WIN2 --format both
+Report R0001 saved in D:\ForensicsRE\cases\DC3F-WIN2\reports\R0001
+  report.html  9826 bytes  sha256 7347a6d9a4dbae069fce77b12356447514eb7b3fcce1104055c7632b72d805ab
+  report.pdf  22129 bytes  sha256 1dfe81766391261a120233451f830b1cb2fb686129375d83b8a241de656157c0
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 6).
+(exit 0)
+
+$ py -3.14 run.py report --case DC3F-WIN2 --format both
+Report R0002 saved in D:\ForensicsRE\cases\DC3F-WIN2\reports\R0002
+  report.html  9826 bytes  sha256 fafde16329881c4f58afc22bf56aa82b466af4abb422f419daac4fdab0f83a8f
+  report.pdf  22129 bytes  sha256 8ef656b37b7b8abf1acd56917a946ee084d9e8c9ebd440f773e8ba208c6a66c9
+  honesty-notes.json  42 bytes  sha256 2c8d5a01e1335df56416894a4a82b7b20a6a33689a9bb9221673a2fa357c8d9c
+Custody entry report_created added (seq 7).
+(exit 0)
+
+$ py -3.14 run.py custody verify --case DC3F-WIN2
+OK: chain intact (7 entries)
+Final fingerprint of the log: d6a5f3d038aa5ac54e9443435df02be9cb184e106b1b929a985e39f30cf4c409
+(exit 0)
+
+$ py -3.14 lab/stage3f_donecheck.py DC3F-WIN2
+Done-check of case DC3F-WIN2 (root D:\ForensicsRE), Python 3.14.6
+custody verify: OK chain intact (7 lines)
+report_created entries: 2; report_refused entries: 0
+
+== R0001 (custody seq 6): formats ['html', 'pdf'], rechecked True, custody_intact True, fingerprint_mismatch False, honesty notes 0, report time 2026-12-12T12:20:57+00:00
+   files in folder: ['honesty-notes.json', 'report.html', 'report.pdf']; not in the entry: none
+   honesty-notes.json: 42 bytes, sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511 -> MATCHES
+   report.html: 9826 bytes, sha256 7347a6d9a4dbae069fce77b12356447514eb7b3fcce1104055c7632b72d805ab -> MATCHES
+   report.pdf: 22129 bytes, sha256 1dfe81766391261a120233451f830b1cb2fb686129375d83b8a241de656157c0 -> MATCHES
+   | Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.
+   | Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: 9e57e27ab6ff3ac1de3404e961b6d295cb9075eaf148390b2675e49de77d8f13. Saving this report adds a "report_created" entry after it, so the log's current final fingerprint is different; that entry records this value.
+   report number line: yes
+   report time line: yes
+   fingerprint line = prev_hash = fingerprint_shown: yes
+   'none found' lines say 'does not mean the file is safe': yes
+
+== R0002 (custody seq 7): formats ['html', 'pdf'], rechecked True, custody_intact True, fingerprint_mismatch False, honesty notes 0, report time 2026-12-12T12:20:57+00:00
+   files in folder: ['honesty-notes.json', 'report.html', 'report.pdf']; not in the entry: none
+   honesty-notes.json: 42 bytes, sha256 2c8d5a01e1335df56416894a4a82b7b20a6a33689a9bb9221673a2fa357c8d9c -> MATCHES
+   report.html: 9826 bytes, sha256 fafde16329881c4f58afc22bf56aa82b466af4abb422f419daac4fdab0f83a8f -> MATCHES
+   report.pdf: 22129 bytes, sha256 8ef656b37b7b8abf1acd56917a946ee084d9e8c9ebd440f773e8ba208c6a66c9 -> MATCHES
+   | Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.
+   | Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: 4e3aeda97428503d8b5b264e74af3e211ca3c6106fbe5915a8d8c528f9011adf. Saving this report adds a "report_created" entry after it, so the log's current final fingerprint is different; that entry records this value.
+   report number line: yes
+   report time line: yes
+   fingerprint line = prev_hash = fingerprint_shown: yes
+   'none found' lines say 'does not mean the file is safe': yes
+
+report folders: ['R0001', 'R0002']; without a report_created entry: none
+RESULT: all checks passed
+(exit 0)
+
+== notepad.exe SHA-256 after
+468ffe129c395abf6b21a09efdf261910a95fb98aa982ead73caa7b2b684577e

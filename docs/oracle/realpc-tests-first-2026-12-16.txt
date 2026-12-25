@@ -1,0 +1,36 @@
+FAIL: test_build_stops_without_the_file_system_drivers (tests.test_realpc_bugs.FilesTests.test_build_stops_without_the_file_system_drivers)
+AssertionError: Regex didn't match: '(?m)^ls /lib/modules/\\*/kernel/fs/ntfs3/ntfs3\\.ko' not found in "#!/bin/sh\n# Runs inside the live system's chroot during lb build.\nset -e\nchmod 0755 /usr/local/sbin/forensicsre-selftest /usr/local/b
+FAIL: test_examiner_path_has_sbin (tests.test_realpc_bugs.FilesTests.test_examiner_path_has_sbin)
+AssertionError: '/usr/local/bin:/usr/bin:/bin' != '/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
+FAIL: test_skipped_text (tests.test_realpc_bugs.FilesTests.test_skipped_text)
+AssertionError: 'skipped (QEMU-only check, real hardware)' not found in '#!/bin/bash\n# ForensicsRE live system self-test (branch live-usb 2026-12-14; real-hardware mode: branch selftest-realhw\n# 2026-12-15). Runs at boot only when the ker
+FAIL: test_banner_shows_what_is_mounted (tests.test_realpc_bugs.MenuKernelTests.test_banner_shows_what_is_mounted)
+AssertionError: Regex didn't match: '(?m)^Mounted: nothing' not found in 'ForensicsRE live system  ()\nAll disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.\nCase folder: not chosen yet (choose
+FAIL: test_banner_warns_about_an_unexpected_writable_disk (tests.test_realpc_bugs.MenuKernelTests.test_banner_warns_about_an_unexpected_writable_disk)
+AssertionError: Regex didn't match: 'WARNING: [^\\n]*writable[^\\n]*sdc\\b' not found in 'ForensicsRE live system  ()\nAll disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.\nCase folder: not ch
+FAIL: test_dirty_drive_gives_a_warning_and_no_repair (tests.test_realpc_bugs.MenuKernelTests.test_dirty_drive_gives_a_warning_and_no_repair)
+AssertionError: Regex didn't match: 'WARNING: [^\\n]*sdb1[^\\n]*not properly unmounted' not found in "NAME RO\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE 
+FAIL: test_drive_that_cannot_be_unmounted_is_reported (tests.test_realpc_bugs.MenuKernelTests.test_drive_that_cannot_be_unmounted_is_reported)
+AssertionError: Regex didn't match: 'ERROR: [^\\n]*still mounted' not found in 'NAME RO\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE sdc 1\nTABLE sdc1 1\nm
+FAIL: test_exfat_gets_the_examiner_as_owner (tests.test_realpc_bugs.MenuKernelTests.test_exfat_gets_the_examiner_as_owner)
+AssertionError: Regex didn't match: 'mount [^\\n]*uid=\\d+,gid=\\d+' not found in 'blockdev --setrw /dev/sdb1\nmkdir -p /mnt/output-drive\nmount /dev/sdb1 /mnt/output-drive\nmkdir -p /mnt/output-drive/forensicsre\nchown 197609:197609 /mnt/o
+FAIL: test_failure_leaves_nothing_mounted_or_writable (tests.test_realpc_bugs.MenuKernelTests.test_failure_leaves_nothing_mounted_or_writable)
+AssertionError: Regex didn't match: '(?m)^Mounted: nothing' not found in 'NAME RO\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE sdc 1\nTABLE sdc1 1\nmount: 
+FAIL: test_flag_that_stays_read_only_is_an_error (tests.test_realpc_bugs.MenuKernelTests.test_flag_that_stays_read_only_is_an_error)
+AssertionError: Regex didn't match: 'ERROR: [^\\n]*/dev/sdb\\b[^\\n]*read-only' not found in "NAME RO\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE sdc 1\nT
+FAIL: test_live_stick_is_refused (tests.test_realpc_bugs.MenuKernelTests.test_live_stick_is_refused)
+AssertionError: 'REFUSED' not found in "NAME RO\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE sdc 1\nTABLE sdc1 1\nmount: /mnt/output-drive: WARNING: source
+FAIL: test_ntfs_is_opened_with_the_kernel_driver_read_only (tests.test_realpc_bugs.MenuKernelTests.test_ntfs_is_opened_with_the_kernel_driver_read_only)
+AssertionError: 'unknown filesystem type' unexpectedly found in "NAME RO\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE sdc 1\nTABLE sdc1 1\nmount: /mnt/ro-n
+FAIL: test_output_drive_becomes_writable_and_nothing_else (tests.test_realpc_bugs.MenuKernelTests.test_output_drive_becomes_writable_and_nothing_else)
+AssertionError: Lists differ: [] != ['sdb', 'sdb1']
+FAIL: test_output_drive_is_refused_as_a_suspect (tests.test_realpc_bugs.MenuKernelTests.test_output_drive_is_refused_as_a_suspect)
+AssertionError: 'REFUSED' not found in "NAME RO\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE sdc 1\nTABLE sdc1 1\nmount: /mnt/output-drive: WARNING: source
+FAIL: test_second_choice_releases_the_first_drive (tests.test_realpc_bugs.MenuKernelTests.test_second_choice_releases_the_first_drive)
+AssertionError: Lists differ: [] != ['sdc', 'sdc1']
+FAIL: test_table_after_mounting (tests.test_realpc_bugs.MenuKernelTests.test_table_after_mounting)
+AssertionError: 'TABLE sdb1 0' not found in '\nTABLE nvme0n1 1\nTABLE nvme0n1p1 1\nTABLE nvme0n1p4 1\nTABLE sda 1\nTABLE sda1 1\nTABLE sdb 1\nTABLE sdb1 1\nTABLE sdb2 1\nTABLE sdc 1\nTABLE sdc1 1\nmount: /mnt/output-drive: WARNING: source w
+FAIL: test_real_hardware_passes_skips_qemu_checks_and_never_powers_off (tests.test_selftest_realhw.SelfTestRealHardwareTests.test_real_hardware_passes_skips_qemu_checks_and_never_powers_off)
+AssertionError: 'FRE-CHECK write-refused skipped (QEMU-only check, real hardware)' not found in 'FRE-SELFTEST BEGIN\nFRE-SELFTEST MODE real (LENOVO 20XW)\nNAME SIZE RO TYPE\nFRE-CHECK release ok commit=abc1234 sha256=aaaaaaaaaaaaaaaaaaaaaaa
+Ran 32 tests in 42.347s
+FAILED (failures=17)

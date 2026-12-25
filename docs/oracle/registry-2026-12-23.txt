@@ -1,0 +1,55 @@
+== registry log files: ours against rla 2026.10.1
+apt/Amcache.hve: change sets 4, blocks 22, files ['Amcache.hve.LOG1', 'Amcache.hve.LOG2'], 0.1 s; sizes ours 1048576, tool 1048576; 512-byte pieces compared 2040, changed by the logs 22, different from the tool 0; notes []
+   keys and values before (470, 10942) ours (471, 10961) tool (471, 10961) | first different piece []
+szechuan/Amcache.hve: change sets 0, blocks 0, files [], 0.0 s; sizes ours 262144, tool 262144; 512-byte pieces compared 504, changed by the logs 0, different from the tool 0; notes []
+   keys and values before (492, 933) ours (492, 933) tool (492, 933) | first different piece []
+win11/SYSTEM: change sets 16, blocks 247, files ['SYSTEM.LOG1', 'SYSTEM.LOG2'], 1.2 s; sizes ours 12058624, tool 12058624; 512-byte pieces compared 23544, changed by the logs 271, different from the tool 0; notes []
+   keys and values before (32857, 74907) ours (32881, 75061) tool (32881, 75061) | first different piece []
+hives that differ: 0
+
+== lists of a user: ours against RECmd 2026.11 and its plugins
+  nt/plaso-win7.DAT
+    programs started (last part of the name, starts, last start, seconds in front): ours 62, tool 62, rows that differ 0
+    recent names (place in the list, name): ours 19, tool 19, rows that differ 0
+    newest name of each kind (kind, name, time, number of names): ours 5, tool 5, rows that differ 0
+    Run box (place, text): ours 1, tool 1, rows that differ 0
+    typed paths: ours 1, tool 1, rows that differ 0
+TOTAL 309 checks, 0 rows that differ
+  nt/plaso-xp.DAT
+    programs started (last part of the name, starts, last start, seconds in front): ours 11, tool 11, rows that differ 2
+      only ours ('::{2559A1F4-21D7-11D4-BDAF-00C04F60B9F0}', 1, '2009-08-04 15:13:42', 0)
+      only tool ('::{Internet}', 1, '2009-08-04 15:13:42', 0)
+    recent names (place in the list, name): ours 3, tool 3, rows that differ 0
+    newest name of each kind (kind, name, time, number of names): ours 2, tool 2, rows that differ 0
+    Run box (place, text): ours 0, tool 0, rows that differ 0
+    typed paths: ours 0, tool 0, rows that differ 0
+TOTAL 58 checks, 2 rows that differ
+  nt/plaso-2016.DAT
+    programs started (last part of the name, starts, last start, seconds in front): ours 7, tool 7, rows that differ 0
+    recent names (place in the list, name): ours 3, tool 3, rows that differ 0
+    newest name of each kind (kind, name, time, number of names): ours 2, tool 2, rows that differ 0
+    Run box (place, text): ours 0, tool 0, rows that differ 0
+    typed paths: ours 0, tool 0, rows that differ 0
+TOTAL 42 checks, 0 rows that differ
+  nt/ccleaner.DAT
+    programs started (last part of the name, starts, last start, seconds in front): ours 22, tool 22, rows that differ 0
+    recent names (place in the list, name): ours 0, tool 0, rows that differ 0
+    newest name of each kind (kind, name, time, number of names): ours 0, tool 0, rows that differ 0
+    Run box (place, text): ours 0, tool 0, rows that differ 0
+    typed paths: ours 0, tool 0, rows that differ 0
+TOTAL 88 checks, 0 rows that differ
+  nt/winregkb.DAT
+    programs started (last part of the name, starts, last start, seconds in front): ours 7, tool 7, rows that differ 0
+    recent names (place in the list, name): ours 3, tool 3, rows that differ 0
+    newest name of each kind (kind, name, time, number of names): ours 2, tool 2, rows that differ 0
+    Run box (place, text): ours 0, tool 0, rows that differ 0
+    typed paths: ours 0, tool 0, rows that differ 0
+TOTAL 42 checks, 0 rows that differ
+
+Logs: both hives with waiting changes are equal to the hive written by rla, byte for byte after the first block. The first run failed: our seed of the
+checksum was the wrong way round, and hand-built logs could not show it (they used the same wrong checksum). A stored value of a real log is now in the test.
+The older layout "DIRT" (before Windows 8.1) has no public hive with a fitting log here: checked only with files built by hand.
+Lists: 539 checks. One row differs: the tool has a name for a number (Internet), we show the number. Allowed for in the comparison: the tool adds
+"Unmapped GUID: ", lists sub-lists twice, and shows the raw starts counter of Windows XP; Plaso's expected value for MSN.lnk (14) is ours.
+RunMRU and TypedPaths: only one entry each in the public files.
+Correction: winregkb.DAT and plaso-2016.DAT are the same file (same SHA-256), so there are four different files and 497 checks, not 539.

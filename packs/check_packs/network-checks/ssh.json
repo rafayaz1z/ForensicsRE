@@ -1,0 +1,358 @@
+{
+ "format": "forensicsre-checks/1",
+ "checks": [
+  {
+   "id": "ssh.cipher-rc4",
+   "title": "The SSH server offers RC4 ciphers",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.ciphers",
+    "any_matches": "^arcfour"
+   },
+   "show": [
+    "ssh.ciphers"
+   ],
+   "cis": [
+    "5.1.6"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "RFC 8758",
+   "fix": "Take these names out of the ciphers setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.cipher-64bit",
+   "title": "The SSH server offers ciphers with blocks of 64 bits",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.ciphers",
+    "any_matches": "^(3des|des|blowfish|cast128|idea)-"
+   },
+   "show": [
+    "ssh.ciphers"
+   ],
+   "cve": [
+    "CVE-2016-2183"
+   ],
+   "cis": [
+    "5.1.6"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "CVE-2016-2183 (Sweet32)",
+   "fix": "Take these names out of the ciphers setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.cipher-cbc",
+   "title": "The SSH server offers ciphers in CBC mode",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.ciphers",
+    "any_matches": "^(aes[0-9]+|rijndael|twofish[0-9]*|serpent[0-9]*)-cbc"
+   },
+   "show": [
+    "ssh.ciphers"
+   ],
+   "cve": [
+    "CVE-2008-5161"
+   ],
+   "cis": [
+    "5.1.6"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "CVE-2008-5161",
+   "fix": "Take these names out of the ciphers setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.cipher-none",
+   "title": "The SSH server offers a connection without encryption",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "high",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.ciphers",
+    "any_matches": "^none$"
+   },
+   "show": [
+    "ssh.ciphers"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "RFC 4253 section 6.3",
+   "fix": "Take these names out of the ciphers setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.mac-old",
+   "title": "The SSH server offers MACs with MD5, RIPEMD-160, shortened SHA-1 or 64 bits",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.macs",
+    "any_matches": "^(hmac-md5|hmac-ripemd160|hmac-sha1-96|umac-64|none$)"
+   },
+   "show": [
+    "ssh.macs"
+   ],
+   "cis": [
+    "5.1.15"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "CIS Ubuntu benchmark",
+   "fix": "Take these names out of the macs setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.mac-sha1",
+   "title": "The SSH server offers MACs with SHA-1",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.macs",
+    "any_matches": "^hmac-sha1(-etm@openssh\\.com)?$"
+   },
+   "show": [
+    "ssh.macs"
+   ],
+   "cis": [
+    "5.1.15"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "CIS Ubuntu benchmark",
+   "fix": "Take these names out of the macs setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.kex-group1",
+   "title": "The SSH server offers a key exchange with a group of 1,024 bits",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.kexalgorithms",
+    "any_matches": "^(diffie-hellman-group1-sha1|rsa1024-sha1)"
+   },
+   "show": [
+    "ssh.kexalgorithms"
+   ],
+   "cis": [
+    "5.1.12"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "RFC 9142",
+   "fix": "Take these names out of the kexalgorithms setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.kex-sha1",
+   "title": "The SSH server offers key exchanges with SHA-1",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.kexalgorithms",
+    "any_matches": "^diffie-hellman-group(14|-exchange)-sha1$"
+   },
+   "show": [
+    "ssh.kexalgorithms"
+   ],
+   "cis": [
+    "5.1.12"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "RFC 9142",
+   "fix": "Take these names out of the kexalgorithms setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.hostkey-dsa",
+   "title": "The SSH server offers DSA host keys",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.hostkeyalgorithms",
+    "any_matches": "^ssh-dss"
+   },
+   "show": [
+    "ssh.hostkeyalgorithms"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "OpenSSH 7.0 release notes",
+   "fix": "Take these names out of the hostkeyalgorithms setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.hostkey-sha1",
+   "title": "The SSH server signs with SHA-1 when asked (ssh-rsa)",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.hostkeyalgorithms",
+    "any_matches": "^ssh-rsa(-cert-v0[01]@openssh\\.com)?$"
+   },
+   "show": [
+    "ssh.hostkeyalgorithms"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "OpenSSH 8.8 release notes",
+   "fix": "Take these names out of the hostkeyalgorithms setting of the SSH server.",
+   "not_checked": "whether a client really uses one of these names"
+  },
+  {
+   "id": "ssh.terrapin",
+   "title": "The SSH lists fit the Terrapin weakness (CVE-2023-48795)",
+   "family": "ssh",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "medium",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "ssh.terrapin",
+    "true": true
+   },
+   "show": [
+    "ssh.ciphers"
+   ],
+   "cve": [
+    "CVE-2023-48795"
+   ],
+   "source": "CVE-2023-48795",
+   "fix": "Update the SSH server, or take out chacha20-poly1305 and CBC with etm MACs.",
+   "not_checked": "the weakness itself: only the lists were read; a client without the repair is needed too"
+  },
+  {
+   "id": "ssh.protocol1",
+   "title": "The SSH server still speaks protocol version 1",
+   "family": "ssh",
+   "type": "safe",
+   "scope": "service",
+   "severity": "high",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ssh"
+    ]
+   },
+   "when": {
+    "fact": "greeting",
+    "matches": "^SSH-1\\.(?!99)"
+   },
+   "show": [
+    "greeting"
+   ],
+   "cwe": [
+    "CWE-327"
+   ],
+   "source": "RFC 4253 section 5",
+   "fix": "Update the SSH server.",
+   "not_checked": "whether protocol 2 is offered next to it"
+  },
+  {"id": "ssh.hostkey-short", "title": "A host key of the SSH server is shorter than 2,048 bits", "family": "ssh", "type": "active", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["ssh"], "facts": ["ssh"]}, "when": {"fact": "ssh.key_bits", "below": 2048}, "show": ["ssh.key_texts"], "cwe": ["CWE-326"], "source": "NIST SP 800-57 part 1 rev. 5, table 2 (1,024 bits give about 80 bits of strength)", "fix": "Make a new host key (ssh-keygen -A), take the short one out of sshd_config, and tell the users the new fingerprint.", "not_checked": "whether clients really accept the short key, and whether the key is the expected one"},
+  {"id": "ssh.group-short", "title": "The SSH server gives out groups shorter than 2,048 bits", "family": "ssh", "type": "active", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["ssh"], "facts": ["ssh"]}, "when": {"fact": "ssh.group_bits", "below": 2048}, "show": ["ssh.group_bits"], "cwe": ["CWE-326"], "cve": ["CVE-2015-4000"], "source": "RFC 8270 (at least 2,048 bits); CVE-2015-4000 describes attacks on groups of this size", "fix": "Take the lines below 2,048 bits out of /etc/ssh/moduli, or switch the group exchange off.", "not_checked": "whether a client ever asks for such a small group: today's clients ask for more"}
+ ]
+}

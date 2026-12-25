@@ -1,0 +1,43 @@
+Stage 3e proof (own PDF writer), Windows 11, Python 3.14.6
+Working folder (git-ignored, left in place): lab\out\overnight\3e-20261212T031021Z
+Reader: lab/pdf_text_check.py (written from scratch, does not import pdf.py; same author, so NOT an independent oracle; decision D5)
+
+0. Reader self-check on hand-written PDFs (features our writer does not use)
+  literal string with escapes: True
+  TJ array with a wide gap becomes a space: True
+  quote operator moves to the next line, octal escape: True
+  nested page tree, Flate stream, indirect length, hex WinAnsi: True
+
+A. Synthetic report (all Latin text)
+  synthetic: synthetic.pdf 10217 bytes, SHA-256 db07f42e96083776..., 2 page(s), 0 placeholder(s), honesty ok=True
+    PDF text (read back by the lab reader) equals the HTML text apart from placeholders: True (2448 vs 2448 characters without whitespace)
+    pages with placeholders: none; pages with the note: none; same: True
+    page number lines: 2 of 2; longest line: 90 characters
+    forbidden PDF keys present: none; %%EOF count: 1; same bytes on a second run: True
+
+B. Hand-built analyzed case
+  clean case: clean-case.pdf 34621 bytes, SHA-256 130f577ad3bd6418..., 5 page(s), 0 placeholder(s), honesty ok=True
+    PDF text (read back by the lab reader) equals the HTML text apart from placeholders: True (9751 vs 9751 characters without whitespace)
+    pages with placeholders: none; pages with the note: none; same: True
+    page number lines: 5 of 5; longest line: 91 characters
+    forbidden PDF keys present: none; %%EOF count: 1; same bytes on a second run: True
+    case folder unchanged: True
+
+C. Broken case (damaged findings line, broken custody chain)
+  broken case: broken-case.pdf 35187 bytes, SHA-256 423714ce416927b9..., 5 page(s), 0 placeholder(s), honesty ok=True
+    PDF text (read back by the lab reader) equals the HTML text apart from placeholders: True (10021 vs 10021 characters without whitespace)
+    pages with placeholders: none; pages with the note: none; same: True
+    page number lines: 5 of 5; longest line: 91 characters
+    forbidden PDF keys present: none; %%EOF count: 1; same bytes on a second run: True
+
+D. Hostile and non-Latin text (Urdu, Chinese, emoji, RLO, NUL, PDF-command text, 20,000-character line)
+  hostile case: hostile-case.pdf 280602 bytes, SHA-256 ce00d453f33a79d2..., 23 page(s), 112 placeholder(s), honesty ok=True
+    PDF text (read back by the lab reader) equals the HTML text apart from placeholders: True (106466 vs 106466 characters without whitespace)
+    pages with placeholders: [1, 2, 17, 18, 19, 23]; pages with the note: [1, 2, 17, 18, 19, 23]; same: True
+    page number lines: 23 of 23; longest line: 91 characters
+    forbidden PDF keys present: none; %%EOF count: 1; same bytes on a second run: True
+
+Morning check (not run tonight): copy the folder above to the Ubuntu VM and run
+  pdftotext -layout <file>.pdf - | less      (text must match the HTML apart from [U+XXXX] placeholders)
+  qpdf --check <file>.pdf                     (if qpdf is installed; structure check)
+and open each PDF in two readers (for example Edge and Firefox on Windows, or Evince on Ubuntu).

@@ -1,0 +1,14 @@
+{
+  "id": "memory",
+  "name": "Memory",
+  "description": "Looks inside RAM copies (limited, grows with Version Packs)",
+  "level": "2",
+  "status": "planned",
+  "stage": 9,
+  "version": "0.0.0",
+  "suggests_for": [
+    "memory_dump",
+    "hibernation_file",
+    "vm_memory"
+  ]
+}

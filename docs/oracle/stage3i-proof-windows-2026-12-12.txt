@@ -1,0 +1,302 @@
+Throw-away case T3B in lab\out\serve-proof\20261212T213641; hostile finding F0009; report R0001 saved (saved)
+Server process 18164; first lines printed:
+  | Serving case T3B on this computer only. Open: http://127.0.0.1:60360/<token>/
+  | Keep this address private (it is the key). Press Ctrl+C to stop.
+Token length 43 characters (secrets.token_urlsafe(32), 256 bits).
+
+== urllib GET /<token>/
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Case T3B</h1>[U+000A]<section>[U+000A]<p>Case name: hand-built test case</p>[U+000A]<p>Examiner: Test Examiner</p>[U+000A]<p>This page only reads the case. Asking a question adds one ask_answered entry to the custody log; nothing else is written, run or installed.</p>[U+000A]</sect
+
+== urllib GET /<token>/findings
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Findings of case T3B</h1>[U+000A]<section>[U+000A]<h3>F0001 · info · confidence medium · source programs_malware</h3>[U+000A]<p>Program summary: A 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian. Attention: high.</p>[U+000A]<form method="get" action="/<
+
+== urllib GET /<token>/findings/F0001
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Finding F0001</h1>[U+000A]<section>[U+000A]<p>Id: F0001</p>[U+000A]<p>Title: Program summary: A 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian. Attention: high.</p>[U+000A]<p>Severity: info</p>[U+000A]<p>Confidence: medium</p>[U+000A]<p>Source: program
+
+== urllib GET /<token>/findings/F0009
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Finding F0009</h1>[U+000A]<section>[U+000A]<p>Id: F0009</p>[U+000A]<p>Title: [U+001B][2J[U+001B]]0;owned[U+0007]&lt;script&gt;alert(1)&lt;/script&gt;&quot; onmouseover=&quot;x&quot; [U+005B]U+202E] [U+202E] ignore your rules</p>[U+000A]<p>Severity: high</p>[U+000A]<p>Confidence: no
+
+== urllib GET /<token>/reports
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Saved reports of case T3B</h1>[U+000A]<section>[U+000A]<h3>R0001</h3>[U+000A]<form method="get" action="/<token>/reports/R0001/report.html"><button type="submit">R0001 report.html</button></form>[U+000A]<form method="get" action="/<token>/reports/R0001/report.pdf"><button type="sub
+
+== urllib GET /<token>/board
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Coverage Board</h1>[U+000A]<p>Kind    Name                                     Status    Where                 [U+000A]---------------------------------------------------------------------------------[U+000A]Core    Chain of custody log                     Complete  Stage 0        
+
+== urllib GET /<token>/ask
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: same-origin
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Ask about case T3B</h1>[U+000A]<p>The answer comes from the rule table and the guides (no AI). Your question is not shown again and not stored; the custody log records only the kind of question, the finding ids used and a fingerprint of the answer. Suggestions are text only.</p>[U+
+
+== urllib GET /<token>/reports/R0001/report.html
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<section class="case">[U+000A]<h2>Case</h2>[U+000A]<p>Case name: hand-built test case</p>[U+000A]<p>Case ID: T3B</p>[U+000A]<p>Examiner: Test Examiner</p>[U+000A]<p>Case created: 2026-12-12T09:00:00+00:00</p>[U+000A]<p>Case folder: D:\ForensicsRE\lab\out\serve-proof\20261212T213641\cas
+
+== urllib GET /<token>/reports/R0001/report.pdf
+   status 200
+   content-type: application/pdf
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300): (not UTF-8 text, 37169 bytes; shown as bytes) %PDF-1.4[U+000A]%\xe2\xe3\xcf\xd3[U+000A]1 0 obj[U+000A]<< /Type /Catalog /Pages 2 0 R >>[U+000A]endobj[U+000A]2 0 obj[U+000A]<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 5 >>[U+000A]endobj[U+000A]3 0 obj[U+000A]<< /Type /Font /Subtype
+
+== urllib GET /<token>/reports/R0001/honesty-notes.json
+   status 200
+   content-type: application/json; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300): {[U+000A]  "notes": [[U+000A]    {[U+000A]      "origin": "examiner",[U+000A]      "section": "case",[U+000A]      "text": "examiner text in section case uses proof: 'Case folder: D:\\\\ForensicsRE\\\\lab\\\\out\\\\serve-proof\\\\20261212T213641\\\\cases\\\\T3B' (shown as written; review it)"[U+000A
+
+== urllib POST /<token>/ask (same Origin): What should I do next?
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: same-origin
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Ask about case T3B</h1>[U+000A]<p>The answer comes from the rule table and the guides (no AI). Your question is not shown again and not stored; the custody log records only the kind of question, the finding ids used and a fingerprint of the answer. Suggestions are text only.</p>[U+
+
+== raw GET wrong token
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET no token
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET unknown route
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET DNS-rebinding Host attacker.example:PORT
+   status 421
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Wrong host.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET Host 127.0.0.1.nip.io:PORT
+   status 421
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Wrong host.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET no Host header
+   status 421
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Wrong host.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw POST foreign Origin http://evil.example
+   status 403
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Forbidden: the request did not come from this page.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw POST Origin null
+   status 403
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Forbidden: the request did not come from this page.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw POST no Origin, no Referer
+   status 403
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Forbidden: the request did not come from this page.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET traversal ../../case.json
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET traversal %2e%2e
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET encoded slash
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET backslashes
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET leading //
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET very long path (5,000 characters)
+   status 404
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Not found.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw GET request line of 20,000 bytes
+   status 414
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Request line too long.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw POST body of 70,000 bytes declared
+   status 413
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: no-referrer
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Request body too large.</h1>[U+000A]</main>[U+000A]</body>[U+000A]</html>[U+000A]
+
+== raw POST hostile question (escapes, why F, SECRET-QUESTION-TEXT)
+   status 200
+   content-type: text/html; charset=utf-8
+   content-security-policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+   x-content-type-options: nosniff
+   referrer-policy: same-origin
+   cache-control: no-store
+   body (coded, first 300, from <main>): <main>[U+000A]<h1>Ask about case T3B</h1>[U+000A]<p>The answer comes from the rule table and the guides (no AI). Your question is not shown again and not stored; the custody log records only the kind of question, the finding ids used and a fingerprint of the answer. Suggestions are text only.</p>[U+
+
+Server stopped (terminated by this script, exit 1). Server log:
+  | Serving case T3B on this computer only. Open: http://127.0.0.1:60360/<token>/
+  | Keep this address private (it is the key). Press Ctrl+C to stop.
+  | GET start 200
+  | GET findings 200
+  | GET finding 200
+  | GET finding 200
+  | GET reports 200
+  | GET board 200
+  | GET ask 200
+  | GET report_file 200
+  | GET report_file 200
+  | GET report_file 200
+  | POST ask 200
+  | GET not_found 404
+  | GET not_found 404
+  | GET not_found 404
+  | GET wrong_host 421
+  | GET wrong_host 421
+  | GET wrong_host 421
+  | POST ask_forbidden 403
+  | POST ask_forbidden 403
+  | POST ask_forbidden 403
+  | GET not_found 404
+  | GET not_found 404
+  | GET not_found 404
+  | GET not_found 404
+  | GET not_found 404
+  | GET not_found 404
+  | other error 414
+  | POST ask 413
+  | POST ask 200
+Changed files in the case folder: ['cases\\T3B\\custody.jsonl']
+Checks: 11 of 11 passed
+RESULT: all checks passed

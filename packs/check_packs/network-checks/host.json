@@ -1,0 +1,266 @@
+{
+ "format": "forensicsre-checks/1",
+ "checks": [
+  {
+   "id": "host.reboot",
+   "title": "Repaired packages wait for a restart",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "fact": "reboot_required",
+    "true": true
+   },
+   "show": [
+    "reboot_packages",
+    "kernel"
+   ],
+   "source": "Ubuntu and Debian: /run/reboot-required",
+   "fix": "Restart the computer.",
+   "not_checked": "which of the running programs still use the old files"
+  },
+  {
+   "id": "host.firewall-none",
+   "title": "No rule of the firewall stops incoming connections",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "fact": "firewall.filters",
+    "true": false
+   },
+   "show": [
+    "firewall.ufw_on",
+    "firewall.input_chains"
+   ],
+   "cis": [
+    "4.2.3"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "Switch on ufw (sudo ufw enable) after allowing SSH, or set nftables rules.",
+   "not_checked": "firewalls outside this computer; what single rules allow"
+  },
+  {
+   "id": "host.firewall-ufw-off",
+   "title": "The firewall ufw is switched off",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "low",
+   "confidence": "medium",
+   "requires": {
+    "facts": [
+     "firewall.ufw_only"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "not": {
+       "fact": "firewall.ufw_on",
+       "true": true
+      }
+     },
+     {
+      "fact": "firewall.ufw_only",
+      "true": false
+     }
+    ]
+   },
+   "show": [
+    "firewall.ufw_on"
+   ],
+   "cis": [
+    "4.2.3"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "Switch on ufw (sudo ufw enable) after allowing SSH.",
+   "not_checked": "other firewall rules: the kernel's list needs root rights (--sudo); firewalls outside this computer"
+  },
+  {
+   "id": "host.firewall-policy",
+   "title": "ufw does not refuse incoming connections by default",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "not": {
+     "fact": "firewall.ufw_input",
+     "in": [
+      "DROP",
+      "REJECT"
+     ]
+    }
+   },
+   "show": [
+    "firewall.ufw_input"
+   ],
+   "cis": [
+    "4.2.7"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "sudo ufw default deny incoming",
+   "not_checked": "whether ufw is switched on"
+  },
+  {
+   "id": "host.servers",
+   "title": "Servers start on their own that the benchmark advises against when they are not needed",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "not": {
+     "fact": "units.servers",
+     "empty": true
+    }
+   },
+   "show": [
+    "units.servers"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark, section 2.1",
+   "fix": "Switch off what is not needed (systemctl disable --now).",
+   "not_checked": "whether they are needed here: only the owner knows"
+  },
+  {
+   "id": "host.mail-open",
+   "title": "A mail server waits for connections from other computers",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "fact": "mail_open",
+    "true": true
+   },
+   "show": [],
+   "cis": [
+    "2.1.21"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "Let it listen on 127.0.0.1 only.",
+   "not_checked": "ports 465 and 587"
+  },
+  {
+   "id": "host.journal-lost",
+   "title": "The journal is lost at every restart",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "fact": "journal.kept",
+    "true": false
+   },
+   "show": [
+    "journal.storage"
+   ],
+   "cis": [
+    "6.1.2.4"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "Storage=persistent in journald.conf.",
+   "not_checked": "whether logs are sent to another computer"
+  },
+  {
+   "id": "host.journal-compress",
+   "title": "The journal is not set to compress",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "fact": "journal.compress",
+    "true": false
+   },
+   "show": [],
+   "cis": [
+    "6.1.2.3"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "Compress=yes in journald.conf.",
+   "not_checked": "nothing more"
+  },
+  {
+   "id": "host.apparmor-off",
+   "title": "AppArmor is switched off",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "fact": "apparmor.on",
+    "true": false
+   },
+   "show": [],
+   "cis": [
+    "1.3.1.2"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "Take apparmor=0 out of the start options.",
+   "not_checked": "other protection such as SELinux"
+  },
+  {
+   "id": "host.apparmor-complain",
+   "title": "AppArmor only writes down, and does not stop, for some programs",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "not": {
+     "fact": "apparmor.complain",
+     "empty": true
+    }
+   },
+   "show": [
+    "apparmor.complain"
+   ],
+   "cis": [
+    "1.3.1.4"
+   ],
+   "source": "CIS Ubuntu Linux 24.04 LTS Benchmark",
+   "fix": "aa-enforce for the named programs after a test.",
+   "not_checked": "programs without any profile"
+  },
+  {
+   "id": "host.updates",
+   "title": "Security updates are not installed automatically",
+   "family": "host",
+   "type": "authenticated",
+   "scope": "host",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "fact": "updates.automatic",
+    "true": false
+   },
+   "show": [],
+   "source": "Ubuntu: unattended-upgrades",
+   "fix": "Switch on unattended-upgrades, or update by hand on a fixed day.",
+   "not_checked": "whether somebody updates by hand"
+  }
+ ]
+}

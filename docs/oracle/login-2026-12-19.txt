@@ -1,0 +1,2 @@
+va-18 (2026-12-19), lab/oracle_login.py: checks on the copy made over SSH (on Windows) against the same checks run on the lab VM itself, once as user, once with sudo
+equal in both runs: SSH settings 18 rows, rights of files 20, accounts 1 (2 with sudo), kernel values 23, login texts 2, password rules 19, groups 7, /var/lib/dpkg/status (same SHA-256), 2,251 packages, 131 Python packages, 13 snaps

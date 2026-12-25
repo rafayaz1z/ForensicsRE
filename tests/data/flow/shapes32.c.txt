@@ -1,0 +1,470 @@
+// at 0x804926f
+u32 f_add(u32 a_4, u32 a_8)
+{
+    return (a_4 + (a_8 + (a_8 * 2))) - 7;
+}
+
+// at 0x804927f
+u32 f_signs(u32 a_4, u32 a_8, u32 a_c)
+{
+    u32 eax, ecx, edx;
+    ecx = a_4;
+    edx = a_8;
+    if ((i32)a_4 < (i32)a_8) {
+        eax = a_c + 1;
+    } else {
+        eax = (ecx != edx) ? (u32)((ecx - edx) + ((ecx - edx) * 4)) : (u32)(a_c >> 3);
+    }
+    return eax;
+}
+
+// at 0x80492aa
+u32 f_abs(u32 a_4)
+{
+    return ((i32)((u32)0 - a_4) < 0) ? (u32)a_4 : (u32)-(a_4);
+}
+
+// at 0x80492b6
+u32 f_max3(u32 a_4, u32 a_8, u32 a_c)
+{
+    return ((i32)(((i32)a_4 < (i32)a_c) ? (u32)a_c : (u32)a_4) < (i32)a_8) ? (u32)a_8 : (u32)(((i32)a_4 < (i32)a_c) ? (u32)a_c : (u32)a_4);
+}
+
+// at 0x80492cd
+u32 f_sum(u32 a_4, u32 a_8, u32 a_c)
+{
+    u32 eax, ebp, ecx, edi, edx, esi;
+    ebp = a_8;
+    edi = a_4;
+    esi = a_c & 0x3f;
+    if ((a_c & 0x3f) == 0) {
+        ecx = esi;
+    } else {
+        edx = 0;
+        eax = 0;
+        ecx = 0;
+        while (1) {
+            u8 t1 = esi != (eax + 1);
+            ecx = ecx + (edx ^ ebp);
+            edx = edx + edi;
+            eax = eax + 1;
+            if (t1 == 0) {
+                break;
+            }
+        }
+    }
+    return ecx;
+}
+
+// at 0x804931a
+u32 f_nested(u32 a_4, u32 a_8)
+{
+    u32 eax, ecx, edi, edx, esi;
+    edi = a_8 & 0xf;
+    esi = a_4;
+    ecx = 0;
+    if ((a_8 & 0xf) != 0) {
+        while (1) {
+            if (ecx < edi) {
+                edx = ecx * ecx;
+                eax = ecx;
+                while (1) {
+                    if (((u8)(ecx ^ eax) & 1) == 0) {
+                        if ((esi & 0x80000) != 0) {
+                            break;
+                        }
+                        esi = (edx + esi) + 1;
+                    }
+                    u8 t2 = edi == (eax + 1);
+                    eax = eax + 1;
+                    edx = edx + ecx;
+                    if (t2 != 0) {
+                        break;
+                    }
+                }
+            }
+            u8 t3 = edi == (ecx + 1);
+            ecx = ecx + 1;
+            if (t3 != 0) {
+                break;
+            }
+        }
+    }
+    return esi;
+}
+
+// at 0x8049374
+u32 f_while(u32 a_4)
+{
+    u32 eax, edx;
+    eax = a_4;
+    edx = a_4 & 0xfffe;
+    if ((a_4 & 0xfffe) != 0) {
+        eax = (((u32)(u16)eax | 1) & 0xffff0000) | (u16)((u32)(u16)eax | 1);
+        edx = 0;
+        while (1) {
+            u32 t3 = (((u8)eax & 1) == 0) ? (u32)(eax >> 1) : (u32)((eax + (eax * 2)) + 1);
+            eax = t3;
+            edx = edx + 1;
+            if (t3 == 1) {
+                break;
+            }
+            if (edx > 0x1f3) {
+                break;
+            }
+        }
+    }
+    return edx;
+}
+
+// at 0x80493c3
+u32 f_do(u32 a_4)
+{
+    u32 eax, edx;
+    edx = a_4;
+    eax = a_4;
+    while (1) {
+        u8 t2 = (eax >> 1) != 0;
+        eax = eax >> 1;
+        if (t2 == 0) {
+            break;
+        }
+    }
+    return (edx == 0) ? (u32)1 : (u32)((u32)0x20 - (((u32)0x1f - __builtin_clz(edx)) ^ 0x1f));
+}
+
+// at 0x80493e8
+u32 f_gcd(u32 a_4, u32 a_8)
+{
+    u32 eax, ebx, ecx;
+    eax = a_4;
+    ecx = a_8;
+    if (a_8 == 0) {
+        ebx = eax;
+    } else {
+        while (1) {
+            u32 t2 = eax % ecx;
+            ebx = ecx;
+            eax = ecx;
+            ecx = t2;
+            if (t2 == 0) {
+                break;
+            }
+        }
+    }
+    return ebx;
+}
+
+// at 0x8049419
+u32 f_switch(u32 a_4, u32 a_8)
+{
+    u32 eax, edx;
+    edx = a_8;
+    eax = a_4 & 0xf;
+    if ((a_4 & 0xf) <= 9) {
+        switch (eax) {
+        case 0:
+            return edx + 1;
+        case 1:
+            return edx + edx;
+        case 2:
+            return edx - 9;
+        case 3:
+            edx = edx ^ 0x55;
+            break;
+        case 4:
+            break;
+        case 5:
+            return ~(edx);
+        case 6:
+            return edx >> 3;
+        case 7:
+            return edx * 4;
+        case 8:
+            goto L_8049456;
+        case 9:
+            return 0x63;
+        default: __builtin_unreachable();
+        }
+        return edx + 4;
+    }
+  L_8049456:;
+    return (edx * 8) - edx;
+}
+
+// at 0x8049466
+u32 f_switch2(u32 a_4, u32 a_8)
+{
+    u32 ecx, edx;
+    u32 t2 = ((u32)(((u64)a_4 * 0xb21642c9) >> 0x20) >> 4) * 0x17;
+    ecx = (a_4 - t2) - 3;
+    if (((a_4 - t2) - 3) <= 9) {
+        switch (ecx) {
+        case 0:
+            edx = a_8 + 2;
+            goto L_804948f;
+        case 1:
+            edx = a_8 * a_8;
+            goto L_804948f;
+        case 2:
+            edx = a_8 ^ 5;
+            goto L_804948f;
+        case 3:
+            edx = (u32)5 - a_8;
+            goto L_804948f;
+        case 4:
+            edx = (a_8 >> 4) + ((a_8 >> 3) + ((a_8 >> 2) + ((a_8 + (a_8 >> 1)) + 5)));
+            goto L_804948f;
+        case 5:
+            edx = a_8 | 8;
+            goto L_804948f;
+        case 6: case 7:
+            break;
+        case 8:
+            edx = 1;
+            goto L_804948f;
+        case 9:
+            edx = (u32)(((u64)a_8 * 0xaaaaaaab) >> 0x20) >> 1;
+            goto L_804948f;
+        default: __builtin_unreachable();
+        }
+    }
+    edx = 5;
+  L_804948f:;
+    return edx + (edx * 2);
+}
+
+// at 0x80494fd
+u32 f_div(u32 a_4, u32 a_8)
+{
+    u32 eax, ecx;
+    ecx = a_8;
+    eax = 0;
+    if ((a_8 + 1) > 1) {
+        eax = (u32)((i32)a_4 / (i32)ecx) + ((u32)((i32)a_4 % (i32)ecx) * 0x64);
+    }
+    return eax;
+}
+
+// at 0x804951b
+u32 f_udiv(u32 a_4, u32 a_8)
+{
+    u32 eax, ecx;
+    ecx = a_8;
+    eax = 1;
+    if (a_8 != 0) {
+        eax = (a_4 / ecx) + (a_4 % ecx);
+    }
+    return eax;
+}
+
+// at 0x8049536
+u32 f_divk(u32 a_4, u32 a_8)
+{
+    u32 t6 = ((u32)(((u64)a_4 * 0xcccccccd) >> 0x20) >> 3) + (((u32)(((u64)a_4 * 0xcccccccd) >> 0x20) >> 3) * 4);
+    return (((((u32)(((u64)a_4 * 0x24924925) >> 0x20) + ((a_4 - (u32)(((u64)a_4 * 0x24924925) >> 0x20)) >> 1)) >> 2) + (a_4 - (t6 + t6))) + ((u32)((i32)(u32)(((u64)(i64)(i32)a_8 * 0x38e38e39) >> 0x20) >> 1) - (u32)((i32)a_8 >> 0x1f))) + (((a_8 + ((u32)((i32)a_8 >> 0x1f) >> 0x1c)) & 0xf) - ((u32)((i32)a_8 >> 0x1f) >> 0x1c));
+}
+
+// at 0x8049591
+u32 f_bytes(u32 a_4)
+{
+    return (((u32)(i32)(i8)(u8)(a_4 >> 0x10) + (a_4 >> 0x18)) + (u32)(u8)(a_4 - (a_4 >> 8))) + ((u32)(u8)a_4 + (u32)(u8)(a_4 >> 8));
+}
+
+// at 0x80495bf
+u32 f_logic(u32 a_4, u32 a_8, u32 a_c)
+{
+    u32 eax, ecx, edx;
+    eax = a_4;
+    edx = a_8;
+    ecx = a_c;
+    if ((i32)a_4 > 3) {
+        if ((i32)edx <= 4) {
+            goto L_80495d5;
+        }
+    }
+    if (ecx != 0) {
+        if ((eax & edx) == 0) {
+            goto L_80495d5;
+        }
+    }
+    return edx;
+  L_80495d5:;
+    return eax ^ ecx;
+}
+
+// at 0x80495e3
+u32 f_table(u32 a_4)
+{
+    u16 t1 = *(u16 *)(((a_4 & 0xf) * 2) + 0x804c080);
+    return ((u32)t1 + ((u32)t1 * 2)) + (u32)*(u16 *)((((a_4 >> 4) & 0xf) * 2) + 0x804c080);
+}
+
+// at 0x8049605
+u32 f_local(u32 a_4, u32 a_8)
+{
+    u32 eax, ecx, edx, esi;
+    _Alignas(16) u8 stack[128];
+    *(u32 *)(u32)&stack[44] = *(u32 *)(gs_base + 0x14);
+    esi = a_4;
+    edx = a_8;
+    eax = (u32)&stack[12];
+    while (1) {
+        *(u32 *)eax = edx;
+        u8 t6 = (eax + 4) != (u32)&stack[44];
+        edx = edx + esi;
+        eax = eax + 4;
+        if (t6 == 0) {
+            break;
+        }
+    }
+    eax = (u32)&stack[40];
+    ecx = 0;
+    while (1) {
+        u8 t7 = (eax - 4) != (u32)&stack[8];
+        ecx = ((ecx << 5) - ecx) + *(u32 *)eax;
+        eax = eax - 4;
+        if (t7 == 0) {
+            break;
+        }
+    }
+    if (*(u32 *)(u32)&stack[44] != *(u32 *)(gs_base + 0x14)) {
+        __stack_chk_fail();
+    } else {
+        return ecx;
+    }
+}
+
+// at 0x804968c
+u32 f_calls(u32 a_4, u32 a_8)
+{
+    u32 t1 = f_add(a_4, a_8);
+    u32 t2 = f_gcd(a_4, a_8 | 1);
+    u32 t3 = f_do(a_8);
+    return (t2 + t3) ^ t1;
+}
+
+// at 0x80496c9
+u32 f_fact(u32 a_4)
+{
+    u32 eax, edx;
+    edx = a_4;
+    eax = 1;
+    if (((u8)a_4 & 0xe) != 0) {
+        u32 t1 = f_fact((edx & 0xf) - 1);
+        eax = t1 * (edx & 0xf);
+    }
+    return eax;
+}
+
+// at 0x80496f9
+u32 f_fib(u32 a_4)
+{
+    u32 ebx;
+    ebx = a_4 & 0xf;
+    if (((u8)a_4 & 0xe) != 0) {
+        u32 t1 = f_fib(ebx - 1);
+        u32 t2 = f_fib(ebx - 2);
+        ebx = t1 + t2;
+    }
+    return ebx;
+}
+
+// at 0x8049735
+u32 f_mem(u32 a_4, u32 a_8, u32 a_c)
+{
+    *(u32 *)a_c = a_4;
+    *(u32 *)(a_c + 4) = a_8;
+    *(u32 *)(a_c + 0x10) = a_4 ^ a_8;
+    *(u8 *)(a_c + 0x14) = (u8)a_4;
+    u32 t1 = *(u32 *)(a_c + 0xc);
+    *(u32 *)(a_c + 0xc) = (a_4 - a_8) + t1;
+    return (u32)(u16)(a_4 ^ a_8) + ((a_4 - a_8) + t1);
+}
+
+// at 0x8049760
+u32 f_count(u32 a_4)
+{
+    u32 eax, ecx;
+    eax = a_4;
+    if (a_4 == 0) {
+        ecx = 0;
+    } else {
+        ecx = 0;
+        while (1) {
+            u8 t1 = (eax & (eax - 1)) != 0;
+            eax = eax & (eax - 1);
+            ecx = ecx + 1;
+            if (t1 == 0) {
+                break;
+            }
+        }
+    }
+    return ecx;
+}
+
+// at 0x8049784
+u32 f_goto(u32 a_4, u32 a_8)
+{
+    u32 eax, ebx, ecx, edx;
+    eax = a_4;
+    ecx = a_8;
+    edx = 0;
+    while (1) {
+        ebx = edx + 3;
+        if (((u8)eax & 1) != 0) {
+            eax = eax >> 1;
+            edx = ebx;
+        } else {
+            if (((u8)ecx & 1) == 0) {
+                eax = eax ^ ecx;
+                edx = ebx;
+                break;
+            }
+            u8 t1 = (ecx >> 1) > 0x64;
+            ecx = ecx >> 1;
+            edx = edx + 4;
+            if (t1 == 0) {
+                break;
+            }
+        }
+        if (edx > 0x28) {
+            break;
+        }
+    }
+    return (eax + (eax * 2)) + (ecx + edx);
+}
+
+// at 0x80497ce
+u32 f_six(u32 a_4, u32 a_8, u32 a_c, u32 a_10, u32 a_14, u32 a_18)
+{
+    return ((a_4 - a_8) + (a_10 * a_c)) ^ ((a_18 >> 1) + a_14);
+}
+
+// at 0x80497ee
+u32 f_order(u32 a_4, u32 a_8)
+{
+    return (((((u32)(u8)((i32)a_4 < (i32)a_8) + ((u32)(u8)((i32)a_4 <= (i32)a_8) * 2)) + ((u32)(u8)((i32)a_4 > (i32)a_8) * 4)) + ((u32)(u8)(a_4 < a_8) * 8)) + ((u32)(u8)(a_4 >= a_8) << 4)) + ((u32)((i32)a_4 >> 0x1a) & 0x20);
+}
+
+// at 0x804982f
+u32 f_search(u32 a_4)
+{
+    u32 eax, ebx, ecx, esi;
+    esi = a_4 - (((u32)(((u64)a_4 * 0x431bde83) >> 0x20) >> 0x12) * 0xf4240);
+    ebx = 0;
+    ecx = 0x3e8;
+    while (1) {
+        if ((i32)ebx >= (i32)ecx) {
+            break;
+        }
+        u32 t4 = (u32)((i32)(((ebx + ecx) >> 0x1f) + (ebx + ecx)) >> 1);
+        eax = t4;
+        if ((t4 * t4) < esi) {
+            ebx = eax + 1;
+        } else {
+            ecx = eax;
+        }
+    }
+    return ebx;
+}

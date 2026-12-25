@@ -1,0 +1,36 @@
+Time stamps and root certificates (gap G3, re-12), 2026-12-19, owner's PC.
+
+1,200 ordinary signed programs against Windows (lab/oracle_stamps.py, lab/oracle_stamps.ps1):
+1284 signed programs read
+not read by us: 0
+kinds: {'RFC 3161': 1086, 'countersignature': 114}
+name of the stamping certificate equal: 1180 of 1200
+Windows status, our stamp ok, our root found: {"('Valid', True, True)": 1181, "('Valid', True, False)": 19}
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\igdde64.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: DigiCert SHA256 RSA4096 Timestamp Responder 2025 1 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\vboxusbmon.inf_amd64_e4b8ff30cfbd2872\VBoxUSBMon.sys
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\ialpss2_spi_adl.inf_amd64_c6da750d5b26e25f\iaLPSS2_SPI_ADL.sys
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\intcoed.inf_amd64_fa928718b2f309e5\WoV\Service\MultichannelWoVCfg.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: DigiCert Timestamp 2024 countersignature None  C:\Windows\System32\DriverStore\FileRepository\ftwbioumdfdriverv2.inf_amd64_29bafb5c0e5dfd22\ftWbioUmdfDriverV2.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: DigiCert SHA256 RSA4096 Timestamp Responder 2025 1 RFC 3161 None  C:\Program Files\Flameshot\bin\vcruntime140_1.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\hideventfilter.inf_amd64_fe647780965d118d\HidEventFilter.sys
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\igdfcl32.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: DigiCert Timestamp 2022 - 2 countersignature None  C:\Windows\System32\drivers\AppleKmdfFilter.sys
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\Intel_OpenCL_ICD64.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\mfx_media_merit_32.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\vulkan-1-64.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\detectionverificationdrv.inf_amd64_3cd385e4144c2f6d\MultichannelWoVCfg.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: DigiCert Timestamp 2022 - 2 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\rt640x64.inf_amd64_fd76af1601d4a289\rt640x64.sys
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\intel_gfx_api-x86.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\igd12umd32.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\IntelControlLib.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo RSA Time Stamping Signer #4 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\dal.inf_amd64_af50fdb80983f7bc\jhi_service.exe
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: TIMESTAMP-SHA256-2019-10-15 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\igcc_dch.inf_amd64_4e93878658043b21\Newtonsoft.Json.dll
+  LOOK Valid | Windows: Microsoft Time-Stamp Service | ours: Sectigo Public Time Stamping Signer R36 RFC 3161 None  C:\Windows\System32\DriverStore\FileRepository\iigd_dch.inf_amd64_6dbda5f65ac7a369\igdumdim64.dll
+
+The 20 LOOK lines: Windows says SignatureType Catalog for all of them, so it answered for a separate catalog file; we read the signature inside the program.
+
+Times: 70 of 70 equal to osslsigncode (25 countersignatures, 45 RFC 3161).
+Root certificates read from the registry with own code: 53, the same 53 as Windows' Cert: drive.
+
+Lab samples (tests/data/stamps), osslsigncode: stamp-rfc3161 and stamp-counter ok; stamp-other and stamp-late refused, as here.
+stamp-counter-bare (hash without its label): OpenSSL refuses this old form, Windows accepts it (SteamStreamingSpeakers.sys), so we accept it too.

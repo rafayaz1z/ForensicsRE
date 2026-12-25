@@ -1,0 +1,124 @@
+Stage 3f done-check on Ubuntu 26.04.1 (Python 3.14.4), 2026-12-12, over ssh (alias forensicsre-vm, key login). Zip of commit 532aed8 made with git -c core.autocrlf=false archive: 239 files, 0 files with CR bytes, SHA-256 cfac409f3730e64250edc5cfca39222707e76f6fe48fa333494806beeb9e2b22 (checked again on the VM below). Written only inside ~/forensicsre-6e3/src-3f; no sudo, nothing installed. /bin/ls was only READ (hashed and parsed), never run; on this system /bin/ls resolves to /usr/lib/cargo/bin/coreutils/ls (the Rust coreutils build), and the evidence register records that resolved path. pdftotext (poppler) on each saved report.pdf compared with the saved report.html by the scratch script lab/out/compare_pdftotext_3f.py (it ignores the page-number line and the three new note lines). Output copied unchanged from lab/out/vm-3f-output.txt.
+
+== checksum
+cfac409f3730e64250edc5cfca39222707e76f6fe48fa333494806beeb9e2b22  src-3f.zip
+== unzip
+== files with CR bytes (none expected):
+== tests
+Ran 592 tests in 12.286s
+
+OK
+== /bin/ls SHA-256 before
+f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02  /bin/ls
+
+$ python3 run.py init --case-id DC3F-LNX --examiner Owner --title 3f done-check: /bin/ls --authorized
+Case DC3F-LNX created at /home/labuser/forensicsre-6e3/src-3f/tree/cases/DC3F-LNX
+Authorization recorded in the custody log.
+(exit 0)
+
+$ python3 run.py evidence add /bin/ls --case DC3F-LNX
+E001 added: /usr/lib/cargo/bin/coreutils/ls
+  size   11807104 bytes
+  sha256 f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02
+  md5    56aced94aca2aeebb4ac0bf8f40a18f6
+(exit 0)
+
+$ python3 run.py analyze --case DC3F-LNX --evidence E001
+Analyzing E001 with Programs and Malware v0.1.0 (static: the file is read, never run)...
+
+A 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian. Attention: none found.
+
+What it is: a 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian.
+Built-in protections: NX yes, PIE yes, RELRO full, stack canary yes, fortify yes.
+It needs 6 libraries (libsystemd.so.0, libselinux.so.1, libgcc_s.so.1, libm.so.6, libc.so.6 ...) and uses 305 functions from them.
+Symbol names were removed (stripped). This is normal for released programs.
+Loader: /lib64/ld-linux-x86-64.so.2.
+No signs of packing were found.
+
+Abilities found:
+  - Uses socket functions (local or network; not decided) [info]
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0001, F0002, F0003
+Full report:    /home/labuser/forensicsre-6e3/src-3f/tree/cases/DC3F-LNX/work/E001-programs_malware-001.json
+(exit 0)
+
+$ python3 run.py report --case DC3F-LNX --format both
+Report R0001 saved in /home/labuser/forensicsre-6e3/src-3f/tree/cases/DC3F-LNX/reports/R0001
+  report.html  9747 bytes  sha256 1806dad0a8900b978d64c6843b1ac8a523adeb520afe1ef8cf51d652ae88d4c7
+  report.pdf  21909 bytes  sha256 2aaad94fa17ac2448137175489e79338d3487f60aa4560313a990d00c829e69c
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 6).
+(exit 0)
+
+$ python3 run.py report --case DC3F-LNX --format both
+Report R0002 saved in /home/labuser/forensicsre-6e3/src-3f/tree/cases/DC3F-LNX/reports/R0002
+  report.html  9747 bytes  sha256 4e7e730cbc2b4d0338042c5427e85718fd66c5e94da5728258427610f097eba9
+  report.pdf  21909 bytes  sha256 08e7f72921e32b1015a550155565d970e0a6a859a2249d361f2844ab44dcf0dc
+  honesty-notes.json  42 bytes  sha256 2c8d5a01e1335df56416894a4a82b7b20a6a33689a9bb9221673a2fa357c8d9c
+Custody entry report_created added (seq 7).
+(exit 0)
+
+$ python3 run.py custody verify --case DC3F-LNX
+OK: chain intact (7 entries)
+Final fingerprint of the log: 3f31b57fa4e611fcb7075544e7b1ceedb89df99af046da3718ba848954ad5fe8
+(exit 0)
+
+$ python3 lab/stage3f_donecheck.py DC3F-LNX
+Done-check of case DC3F-LNX (root /home/labuser/forensicsre-6e3/src-3f/tree), Python 3.14.4
+custody verify: OK chain intact (7 lines)
+report_created entries: 2; report_refused entries: 0
+
+== R0001 (custody seq 6): formats ['html', 'pdf'], rechecked True, custody_intact True, fingerprint_mismatch False, honesty notes 0, report time 2026-12-12T11:16:08+00:00
+   files in folder: ['honesty-notes.json', 'report.html', 'report.pdf']; not in the entry: none
+   honesty-notes.json: 42 bytes, sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511 -> MATCHES
+   report.html: 9747 bytes, sha256 1806dad0a8900b978d64c6843b1ac8a523adeb520afe1ef8cf51d652ae88d4c7 -> MATCHES
+   report.pdf: 21909 bytes, sha256 2aaad94fa17ac2448137175489e79338d3487f60aa4560313a990d00c829e69c -> MATCHES
+   | Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.
+   | Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: a6695f190c89a22e8fe73d4245894b512f96811d38e6a8f5d569c150a6918d38. Saving this report adds a "report_created" entry after it, so the log's current final fingerprint is different; that entry records this value.
+   report number line: yes
+   report time line: yes
+   fingerprint line = prev_hash = fingerprint_shown: yes
+   'none found' lines say 'does not mean the file is safe': yes
+
+== R0002 (custody seq 7): formats ['html', 'pdf'], rechecked True, custody_intact True, fingerprint_mismatch False, honesty notes 0, report time 2026-12-12T11:16:08+00:00
+   files in folder: ['honesty-notes.json', 'report.html', 'report.pdf']; not in the entry: none
+   honesty-notes.json: 42 bytes, sha256 2c8d5a01e1335df56416894a4a82b7b20a6a33689a9bb9221673a2fa357c8d9c -> MATCHES
+   report.html: 9747 bytes, sha256 4e7e730cbc2b4d0338042c5427e85718fd66c5e94da5728258427610f097eba9 -> MATCHES
+   report.pdf: 21909 bytes, sha256 08e7f72921e32b1015a550155565d970e0a6a859a2249d361f2844ab44dcf0dc -> MATCHES
+   | Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.
+   | Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: 8cf28e87c4724dbbadba36057d61fb8752f894b9df46203d89a18e2631d69b3e. Saving this report adds a "report_created" entry after it, so the log's current final fingerprint is different; that entry records this value.
+   report number line: yes
+   report time line: yes
+   fingerprint line = prev_hash = fingerprint_shown: yes
+   'none found' lines say 'does not mean the file is safe': yes
+
+report folders: ['R0001', 'R0002']; without a report_created entry: none
+RESULT: all checks passed
+(exit 0)
+
+== /bin/ls SHA-256 after
+f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02  /bin/ls
+
+== pdftotext on the saved PDFs against the saved HTML
+== R0001: HTML tokens 6095, PDF tokens 6095, furniture lines 3
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== R0002: HTML tokens 6095, PDF tokens 6095, furniture lines 3
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+Producer:        ForensicsRE
+CreationDate:    Sat Dec 12 16:16:08 2026 PKT
+Pages:           3
+PDF version:     1.4

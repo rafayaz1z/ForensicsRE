@@ -1,0 +1,12 @@
+rx-03: function names hidden as numbers with the program's own start value or own final XOR number (seedhash.py), 2026-12-20
+
+1. Planted programs (lab/seedhash_samples.sh, Ubuntu VM; clang 21.1.8 and lld, our own harmless C++ code; the compiler works out the numbers, not our
+   Python code). 96 sources, 12 recipes (ROR, ROL, djb2, sdbm, FNV, CRC-32, times 131, Jenkins), -O1 and -Os, two thirds with an own start value, one third
+   with an own final XOR number: 672 programs. Right recipe and right value: 672 of 672. Names (lab/oracle_seedhash.py):
+     Windows x64 708 of 708, x86 708 of 708, ARM64 708 of 708, ARM (Thumb) 704 of 708
+     Linux   x64 712 of 712, ARM64 710 of 712, ARM 710 of 712;   wrong names: 0
+2. Ordinary programs (lab/falsealarm_seedhash.py): 114 of Windows and Program Files, 392 of Ubuntu (also ARM libraries): no hit.
+3. The first version said "found" in 32 of 443 ordinary programs: names that look alike (close, fclose, pclose) give numbers that lie close together.
+   Such names now count as one.
+4. Time: 0.01 to 0.5 s in the middle; at most about 15 s, then a note says that not every way was tried (5 of 114 Windows programs, the large ones).
+Not tested with real malware (rule of this project); salted ways with another multiplier are not searched.

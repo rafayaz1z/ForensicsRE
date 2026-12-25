@@ -1,0 +1,7 @@
+{
+  "id": "network-checks",
+  "type": "check",
+  "name": "Network and system checks",
+  "version": "0.12.0",
+  "description": "Checks for SSH servers, open services, TLS, certificates, web servers, logins from manuals (only on request) and Linux computers. Every check is data: conditions on facts that the tool reads; nothing in here can send or run anything. A seen check is an indicator with its source, not a certainty."
+}

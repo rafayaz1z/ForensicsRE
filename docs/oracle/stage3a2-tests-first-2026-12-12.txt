@@ -1,0 +1,359 @@
+Tests first for Stage 3 checkpoint 3a2 (gap G24, custody log on a damaged line), run on 2026-12-12 on Windows 11, Python 3.14.6, on the OLD code (commit aa364f5 plus the new test file and the old-format sample tests/data/custody_stage1_sample.jsonl written by the old code). Command: py -3.14 -m unittest discover -s tests
+
+.......................................................................................................................................................................................................................................................................................................................................EE.F.EEFFEFEEE.EFFFFEFF..E.....................................
+======================================================================
+ERROR: test_append_after_a_damaged_middle_line_does_not_crash (test_stage3a2_custody.AppendTests.test_append_after_a_damaged_middle_line_does_not_crash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 160, in test_append_after_a_damaged_middle_line_does_not_crash
+    new = log.record("next")
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 52, in record
+    existing = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 48, in entries
+    out.append(json.loads(line))
+               ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_append_after_a_half_line_starts_a_fresh_line (test_stage3a2_custody.AppendTests.test_append_after_a_half_line_starts_a_fresh_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 148, in test_append_after_a_half_line_starts_a_fresh_line
+    new = log.record("after the power cut")
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 52, in record
+    existing = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 48, in entries
+    out.append(json.loads(line))
+               ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 50 (char 49)
+
+======================================================================
+ERROR: test_bad_json (test_stage3a2_custody.DamagedLineTests.test_bad_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 85, in test_bad_json
+    self.assert_failed(self.put([self.lines[0], b"this is not json {", self.lines[2]]), 2, "not valid JSON")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 64, in assert_failed
+    ok, message, _count = log.verify()
+                          ~~~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 73, in verify
+    entries = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 48, in entries
+    out.append(json.loads(line))
+               ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_bad_utf8 (test_stage3a2_custody.DamagedLineTests.test_bad_utf8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 88, in test_bad_utf8
+    self.assert_failed(self.put([self.lines[0], b'{"seq": 2, "action": "\xff\xfe"}', self.lines[2]]), 2, "UTF-8")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 64, in assert_failed
+    ok, message, _count = log.verify()
+                          ~~~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 73, in verify
+    entries = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 45, in entries
+    for line in handle:
+                ^^^^^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 338: invalid start byte
+
+======================================================================
+ERROR: test_damage_after_a_long_good_chain_is_found (test_stage3a2_custody.DamagedLineTests.test_damage_after_a_long_good_chain_is_found)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 129, in test_damage_after_a_long_good_chain_is_found
+    self.assert_failed(CustodyLog(self.path, "tester"), 24, "half line")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 64, in assert_failed
+    ok, message, _count = log.verify()
+                          ~~~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 73, in verify
+    entries = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 48, in entries
+    out.append(json.loads(line))
+               ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ':' delimiter: line 1 column 19 (char 18)
+
+======================================================================
+ERROR: test_first_damaged_line_is_reported (test_stage3a2_custody.DamagedLineTests.test_first_damaged_line_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 132, in test_first_damaged_line_is_reported
+    self.assert_failed(self.put([self.lines[0], b"garbage", b"more garbage"]), 2)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 64, in assert_failed
+    ok, message, _count = log.verify()
+                          ~~~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 73, in verify
+    entries = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 48, in entries
+    out.append(json.loads(line))
+               ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_half_line_at_the_end (test_stage3a2_custody.DamagedLineTests.test_half_line_at_the_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 91, in test_half_line_at_the_end
+    self.assert_failed(self.put([self.lines[0], self.lines[1], self.lines[2][:50]], end=b""), 3, "half line")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 64, in assert_failed
+    ok, message, _count = log.verify()
+                          ~~~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 73, in verify
+    entries = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 48, in entries
+    out.append(json.loads(line))
+               ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 50 (char 49)
+
+======================================================================
+ERROR: test_half_line_in_the_middle (test_stage3a2_custody.DamagedLineTests.test_half_line_in_the_middle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 97, in test_half_line_in_the_middle
+    self.assert_failed(self.put([self.lines[0], self.lines[1][:50], self.lines[2]]), 2, "not valid JSON")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 64, in assert_failed
+    ok, message, _count = log.verify()
+                          ~~~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 73, in verify
+    entries = self.entries()
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 48, in entries
+    out.append(json.loads(line))
+               ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 48 (char 47)
+
+======================================================================
+ERROR: test_lines_shows_every_line_in_place (test_stage3a2_custody.DamagedLineTests.test_lines_shows_every_line_in_place)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 136, in test_lines_shows_every_line_in_place
+    rows = log.lines()
+           ^^^^^^^^^
+AttributeError: 'CustodyLog' object has no attribute 'lines'
+
+======================================================================
+ERROR: test_not_an_object (test_stage3a2_custody.DamagedLineTests.test_not_an_object)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 114, in test_not_an_object
+    self.assert_failed(self.put([self.lines[0], b"[1, 2]", self.lines[2]]), 2, "not a JSON object")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 64, in assert_failed
+    ok, message, _count = log.verify()
+                          ~~~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\custody.py", line 76, in verify
+    if entry.get("seq") != index:
+       ^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_old_log_verifies_as_intact_and_nothing_is_written (test_stage3a2_custody.OldLogTests.test_old_log_verifies_as_intact_and_nothing_is_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 191, in test_old_log_verifies_as_intact_and_nothing_is_written
+    self.assertEqual(all(r["reason"] is None for r in log.lines()), True)
+                                                      ^^^^^^^^^
+AttributeError: 'CustodyLog' object has no attribute 'lines'
+
+======================================================================
+FAIL: test_verify_and_show_on_a_half_line (test_stage3a2_custody.CliTests.test_verify_and_show_on_a_half_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 229, in test_verify_and_show_on_a_half_line
+    self.assertEqual(code, 2, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : Error: Unterminated string starting at: line 1 column 12 (char 11)
+
+
+======================================================================
+FAIL: test_changed_content (test_stage3a2_custody.DamagedLineTests.test_changed_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 110, in test_changed_content
+    self.assert_failed(self.put([self.lines[0], self.edit(1, action="something else"), self.lines[2]]),
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       2, "content was changed")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 66, in assert_failed
+    self.assertTrue(message.startswith(f"at line {line}:"), message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : entry 2: content was changed after it was written
+
+======================================================================
+FAIL: test_complete_entry_without_line_ending_is_not_intact (test_stage3a2_custody.DamagedLineTests.test_complete_entry_without_line_ending_is_not_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 94, in test_complete_entry_without_line_ending_is_not_intact
+    self.assert_failed(self.put(self.lines, end=b""), 3, "line break")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 65, in assert_failed
+    self.assertFalse(ok, message)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: True is not false : chain intact
+
+======================================================================
+FAIL: test_empty_line_is_damage_not_skipped (test_stage3a2_custody.DamagedLineTests.test_empty_line_is_damage_not_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 117, in test_empty_line_is_damage_not_skipped
+    self.assert_failed(self.put([self.lines[0], b"", self.lines[1], self.lines[2]]), 2, "empty line")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 65, in assert_failed
+    self.assertFalse(ok, message)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: True is not false : chain intact
+
+======================================================================
+FAIL: test_missing_field (test_stage3a2_custody.DamagedLineTests.test_missing_field) (field='prev_hash')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 102, in test_missing_field
+    self.assert_failed(self.put([self.lines[0], self.edit(1, **{name: DROP}), self.lines[2]]),
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       2, f"missing field '{name}'")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 66, in assert_failed
+    self.assertTrue(message.startswith(f"at line {line}:"), message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : entry 2: link to the previous entry is broken
+
+======================================================================
+FAIL: test_missing_field (test_stage3a2_custody.DamagedLineTests.test_missing_field) (field='entry_hash')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 102, in test_missing_field
+    self.assert_failed(self.put([self.lines[0], self.edit(1, **{name: DROP}), self.lines[2]]),
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       2, f"missing field '{name}'")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 66, in assert_failed
+    self.assertTrue(message.startswith(f"at line {line}:"), message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : entry 2: content was changed after it was written
+
+======================================================================
+FAIL: test_missing_field (test_stage3a2_custody.DamagedLineTests.test_missing_field) (field='seq')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 102, in test_missing_field
+    self.assert_failed(self.put([self.lines[0], self.edit(1, **{name: DROP}), self.lines[2]]),
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       2, f"missing field '{name}'")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 66, in assert_failed
+    self.assertTrue(message.startswith(f"at line {line}:"), message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : entry 2: sequence number is None (missing or reordered entry)
+
+======================================================================
+FAIL: test_missing_field (test_stage3a2_custody.DamagedLineTests.test_missing_field) (field='action')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 102, in test_missing_field
+    self.assert_failed(self.put([self.lines[0], self.edit(1, **{name: DROP}), self.lines[2]]),
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       2, f"missing field '{name}'")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 66, in assert_failed
+    self.assertTrue(message.startswith(f"at line {line}:"), message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : entry 2: content was changed after it was written
+
+======================================================================
+FAIL: test_reordered_and_deleted_lines (test_stage3a2_custody.DamagedLineTests.test_reordered_and_deleted_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 120, in test_reordered_and_deleted_lines
+    self.assert_failed(self.put([self.lines[0], self.lines[2], self.lines[1]]), 2, "sequence number")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 66, in assert_failed
+    self.assertTrue(message.startswith(f"at line {line}:"), message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : entry 2: sequence number is 3 (missing or reordered entry)
+
+======================================================================
+FAIL: test_wrong_chain_hash (test_stage3a2_custody.DamagedLineTests.test_wrong_chain_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 106, in test_wrong_chain_hash
+    self.assert_failed(self.put([self.lines[0], self.edit(1, prev_hash="a" * 64), self.lines[2]]),
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       2, "link to the previous entry is broken")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a2_custody.py", line 66, in assert_failed
+    self.assertTrue(message.startswith(f"at line {line}:"), message)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : entry 2: link to the previous entry is broken
+
+----------------------------------------------------------------------
+Ran 387 tests in 19.532s
+
+FAILED (failures=10, errors=11)

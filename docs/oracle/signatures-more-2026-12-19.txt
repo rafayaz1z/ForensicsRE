@@ -1,0 +1,11 @@
+re-36 (2026-12-19), lab/oracle_signatures.py, samples lab/more_signature_samples.sh
+Apps against apksigner 35.0.2 (scheme by scheme; asked for Android levels 21-23, 24-27 and 28, because it stops at the newest scheme a level knows): 10 own apps (RSA and EC keys, v1/v2/v3 in 5 mixtures), 2 small ones, 3 F-Droid apps,
+each as it is, with changed content, with a changed name in front, with a changed index: 24 of 24, 20 of 20, 16 of 16 answers equal. First run: 22 of 36; v2 was asked for in the wrong way, and a changed file name in front of the content was
+called a v1 fault by us, which it is not (corrected).
+Windows programs with more than one signature (first 60 found): 81 further signatures, all fit. No second tool for these; osslsigncode was used for the own samples.
+Catalogs with page hashes in C:/Windows/System32/CatRoot: the first 6 found are read (1 table each); not compared with a second tool.
+Revocation, flameshot-cli.exe (GlobalSign), asked on 2026-12-19:
+  OCSP ours good, good; openssl ocsp good, good
+  http://crl.globalsign.com/codesigningrootr45.crl      SHA-256 190770d23ec5f9270dbf16437b174f3bc072c75d38aa12fdae659f1f4805b86e  ours 0 entries, signature verified; openssl 0, verify OK
+  http://crl.globalsign.com/gsgccr45codesignca2020.crl  SHA-256 363f28583aa0f6376a99d63936eb04d52e0f2f3ea1e8e0db04ac3b6cd88b3d86  ours 334 entries, signature verified; openssl 334, verify OK
+A revoked certificate: own test CA (tests/test_signatures_more.py), list and OCSP made by openssl, reason keyCompromise found.

@@ -1,0 +1,175 @@
+......................................................................................................................................................................................................................................................................................................................................................................................................................................................................GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET report_file 200
+...........other error 400
+.other error 400
+.other error 400
+other error 400
+other error 400
+other error 400
+other error 400
+other error 400
+other error 400
+other error 400
+GET findings 200
+.GET report_refused 409
+.GET report_refused 409
+GET reports 200
+.GET reports 200
+GET report_file 200
+.GET report_refused 409
+GET report_file 200
+GET reports 200
+.GET report_refused 409
+GET reports 200
+.GET report_file 200
+GET report_file 200
+GET report_file 200
+GET reports 200
+....GET findings 200
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+................................................................................................................................................................................................................................................................................s.....s......................................................................................POST ask 413
+.POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask 200
+POST ask 200
+.POST ask 411
+POST ask 400
+POST not_found 404
+.other error 414
+.GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET findings 200
+GET findings 200
+GET findings 200
+.GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.....GET findings 200
+GET finding 200
+.POST ask 200
+POST ask 200
+POST ask 200
+POST ask 200
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+GET report_file 200
+GET report_file 200
+GET report_file 200
+GET not_found 404
+GET wrong_host 421
+POST ask 200
+POST ask_forbidden 403
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+POST ask 200
+POST ask 200
+.GET report_file 200
+GET report_file 200
+GET report_file 200
+GET not_found 404
+.POST ask 200
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+POST ask 200
+GET not_found 404
+GET wrong_host 421
+POST ask_forbidden 403
+other error 414
+GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+.POST ask 200
+POST ask 200
+POST ask 200
+POST ask 200
+...........----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 39048)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/labuser/forensicsre-6e3/src-g49/tree/tests/test_stage3j_ai.py", line 93, in do_POST
+    self.wfile.write(out)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+...........................................................................................................................
+----------------------------------------------------------------------
+Ran 994 tests in 65.914s
+
+OK (skipped=2)

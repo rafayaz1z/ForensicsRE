@@ -1,0 +1,15 @@
+re-19 (2026-12-19), Ubuntu VM: our unpackers against unrar 7.20 and 7z 26.00 (lab/oracle_unpack.py compares the bytes of every file).
+
+Archives made here (9 files, 12.9 MB: text, program, library, DEX, 16-bit waves, zeros, random bytes, empty):
+  RAR 5, made by rar 7.20: -m1 -m3 -m5, solid -m1 -m3 -m5, -md128k, BLAKE2 checksums     72 of 72 files equal, 3.5 to 4.9 s each
+  Deflate64 in 7z and ZIP                                                                 18 of 18 equal, 2.8 to 4.0 s
+  PPMd in 7z, order 2, 6, 16, 32, memory 64 MB                                            all files up to 400 KB equal; the 11.8 MB program was
+                                                                                          stopped by the time limit (40 s a block)
+  PPMd, two files of 933 KB: order 8 with 16 MB equal; order 6 with 4 MB, order 16 with 8 MB, order 4 with 2 MB: refused, the memory of the
+  model gets full and what the writer does then is not rebuilt
+Test archives of libarchive 3.8.11 (https://github.com/libarchive/libarchive/releases/download/v3.8.11/libarchive-3.8.11.tar.gz, 9,341,028 bytes,
+SHA-256 900fe9fc7237c2b04f090f3c3648de8fe597525771f5035016537ce2d667d12b), RAR 4 and 5, many of them damaged on purpose:
+  every file that was unpacked is equal (RAR 4 text method with 241,647,978 bytes: 3.8 s; RAR 4 x86 filter; RAR 5 ARM filter; solid). unrar p prints
+  nothing for symbolic links, so those could not be compared; two names with characters unrar could not match were not compared either.
+  No crash on the damaged ones; each says why.
+Not tried: RAR 4 archives made here (no packer for them), dictionaries over 4 GiB, RAR 4 delta filter (no sample).

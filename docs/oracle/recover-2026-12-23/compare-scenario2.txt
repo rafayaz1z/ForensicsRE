@@ -1,0 +1,76 @@
+Deleted file recovery: ForensicsRE run.py recover vs Sleuth Kit icat -r vs planted truth
+recover work file: E001-recover-001.json; Sleuth Kit found list: scenario2-tsk.json (The Sleuth Kit 4.12.1); truth: scenario2.json
+image SHA-256 (Sleuth Kit run): 5a898ec90439cb970f60054b6135337297fbb82d0c6c585b03113a46115592b3
+
+Per file system (entries ForensicsRE tried = deleted file entries in its listings):
+  FAT: tried 1, recovered 1, same SHA-256 as Sleuth Kit 1, different 0, Sleuth Kit gives bytes where we refused 0, no Sleuth Kit entry 0
+
+Planted deleted files (truth): recovered with the planted SHA-256
+  FAT32: planted 1, ForensicsRE 1, Sleuth Kit 1
+  ext4: planted 60, ForensicsRE 0, Sleuth Kit 0
+
+File by file (ForensicsRE):
+  [FAT] /x.zip: recovered, possibly overwritten (low), 21346 bytes 4f5982c73c16efc8; vs Sleuth Kit: same SHA-256
+
+Planted, file by file (path, size, ForensicsRE has the planted SHA-256, Sleuth Kit has it):
+  [ext4] /docs/finance/bundle_03.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_09.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_15.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_21.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_27.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_33.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_39.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_45.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_51.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/bundle_57.zip (3154 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_06.txt (2200 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_12.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_18.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_24.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_30.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_36.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_42.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_48.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_54.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/finance/memo_60.txt (2240 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_01.csv (1551 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_07.csv (1549 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_13.csv (1559 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_19.csv (1557 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_25.csv (1566 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_31.csv (1557 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_37.csv (1554 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_43.csv (1555 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_49.csv (1565 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/ledger_55.csv (1552 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_04.jpg (623 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_10.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_16.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_22.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_28.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_34.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_40.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_46.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_52.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/hr/scan_58.jpg (683 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_05.png (1175 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_11.png (1217 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_17.png (1220 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_23.png (1222 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_29.png (1223 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_35.png (1226 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_41.png (1228 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_47.png (1230 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_53.png (1232 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/chart_59.png (1234 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_02.pdf (1359 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_08.pdf (1359 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_14.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_20.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_26.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_32.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_38.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_44.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_50.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [ext4] /docs/projects/contract_56.pdf (1360 bytes): ForensicsRE no, Sleuth Kit no
+  [FAT32] /x.zip (21346 bytes): ForensicsRE yes, Sleuth Kit yes

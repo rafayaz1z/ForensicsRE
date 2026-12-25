@@ -1,0 +1,37 @@
+Tests first for the floppy blacklist (live-usb, 2026-12-14, after boot test 2 found fd0 writable), Windows 11, py -3.14 -m unittest -v tests.test_live_usb, before liveusb/config/includes.chroot/etc/modprobe.d/forensicsre-floppy.conf existed.
+
+test_files_exist_with_unix_line_endings_and_strict_shell (tests.test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) ... ok
+test_gitattributes_keeps_lf (tests.test_live_usb.FilesTests.test_gitattributes_keeps_lf) ... ok
+test_any_failed_or_missing_check_fails (tests.test_live_usb.ParserTests.test_any_failed_or_missing_check_fails) ... ok
+test_good_log_passes (tests.test_live_usb.ParserTests.test_good_log_passes) ... ok
+test_noise_and_carriage_returns (tests.test_live_usb.ParserTests.test_noise_and_carriage_returns) ... ok
+test_script_claim_alone_is_not_enough (tests.test_live_usb.ParserTests.test_script_claim_alone_is_not_enough) ... ok
+test_boot_options (tests.test_live_usb.ReadOnlyTests.test_boot_options) ... ok
+test_build_script_has_no_delete_of_outside_paths (tests.test_live_usb.ReadOnlyTests.test_build_script_has_no_delete_of_outside_paths) ... ok
+test_legacy_floppy_driver_is_blacklisted (tests.test_live_usb.ReadOnlyTests.test_legacy_floppy_driver_is_blacklisted) ... ERROR
+test_no_desktop_no_automounter (tests.test_live_usb.ReadOnlyTests.test_no_desktop_no_automounter) ... ok
+test_selftest_and_menu_never_write_a_suspect_disk (tests.test_live_usb.ReadOnlyTests.test_selftest_and_menu_never_write_a_suspect_disk) ... ok
+test_selftest_service_runs_only_when_asked (tests.test_live_usb.ReadOnlyTests.test_selftest_service_runs_only_when_asked) ... ok
+test_udev_rule_sets_every_new_disk_read_only (tests.test_live_usb.ReadOnlyTests.test_udev_rule_sets_every_new_disk_read_only) ... ok
+
+======================================================================
+ERROR: test_legacy_floppy_driver_is_blacklisted (tests.test_live_usb.ReadOnlyTests.test_legacy_floppy_driver_is_blacklisted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 65, in test_legacy_floppy_driver_is_blacklisted
+    conf = text(INC / "etc/modprobe.d/forensicsre-floppy.conf")
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\config\\includes.chroot\\etc\\modprobe.d\\forensicsre-floppy.conf'
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+FAILED (errors=1)

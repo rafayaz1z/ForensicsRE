@@ -1,0 +1,257 @@
+Tests first for Stage 3 checkpoint 3e2 (review fixes), run on 2026-12-12 on Windows 11 on the OLD code (commit 9488486 plus the new tests/test_stage3e2_fixes.py and two test edits: the 3c reference document gets the broken-chain sentences, the 3d origins test expects 'Case name:').
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+Second run: in the first run two checks of mine expected the raw path inside the OS error message, which shows it in repr form (doubled backslashes on Windows); they now look for the file name.
+Earlier uses wrote stage3e-tests-first-2026-12-12.txt (3e).
+
+Python 3.14.6
+
+.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................E...FFF..FF..FFFF.FFEFFEEFFE.FFF.................
+======================================================================
+ERROR: test_origins_are_honest (test_stage3d_html.SegmentTests.test_origins_are_honest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3d_html.py", line 182, in test_origins_are_honest
+    self.assertEqual(by_text["Case name: Synthetic case"], "examiner")      # label added in 3e2
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'Case name: Synthetic case'
+
+======================================================================
+ERROR: test_a_double_quote_inside_a_value_is_escaped (test_stage3e2_fixes.QuotedValueTests.test_a_double_quote_inside_a_value_is_escaped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 192, in test_a_double_quote_inside_a_value_is_escaped
+    ev = next(p for p in w["parts"] if p["origin"] == "evidence")
+                         ~^^^^^^^^^
+KeyError: 'parts'
+
+======================================================================
+ERROR: test_listed_words_in_a_custody_message_do_not_refuse_the_report (test_stage3e2_fixes.QuotedValueTests.test_listed_words_in_a_custody_message_do_not_refuse_the_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 182, in test_listed_words_in_a_custody_message_do_not_refuse_the_report
+    text, result = html_mod().render_html(data)
+                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\forensicsre\report\html.py", line 68, in render_html
+    result = honesty.enforce(data, segments)
+  File "D:\ForensicsRE\forensicsre\report\honesty.py", line 301, in enforce
+    raise HonestyError(result["problems"])
+forensicsre.report.honesty.HonestyError: report refused by the honesty checks: verdict or proof word 'clean', 'proof', 'safe' in the report maker's own text (section warnings): "The custody log is NOT intact: at line 3: sequence number is 'clean safe proof',..."; verdict or proof word 'clean', 'proof', 'safe' in the report maker's own text (section custody): "Custody check: the chain is NOT intact: at line 3: sequence number is 'clean saf..."
+
+======================================================================
+ERROR: test_listed_words_in_an_unreadable_evidence_path_do_not_refuse_the_report (test_stage3e2_fixes.QuotedValueTests.test_listed_words_in_an_unreadable_evidence_path_do_not_refuse_the_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 154, in test_listed_words_in_an_unreadable_evidence_path_do_not_refuse_the_report
+    text, result = html_mod().render_html(data)                  # the old code raised HonestyError here
+                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\forensicsre\report\html.py", line 68, in render_html
+    result = honesty.enforce(data, segments)
+  File "D:\ForensicsRE\forensicsre\report\honesty.py", line 301, in enforce
+    raise HonestyError(result["problems"])
+forensicsre.report.honesty.HonestyError: report refused by the honesty checks: verdict or proof word 'clean', 'malicious', 'proof', 'safe' in the report maker's own text (section warnings): 'Evidence E001 could not be read for the re-check: [Errno 2] No such file or dire...'
+
+======================================================================
+ERROR: test_the_quoted_value_is_an_evidence_part_between_double_quotes (test_stage3e2_fixes.QuotedValueTests.test_the_quoted_value_is_an_evidence_part_between_double_quotes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 164, in test_the_quoted_value_is_an_evidence_part_between_double_quotes
+    parts = w["parts"]
+            ~^^^^^^^^^
+KeyError: 'parts'
+
+======================================================================
+FAIL: test_broken_chain_marks_pack_versions_and_work_files (test_stage3e2_fixes.CustodyRelianceTests.test_broken_chain_marks_pack_versions_and_work_files) (section='custody')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 291, in test_broken_chain_marks_pack_versions_and_work_files
+    self.assertEqual(len(caveat), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_broken_chain_marks_pack_versions_and_work_files (test_stage3e2_fixes.CustodyRelianceTests.test_broken_chain_marks_pack_versions_and_work_files) (section='work_files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 291, in test_broken_chain_marks_pack_versions_and_work_files
+    self.assertEqual(len(caveat), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_broken_chain_marks_pack_versions_and_work_files (test_stage3e2_fixes.CustodyRelianceTests.test_broken_chain_marks_pack_versions_and_work_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 299, in test_broken_chain_marks_pack_versions_and_work_files
+    self.assertEqual(sum("cannot be trusted" in t for t in parse(text).texts), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_honesty_refuses_a_caveat_on_an_intact_chain (test_stage3e2_fixes.CustodyRelianceTests.test_honesty_refuses_a_caveat_on_an_intact_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 318, in test_honesty_refuses_a_caveat_on_an_intact_chain
+    self.assertFalse(r["ok"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_honesty_requires_the_caveat_for_a_broken_chain (test_stage3e2_fixes.CustodyRelianceTests.test_honesty_requires_the_caveat_for_a_broken_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 311, in test_honesty_requires_the_caveat_for_a_broken_chain
+    self.assertFalse(r["ok"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_case_name_line_is_labelled (test_stage3e2_fixes.HtmlLayoutTests.test_case_name_line_is_labelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 117, in test_case_name_line_is_labelled
+    self.assertEqual([s["text"] for s in line], ["Case name: Synthetic case"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Synthetic case'] != ['Case name: Synthetic case']
+
+First differing element 0:
+'Synthetic case'
+'Case name: Synthetic case'
+
+- ['Synthetic case']
++ ['Case name: Synthetic case']
+?   +++++++++++
+
+
+======================================================================
+FAIL: test_headings_wrap_like_paragraphs (test_stage3e2_fixes.HtmlLayoutTests.test_headings_wrap_like_paragraphs) (tag='h1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 99, in test_headings_wrap_like_paragraphs
+    self.assertEqual(props.get("overflow-wrap"), "anywhere", tag)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'anywhere' : h1
+
+======================================================================
+FAIL: test_headings_wrap_like_paragraphs (test_stage3e2_fixes.HtmlLayoutTests.test_headings_wrap_like_paragraphs) (tag='h2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 99, in test_headings_wrap_like_paragraphs
+    self.assertEqual(props.get("overflow-wrap"), "anywhere", tag)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'anywhere' : h2
+
+======================================================================
+FAIL: test_headings_wrap_like_paragraphs (test_stage3e2_fixes.HtmlLayoutTests.test_headings_wrap_like_paragraphs) (tag='h3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 99, in test_headings_wrap_like_paragraphs
+    self.assertEqual(props.get("overflow-wrap"), "anywhere", tag)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'anywhere' : h3
+
+======================================================================
+FAIL: test_producer_is_fixed_text (test_stage3e2_fixes.PdfProducerTests.test_producer_is_fixed_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 131, in test_producer_is_fixed_text
+    self.assertEqual(self.producer(pdf_mod().render_pdf(synthetic_data())[0]), "ForensicsRE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ForensicsRE 0.1.0' != 'ForensicsRE'
+- ForensicsRE 0.1.0
+?            ------
++ ForensicsRE
+
+
+======================================================================
+FAIL: test_producer_never_comes_from_the_data (test_stage3e2_fixes.PdfProducerTests.test_producer_never_comes_from_the_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 138, in test_producer_never_comes_from_the_data
+    self.assertEqual(self.producer(pdf), "ForensicsRE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Other-Writer-XYZ 9.8.7' != 'ForensicsRE'
+- Other-Writer-XYZ 9.8.7
++ ForensicsRE
+
+
+======================================================================
+FAIL: test_a_warning_with_bad_parts_in_the_data_is_refused (test_stage3e2_fixes.QuotedValueTests.test_a_warning_with_bad_parts_in_the_data_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 240, in test_a_warning_with_bad_parts_in_the_data_is_refused
+    self.assertIn("parts", " | ".join(p["text"] for p in r["problems"]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'parts' not found in "verdict or proof word 'clean', 'malicious', 'proof', 'safe' in the report maker's own text (section warnings): 'Evidence E001 could not be read for the re-check: [Errno 2] No such file or dire...'"
+
+======================================================================
+FAIL: test_an_evidence_part_must_be_quoted (test_stage3e2_fixes.QuotedValueTests.test_an_evidence_part_must_be_quoted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 231, in test_an_evidence_part_must_be_quoted
+    self.assertIn("quoted", " | ".join(p["text"] for p in r["problems"]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'quoted' not found in "verdict or proof word 'safe' in the report maker's own text (section summary): 'Result: the file is safe'"
+
+======================================================================
+FAIL: test_module_part_gives_a_note (test_stage3e2_fixes.QuotedValueTests.test_module_part_gives_a_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 213, in test_module_part_gives_a_note
+    self.assertTrue(r["ok"], r["problems"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [{'rule': 'R4', 'text': 'verdict or proof word \'harmless\' in the report maker\'s own text (section summary): \'Rule text: "harmless test set"\''}]
+
+======================================================================
+FAIL: test_parts_must_join_to_the_text (test_stage3e2_fixes.QuotedValueTests.test_parts_must_join_to_the_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 223, in test_parts_must_join_to_the_text
+    self.assertIn("parts", " | ".join(p["text"] for p in r["problems"]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'parts' not found in "verdict or proof word 'safe' in the report maker's own text (section summary): 'The file is safe.'"
+
+======================================================================
+FAIL: test_allowed_words_and_names (test_stage3e2_fixes.WordTests.test_allowed_words_and_names) (text='Suggested add-on: Safe Run Box (runs a copy in an isolated VM).')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 258, in test_allowed_words_and_names
+    self.assertTrue(r["ok"], r["problems"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [{'rule': 'R4', 'text': "verdict or proof word 'safe' in the report maker's own text (section summary): 'Suggested add-on: Safe Run Box (runs a copy in an isolated VM).'"}]
+
+======================================================================
+FAIL: test_an_approved_name_does_not_hide_another_word (test_stage3e2_fixes.WordTests.test_an_approved_name_does_not_hide_another_word)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 276, in test_an_approved_name_does_not_hide_another_word
+    self.assertEqual(honesty().verdict_words("Safe Run Box says the file is clean"), ["clean"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['clean', 'safe'] != ['clean']
+
+First list contains 1 additional elements.
+First extra element 1:
+'safe'
+
+- ['clean', 'safe']
++ ['clean']
+
+======================================================================
+FAIL: test_every_add_on_name_from_the_manifests_is_allowed (test_stage3e2_fixes.WordTests.test_every_add_on_name_from_the_manifests_is_allowed) (name='Safe Run Box')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 273, in test_every_add_on_name_from_the_manifests_is_allowed
+    self.assertEqual(honesty().verdict_words(name), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['safe'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'safe'
+
+- ['safe']
++ []
+
+----------------------------------------------------------------------
+Ran 516 tests in 33.436s
+
+FAILED (failures=18, errors=5)

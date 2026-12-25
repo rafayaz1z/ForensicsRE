@@ -1,0 +1,88 @@
+Tests first for the possible exfiltration traces check (branch exfil-traces), tests/test_exfil_traces.py on Windows 11, Python 3.14.6, on the OLD code (main b3834ae plus the new test file only). One expectation was corrected before this recorded run: a deleted 8.3 FAT name (B.ZIP) loses its first letter, so the test uses a long name.
+Result: 8 tests, 3 failures, 5 errors.
+
+test_negative_control (tests.test_exfil_traces.DiskAddonTests.test_negative_control) ... FAIL
+test_staged_and_logged (tests.test_exfil_traces.DiskAddonTests.test_staged_and_logged) ... FAIL
+test_version (tests.test_exfil_traces.DiskAddonTests.test_version) ... FAIL
+test_archive_places (tests.test_exfil_traces.EngineTests.test_archive_places) ... ERROR
+test_both_kinds_medium_and_wording (tests.test_exfil_traces.EngineTests.test_both_kinds_medium_and_wording) ... ERROR
+test_lines (tests.test_exfil_traces.EngineTests.test_lines) ... ERROR
+test_lines_are_clipped_and_cleaned (tests.test_exfil_traces.EngineTests.test_lines_are_clipped_and_cleaned) ... ERROR
+test_nothing (tests.test_exfil_traces.EngineTests.test_nothing) ... ERROR
+
+======================================================================
+ERROR: test_archive_places (tests.test_exfil_traces.EngineTests.test_archive_places)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 53, in setUp
+    from forensicsre.engines.disk import exfil
+ImportError: cannot import name 'exfil' from 'forensicsre.engines.disk' (D:\ForensicsRE\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_both_kinds_medium_and_wording (tests.test_exfil_traces.EngineTests.test_both_kinds_medium_and_wording)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 53, in setUp
+    from forensicsre.engines.disk import exfil
+ImportError: cannot import name 'exfil' from 'forensicsre.engines.disk' (D:\ForensicsRE\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_lines (tests.test_exfil_traces.EngineTests.test_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 53, in setUp
+    from forensicsre.engines.disk import exfil
+ImportError: cannot import name 'exfil' from 'forensicsre.engines.disk' (D:\ForensicsRE\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_lines_are_clipped_and_cleaned (tests.test_exfil_traces.EngineTests.test_lines_are_clipped_and_cleaned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 53, in setUp
+    from forensicsre.engines.disk import exfil
+ImportError: cannot import name 'exfil' from 'forensicsre.engines.disk' (D:\ForensicsRE\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_nothing (tests.test_exfil_traces.EngineTests.test_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 53, in setUp
+    from forensicsre.engines.disk import exfil
+ImportError: cannot import name 'exfil' from 'forensicsre.engines.disk' (D:\ForensicsRE\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+FAIL: test_negative_control (tests.test_exfil_traces.DiskAddonTests.test_negative_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 150, in test_negative_control
+    self.assertIn("Exfiltration-traces check", res["summary_text"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Exfiltration-traces check' not found in 'Disk image: no partition table; sector 0 is a FAT16 boot sector (a volume image).\nSize: 4,300,800 bytes (8,400 sectors of 512 bytes).\nBoot sector signature (55 AA): present (sector 0 is a filesystem boot sector, not a partition table)\nCarving: not run (off by default; run.py analyze --addon disk --carve searches unused space for possible files).\nFAT volume in the whole image: FAT16, label "TESTVOL", serial 1234-ABCD; 512 bytes per sector, 1 sector per cluster, 8301 clusters (8294 free in the FAT that was read).\n  Files 2, folders 1, deleted entries 2, extracted 2; FAT copies: same.\nEncrypted-file check (extracted files only): 1 checked, 1 under 512 bytes, 0 not extracted; high entropy without a known file header 1 (most common extension \'.bin\': 1); known formats with high entropy 0; possible ransom notes 0; signs not enough for a finding.\nAttention: none found (none found does not mean the disk holds nothing of interest; file contents were not analyzed)'
+
+======================================================================
+FAIL: test_staged_and_logged (tests.test_exfil_traces.DiskAddonTests.test_staged_and_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 138, in test_staged_and_logged
+    self.assertEqual(len(fs), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_version (tests.test_exfil_traces.DiskAddonTests.test_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_exfil_traces.py", line 154, in test_version
+    self.assertEqual(m["version"], "0.8.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.7.0' != '0.8.0'
+- 0.7.0
+?   ^
++ 0.8.0
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.522s
+
+FAILED (failures=3, errors=5)

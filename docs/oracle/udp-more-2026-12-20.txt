@@ -1,0 +1,29 @@
+vx-07: UDP questions, 2026-12-20. Second tool: nmap 7.98 -sU -sV (version intensity 3 and 5, 2 retries).
+
+1. Real servers in the lab VM (lab/oracle_udp_more.sh): packages only unpacked, started in a network area of their own, asked from a second one, gone afterwards.
+   port   server                     ours                                                nmap
+   7,13,19,37 xinetd                 echo, daytime, chargen, time                        the same
+   69     atftpd 0.8                 TFTP, "File not found"                              open|filtered (the answer comes from another port)
+   88     krb5-kdc 1.22              Kerberos, its clock                                 kerberos-sec?
+   137    Samba nmbd 4.23.6          computer, workgroup, names                          Samba nmbd, workgroup
+   500    strongSwan 6.0.4           IKE version 1, takes one of our offers              isakmp?
+   520    frr ripd 10.5.1            RIP version 2, the routes                           route?
+   623    ipmi_sim (OpenIPMI 2.0.37) IPMI 2.0, ways to log in                            asf-rmcp
+   1194   OpenVPN 2.7.0              OpenVPN                                             OpenVPN
+   1900   MiniUPnPd 2.3.9            MiniUPnPd 2.3.9                                     upnp?
+   3478   coturn 4.6.1               Coturn 4.6.1                                        stun?
+   5060   Kamailio 6.0.5             kamailio 6.0.5                                      SIP end point
+   5351   MiniUPnPd 2.3.9            NAT-PMP, outside address                            nat-pmp?
+   5353   avahi 0.8                  mDNS, offers _ssh._tcp.local                        mdns
+   5683   libcoap 4.3.5              CoAP, its resources                                 coap
+   11211  memcached 1.6.40           Memcached 1.6.40                                    memcache?
+   3702   wsdd 0.8                   no answer (it only listens to group messages)       open|filtered
+   The answers are kept in tests/data/udp-answers.json. 18 of the 19 ports gave an answer that was read; the other 10 were closed; ours said so for all, nmap left several as open|filtered.
+
+2. Metasploitable 2: 53 ISC BIND 9.4.2, 69 TFTP, 111 rpcbind, 137 NetBIOS (METASPLOITABLE, WORKGROUP), 2049 NFS. The other 24 ports: closed.
+   nmap named 53, 111, 137, 2049 and left 17 of the 29 as open|filtered, 69 among them: Linux says "closed" only about once per second.
+
+3. The lab VM's own mDNS program offers no service; asked for its name it gives a real answer (its host name).
+
+Downloads (2026-12-20, Ubuntu 26.04 archive, only unpacked in ~/vx07/srv; SHA-256 of each package in ~/vx07/srv/debs.sha256 on the VM): atftpd, coturn, frr, kamailio, krb5-kdc,
+libcoap3-bin, memcached, minidlna (not used), miniupnpd, openipmi, openvpn, rpcbind (did not start), strongswan, wsdd, xinetd, dnsmasq-base and the libraries they need.

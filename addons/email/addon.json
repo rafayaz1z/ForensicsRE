@@ -1,0 +1,12 @@
+{
+  "id": "email",
+  "name": "Email",
+  "description": "EML, MBOX, PST and who talked to whom",
+  "level": "2",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": [
+    "mailbox"
+  ]
+}

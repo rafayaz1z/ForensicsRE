@@ -1,0 +1,48 @@
+Stage 3 checkpoint 3e2: Ubuntu check (2026-12-12), run by Claude over ssh (alias forensicsre-vm, key login,
+host-only network). Read only on the system: writes only inside ~/forensicsre-6e3/src-3e2; no sudo; nothing
+installed; no scanned file run (only unzip, python3 with the tests and a compare script, pdftotext, pdfinfo, pdftoppm).
+
+System: Ubuntu 26.04.1, Python 3.14.4, poppler 26.01.0 (pdftotext, pdfinfo, pdftoppm). qpdf is not installed.
+
+1. Source
+   Zip of commit c4167f0 made on Windows with: git -c core.autocrlf=false archive --format=zip HEAD
+   219 files, 0 files with CR bytes (checked on Windows with a scratch script and on the VM with grep).
+   SHA-256 on Windows: f61076b7bf6538cd8cc8b4cbb135a670185dc3fc536c68a7c7edac61307090e9
+   SHA-256 on the VM:  f61076b7bf6538cd8cc8b4cbb135a670185dc3fc536c68a7c7edac61307090e9  (same)
+
+2. Tests (python3 -m unittest discover -s tests, in ~/forensicsre-6e3/src-3e2/tree)
+   Ran 516 tests in 12.683s
+   OK
+
+3. pdftotext -layout versus the HTML text
+   Samples: the 4 regenerated 3e2 samples from lab/out/overnight/3e2-20261212T065431Z/ (git-ignored), copied to
+   ~/forensicsre-6e3/src-3e2/samples/. HTML text: text of h1, h2, h3 and p elements read with Python's html.parser.
+   PDF text: pdftotext -layout output without the page furniture (page number line, placeholder note).
+   All whitespace ignored; compared token by token ([U+XXXX] counts as one token). Script: a scratch script
+   (lab/out/compare_pdftotext.py, git-ignored), not part of the repository.
+
+   synthetic:    HTML tokens 2459,   PDF tokens 2459,   furniture lines 2;  placeholder differences 0;   other 0
+   clean-case:   HTML tokens 9774,   PDF tokens 9774,   furniture lines 5;  placeholder differences 0;   other 0
+   broken-case:  HTML tokens 10231,  PDF tokens 10231,  furniture lines 5;  placeholder differences 0;   other 0
+   hostile-case: HTML tokens 105678, PDF tokens 105678, furniture lines 29; placeholder differences 100; other 0
+     The 100 differences are only characters the PDF draws as placeholders (18 distinct):
+       Urdu    U+0627 x5, U+0646 x5, U+0648 x5, U+0679 x5, U+06A9 x5, U+06C1 x10, U+06CC x10, U+06D2 x5
+       Chinese U+4E00 x5, U+4E2A x5, U+660E x5, U+662F x5, U+8BF4 x5, U+8FD9 x5
+       Emoji   U+1F469 x5, U+1F4BB x5, U+1F50D x5; joiner U+200D x5
+     (The PDF has 112 placeholders; the other 12 are hidden characters such as U+202E and U+0000, which the HTML
+     also shows as the same [U+XXXX] code, so they are not differences.)
+
+4. Page images (pdftoppm -r 80 -png), copied back to git-ignored lab/out/review-png-3e2/ and looked at one by one
+   hostile-case page 2 of 23: readable; the 20,000-character finding title wraps into bold lines inside the margin;
+     nothing cut off, overlapping or off the page; the placeholder note is present (the page has [U+0000]).
+   hostile-case page 23 of 23: readable; Limits, Warnings ("none"), chain of custody with the final fingerprint and
+     Work files shown; nothing cut off; the note is present (the page has Urdu, Chinese and emoji codes).
+   broken-case page 5 of 5: readable; the warnings and the custody messages show the quoted values
+     ("not valid JSON (Expecting value)", "at line 3: content was changed ..."); work-file names in double quotes;
+     "These pack versions are read from a custody log that failed verification, so they cannot be trusted." right
+     after the "Analyses at custody line(s) 5 used" line, and "These work-file fingerprints are compared with a
+     custody log that failed verification, so they cannot be trusted." after the work-file lines; no final
+     fingerprint; nothing cut off; no placeholder note (the page has no placeholders).
+
+Not checked here: qpdf --check (not installed, nothing installed), a second, different PDF reader, the HTML in a
+real browser (G28 point 2, G29 point 1).

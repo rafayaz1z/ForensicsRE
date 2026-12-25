@@ -1,0 +1,75 @@
+== jpeg full (EXIF all IFDs, thumbnail, XMP, JUMBF, PE appended)  (1039 bytes, name photo.jpg, 0.5 ms)
+   detected jpeg, ok True, size 64x48, error None
+   EXIF (little-endian (II)): IFDs ['EXIF', 'GPS', 'IFD0', 'IFD1'], Make 'TestMake', DateTimeOriginal '2026:12:01 09:59:58', thumbnail {'offset': 408, 'length': 199, 'inside': True, 'starts_like_jpeg': True}
+   frame: baseline
+   restart_markers: 8
+   thumbnail: {'bytes': 199, 'width': 16, 'height': 12, 'source': 'EXIF IFD1'}
+   c2pa: [{'offset': 704, 'bytes': 21, 'labels': ['c2pa.manifest']}]
+   XMP packets: 1
+   appended: {'offset': 935, 'size': 104, 'type': 'pe', 'category': 'executable'}
+== jpeg progressive, big-endian EXIF  (620 bytes, name p.jpg, 0.2 ms)
+   detected jpeg, ok True, size 64x48, error None
+   EXIF (big-endian (MM)): IFDs ['EXIF', 'GPS', 'IFD0', 'IFD1'], Make 'TestMake', DateTimeOriginal '2026:12:01 09:59:58', thumbnail None
+   frame: progressive
+   progressive: True
+   restart_markers: 8
+== png text chunks, eXIf, tIME, ZIP appended  (311 bytes, name x.png, 0.1 ms)
+   detected png, ok True, size 32x16, error None
+   EXIF (little-endian (II)): IFDs ['IFD0'], Make 'TestMake', DateTimeOriginal None, thumbnail None
+   time: 2026-12-01T10:00:00
+   texts: tEXt Software='TestPaint 3', iTXt parameters='a cat'
+   appended: {'offset': 267, 'size': 44, 'type': 'zip', 'category': 'archive'}
+== png bad CRC, PLTE after IDAT  (102 bytes, name y.png, 0.0 ms)
+   detected png, ok True, size 32x16, error None
+   crc_errors: [{'chunk': 'IDAT', 'offset': 33}]
+   order_problems: ['PLTE after IDAT (offset 66)']
+== gif comment, script appended  (54 bytes, name g.gif, 0.0 ms)
+   detected gif, ok True, size 10x8, error None
+   appended: {'offset': 44, 'size': 10, 'type': 'script', 'category': 'script'}
+== bmp  (78 bytes, name b.bmp, 0.0 ms)
+   detected bmp, ok True, size 4x2, error None
+== webp EXIF+XMP  (164 bytes, name w.webp, 0.1 ms)
+   detected webp, ok True, size 20x10, error None
+   EXIF (little-endian (II)): IFDs ['IFD0'], Make 'TestMake', DateTimeOriginal None, thumbnail None
+   XMP packets: 1
+== tiff file  (50 bytes, name t.tif, 0.0 ms)
+   detected tiff, ok True, size 300x200, error None
+   EXIF (little-endian (II)): IFDs ['IFD0'], Make 'T', DateTimeOriginal None, thumbnail None
+== HOSTILE: IFD loop (IFD1 -> IFD0)  (632 bytes, name loop.jpg, 0.2 ms)
+   detected jpeg, ok True, size 64x48, error None
+   EXIF (little-endian (II)): IFDs ['EXIF', 'GPS', 'IFD0', 'IFD1'], Make 'TestMake', DateTimeOriginal '2026:12:01 09:59:58', thumbnail None
+   frame: baseline
+   restart_markers: 8
+   warning: EXIF: IFD loop: IFD2 points to offset 8, which was already read (not followed)
+== HOSTILE: Interop pointer back to IFD0  (632 bytes, name loop2.jpg, 0.1 ms)
+   detected jpeg, ok True, size 64x48, error None
+   EXIF (little-endian (II)): IFDs ['EXIF', 'GPS', 'IFD0', 'IFD1'], Make 'TestMake', DateTimeOriginal '2026:12:01 09:59:58', thumbnail None
+   frame: baseline
+   restart_markers: 8
+   warning: EXIF: IFD loop: Interop points to offset 8, which was already read (not followed)
+== HOSTILE: 65535 IFD entries claimed  (328 bytes, name huge.jpg, 0.1 ms)
+   detected jpeg, ok True, size 64x48, error None
+   EXIF (little-endian (II)): IFDs ['IFD0'], Make 'TestMake', DateTimeOriginal None, thumbnail None
+   frame: baseline
+   restart_markers: 8
+   warning: EXIF: IFD0 declares 65535 entries; only the first 1000 were read
+   warning: EXIF: IFD0 declares 65535 entries but only 6 fit in the block
+== HOSTILE: value 2 GB outside the block  (352 bytes, name out.jpg, 0.1 ms)
+   detected jpeg, ok True, size 64x48, error None
+   EXIF (little-endian (II)): IFDs ['IFD0'], Make 'TestMake', DateTimeOriginal None, thumbnail None
+   frame: baseline
+   restart_markers: 8
+   warning: EXIF: IFD0.ImageDescription: value outside the block (claims 5000 bytes)
+== HOSTILE: PNG chunk claims 2 GB  (93 bytes, name big.png, 0.0 ms)
+   detected png, ok False, size 32x16, error None
+   warning: could not parse PNG chunks: chunk b'tEXt' at offset 33 claims 2147483632 bytes but only 48 remain
+   warning: no IEND chunk: the file is cut off or damaged
+   incomplete: {'step': 'PNG chunks', 'reason': 'damaged data (Damaged)'}
+== HOSTILE: name .jpg, content PE  (304 bytes, name invoice.jpg, 0.0 ms)
+   detected pe, ok False, size NonexNone, error not a picture: the content looks like pe
+   name check: {'name_says': 'jpeg', 'content_says': 'pe'}
+== HOSTILE: JPEG cut in half  (300 bytes, name half.jpg, 0.0 ms)
+   detected jpeg, ok False, size NonexNone, error could not parse: no frame header (SOF) found
+   warning: could not parse JPEG segments: APP1 at offset 20 claims 392 bytes but only 278 remain
+   warning: no end marker (EOI) found: the file is cut off or damaged
+   incomplete: {'step': 'JPEG segments', 'reason': 'damaged data (Damaged)'}

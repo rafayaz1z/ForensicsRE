@@ -1,0 +1,18 @@
+Own disassembler (Level 3, re-15) against objdump 2.46 -M intel, 2026-12-19, Ubuntu VM.
+Compared: the text of each instruction (name, operands, numbers) and its length. Both read the same bytes at the same address.
+
+Real files, up to 150,000 instructions each (lab/oracle_disasm_many.sh):
+  64-bit, 14 files (6 Windows DLLs, 8 Linux libraries and programs): 2,094,343 of 2,094,456 equal (99.995%)
+  32-bit, 10 files (6 Windows DLLs, 4 mingw DLLs): 1,199,430 of 1,200,360 equal (99.92%)
+  The rest: AMD XOP (not covered), data inside code sections that both read as broken instructions, fwait joined with the next
+  instruction by objdump, and jump hints (fixed after this run).
+
+Every opcode in many forms (lab/disasm_all.py; prefixes that change nothing are left out of the comparison):
+  64-bit: 690,704 cases; 32-bit: 506,864 cases (numbers of valid and refused cases: run the script).
+  Different on purpose: 66 before near jumps (Intel ignores it, objdump reads the AMD way), MPX shown as nop, sizes in front of some operands.
+  This test also found real mistakes of ours, which were fixed (push with REX.W and 66, 16-bit ret, lfs/lgs/lss, mask shifts, 32-bit VEX.W).
+
+Honest note: names that objdump writes in its own way (for example {vex}) were taken over, so this is not a blind test. objdump is the only oracle.
+
+113 random ordinary Windows programs listed by native.py: 89,996 functions, 4,625,111 instructions, 9 places that could not be read, slowest 2.9 s.
+4,000,000 random bytes: no crash.

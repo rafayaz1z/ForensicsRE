@@ -1,0 +1,16 @@
+Package: openssh-server
+Status: install ok installed
+Architecture: amd64
+Source: openssh
+Version: 1:10.2p1-2ubuntu3
+
+Package: curl
+Status: install ok installed
+Architecture: amd64
+Version: 8.18.0-1ubuntu2
+
+Package: base-files
+Status: install ok installed
+Architecture: amd64
+Version: 14ubuntu6
+

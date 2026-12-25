@@ -1,0 +1,120 @@
+Tests first for demo build item 4 (run.py timeline), branch timeline, run on Windows 11 on the OLD code (main 08fcace plus the new tests/test_timeline.py; no product file changed).
+Python 3.14.6; ran 11, failures 8, errors 2
+
+test_changed_work_file_refused (test_timeline.TimelineTests.test_changed_work_file_refused) ... FAIL
+test_custody_finding_and_report (test_timeline.TimelineTests.test_custody_finding_and_report) ... FAIL
+test_ext_times_with_nanoseconds (test_timeline.TimelineTests.test_ext_times_with_nanoseconds) ... FAIL
+test_fat_times_are_local_and_access_is_a_day (test_timeline.TimelineTests.test_fat_times_are_local_and_access_is_a_day) ... FAIL
+test_findings_named_on_lines (test_timeline.TimelineTests.test_findings_named_on_lines) ... ERROR
+test_local_offset_option (test_timeline.TimelineTests.test_local_offset_option) ... FAIL
+test_module_and_board (test_timeline.TimelineTests.test_module_and_board) ... ERROR
+test_ntfs_both_attributes_utc_and_deleted (test_timeline.TimelineTests.test_ntfs_both_attributes_utc_and_deleted) ... FAIL
+test_picture_times_with_offset_and_png (test_timeline.TimelineTests.test_picture_times_with_offset_and_png) ... FAIL
+test_runs_and_prints (test_timeline.TimelineTests.test_runs_and_prints) ... FAIL
+test_sorted_by_sort_time (test_timeline.TimelineTests.test_sorted_by_sort_time) ... ok
+
+======================================================================
+ERROR: test_findings_named_on_lines (test_timeline.TimelineTests.test_findings_named_on_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 134, in test_findings_named_on_lines
+    self.assertIn(fid, r[0]["findings"].split())
+                       ~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_module_and_board (test_timeline.TimelineTests.test_module_and_board)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 195, in test_module_and_board
+    code = (ROOT / "forensicsre" / "core" / "timeline.py").read_text(encoding="utf-8")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\forensicsre\\core\\timeline.py'
+
+======================================================================
+FAIL: test_changed_work_file_refused (test_timeline.TimelineTests.test_changed_work_file_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 188, in test_changed_work_file_refused
+    self.assertIn("changed since", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'changed since' not found in "usage: run.py [-h] [--root ROOT]\n              {init,cases,evidence,finding,analyze,score,custody,report,ask,serve,board,addons,packs} ...\nrun.py: error: argument command: invalid choice: 'timeline' (choose from 'init', 'cases', 'evidence', 'finding', 'analyze', 'score', 'custody', 'report', 'ask', 'serve', 'board', 'addons', 'packs')\n"
+
+======================================================================
+FAIL: test_custody_finding_and_report (test_timeline.TimelineTests.test_custody_finding_and_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 138, in test_custody_finding_and_report
+    self.assertEqual(len(e), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_ext_times_with_nanoseconds (test_timeline.TimelineTests.test_ext_times_with_nanoseconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 112, in test_ext_times_with_nanoseconds
+    self.assertEqual(len(r), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_fat_times_are_local_and_access_is_a_day (test_timeline.TimelineTests.test_fat_times_are_local_and_access_is_a_day)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 94, in test_fat_times_are_local_and_access_is_a_day
+    self.assertEqual(len(r), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_local_offset_option (test_timeline.TimelineTests.test_local_offset_option)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 159, in test_local_offset_option
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: run.py [-h] [--root ROOT]
+              {init,cases,evidence,finding,analyze,score,custody,report,ask,serve,board,addons,packs} ...
+run.py: error: argument command: invalid choice: 'timeline' (choose from 'init', 'cases', 'evidence', 'finding', 'analyze', 'score', 'custody', 'report', 'ask', 'serve', 'board', 'addons', 'packs')
+
+
+======================================================================
+FAIL: test_ntfs_both_attributes_utc_and_deleted (test_timeline.TimelineTests.test_ntfs_both_attributes_utc_and_deleted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 104, in test_ntfs_both_attributes_utc_and_deleted
+    self.assertEqual(len(si), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_picture_times_with_offset_and_png (test_timeline.TimelineTests.test_picture_times_with_offset_and_png)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 118, in test_picture_times_with_offset_and_png
+    self.assertEqual(len(orig), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_runs_and_prints (test_timeline.TimelineTests.test_runs_and_prints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_timeline.py", line 87, in test_runs_and_prints
+    self.assertEqual(self.code, 0, self.out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: run.py [-h] [--root ROOT]
+              {init,cases,evidence,finding,analyze,score,custody,report,ask,serve,board,addons,packs} ...
+run.py: error: argument command: invalid choice: 'timeline' (choose from 'init', 'cases', 'evidence', 'finding', 'analyze', 'score', 'custody', 'report', 'ask', 'serve', 'board', 'addons', 'packs')
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.898s
+
+FAILED (failures=8, errors=2)

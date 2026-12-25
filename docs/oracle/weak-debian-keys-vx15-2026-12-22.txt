@@ -1,0 +1,17 @@
+vx-15: weak Debian keys of 2008 (CVE-2008-0166, Debian DSA-1571), 2026-12-22
+Our list: forensicsre/data/debian_weak_keys.bin, made by lab/make_weak_keys.py from Debian's openssh-blacklist and openssh-blacklist-extra
+0.4.1+nmu1 (old-releases.ubuntu.com; deb SHA-256 3799298e...5b12 and 8fd005bd...858a; GPL-3, (C) 2008 Canonical Ltd., Kees Cook):
+DSA-1024, RSA-1024, RSA-2048, RSA-4096 with 98,301 fingerprints each (DSA-2048 is empty there too). We keep 64 of the 80 bits per line.
+ssh-vulnkey itself is not in Ubuntu 26.04; the oracle does what it did: the last 20 hex digits of the MD5 fingerprint looked up in
+blacklist.TYPE-BITS (lab/oracle_weak_keys.py).
+
+Public set of keys made again from the broken generator (github.com/g0tmi1k/debian-ssh, common_keys, x86: dsa_1024 SHA-256 dc064fa6...5585,
+rsa_2048 SHA-256 107b0718...dace; only the .pub files were unpacked, in the lab VM):
+  65,536 keys; for all 65,536 the file name equals our MD5 fingerprint.
+  ours "weak" and blacklist yes: 65,534. ours "not in the list" and blacklist no: 2. No key where the two answers differ.
+Keys made today with ssh-keygen (6 RSA-2048) plus the VM's host keys (RSA-3072, ECDSA, Ed25519):
+  6 "not in the list" (blacklist no); RSA-3072, ECDSA and Ed25519 "not covered" (the list has no such group); no difference.
+Over the wire: the VM's own SSH server on 127.0.0.1: three host keys read, all "not covered" (RSA 3072, ECDSA, Ed25519); a test server of
+our own gives out a key of the public set and vuln ssh names it (tests/test_weak_keys.py).
+Not compared: keys of PowerPC and other processors made again (the Debian list holds them; the public set we used is x86 only); keys
+of other sizes (RSA 2047, 4095 ...), which Debian's list does not hold either.

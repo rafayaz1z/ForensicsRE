@@ -1,0 +1,58 @@
+Tests first for checkpoint 3k (close Stage 3: Coverage Board and manifests), session 2026-12-12c task 4, run on Windows 11 on the OLD code (commit b1ec2b2 plus the edited tests/test_stage3_board.py; no product or data file changed).
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+.......................................................................................................................................................................................................................................................................................................................................FFFF.F................................................................................................................................................................................................................................................................................s.....s.........................................................................................................................
+======================================================================
+FAIL: test_ai_connector_is_partial_and_says_how_little_was_tested (test_stage3_board.BoardTests.test_ai_connector_is_partial_and_says_how_little_was_tested)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 40, in test_ai_connector_is_partial_and_says_how_little_was_tested
+    self.assertEqual(m["status"], "partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'planned' != 'partial'
+- planned
++ partial
+
+
+======================================================================
+FAIL: test_board_markdown_matches_the_data (test_stage3_board.BoardTests.test_board_markdown_matches_the_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 64, in test_board_markdown_matches_the_data
+    self.assertIn("partial", line.lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial' not found in '| add-on | ai connector | planned | level 2, stage 3 | not built. planned as stage 3j: optional wording help only, local addresses unless an explicit switch (owner decision q5); the rule table decides every suggestion, and the chat helper (run.py ask) works without it. |'
+
+======================================================================
+FAIL: test_chat_helper_is_partial_with_web_page_and_optional_ai (test_stage3_board.BoardTests.test_chat_helper_is_partial_with_web_page_and_optional_ai)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 32, in test_chat_helper_is_partial_with_web_page_and_optional_ai
+    self.assertIn(word, c["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'run.py serve' not found in 'run.py ask: rule table, 7 guides (starter-guides 0.2.0) and add-on suggestions as text, answers cite finding ids; no AI, no web page, English keywords only (G33, G34)'
+
+======================================================================
+FAIL: test_coverage_board_note_names_the_web_page (test_stage3_board.BoardTests.test_coverage_board_note_names_the_web_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 36, in test_coverage_board_note_names_the_web_page
+    self.assertIn("run.py serve", components()["Coverage Board"]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'run.py serve' not found in 'text and markdown today; web page with the chat helper'
+
+======================================================================
+FAIL: test_report_maker_is_partial_with_its_limits (test_stage3_board.BoardTests.test_report_maker_is_partial_with_its_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 26, in test_report_maker_is_partial_with_its_limits
+    self.assertIn(word, c["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'run.py serve' not found in 'run.py report: HTML and own PDF writer (Latin text, other characters as [U+XXXX] placeholders), honesty checks refuse a dishonest report, numbered report folders logged in custody, --share leaves local paths out; PDF text checked with pdftotext only (G29), HTML not opened in a browser (G28); no web page or university format yet'
+
+----------------------------------------------------------------------
+Ran 733 tests in 134.134s
+
+FAILED (failures=5, skipped=2)

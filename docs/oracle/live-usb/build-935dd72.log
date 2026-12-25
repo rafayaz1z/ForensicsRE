@@ -1,0 +1,40 @@
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+[2026-12-14 08:52:25] lb binary_onie 
+[2026-12-14 08:52:26] lb binary_netboot 
+[2026-12-14 08:52:26] lb binary_tar 
+[2026-12-14 08:52:26] lb binary_hdd 
+[2026-12-14 08:52:26] lb binary_zsync 
+[2026-12-14 08:52:26] lb chroot_prep remove dpkg tmpfs sysv-rc hosts resolv hostname apt
+[2026-12-14 08:52:26] lb chroot_apt remove
+P: Deconfiguring file /etc/apt/apt.conf
+[2026-12-14 08:52:26] lb chroot_hostname remove
+P: Deconfiguring file /etc/hostname
+P: Deconfiguring file /bin/hostname
+[2026-12-14 08:52:26] lb chroot_resolv remove
+P: Deconfiguring file /etc/resolv.conf
+[2026-12-14 08:52:26] lb chroot_hosts remove
+P: Deconfiguring file /etc/hosts
+[2026-12-14 08:52:26] lb chroot_sysv-rc remove
+P: Deconfiguring file /usr/sbin/policy-rc.d
+[2026-12-14 08:52:26] lb chroot_tmpfs remove
+[2026-12-14 08:52:26] lb chroot_dpkg remove
+P: Deconfiguring file /sbin/start-stop-daemon
+[2026-12-14 08:52:26] lb chroot_prep remove devpts proc selinuxfs sysfs
+[2026-12-14 08:52:26] lb chroot_sysfs remove
+P: Begin unmounting /sys...
+[2026-12-14 08:52:27] lb chroot_selinuxfs remove
+[2026-12-14 08:52:27] lb chroot_proc remove
+P: Begin unmounting /proc...
+[2026-12-14 08:52:27] lb chroot_devpts remove
+P: Begin unmounting /dev/pts...
+P: Binary stage completed
+P: Begin unmounting filesystems...
+P: Saving caches...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+[2026-12-14 08:52:27] lb source 
+P: Source stage disabled, skipping
+P: Build completed successfully
+9c9e9ab543fcb0c82f0936fb22a820307f6a0c3a4b22b994023f4dc06d37b3e5  forensicsre-live-935dd72-20261214-133138.iso
+== ISO /home/labuser/forensicsre-6e3/live-out-935dd72/forensicsre-live-935dd72-20261214-133138.iso

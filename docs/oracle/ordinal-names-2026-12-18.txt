@@ -1,0 +1,12 @@
+Ordinal names (gap G2), branch pe-elf-gaps, 2026-12-18. lab/oracle_ordinals.py with pefile (lab venv): 6,000 random Windows files. The two Office DLLs: pefile stops at 8,192 imports (its own limit; MSO.DLL has 8,312), so its hash covers fewer names. Windows.Graphics.Printing.3D.dll: a ws2_32 number not in our table; our note says the hash may differ.
+
+files read 5981 (random 6000, seed 3) | with ordinal imports from ws2_32/wsock32/oleaut32: 1425
+import hash equal to pefile: 1422 of 1425
+names from our table equal to pefile's table: 13453 of 13453; numbers not in our table: 8
+
+import hash different:
+  ('C:\\Windows\\System32\\Windows.Graphics.Printing.3D.dll', 'may differ from pefile: an ordinal import from ws2_32/wsock32/oleaut32 is not in our ordinal table', '77bf48a180ec312053050c7405876907', '2089fc6aedb336079d31c3a219c1f923')
+  ('C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64\\Microsoft Shared\\Office16\\MSO.DLL', 'computed like pefile get_imphash', '0c6f3257ae66a63c5d410c95aebed5e3', '06444ac8d0c71025bca71933b0f9b8ca')
+  ('C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX86\\Microsoft Shared\\Office16\\Mso98win32client.dll', 'computed like pefile get_imphash', 'a4d3d6dd0969b21f6f3530b803c9ce3d', 'b423504c29ff23cc3d222765ea6def91')
+
+name different:

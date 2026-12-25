@@ -1,0 +1,386 @@
+internal struct Pair
+{
+    public int a;
+    public byte b;
+}
+
+internal class Pointers
+{
+
+    public static unsafe int Sum(int* p, int n)
+    {
+        int V_0 = default(int);
+        int V_1 = default(int);
+        V_0 = 0;
+        V_1 = 0;
+        while (V_1 < n)
+        {
+            V_0 = V_0 + *(p + V_1);
+            V_1 = V_1 + 1;
+        }
+        return V_0;
+    }
+
+    public static unsafe int Fixed(int[] a)
+    {
+        int* V_0 = default(int*);
+        int[] V_1 = default(int[]);
+        var tmp1 = a;
+        V_1 = tmp1;
+        fixed (int* pin1 = V_1)
+        {
+            if (!(tmp1 != null && V_1.Length != 0))
+            {
+                V_0 = null;
+            }
+            else
+            {
+                V_0 = pin1;
+            }
+            return Pointers.Sum(V_0, a.Length);
+        }
+    }
+
+    public static unsafe int FixedAt(byte[] a, int at)
+    {
+        byte* V_0 = default(byte*);
+        fixed (byte* pin1 = &a[at])
+        {
+            V_0 = pin1;
+            *V_0 = 200;
+            *(V_0 + 1) = 7;
+            return *V_0 + *(V_0 + 1);
+        }
+    }
+
+    public static unsafe string Letters(string s)
+    {
+        char[] V_0 = default(char[]);
+        char* V_1 = default(char*);
+        string V_2 = default(string);
+        int V_3 = default(int);
+        V_0 = new char[s.Length];
+        V_2 = s;
+        fixed (char* pin2 = V_2)
+        {
+            V_1 = pin2;
+            if (V_1 != null)
+            {
+                V_1 = V_1;
+            }
+            V_3 = 0;
+            while (V_3 < s.Length)
+            {
+                V_0[V_3] = (char)(*(V_1 + V_3) + 1);
+                V_3 = V_3 + 1;
+            }
+        }
+        return new string(V_0);
+    }
+
+    public static unsafe int Stack(int n)
+    {
+        int* V_0 = default(int*);
+        int V_1 = default(int);
+        byte* tmp1 = stackalloc byte[(int)(checked(unchecked((uint)(nuint)(uint)n) * 4))];
+        V_0 = (int*)tmp1;
+        V_1 = 0;
+        while (V_1 < n)
+        {
+            *(V_0 + V_1) = V_1 * V_1;
+            V_1 = V_1 + 1;
+        }
+        return Pointers.Sum(V_0, n);
+    }
+
+    public static unsafe int Struct()
+    {
+        Pair V_0 = default(Pair);
+        V_0 = default(Pair);
+        var tmp1 = &V_0;
+        (*tmp1).a = 5;
+        (*tmp1).b = 3;
+        ref var tmp2 = ref (*tmp1).a;
+        tmp2 = tmp2 + 2;
+        return V_0.a * 10 + V_0.b;
+    }
+
+    public static unsafe long Walk(long* p, long* end)
+    {
+        long V_0 = default(long);
+        V_0 = 0L;
+        while (p < end)
+        {
+            var tmp1 = V_0 * 3L;
+            var tmp2 = p;
+            p = tmp2 + 1;
+            V_0 = tmp1 + *tmp2;
+        }
+        return V_0;
+    }
+
+    public static unsafe long Walked()
+    {
+        long* V_0 = default(long*);
+        int V_1 = default(int);
+        byte* tmp1 = stackalloc byte[32];
+        V_0 = (long*)tmp1;
+        V_1 = 0;
+        while (V_1 < 4)
+        {
+            *(V_0 + V_1) = (long)(V_1 + 1);
+            V_1 = V_1 + 1;
+        }
+        return Pointers.Walk(V_0, V_0 + (nint)4) + ((byte*)(V_0 + (nint)3) - (byte*)V_0) / 8;
+    }
+
+    public static unsafe void Swap(int* a, int* b)
+    {
+        int V_0 = default(int);
+        V_0 = *a;
+        *a = *b;
+        *b = V_0;
+    }
+
+    public Pointers()
+    {
+    }
+}
+
+internal class Filters
+{
+
+    private static bool Look(System.Exception e)
+    {
+        System.Console.WriteLine("look " + e.Message);
+        return e.Message.Length == 3;
+    }
+
+    public static string Simple(string m)
+    {
+        string V_0 = default(string);
+        try
+        {
+            throw new System.InvalidOperationException(m);
+        }
+        catch (System.InvalidOperationException ex) when (ex.Message == "abc")
+        {
+            V_0 = "first";
+        }
+        catch (System.Exception ex)
+        {
+            V_0 = "second";
+        }
+        return V_0;
+    }
+
+    public static string Called(string m, int k)
+    {
+        System.Exception V_0 = default(System.Exception);
+        string V_1 = default(string);
+        bool stack0;
+        bool Filter1(System.Exception ex)
+        {
+            V_0 = ex;
+            if (Filters.Look(V_0))
+            {
+                stack0 = k > 2;
+            }
+            else
+            {
+                stack0 = false;
+            }
+            return stack0;
+        }
+        try
+        {
+            throw new System.Exception(m);
+        }
+        catch (System.Exception ex) when (Filter1(ex))
+        {
+            V_1 = "kept " + V_0.Message;
+        }
+        catch (System.Exception ex)
+        {
+            V_1 = "other";
+        }
+        return V_1;
+    }
+
+    public static int Number(int k)
+    {
+        int V_0 = default(int);
+        int V_1 = default(int);
+        bool stack0;
+        bool Filter1(System.ArgumentException ex)
+        {
+            if (k != 1)
+            {
+                stack0 = k == 5;
+            }
+            else
+            {
+                stack0 = true;
+            }
+            return stack0;
+        }
+        V_0 = 0;
+        try
+        {
+            try
+            {
+                V_0 = V_0 + 1;
+                throw new System.ArgumentException("x");
+            }
+            catch (System.ArgumentException ex) when (Filter1(ex))
+            {
+                V_1 = V_0 + 10;
+                goto IL_0071;
+            }
+            catch (System.ArgumentException ex) when (k > 100)
+            {
+                V_1 = V_0 + 20;
+                goto IL_0071;
+            }
+            catch (System.Exception ex)
+            {
+                V_1 = V_0;
+                goto IL_0071;
+            }
+        }
+        finally
+        {
+            System.Console.WriteLine("f" + k.ToString());
+        }
+        IL_0071: ;
+        return V_1;
+    }
+
+    public Filters()
+    {
+    }
+}
+
+internal class Refs
+{
+    private static int[] store;
+
+    private static ref int Find(int v)
+    {
+        int V_0 = default(int);
+        V_0 = 0;
+        while (V_0 < Refs.store.Length)
+        {
+            if (Refs.store[V_0] == v)
+            {
+                return ref Refs.store[V_0];
+            }
+            V_0 = V_0 + 1;
+        }
+        return ref Refs.store[0];
+    }
+
+    public static int Local()
+    {
+        ref int V_0 = ref Refs.Find(3);
+        V_0 = V_0 + 40;
+        Refs.store[1] = V_0 * 2;
+        return Refs.store[2] + Refs.store[1];
+    }
+
+    public static int Largest(int[] a)
+    {
+        int V_1 = default(int);
+        ref int V_0 = ref a[0];
+        V_1 = 1;
+        while (V_1 < a.Length)
+        {
+            if (a[V_1] > V_0)
+            {
+                V_0 = ref a[V_1];
+            }
+            V_1 = V_1 + 1;
+        }
+        V_0 = 0;
+        return a[0] + a[1] * 10 + a[2] * 100;
+    }
+
+    public static int Functions(int n)
+    {
+        int seen = default(int);
+        int Fact(int k)
+        {
+            int V_100 = default(int);
+            V_100 = seen;
+            seen = V_100 + 1;
+            if (k >= 2)
+            {
+                return k * Fact(k - 1);
+            }
+            return 1;
+        }
+        int Twice(int k)
+        {
+            return k * 2;
+        }
+        seen = 0;
+        return Twice(Fact(n)) + seen;
+    }
+
+    public Refs()
+    {
+    }
+
+    static Refs()
+    {
+        var tmp1 = new int[] { 1, 2, 3, 4 };
+        Refs.store = tmp1;
+    }
+
+}
+
+internal class Program
+{
+
+    private static unsafe void Main()
+    {
+        int V_0 = default(int);
+        int V_1 = default(int);
+        int V_2 = default(int);
+        var tmp1 = new int[] { 1, 2, 3 };
+        System.Console.WriteLine(Pointers.Fixed(tmp1));
+        var tmp2 = new byte[] { 1, 2, 3 };
+        System.Console.WriteLine(Pointers.FixedAt(tmp2, 1));
+        System.Console.WriteLine(Pointers.Letters("HAL"));
+        System.Console.WriteLine(Pointers.Stack(5));
+        System.Console.WriteLine(Pointers.Struct());
+        System.Console.WriteLine(Pointers.Walked());
+        V_0 = 1;
+        V_1 = 2;
+        Pointers.Swap(&V_0, &V_1);
+        System.Console.WriteLine(V_0 * 10 + V_1);
+        System.Console.WriteLine(Filters.Simple("abc") + Filters.Simple("abcd"));
+        System.Console.WriteLine(Filters.Called("abc", 3) + Filters.Called("abc", 1) + Filters.Called("abcd", 3));
+        var tmp3 = new string[7];
+        V_2 = Filters.Number(1);
+        tmp3[0] = V_2.ToString();
+        tmp3[1] = " ";
+        V_2 = Filters.Number(5);
+        tmp3[2] = V_2.ToString();
+        tmp3[3] = " ";
+        V_2 = Filters.Number(101);
+        tmp3[4] = V_2.ToString();
+        tmp3[5] = " ";
+        V_2 = Filters.Number(50);
+        tmp3[6] = V_2.ToString();
+        System.Console.WriteLine(string.Concat(tmp3));
+        System.Console.WriteLine(Refs.Local());
+        var tmp4 = new int[] { 4, 9, 2 };
+        System.Console.WriteLine(Refs.Largest(tmp4));
+        System.Console.WriteLine(Refs.Functions(5));
+    }
+
+    public Program()
+    {
+    }
+}

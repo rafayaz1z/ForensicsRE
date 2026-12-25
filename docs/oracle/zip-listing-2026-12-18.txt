@@ -1,0 +1,8 @@
+ZIP listing (gap G8 part), branch pe-elf-gaps, 2026-12-18, Ubuntu VM, answer key 7-Zip 26.00 (7z l -slt -tzip). lab/oracle_zip.py, lab/zip_kinds.sh.
+Fields per entry: name, size, compressed size, encrypted, CRC-32, folder.
+
+Archives made in the VM (stored, deflate, bzip2, ZipCrypto and AES encrypted, ZIP64, comment, data in front with and without zip -A):
+archives read 9, entries 49, fields compared 274, differences 0, could not parse 0
+
+Every .zip .jar .whl .docx .xlsx .pptx .apk .egg .odt .epub .xpi file on the VM disk under 64 MiB, plus the made ones:
+archives read 395, entries 144931, fields compared 853345, differences 0, could not parse 0

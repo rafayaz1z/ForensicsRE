@@ -1,0 +1,14 @@
+lab/oracle_upx_unpack.py on Ubuntu 26.04.1, 2026-12-19: our result against 'upx -d' 4.2.4, byte for byte.
+== upx-u1 (lab/upx_unpack_samples.sh, own small programs)
+{('elf', 'identical'): 39, ('pe', 'identical'): 66} | 41 MiB in 11 s of work, slowest upx--nrv2d-bash64 0.7 s
+== upx-u3 (mingw runtime DLLs, 32 and 64 bit)
+{('pe', 'identical'): 64} | 44 MiB in 8 s of work, slowest upx-3-usr_lib_gcc_i686-w64-mingw32_13-win32_libquadmath-0.dll 0.3 s
+== upx-u2 (Windows system files, mingw DLLs, Ubuntu programs)
+{('elf', 'identical'): 20, ('pe', 'DIFFERENT'): 16, ('pe', 'identical'): 87} | 300 MiB in 59 s of work, slowest upx--nrv2e-libstdc++-6.dll 5.8 s
+
+Valid pairs: 276 of 276 identical (105 + 64 + 107).
+The 16 pairs "DIFFERENT" in upx-u2 (libatomic, libgcc_s_dw2, libobjc, libquadmath; each packed 4 ways) are not valid:
+the 32-bit and the 64-bit DLL have the same name, and the first version of lab/upx_unpack_real.sh let one overwrite the
+other, so the answer key belongs to the other file. The same DLLs under their own names are in upx-u3: all identical.
+During the work two real differences were found and fixed: resource tables (UPX leaves the original one in the packed
+data) and the order of texts in an export table with forwarded names (version.dll, ws2_32.dll, comctl32.dll).

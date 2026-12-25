@@ -1,0 +1,16 @@
+JLECmd exit 0
+  dtformats/1b4dd67f29cb1962.automaticDestinations-ms: 7 rows, 107 checks, 0 different; notes 0
+  dtformats/5afe4de1b92fc382.customDestinations-ms: 9 rows, 100 checks, 0 different; notes 0
+  dtformats/9d1f905ce5044aee.automaticDestinations-ms: 2 rows, 32 checks, 0 different; notes 0
+  Win10/5f7b5f1e01b83767.automaticDestinations-ms: 0 rows, 1 checks, 0 different; notes 0
+  Win10/7e4dca80246863e3.automaticDestinations-ms: 1 rows, 17 checks, 0 different; notes 0
+  Win10/f01b4d95cf55d32a.automaticDestinations-ms: 9 rows, 146 checks, 0 different; notes 0
+  Win7/1b4dd67f29cb1962.automaticDestinations-ms: 4 rows, 62 checks, 0 different; notes 0
+  Win80/f01b4d95cf55d32a.automaticDestinations-ms: 4 rows, 62 checks, 0 different; notes 0
+  Win81/f01b4d95cf55d32a.automaticDestinations-ms: 4 rows, 62 checks, 0 different; notes 0
+  automaticDestinations-ms/1b4dd67f29cb1962.automaticDestinations-ms: 7 rows, 107 checks, 0 different; notes 0
+  automaticDestinations-ms/9d1f905ce5044aee.automaticDestinations-ms: 2 rows, 32 checks, 0 different; notes 0
+  customDestinations-ms/368d807282ccde9d.customDestinations-ms: 3 rows, 34 checks, 0 different; notes 0
+  customDestinations-ms/5afe4de1b92fc382.customDestinations-ms: 9 rows, 100 checks, 0 different; notes 0
+  customDestinations-ms/c98dce577f884ef8.customDestinations-ms: 0 rows, 1 checks, 0 different; notes 0
+TOTAL 863 checks, 0 different

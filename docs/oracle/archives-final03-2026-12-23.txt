@@ -1,0 +1,13 @@
+reva-final-03: PKWARE strong encryption with all its ciphers, PPMd "freeze", PKWARE DCL implode in ZIP (G63, G8), 2026-12-23. Code: locked.py, ppmd_i.py, oldzip.py, archives.py, ziplist.py.
+
+1. PKWARE strong encryption (AES 128/192/256, 3DES 168 and 112, DES, RC2, RC4) with a known password (lab/oracle_ses.py).
+   Maker: tests/ses_zip.py, written from PKWARE's public APPNOTE; the ciphers of the maker are those of OpenSSL (Ubuntu VM), not ours.
+   440 of 440 files equal to the original. 7-Zip 26.00 opens the AES files of the same maker: 34 of 34, so the maker follows the format as 7-Zip knows it.
+   NOT compared: 7-Zip and unzip do not read the other ciphers, and we have no copy of PKZIP. For DES, 3DES, RC2 and RC4 the answer key is our own maker with OpenSSL's ciphers.
+   RC2's effective key bits do not stand in the file: three ways are tried, the check value in the file decides.
+2. PPMd var.I, way 2 "freeze" (lab/oracle_ppmd_freeze.py). Maker: the C code of 7-Zip 26.00 built with its own switch PPMD8_FREEZE_SUPPORT (lab/ppmd_freeze_maker.c).
+   12 of 12 (text, program, words x order 2, 4, 8, 16) and 21 of 21 random mixes of the three ways equal. No ordinary packing program writes this way.
+3. PKWARE DCL implode, ZIP method 10 (lab/oracle_dcl.py). The test file of blast.c (zlib 1.3.1) equal; 400 of 400 files of our own maker (tests/dcl_maker.py) equal, blast.c reads the same files.
+
+NOT done: files locked with certificates instead of a password (they are said so); FreeArc (no maker and no answer key here: the format is not read).
+Downloads: 7-Zip 26.00 source, archive.ubuntu.com, SHA-256 f7b8e7f52073d83a193a09972b1c5efe0be6319c6a46f162a4358bbf176efc8e; zlib 1.3.1, github.com/madler/zlib, SHA-256 9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23 (lab only, 2026-12-23).

@@ -1,0 +1,21 @@
+{
+  "id": "windows_activity",
+  "name": "Windows Activity",
+  "description": "USB history, programs run in the background, services, settings and ShimCache (SYSTEM); programs, networks and autostart (SOFTWARE); programs started and recent files (NTUSER.DAT); folders seen in Windows Explorer (shellbags; UsrClass.dat, NTUSER.DAT); listed program files with SHA-1 (AmCache); event logs with the meaning of important events; Prefetch files, shortcuts, jump lists, Recycle Bin records",
+  "short": "USB history, cleared event logs, Prefetch files, shortcuts, started programs, recent files, jump lists, Recycle Bin",
+  "level": "1-2",
+  "status": "partial",
+  "stage": 5,
+  "version": "0.9.1",
+  "entry": "analyze.py",
+  "note": "0.1.0 (2026-12-17): USB storage history (device names, serial numbers, dates, drive letters) from a copy of the SYSTEM registry hive, own regf reader (gap G56). 0.2.0 (2026-12-17): event logs (.evtx) with an own reader: overview and \"log was cleared\" events 1102 and 104 (gap G57). 0.3.0 (2026-12-18): Prefetch files (.pf: program, run count, up to 8 run times, volumes, files touched at a start) and shortcuts (.lnk: target, drive type, label, volume serial, dates) with own readers, one file at a time (gap G62). 0.4.0 (2026-12-22): background runs (BAM), services and settings from SYSTEM; SOFTWARE and NTUSER.DAT hives; meaning of logon, account, service, clock and start/stop events; Recycle Bin records ($I). NTUSER.DAT, SOFTWARE and $I were checked only with files built by hand. 0.5.0 (2026-12-23): jump lists of the task bar (automatic and custom): paths, times, computer name, program name from a published list. 0.6.0 (2026-12-23): ShimCache of Windows 8 to 11 from SYSTEM (with --all-traces); an entry does not show that a program ran. 0.7.0 (2026-12-23): AmCache (InventoryApplicationFile and InventoryApplication): program files with path, SHA-1 and first noted time, installed programs. 0.8.0 (2026-12-23): shellbags (folder paths with times, other drives and network paths in their own finding). 0.9.0 (2026-12-23): registry log files (.LOG1, .LOG2, .LOG next to the file) are read into a copy in memory; UserAssist with time in front and the Windows XP layout; newest file of each kind. Not yet: deleted keys",
+  "suggests_for": [
+    "windows_disk",
+    "registry_hive",
+    "event_log",
+    "prefetch_file",
+    "shortcut_file",
+    "jump_list",
+    "recycle_bin"
+  ]
+}

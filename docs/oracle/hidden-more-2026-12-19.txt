@@ -1,0 +1,37 @@
+Planted texts (lab/hidden_more_samples.sh, 24 programs: gcc 64/32 bit, mingw 64/32 bit, -O0 to -O2) and ordinary files
+(lab/re_falsealarm.py hidden), 2026-12-19. ANY TEXT = files with at least one decoded text (chance or really encoded, not told apart).
+  xor2                                        18 of 18
+  xor4                                        12 of 18
+  xor8                                         6 of 18
+  xor16                                        3 of 18
+  up                                          18 of 18
+  down                                        18 of 18
+  chain (no marker word in the text)           0 of 6
+  add (no marker word in the text)             0 of 6
+  rol                                         18 of 18
+  rc4                                         24 of 24
+  stack                                       24 of 24
+  xor16 (no marker word in the text)           0 of 6
+  up (no marker word in the text)              0 of 6
+  chain                                       18 of 18
+  add                                         18 of 18
+  xor2 (no marker word in the text)            0 of 6
+  xor4 (no marker word in the text)            0 of 6
+  rol (no marker word in the text)             0 of 6
+  down (no marker word in the text)            0 of 6
+  xor8 (no marker word in the text)            0 of 6
+not planted but reported: 0 []
+hidden on linux: 795 files read (of 4234 in the list), {'ok': 795, 'not readable': 4, 'too large': 1}, 66 s
+  stack text                                   74 files   9.31%  e.g. 200x libplacebo.so.360; 200x libavfilter.so.11.4.100; 200x libavcodec.so.62.11.100; 25x ubuntu-report
+  ANY TEXT                                      3 files   0.38%  e.g. 1x wpa_supplicant; 1x libvulkan_virtio.so; 1x troff
+  RC4                                           2 files   0.25%  e.g. 1x wpa_supplicant; 1x libvulkan_virtio.so
+  XOR with a 2-byte key                         1 files   0.13%  e.g. 1x troff
+  slowest: [(18.791, 'libjavascriptcoregtk-6.0.so.1.7.14'), (17.987, 'perf'), (16.767, 'libavcodec.so.62.11.100')]
+hidden on windows: 249 files read (of 9469 in the list), {'ok': 249, 'not readable': 1}, 104 s
+  stack text                                   20 files   8.03%  e.g. 18x vulkaninfo-64.exe; 8x CbsProvider.dll; 7x BCMWL63AL.SYS; 3x pci.sys
+  slowest: [(25.608, 'facerecognitionsensoradapterresources.dll'), (24.675, 'BCMWL63AL.SYS'), (21.723, 'athwnx.sys')]
+hidden on programfiles: 245 files read (of 11790 in the list), {'ok': 245, 'not readable': 4, 'too large': 1}, 114 s
+  stack text                                    8 files   3.27%  e.g. 7x vk_swiftshader.dll; 5x PresentMonService.exe; 3x D3DCompiler_47_cor3.dll; 2x chrome.exe
+  XOR with a 4-byte key                         1 files   0.41%  e.g. 55x vmappsdk-es.dll
+  ANY TEXT                                      1 files   0.41%  e.g. 55x vmappsdk-es.dll
+  slowest: [(40.841, 'SFBAPPSDK.DLL'), (32.838, 'tmapi_xl.dll'), (30.365, 'EMSMDB32.DLL')]

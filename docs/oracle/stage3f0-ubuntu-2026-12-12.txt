@@ -1,0 +1,45 @@
+Stage 3f0 check on Ubuntu (docs only), 2026-12-12.
+System: Ubuntu 26.04.1 LTS, Python 3.14.4. Run by Claude over ssh (alias forensicsre-vm, key login, host-only network),
+no sudo, nothing installed, written only inside ~/forensicsre-6e3/src-3f0 (a new folder).
+Source: zip of commit d873cae made on Windows with `git -c core.autocrlf=false archive --format=zip`
+(lab/out/src-3f0.zip, git-ignored): 669,815 bytes, 231 files, 0 files with CR bytes,
+SHA-256 ecbc66aa6cb3d07860de30afcd75ac3c5535f4dbed1863f027789ce6792deca7 (the same value on both systems, below).
+Steps (scratch script lab/out/run_3f0_vm.sh): checksum, unzip, CR check, full tests, the 3f0 tests alone (verbose).
+Result: 549 tests OK; the 18 tests of tests/test_stage3f0_terminal.py all OK on Linux as well.
+Not covered here: a real terminal emulator (the tests capture the output in Python streams; no ESC sequence was sent
+to a live terminal on either system).
+
+Output of the run, unchanged:
+== checksum
+ecbc66aa6cb3d07860de30afcd75ac3c5535f4dbed1863f027789ce6792deca7  src-3f0.zip
+== unzip
+== files with CR bytes (none expected):
+== tests
+----------------------------------------------------------------------
+Ran 549 tests in 11.406s
+
+OK
+== the 3f0 tests alone, verbose
+test_ascii_stderr_does_not_crash (tests.test_stage3f0_terminal.EncodingTests.test_ascii_stderr_does_not_crash) ... ok
+test_cp1252_console_shows_codes (tests.test_stage3f0_terminal.EncodingTests.test_cp1252_console_shows_codes) ... ok
+test_custody_verify_output_unchanged (tests.test_stage3f0_terminal.NormalTextTests.test_custody_verify_output_unchanged) ... ok
+test_urdu_on_a_utf8_console (tests.test_stage3f0_terminal.NormalTextTests.test_urdu_on_a_utf8_console) ... ok
+test_windows_path_and_plain_text (tests.test_stage3f0_terminal.NormalTextTests.test_windows_path_and_plain_text) ... ok
+test_analyze_module_output (tests.test_stage3f0_terminal.RawControlTests.test_analyze_module_output) ... ok
+test_case_list_folder_name (tests.test_stage3f0_terminal.RawControlTests.test_case_list_folder_name) ... ok
+test_custody_show_and_verify_on_a_broken_line (tests.test_stage3f0_terminal.RawControlTests.test_custody_show_and_verify_on_a_broken_line) ... ok
+test_custody_show_entry (tests.test_stage3f0_terminal.RawControlTests.test_custody_show_entry) ... ok
+test_damaged_findings_line_reason (tests.test_stage3f0_terminal.RawControlTests.test_damaged_findings_line_reason) ... ok
+test_error_message (tests.test_stage3f0_terminal.RawControlTests.test_error_message) ... ok
+test_evidence_list_and_verify (tests.test_stage3f0_terminal.RawControlTests.test_evidence_list_and_verify) ... ok
+test_finding_list (tests.test_stage3f0_terminal.RawControlTests.test_finding_list) ... ok
+test_finding_show_single_and_multi_line_fields (tests.test_stage3f0_terminal.RawControlTests.test_finding_show_single_and_multi_line_fields) ... ok
+test_printing_changes_no_file (tests.test_stage3f0_terminal.RawControlTests.test_printing_changes_no_file) ... ok
+test_cli_has_no_bare_print (tests.test_stage3f0_terminal.SharedCodesTests.test_cli_has_no_bare_print) ... ok
+test_one_implementation (tests.test_stage3f0_terminal.SharedCodesTests.test_one_implementation) ... ok
+test_terminal_and_report_give_the_same_codes (tests.test_stage3f0_terminal.SharedCodesTests.test_terminal_and_report_give_the_same_codes) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.148s
+
+OK

@@ -1,0 +1,16 @@
+{
+  "id": "pictures",
+  "name": "Pictures",
+  "description": "Picture structure and metadata: EXIF, XMP, text chunks, thumbnails, data after the end, name versus content, AI-image indicators from metadata",
+  "short": "Reads picture structure and metadata: dates, editing software, thumbnails, data after the end, AI-image signs",
+  "level": "1-2",
+  "status": "partial",
+  "stage": 2,
+  "version": "0.1.0",
+  "entry": "analyze.py",
+  "note": "Own readers for JPEG, PNG, GIF, BMP, WebP and TIFF/EXIF (structure and metadata only), indicators with severity, AI-image likelihood estimate from metadata (not proof). Not yet: pixel checks (ELA, noise), HEIF/AVIF, GPS map. Deleted pictures: only by carving in the Disk images add-on (--carve); see docs/GAPS.md G38",
+  "suggests_for": [
+    "picture",
+    "disk_with_pictures"
+  ]
+}

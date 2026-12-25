@@ -1,0 +1,230 @@
+ForensicsRE, Copyright 2026 Abdul Rafay Aziz
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+A few data files and test files come from other projects. They keep their own
+licences, which stand below. docs/THIRD_PARTY.md lists every bundled data file
+and says which have no outside source.
+
+PART A: DATA THE TOOL USES
+
+----------------------------------------------------------------------------
+1. Program ids of Windows jump lists
+----------------------------------------------------------------------------
+
+File:     forensicsre/data/app_ids.json
+Source:   AppIDs.txt of https://github.com/EricZimmerman/JumpList,
+          commit 63080c43199b995bb5cf9c0ec07b35c40bad9ded
+Changed:  turned into JSON by lab/make_app_ids.py
+Licence:  MIT
+
+The MIT License (MIT)
+
+Copyright (c) Eric R. Zimmerman 2027
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+2. Names of Windows shell folders
+----------------------------------------------------------------------------
+
+File:     forensicsre/data/shell_names.json
+Source:   three YAML tables of https://github.com/libyal/winshl-kb,
+          commit 33ec965efa3c595b9e138ca163111f4ae3115863
+Changed:  the tables are joined into one list of names by
+          lab/make_shell_names.py; "This PC" and "Network" renamed
+Licence:  Apache License, Version 2.0 (see LICENSE)
+
+Copyright (c) 2024, Joachim Metz
+
+----------------------------------------------------------------------------
+3. Names of TLS cipher suites
+----------------------------------------------------------------------------
+
+File:     forensicsre/data/tls_ciphers.json
+Source:   IANA "TLS Cipher Suites" registry, read on 2026-12-19
+          https://www.iana.org/assignments/tls-parameters/
+Licence:  CC0 1.0 (IANA licensing terms for protocol registries)
+
+----------------------------------------------------------------------------
+4. Layout of compiled AutoIt files
+----------------------------------------------------------------------------
+
+File:     forensicsre/engines/binary/autoit.py (own code)
+Source:   the layout of the file format is described by
+          https://github.com/nazywam/AutoIt-Ripper
+Licence:  MIT
+
+MIT License
+
+Copyright (c) 2020 Michał Praszmo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+PART B: TEST FILES (never used by the tool itself)
+
+----------------------------------------------------------------------------
+5. Test archives of libarchive 3.8.11
+----------------------------------------------------------------------------
+
+Files:    tests/data/packed/rar4*.rar, rar5-*.rar, ppmd-*.7z
+          tests/data/locked/lib-*
+Source:   https://github.com/libarchive/libarchive (libarchive/test)
+Licence:  BSD, 2 clauses
+
+The libarchive distribution as a whole is Copyright by Tim Kientzle
+
+Copyright (c) 2003-2018 <author(s)>
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer
+   in this position and unchanged.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR(S) ``AS IS'' AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE AUTHOR(S) BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+----------------------------------------------------------------------------
+6. Locked Office files of Apache POI
+----------------------------------------------------------------------------
+
+Files:    tests/data/more07/poi_*
+Source:   https://github.com/apache/poi (test-data)
+Licence:  Apache License, Version 2.0 (see LICENSE)
+
+Apache POI
+Copyright 2003-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (https://www.apache.org/).
+
+----------------------------------------------------------------------------
+7. Locked Office files of msoffcrypto-tool
+----------------------------------------------------------------------------
+
+Files:    tests/data/more07/msoc_*
+Source:   https://github.com/nolze/msoffcrypto-tool (tests/inputs)
+Licence:  MIT
+
+MIT License
+
+Copyright (c) 2015 nolze
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+8. Four classes of the Kotlin library
+----------------------------------------------------------------------------
+
+Files:    tests/data/final07/kotlin.jar, kotlin.dex
+Source:   kotlin-stdlib 2.2.0, https://repo1.maven.org
+Licence:  Apache License, Version 2.0 (see LICENSE)
+
+Kotlin Compiler
+Copyright 2010-2024 JetBrains s.r.o and respective authors and developers
+
+----------------------------------------------------------------------------
+9. Start program of Inno Setup 5
+----------------------------------------------------------------------------
+
+Files:    tests/data/rx20/inno-password.exe
+          lab/demo_files/tour/inno_locked.exe (a copy)
+What:     installers of our own; the start program in them is Inno Setup's
+Source:   https://jrsoftware.org
+Licence:  Inno Setup License: use for any purpose is allowed
+
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+
+----------------------------------------------------------------------------
+10. Test programs with library code in them
+----------------------------------------------------------------------------
+
+Our own small test programs were built with the usual compilers. Some hold
+start code or library functions of the C library or the compiler:
+
+  uClibc-ng (LGPL-2.1), linked in:
+      tests/data/final05/mips64-n32-uclibc.xz, powerpc-440fp-uclibc.xz,
+      riscv32-ilp32d-uclibc.xz
+      source: https://uclibc-ng.org
+  GNU C library (LGPL-2.1), linked in:
+      tests/data/more05/glibc-2.42-mips64el.xz
+      source: https://www.gnu.org/software/libc/
+  musl (MIT, Copyright (c) 2005-2020 Rich Felker, et al.), linked in:
+      tests/data/final05/*-musl.xz, tests/data/more05/musl-*.xz,
+      tests/data/rx19/mips32-musl-stripped,
+      lab/demo_files/tour/musl_mips_stripped
+      source: https://musl.libc.org
+  Compiler run-time code (libgcc) is covered by the GCC Runtime Library
+      Exception, which allows programs under any licence.
+  UPX start code: lab/demo_files/hello_puzzle.bin (also in tour/bundle.zip
+      and ppmd_program.zip), lab/demo_files/tour/upx_lib32.so,
+      tests/data/rx22/*. The programs are our own, packed with unmodified
+      official UPX releases. UPX is GPL; its licence has an exception that
+      allows packed programs under any licence. https://upx.github.io
+
+The GNU LGPL lets everybody replace the library: the source of our part is
+small and stands in lab/ (functions_samples*.sh, functions_samples_cross.py).
+

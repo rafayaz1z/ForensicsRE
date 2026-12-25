@@ -1,0 +1,28 @@
+va-09 (2026-12-19): a second offline CVE source (lab/oracle_second_lists.py).
+Sources: debian-tracker.json from security-tracker.debian.org (hash in va-data-2026-12-19.sha256); PyPI/all.zip from https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip, 38,865,986 bytes, SHA-256 d77a6a23105e6372069923e33aa1bde62930c8a79b7903134ef292baca905ba6.
+product: ids in both lists, only NVD, only Debian
+openssh 9.6p1: 30, 2 (of them 0 in Debian's list with another answer), 13
+openssh 10.2p1: 27, 2 (of them 0 in Debian's list with another answer), 8
+nginx 1.24.0: 29, 1 (of them 1 in Debian's list with another answer), 23
+nginx 1.28.3: 22, 1 (of them 1 in Debian's list with another answer), 14
+lighttpd 1.4.60: 2, 0 (of them 0 in Debian's list with another answer), 1
+http_server 2.4.58: 63, 5 (of them 5 in Debian's list with another answer), 29
+dnsmasq 2.90: 2, 0 (of them 0 in Debian's list with another answer), 15
+bind 9.18.28: 12, 0 (of them 0 in Debian's list with another answer), 44
+exim 4.97: 15, 2 (of them 2 in Debian's list with another answer), 3
+vsftpd 3.0.3: 1, 1 (of them 0 in Debian's list with another answer), 2
+dropbear_ssh 2022.83: 0, 0 (of them 0 in Debian's list with another answer), 5
+unbound 1.19.0: 39, 0 (of them 0 in Debian's list with another answer), 30
+proftpd 1.3.8: 7, 1 (of them 0 in Debian's list with another answer), 12
+cups 2.4.7: 20, 4 (of them 3 in Debian's list with another answer), 7
+OSV, versions listed by name against our reading of the ranges: {'inside': 1423528, 'unreadable version': 3578, 'OUTSIDE': 1789}
+('PYSEC-2009-17', 'plone', '3.2', '[[{"introduced": "3.0"}, {"last_affected": "3.1"}, {"last_affected": "3.2"}, {"last_affected": "3.3"}, {"last_affected": "3.4"}, {"last_affected": "3.')
+('PYSEC-2009-17', 'plone', '3.3', '[[{"introduced": "3.0"}, {"last_affected": "3.1"}, {"last_affected": "3.2"}, {"last_affected": "3.3"}, {"last_affected": "3.4"}, {"last_affected": "3.')
+('PYSEC-2012-7', 'django', '1.2.1', '[[{"introduced": "1.3"}, {"fixed": "1.3.4"}, {"introduced": "1.4"}, {"fixed": "1.4.2"}]]')
+('PYSEC-2012-7', 'django', '1.2', '[[{"introduced": "1.3"}, {"fixed": "1.3.4"}, {"introduced": "1.4"}, {"fixed": "1.4.2"}]]')
+('PYSEC-2012-7', 'django', '1.1', '[[{"introduced": "1.3"}, {"fixed": "1.3.4"}, {"introduced": "1.4"}, {"fixed": "1.4.2"}]]')
+('PYSEC-2012-7', 'django', '1.0', '[[{"introduced": "1.3"}, {"fixed": "1.3.4"}, {"introduced": "1.4"}, {"fixed": "1.4.2"}]]')
+('PYSEC-2013-19', 'django', '1.5c2', '[[{"introduced": "1.5"}, {"fixed": "1.5.2"}]]')
+('PYSEC-2013-19', 'django', '1.5c1', '[[{"introduced": "1.5"}, {"fixed": "1.5.2"}]]')
+OUTSIDE: OSV's own list of versions names versions that are not in its ranges; the tool reports these too ("listed version").
+Why Debian has more: it lists entries that NVD has without products, and faults without a repair in Debian; it does not say since which version a fault exists, so some of them may be newer than the program.

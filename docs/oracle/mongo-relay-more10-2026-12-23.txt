@@ -1,0 +1,53 @@
+reva-more-10 (G58): MongoDB asked safely, and DHCPv6 through relays. 2026-12-23, Ubuntu VM, lab targets only (own programs on 127.0.0.1 and in
+network namespaces; nothing outside the VM was asked).
+
+Lab targets (lab/get_lab_targets_more10.py, official downloads, SHA-256 of each file):
+  isc-dhcp-relay_4.4.3-P1-8_amd64.deb (Debian)            148655a2804b43b0bc12aa026805b0cf1690b26ba9114597cb4780a2e11e1640
+  mongodb-linux-x86_64-ubuntu2404-8.0.4.tgz               ef141c0827e8c39b8635f388e7ed1895b2adef6bb58cc3126ebe7898d18920bb
+  mongodb-linux-x86_64-4.0.28.tgz                         c66e90c3ddebe3bc341670d6d7ac294f92572c95ab261415825a4e3342044fc1
+  mongodb-linux-x86_64-3.4.24.tgz                         c49710ce3b9d0d7a7117442046ef228ef16e945c5e4ab16ffb563f2be98663c6
+  Kea 3.0.3 and ISC dhcpd 4.4.3 as in docs/oracle/vulnerability-final11-2026-12-23.txt; dnsmasq of Ubuntu 26.04.
+
+1. MongoDB (lab/oracle_mongodb.sh; judge: nmap 7.95 -sV with the script mongodb-info)
+   Questions: isMaster (OP_QUERY), buildInfo (OP_MSG from wire version 6, else OP_QUERY); with --default-logins only also listDatabases with
+   nameOnly (the names are not kept). Each server without logins, and with --auth plus one user made by the script (random password, never shown).
+
+   server                     ours: product, version, wire      nmap -sV                    login check (ours)
+   8.0.4                      MongoDB 8.0.4, wire 25 (8.0)      MongoDB 8.0.4               no login needed
+   8.0.4 --auth, one user     MongoDB 8.0.4, wire 25            MongoDB 8.0.4               none accepted (code 13 Unauthorized)
+   4.0.28                     MongoDB 4.0.28, wire 7 (4.0)      MongoDB 4.0.28              no login needed
+   4.0.28 --auth, one user    MongoDB 4.0.28, wire 7            MongoDB 4.0.28              none accepted (code 13)
+   3.4.24 (mmapv1)            MongoDB 3.4.24, wire 5            MongoDB 3.4.24              no login needed
+   3.4.24 --auth, one user    MongoDB 3.4.24, wire 5            MongoDB 3.4.24              none accepted (code 13)
+   Versions: 6 of 6 the same as nmap. Login state: 6 of 6 as set up (3 open, 3 closed).
+   Found on the way: with --auth but before the first user exists, MongoDB 8.0.4 answers a caller on its own machine "ok" with an empty list
+   (its localhost exception). The tool counts an empty list as "a login is needed" (a server without logins always lists "local").
+   The first run of the check said "no login needed" for --auth servers because of this; repaired before the commit, tested.
+   Limits: buildInfo is answered without a login by these versions; a server that keeps it to itself is shown with "version not shown by the
+   service". MongoDB 3.4's WiredTiger store stops on this kernel; 3.4 was run with mmapv1. Recorded answers: tests/data/more10/mongodb_answers.json.
+
+2. DHCPv6 through a relay (lab/oracle_dhcp6_relay.sh; judge: nmap broadcast-dhcp6-discover on the client's link)
+   client c0 | relay (ISC dhcrelay 4.4.3 or dnsmasq --dhcp-relay) | server (dnsmasq, ISC dhcpd 4.4.3, Kea 3.0.3), each in its own namespace.
+   Asked: the relay's link-local address (then the group address of that link) and the relay's global address fd00:7::1.
+
+   server    relay      ours (link-local / global)       nmap                relay hint (link-local)
+   dnsmasq   dhcrelay   no answer / no answer            no answer           -
+   dnsmasq   dnsmasq    no answer / no answer            no answer           -
+   ISC       dhcrelay   Reply, 4 settings / the same     Advertise, same id  given
+   ISC       dnsmasq    Reply, 4 settings / the same     Advertise, same id  given
+   Kea       dhcrelay   Reply, 4 settings / the same     Advertise, same id  given
+   Kea       dnsmasq    Reply, 4 settings / the same     Advertise, same id  given
+   Settings told: name server fd00:6::53, search domain lab6.test, SNTP server fd00:6::123, refresh 3600 s: 4 of 4 in each of the 4 answers.
+   Server identifier: the same as nmap's in 4 of 4.
+   dnsmasq as a server behind a relay answered neither us nor nmap (its log shows the range but no relayed question); not looked into further.
+   Kea answers relayed questions only when told to listen on its unicast address ("s1/fd00:8::2"); first run without it: no answer.
+
+   The relay hint (the card in the server's identifier is not the card the answer came from):
+     4 of 4 relayed answers to the link-local question: hint given.
+     Answers to the global address fd00:7::1: no hint (the hint needs a link-local sender built from a card address).
+     Control, no relay, server with two cards (identifier made on one, answer from the other): hint given as well. This is why the hint names
+     both causes, "a relay ... or the server has more than one card", and says the answer does not say which.
+     Control, no relay, server with one card: no hint.
+   Limits: Windows DHCP relays not tried; a relay that keeps the server's answer source (none seen) would not be noticed.
+
+Tests: tests/test_more10_mongo_relay.py (6), recorded MongoDB answers on a local stand-in server, hint from hand-made answers.

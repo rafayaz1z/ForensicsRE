@@ -1,0 +1,17 @@
+Rebuilt .NET source (gap G55, re-13), 2026-12-19.
+
+Round trip of our own program lab/roundtrip.cs (lab/dotnet_roundtrip.py): compile, rebuild the source, compile it again, run both, compare the output:
+framework-opt, framework-debug, roslyn-opt, roslyn-debug: SAME OUTPUT (33, 33, 32, 32 methods, 0 not rebuilt).
+
+Ordinary programs (lab/dotnet_source_scan.py 500, Program Files list, up to 2 MiB):
+369 .NET programs, 104046 methods with IL, rebuilt 103269 (99.25%), of these 4100 still hold a goto; crashes 0; slowest 20.8 s
+     247 a local variable that is a reference
+     209 the instruction localloc is not rebuilt
+     145 a filter or fault block is not rebuilt
+     104 the stack is empty where a value is needed
+      31 the instruction unbox is not rebuilt
+      19 the instruction calli is not rebuilt
+      10 the instruction cpblk is not rebuilt
+       8 the instruction initblk is not rebuilt
+       4 a comparison without sign of something that is not a number
+The source of these programs was not compiled again; the numbers only say how much was rebuilt.

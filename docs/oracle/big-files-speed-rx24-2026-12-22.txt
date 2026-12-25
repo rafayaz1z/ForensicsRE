@@ -1,0 +1,25 @@
+rx-24: big files faster, the same results (G9), 2026-12-22
+Answer key: the code before (rx-23, 3a0a36b) on the same files; lab/bigfile_same.py writes the findings, the report and the summary
+of the program add-on as one JSON file without times, case paths and run ids, and the two files are compared byte for byte (cmp).
+Windows 11, Python 3.14, no other heavy work on the PC (one run at a time).
+
+Files made with lab/bigfile_make.py (notepad.exe, then repeated random blocks, one known address near the end):
+  file          before (rx-23)   after (rx-24)   result files
+  128 MiB             57 s            35 s       identical
+  1,016 MiB          230 s           137 s       identical (a second run after: 144 s)
+  4,088 MiB          799 s           484 s       identical
+  per GiB: 3.3 minutes before (4 minutes in rx-11, 20 GiB, PC busy), about 2 minutes now.
+Ordinary programs: 24 programs of C:\Windows\System32 (20 KB to 40 MB, chosen at random, seed 24): 24 of 24 identical.
+
+What changed (profile of 1 GiB, lab/out/rx24, before -> after):
+  strings: the regex walked every byte of the file for UTF-16 text (34 s). Now each byte is mapped to its kind with bytes.translate
+    and the shortest run a string must begin with is looked for with bytes.find; the same pattern then takes the match from the
+    start of its run (strings._runs). Checked against the old way (kept as strings._scan) in tests/test_rx24_speed.py.
+  hidden texts, one-byte XOR: the first 8 MiB were decoded once for each of the 254 keys (18 s). Now each marker is looked for once
+    in the XOR of neighbouring bytes, which does not depend on the key; the first byte gives the key (hidden._marker_hits).
+    Checked against the old way on 60 files with planted, overlapping markers and on real programs (0 differences in 68).
+  Go programs: "b'runtime.morestack' in data" on a memory map walks byte by byte (43 s); now data.find (gocode.read).
+Left as they were (no faster exact way in the standard library was found):
+  counting bytes for the entropy (Counter, about 50 s a GiB; tried: 256 bytes.count passes, splitting with bytes.translate:
+  at most 20 to 30 % faster and not on every kind of data);
+  rule search (190 different plain texts, one bytes.find pass each, about 46 s a GiB).

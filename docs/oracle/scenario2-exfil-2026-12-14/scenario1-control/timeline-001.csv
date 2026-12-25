@@ -1,0 +1,601 @@
+sort_time,time,zone,precision,event,item,deleted,source,evidence,volume,findings,work_file
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_04.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_design_04.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_16.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_design_16.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2025-03-04 10:00:00,2025-03-04 10:00:00.0000000,UTC,sub-second,modified,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-01 09:15:00,2026-12-01 09:15:00,"local, no zone stored",second,EXIF DateTimeDigitized,V1-0048.bin,no,EXIF tag,E002,picture,,E002-pictures-001.json
+2026-12-01 09:15:00,2026-12-01 09:15:00,"local, no zone stored",second,EXIF DateTimeOriginal,V1-0048.bin,no,EXIF tag,E002,picture,,E002-pictures-001.json
+2026-12-13 22:41:07,2026-12-13 22:41:07,"local, no zone stored",second,EXIF DateTime,V1-0048.bin,no,EXIF tag,E002,picture,,E002-pictures-001.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon,no,FAT folder entry,E001,partition MBR 2,,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/?ALCON~1.PDF,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/backup_8.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_07.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_11.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_15.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_19.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_23.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_27.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_31.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_35.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_archive_39.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_01.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_09.csv,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_13.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_17.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_21.csv,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_25.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_29.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_33.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_costs_37.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_04.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_08.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_12.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_16.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_20.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_24.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_28.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_32.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_36.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_design_40.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_10.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_14.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_18.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_22.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_26.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_30.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_34.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/falcon_report_38.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/misc_5.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/old_notes_2.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/tmp_14.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 00:00:00,2026-12-14,"local, no zone stored",day,accessed,/Falcon/x11.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/,no,NTFS $FILE_NAME,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/,no,NTFS $FILE_NAME,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/,no,NTFS $FILE_NAME,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/,no,NTFS $FILE_NAME,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$AttrDef,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$AttrDef,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$AttrDef,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$AttrDef,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$AttrDef,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$AttrDef,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$AttrDef,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$AttrDef,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$BadClus,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$BadClus,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$BadClus,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$BadClus,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$BadClus,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$BadClus,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$BadClus,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$BadClus,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Bitmap,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Bitmap,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Bitmap,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Bitmap,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Bitmap,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Bitmap,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Bitmap,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Bitmap,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Boot,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Boot,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Boot,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Boot,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Boot,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Boot,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Boot,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Boot,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend/$ObjId,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend/$ObjId,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend/$ObjId,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend/$ObjId,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend/$ObjId,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend/$ObjId,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend/$ObjId,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend/$ObjId,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend/$Quota,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend/$Quota,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend/$Quota,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend/$Quota,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend/$Quota,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend/$Quota,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend/$Quota,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend/$Quota,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend/$Reparse,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend/$Reparse,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend/$Reparse,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend/$Reparse,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Extend/$Reparse,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Extend/$Reparse,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Extend/$Reparse,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Extend/$Reparse,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$LogFile,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$LogFile,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$LogFile,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$LogFile,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$LogFile,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$LogFile,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$LogFile,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$LogFile,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$MFT,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$MFT,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$MFT,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$MFT,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$MFTMirr,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$MFTMirr,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$MFTMirr,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$MFTMirr,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$MFTMirr,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$MFTMirr,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$MFTMirr,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$MFTMirr,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Secure,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Secure,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Secure,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Secure,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Secure,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Secure,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Secure,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Secure,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$UpCase,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$UpCase,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$UpCase,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$UpCase,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$UpCase,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$UpCase,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$UpCase,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$UpCase,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Volume,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Volume,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Volume,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Volume,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,accessed,/$Volume,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,created,/$Volume,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,mft_modified,/$Volume,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56.0000000,UTC,sub-second,modified,/$Volume,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/?ALCON~1.PDF,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/backup_8.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_07.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_11.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_15.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_19.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_23.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_27.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_31.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_35.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_archive_39.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_01.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_09.csv,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_13.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_17.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_21.csv,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_25.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_29.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_33.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_costs_37.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_04.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_08.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_12.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_16.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_20.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_24.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_28.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_32.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_36.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_design_40.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_10.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_14.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_18.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_22.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_26.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_30.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_34.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/falcon_report_38.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/misc_5.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/old_notes_2.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/tmp_14.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56,2026-12-14 18:21:56,"local, no zone stored",second,modified,/Falcon/x11.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:56.853909,2026-12-14 18:21:56.8539093,UTC,sub-second,accessed,/Projects,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.853909,2026-12-14 18:21:56.8539093,UTC,sub-second,created,/Projects,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.853909,2026-12-14 18:21:56.8539093,UTC,sub-second,mft_modified,/Projects,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.853909,2026-12-14 18:21:56.8539093,UTC,sub-second,modified,/Projects,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.853909,2026-12-14 18:21:56.8539093,UTC,sub-second,created,/Projects,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854327,2026-12-14 18:21:56.8543274,UTC,sub-second,accessed,/Projects/Falcon,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854327,2026-12-14 18:21:56.8543274,UTC,sub-second,created,/Projects/Falcon,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854327,2026-12-14 18:21:56.8543274,UTC,sub-second,mft_modified,/Projects/Falcon,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854327,2026-12-14 18:21:56.8543274,UTC,sub-second,modified,/Projects/Falcon,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854327,2026-12-14 18:21:56.8543274,UTC,sub-second,created,/Projects/Falcon,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854334,2026-12-14 18:21:56.8543344,UTC,sub-second,mft_modified,/Projects,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854334,2026-12-14 18:21:56.8543344,UTC,sub-second,modified,/Projects,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854568,2026-12-14 18:21:56.8545685,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854568,2026-12-14 18:21:56.8545685,UTC,sub-second,created,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854568,2026-12-14 18:21:56.8545685,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854568,2026-12-14 18:21:56.8545685,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.854568,2026-12-14 18:21:56.8545685,UTC,sub-second,created,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855165,2026-12-14 18:21:56.8551656,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855165,2026-12-14 18:21:56.8551656,UTC,sub-second,created,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855165,2026-12-14 18:21:56.8551656,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855165,2026-12-14 18:21:56.8551656,UTC,sub-second,modified,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855165,2026-12-14 18:21:56.8551656,UTC,sub-second,created,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855431,2026-12-14 18:21:56.8554313,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855431,2026-12-14 18:21:56.8554313,UTC,sub-second,modified,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855634,2026-12-14 18:21:56.8556344,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855634,2026-12-14 18:21:56.8556344,UTC,sub-second,created,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855634,2026-12-14 18:21:56.8556344,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855634,2026-12-14 18:21:56.8556344,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855634,2026-12-14 18:21:56.8556344,UTC,sub-second,created,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855911,2026-12-14 18:21:56.8559113,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.855911,2026-12-14 18:21:56.8559113,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856098,2026-12-14 18:21:56.8560985,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_04.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856098,2026-12-14 18:21:56.8560985,UTC,sub-second,created,/Projects/Falcon/falcon_design_04.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856098,2026-12-14 18:21:56.8560985,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_04.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856098,2026-12-14 18:21:56.8560985,UTC,sub-second,modified,/Projects/Falcon/falcon_design_04.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856098,2026-12-14 18:21:56.8560985,UTC,sub-second,created,/Projects/Falcon/falcon_design_04.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856565,2026-12-14 18:21:56.8565653,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856565,2026-12-14 18:21:56.8565653,UTC,sub-second,created,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856565,2026-12-14 18:21:56.8565653,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856565,2026-12-14 18:21:56.8565653,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856565,2026-12-14 18:21:56.8565653,UTC,sub-second,created,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856813,2026-12-14 18:21:56.8568134,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856813,2026-12-14 18:21:56.8568134,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856960,2026-12-14 18:21:56.8569600,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856960,2026-12-14 18:21:56.8569600,UTC,sub-second,created,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856960,2026-12-14 18:21:56.8569600,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856960,2026-12-14 18:21:56.8569600,UTC,sub-second,modified,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.856960,2026-12-14 18:21:56.8569600,UTC,sub-second,created,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857137,2026-12-14 18:21:56.8571372,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857137,2026-12-14 18:21:56.8571372,UTC,sub-second,modified,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857279,2026-12-14 18:21:56.8572790,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857279,2026-12-14 18:21:56.8572790,UTC,sub-second,created,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857279,2026-12-14 18:21:56.8572790,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857279,2026-12-14 18:21:56.8572790,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857279,2026-12-14 18:21:56.8572790,UTC,sub-second,created,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857595,2026-12-14 18:21:56.8575953,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_08.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857595,2026-12-14 18:21:56.8575953,UTC,sub-second,created,/Projects/Falcon/falcon_design_08.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857595,2026-12-14 18:21:56.8575953,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_08.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857595,2026-12-14 18:21:56.8575953,UTC,sub-second,modified,/Projects/Falcon/falcon_design_08.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857595,2026-12-14 18:21:56.8575953,UTC,sub-second,created,/Projects/Falcon/falcon_design_08.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857846,2026-12-14 18:21:56.8578469,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_08.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857846,2026-12-14 18:21:56.8578469,UTC,sub-second,modified,/Projects/Falcon/falcon_design_08.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857987,2026-12-14 18:21:56.8579872,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857987,2026-12-14 18:21:56.8579872,UTC,sub-second,created,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857987,2026-12-14 18:21:56.8579872,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857987,2026-12-14 18:21:56.8579872,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.857987,2026-12-14 18:21:56.8579872,UTC,sub-second,created,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858177,2026-12-14 18:21:56.8581779,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858177,2026-12-14 18:21:56.8581779,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858316,2026-12-14 18:21:56.8583163,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858316,2026-12-14 18:21:56.8583163,UTC,sub-second,created,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858316,2026-12-14 18:21:56.8583163,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858316,2026-12-14 18:21:56.8583163,UTC,sub-second,modified,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858316,2026-12-14 18:21:56.8583163,UTC,sub-second,created,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858646,2026-12-14 18:21:56.8586468,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858646,2026-12-14 18:21:56.8586468,UTC,sub-second,created,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858646,2026-12-14 18:21:56.8586468,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858646,2026-12-14 18:21:56.8586468,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858646,2026-12-14 18:21:56.8586468,UTC,sub-second,created,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858834,2026-12-14 18:21:56.8588342,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858834,2026-12-14 18:21:56.8588342,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858978,2026-12-14 18:21:56.8589784,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_12.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858978,2026-12-14 18:21:56.8589784,UTC,sub-second,created,/Projects/Falcon/falcon_design_12.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858978,2026-12-14 18:21:56.8589784,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_12.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858978,2026-12-14 18:21:56.8589784,UTC,sub-second,modified,/Projects/Falcon/falcon_design_12.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.858978,2026-12-14 18:21:56.8589784,UTC,sub-second,created,/Projects/Falcon/falcon_design_12.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859161,2026-12-14 18:21:56.8591610,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_12.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859161,2026-12-14 18:21:56.8591610,UTC,sub-second,modified,/Projects/Falcon/falcon_design_12.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859303,2026-12-14 18:21:56.8593038,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859303,2026-12-14 18:21:56.8593038,UTC,sub-second,created,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859303,2026-12-14 18:21:56.8593038,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859303,2026-12-14 18:21:56.8593038,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859303,2026-12-14 18:21:56.8593038,UTC,sub-second,created,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859664,2026-12-14 18:21:56.8596641,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859664,2026-12-14 18:21:56.8596641,UTC,sub-second,created,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859664,2026-12-14 18:21:56.8596641,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859664,2026-12-14 18:21:56.8596641,UTC,sub-second,modified,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859664,2026-12-14 18:21:56.8596641,UTC,sub-second,created,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859867,2026-12-14 18:21:56.8598677,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.859867,2026-12-14 18:21:56.8598677,UTC,sub-second,modified,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860015,2026-12-14 18:21:56.8600151,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860015,2026-12-14 18:21:56.8600151,UTC,sub-second,created,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860015,2026-12-14 18:21:56.8600151,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860015,2026-12-14 18:21:56.8600151,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860015,2026-12-14 18:21:56.8600151,UTC,sub-second,created,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860198,2026-12-14 18:21:56.8601982,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860198,2026-12-14 18:21:56.8601982,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860340,2026-12-14 18:21:56.8603404,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_16.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860340,2026-12-14 18:21:56.8603404,UTC,sub-second,created,/Projects/Falcon/falcon_design_16.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860340,2026-12-14 18:21:56.8603404,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_16.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860340,2026-12-14 18:21:56.8603404,UTC,sub-second,modified,/Projects/Falcon/falcon_design_16.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860340,2026-12-14 18:21:56.8603404,UTC,sub-second,created,/Projects/Falcon/falcon_design_16.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860664,2026-12-14 18:21:56.8606646,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860664,2026-12-14 18:21:56.8606646,UTC,sub-second,created,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860664,2026-12-14 18:21:56.8606646,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860664,2026-12-14 18:21:56.8606646,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860664,2026-12-14 18:21:56.8606646,UTC,sub-second,created,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860863,2026-12-14 18:21:56.8608636,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.860863,2026-12-14 18:21:56.8608636,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861013,2026-12-14 18:21:56.8610138,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861013,2026-12-14 18:21:56.8610138,UTC,sub-second,created,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861013,2026-12-14 18:21:56.8610138,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861013,2026-12-14 18:21:56.8610138,UTC,sub-second,modified,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861013,2026-12-14 18:21:56.8610138,UTC,sub-second,created,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861191,2026-12-14 18:21:56.8611916,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861191,2026-12-14 18:21:56.8611916,UTC,sub-second,modified,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861340,2026-12-14 18:21:56.8613409,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861340,2026-12-14 18:21:56.8613409,UTC,sub-second,created,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861340,2026-12-14 18:21:56.8613409,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861340,2026-12-14 18:21:56.8613409,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861340,2026-12-14 18:21:56.8613409,UTC,sub-second,created,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861826,2026-12-14 18:21:56.8618266,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_20.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861826,2026-12-14 18:21:56.8618266,UTC,sub-second,created,/Projects/Falcon/falcon_design_20.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861826,2026-12-14 18:21:56.8618266,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_20.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861826,2026-12-14 18:21:56.8618266,UTC,sub-second,modified,/Projects/Falcon/falcon_design_20.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.861826,2026-12-14 18:21:56.8618266,UTC,sub-second,created,/Projects/Falcon/falcon_design_20.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862034,2026-12-14 18:21:56.8620341,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_20.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862034,2026-12-14 18:21:56.8620341,UTC,sub-second,modified,/Projects/Falcon/falcon_design_20.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862189,2026-12-14 18:21:56.8621898,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862189,2026-12-14 18:21:56.8621898,UTC,sub-second,created,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862189,2026-12-14 18:21:56.8621898,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862189,2026-12-14 18:21:56.8621898,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862189,2026-12-14 18:21:56.8621898,UTC,sub-second,created,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862390,2026-12-14 18:21:56.8623903,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862390,2026-12-14 18:21:56.8623903,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862538,2026-12-14 18:21:56.8625385,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862538,2026-12-14 18:21:56.8625385,UTC,sub-second,created,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862538,2026-12-14 18:21:56.8625385,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862538,2026-12-14 18:21:56.8625385,UTC,sub-second,modified,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862538,2026-12-14 18:21:56.8625385,UTC,sub-second,created,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862938,2026-12-14 18:21:56.8629387,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862938,2026-12-14 18:21:56.8629387,UTC,sub-second,created,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862938,2026-12-14 18:21:56.8629387,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862938,2026-12-14 18:21:56.8629387,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.862938,2026-12-14 18:21:56.8629387,UTC,sub-second,created,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863141,2026-12-14 18:21:56.8631412,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863141,2026-12-14 18:21:56.8631412,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863385,2026-12-14 18:21:56.8633850,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_24.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863385,2026-12-14 18:21:56.8633850,UTC,sub-second,created,/Projects/Falcon/falcon_design_24.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863385,2026-12-14 18:21:56.8633850,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_24.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863385,2026-12-14 18:21:56.8633850,UTC,sub-second,modified,/Projects/Falcon/falcon_design_24.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863385,2026-12-14 18:21:56.8633850,UTC,sub-second,created,/Projects/Falcon/falcon_design_24.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863601,2026-12-14 18:21:56.8636013,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_24.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863601,2026-12-14 18:21:56.8636013,UTC,sub-second,modified,/Projects/Falcon/falcon_design_24.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863835,2026-12-14 18:21:56.8638356,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863835,2026-12-14 18:21:56.8638356,UTC,sub-second,created,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863835,2026-12-14 18:21:56.8638356,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863835,2026-12-14 18:21:56.8638356,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.863835,2026-12-14 18:21:56.8638356,UTC,sub-second,created,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864134,2026-12-14 18:21:56.8641347,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864134,2026-12-14 18:21:56.8641347,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864313,2026-12-14 18:21:56.8643135,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864313,2026-12-14 18:21:56.8643135,UTC,sub-second,created,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864313,2026-12-14 18:21:56.8643135,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864313,2026-12-14 18:21:56.8643135,UTC,sub-second,modified,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864313,2026-12-14 18:21:56.8643135,UTC,sub-second,created,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864507,2026-12-14 18:21:56.8645076,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864507,2026-12-14 18:21:56.8645076,UTC,sub-second,modified,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864730,2026-12-14 18:21:56.8647303,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864730,2026-12-14 18:21:56.8647303,UTC,sub-second,created,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864730,2026-12-14 18:21:56.8647303,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864730,2026-12-14 18:21:56.8647303,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864730,2026-12-14 18:21:56.8647303,UTC,sub-second,created,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864946,2026-12-14 18:21:56.8649461,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.864946,2026-12-14 18:21:56.8649461,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865112,2026-12-14 18:21:56.8651122,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_28.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865112,2026-12-14 18:21:56.8651122,UTC,sub-second,created,/Projects/Falcon/falcon_design_28.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865112,2026-12-14 18:21:56.8651122,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_28.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865112,2026-12-14 18:21:56.8651122,UTC,sub-second,modified,/Projects/Falcon/falcon_design_28.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865112,2026-12-14 18:21:56.8651122,UTC,sub-second,created,/Projects/Falcon/falcon_design_28.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865376,2026-12-14 18:21:56.8653760,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_28.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865376,2026-12-14 18:21:56.8653760,UTC,sub-second,modified,/Projects/Falcon/falcon_design_28.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865562,2026-12-14 18:21:56.8655629,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865562,2026-12-14 18:21:56.8655629,UTC,sub-second,created,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865562,2026-12-14 18:21:56.8655629,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865562,2026-12-14 18:21:56.8655629,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.865562,2026-12-14 18:21:56.8655629,UTC,sub-second,created,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866172,2026-12-14 18:21:56.8661725,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866172,2026-12-14 18:21:56.8661725,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866417,2026-12-14 18:21:56.8664178,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866417,2026-12-14 18:21:56.8664178,UTC,sub-second,created,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866417,2026-12-14 18:21:56.8664178,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866417,2026-12-14 18:21:56.8664178,UTC,sub-second,modified,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866417,2026-12-14 18:21:56.8664178,UTC,sub-second,created,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866708,2026-12-14 18:21:56.8667081,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866708,2026-12-14 18:21:56.8667081,UTC,sub-second,modified,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866943,2026-12-14 18:21:56.8669434,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866943,2026-12-14 18:21:56.8669434,UTC,sub-second,created,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866943,2026-12-14 18:21:56.8669434,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866943,2026-12-14 18:21:56.8669434,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.866943,2026-12-14 18:21:56.8669434,UTC,sub-second,created,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867194,2026-12-14 18:21:56.8671941,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867194,2026-12-14 18:21:56.8671941,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867399,2026-12-14 18:21:56.8673990,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_32.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867399,2026-12-14 18:21:56.8673990,UTC,sub-second,created,/Projects/Falcon/falcon_design_32.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867399,2026-12-14 18:21:56.8673990,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_32.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867399,2026-12-14 18:21:56.8673990,UTC,sub-second,modified,/Projects/Falcon/falcon_design_32.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867399,2026-12-14 18:21:56.8673990,UTC,sub-second,created,/Projects/Falcon/falcon_design_32.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867685,2026-12-14 18:21:56.8676850,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_32.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867685,2026-12-14 18:21:56.8676850,UTC,sub-second,modified,/Projects/Falcon/falcon_design_32.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867857,2026-12-14 18:21:56.8678574,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867857,2026-12-14 18:21:56.8678574,UTC,sub-second,created,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867857,2026-12-14 18:21:56.8678574,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867857,2026-12-14 18:21:56.8678574,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.867857,2026-12-14 18:21:56.8678574,UTC,sub-second,created,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868073,2026-12-14 18:21:56.8680735,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868073,2026-12-14 18:21:56.8680735,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868240,2026-12-14 18:21:56.8682403,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868240,2026-12-14 18:21:56.8682403,UTC,sub-second,created,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868240,2026-12-14 18:21:56.8682403,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868240,2026-12-14 18:21:56.8682403,UTC,sub-second,modified,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868240,2026-12-14 18:21:56.8682403,UTC,sub-second,created,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868438,2026-12-14 18:21:56.8684387,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868438,2026-12-14 18:21:56.8684387,UTC,sub-second,modified,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868616,2026-12-14 18:21:56.8686166,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868616,2026-12-14 18:21:56.8686166,UTC,sub-second,created,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868616,2026-12-14 18:21:56.8686166,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868616,2026-12-14 18:21:56.8686166,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868616,2026-12-14 18:21:56.8686166,UTC,sub-second,created,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868832,2026-12-14 18:21:56.8688322,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868832,2026-12-14 18:21:56.8688322,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868999,2026-12-14 18:21:56.8689997,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_36.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868999,2026-12-14 18:21:56.8689997,UTC,sub-second,created,/Projects/Falcon/falcon_design_36.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868999,2026-12-14 18:21:56.8689997,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_36.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868999,2026-12-14 18:21:56.8689997,UTC,sub-second,modified,/Projects/Falcon/falcon_design_36.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.868999,2026-12-14 18:21:56.8689997,UTC,sub-second,created,/Projects/Falcon/falcon_design_36.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869210,2026-12-14 18:21:56.8692108,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_36.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869210,2026-12-14 18:21:56.8692108,UTC,sub-second,modified,/Projects/Falcon/falcon_design_36.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869376,2026-12-14 18:21:56.8693768,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869376,2026-12-14 18:21:56.8693768,UTC,sub-second,created,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869376,2026-12-14 18:21:56.8693768,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869376,2026-12-14 18:21:56.8693768,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869376,2026-12-14 18:21:56.8693768,UTC,sub-second,created,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869596,2026-12-14 18:21:56.8695967,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869596,2026-12-14 18:21:56.8695967,UTC,sub-second,modified,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869851,2026-12-14 18:21:56.8698519,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869851,2026-12-14 18:21:56.8698519,UTC,sub-second,created,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869851,2026-12-14 18:21:56.8698519,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869851,2026-12-14 18:21:56.8698519,UTC,sub-second,modified,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.869851,2026-12-14 18:21:56.8698519,UTC,sub-second,created,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870054,2026-12-14 18:21:56.8700545,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870054,2026-12-14 18:21:56.8700545,UTC,sub-second,modified,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870277,2026-12-14 18:21:56.8702772,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870277,2026-12-14 18:21:56.8702772,UTC,sub-second,created,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870277,2026-12-14 18:21:56.8702772,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870277,2026-12-14 18:21:56.8702772,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $FILE_NAME,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870277,2026-12-14 18:21:56.8702772,UTC,sub-second,created,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870586,2026-12-14 18:21:56.8705860,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870586,2026-12-14 18:21:56.8705860,UTC,sub-second,modified,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870832,2026-12-14 18:21:56.8708324,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_40.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870832,2026-12-14 18:21:56.8708324,UTC,sub-second,created,/Projects/Falcon/falcon_design_40.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870832,2026-12-14 18:21:56.8708324,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_40.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870832,2026-12-14 18:21:56.8708324,UTC,sub-second,modified,/Projects/Falcon/falcon_design_40.txt,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.870832,2026-12-14 18:21:56.8708324,UTC,sub-second,created,/Projects/Falcon/falcon_design_40.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871072,2026-12-14 18:21:56.8710729,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_40.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871072,2026-12-14 18:21:56.8710729,UTC,sub-second,modified,/Projects/Falcon/falcon_design_40.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871316,2026-12-14 18:21:56.8713168,UTC,sub-second,accessed,/Pictures,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871316,2026-12-14 18:21:56.8713168,UTC,sub-second,created,/Pictures,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871316,2026-12-14 18:21:56.8713168,UTC,sub-second,mft_modified,/Pictures,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871316,2026-12-14 18:21:56.8713168,UTC,sub-second,modified,/Pictures,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871316,2026-12-14 18:21:56.8713168,UTC,sub-second,created,/Pictures,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871325,2026-12-14 18:21:56.8713255,UTC,sub-second,mft_modified,/,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871325,2026-12-14 18:21:56.8713255,UTC,sub-second,modified,/,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871682,2026-12-14 18:21:56.8716829,UTC,sub-second,accessed,/Pictures/site_photo.jpg,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871682,2026-12-14 18:21:56.8716829,UTC,sub-second,created,/Pictures/site_photo.jpg,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871682,2026-12-14 18:21:56.8716829,UTC,sub-second,mft_modified,/Pictures/site_photo.jpg,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871682,2026-12-14 18:21:56.8716829,UTC,sub-second,modified,/Pictures/site_photo.jpg,no,NTFS $FILE_NAME,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871682,2026-12-14 18:21:56.8716829,UTC,sub-second,created,/Pictures/site_photo.jpg,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871689,2026-12-14 18:21:56.8716899,UTC,sub-second,mft_modified,/Pictures,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.871689,2026-12-14 18:21:56.8716899,UTC,sub-second,modified,/Pictures,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:56.904102,2026-12-14 18:21:56.9041023,UTC,sub-second,accessed,/,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0001,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:57.002074,2026-12-14 18:21:57.0020749,UTC,sub-second,accessed,/Projects,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:57.003863,2026-12-14 18:21:57.0038636,UTC,sub-second,accessed,/Projects/Falcon,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:57.013903,2026-12-14 18:21:57.0139039,UTC,sub-second,accessed,/Pictures,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon,no,FAT folder entry,E001,partition MBR 2,,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/?ALCON~1.PDF,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/backup_8.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_07.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_11.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_15.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_19.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_23.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_27.zip,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004 F0008,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_31.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_35.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_archive_39.zip,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_01.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_09.csv,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_13.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_17.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_21.csv,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_25.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_29.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_33.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_costs_37.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_04.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_08.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_12.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_16.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_20.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_24.txt,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_28.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_32.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_36.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_design_40.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_10.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_14.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_18.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_22.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_26.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_30.pdf,yes,FAT folder entry,E001,partition MBR 2,F0003 F0004,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_34.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/falcon_report_38.pdf,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/misc_5.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/old_notes_2.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/tmp_14.csv,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58,2026-12-14 18:21:58,"local, no zone stored",second,created,/Falcon/x11.txt,no,FAT folder entry,E001,partition MBR 2,F0004 F0005,E001-disk-001-fat-V2.json
+2026-12-14 18:21:58.922102,2026-12-14 18:21:58.9221027,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_40.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.924663,2026-12-14 18:21:58.9246631,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_38.pdf,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.930752,2026-12-14 18:21:58.9307525,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_02.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.931330,2026-12-14 18:21:58.9313307,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_36.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.931729,2026-12-14 18:21:58.9317292,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_03.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.933841,2026-12-14 18:21:58.9338415,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_05.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.934236,2026-12-14 18:21:58.9342362,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_34.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.934822,2026-12-14 18:21:58.9348229,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_06.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.937594,2026-12-14 18:21:58.9375948,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_08.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.938981,2026-12-14 18:21:58.9389814,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_09.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.939138,2026-12-14 18:21:58.9391385,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_32.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.940830,2026-12-14 18:21:58.9408301,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_11.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.941375,2026-12-14 18:21:58.9413752,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_30.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.942245,2026-12-14 18:21:58.9422450,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_12.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.944302,2026-12-14 18:21:58.9443022,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_14.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.944493,2026-12-14 18:21:58.9444932,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_28.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.945166,2026-12-14 18:21:58.9451663,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_15.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.946708,2026-12-14 18:21:58.9467081,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_26.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.946909,2026-12-14 18:21:58.9469096,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_17.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.947724,2026-12-14 18:21:58.9477245,UTC,sub-second,accessed,/Projects/Falcon/falcon_report_18.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.949292,2026-12-14 18:21:58.9492921,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_20.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.949663,2026-12-14 18:21:58.9496637,UTC,sub-second,accessed,/Projects/Falcon/falcon_design_24.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.950387,2026-12-14 18:21:58.9503872,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_21.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.952085,2026-12-14 18:21:58.9520858,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_23.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.953232,2026-12-14 18:21:58.9532321,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_25.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.954110,2026-12-14 18:21:58.9541106,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_27.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.955058,2026-12-14 18:21:58.9550586,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_29.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.955959,2026-12-14 18:21:58.9559599,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_31.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.956857,2026-12-14 18:21:58.9568577,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_33.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.958434,2026-12-14 18:21:58.9584340,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_35.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.959790,2026-12-14 18:21:58.9597902,UTC,sub-second,accessed,/Projects/Falcon/falcon_costs_37.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:21:58.962040,2026-12-14 18:21:58.9620401,UTC,sub-second,accessed,/Projects/Falcon/falcon_archive_39.zip,yes,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0007 F0008,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:00,2026-12-14 18:22:00,"local, no zone stored",second,modified,/Falcon,no,FAT folder entry,E001,partition MBR 2,,E001-disk-001-fat-V2.json
+2026-12-14 18:22:01.319927,2026-12-14 18:22:01.3199272,UTC,sub-second,mft_modified,/Projects/Falcon,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:01.319927,2026-12-14 18:22:01.3199272,UTC,sub-second,modified,/Projects/Falcon,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.352396,2026-12-14 18:22:03.3523969,UTC,sub-second,mft_modified,/Pictures/site_photo.jpg,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.352396,2026-12-14 18:22:03.3523969,UTC,sub-second,modified,/Pictures/site_photo.jpg,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.380845,2026-12-14 18:22:03.3808452,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_01.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.399395,2026-12-14 18:22:03.3993957,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_04.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.418876,2026-12-14 18:22:03.4188768,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_07.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.434322,2026-12-14 18:22:03.4343221,UTC,sub-second,accessed,/Pictures/site_photo.jpg,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.441472,2026-12-14 18:22:03.4414722,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_10.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.461968,2026-12-14 18:22:03.4619683,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_costs_13.csv,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.481124,2026-12-14 18:22:03.4811245,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_design_16.txt,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.498808,2026-12-14 18:22:03.4988088,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_archive_19.zip,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json
+2026-12-14 18:22:03.517515,2026-12-14 18:22:03.5175153,UTC,sub-second,mft_modified,/Projects/Falcon/falcon_report_22.pdf,no,NTFS $STANDARD_INFORMATION,E001,partition MBR 1,F0006,E001-disk-001-ntfs-V1.json

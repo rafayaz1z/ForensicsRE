@@ -1,0 +1,32 @@
+Sample checks (lab/check_samples.py), Python 3.14.6
+Folder: lab/out/overnight/3e2-20261212T065431Z
+== synthetic
+   HTML tags used: ['body', 'h1', 'h2', 'h3', 'head', 'header', 'html', 'main', 'meta', 'p', 'section', 'style', 'title']
+   HTML forbidden tags/attributes: none
+   PDF forbidden keys: none; %%EOF count: 1; /Producer: 'ForensicsRE'
+   PDF pages 2, text lines 79, furniture lines 2, placeholders in PDF 0
+   PDF text == HTML text (HTML mapped to placeholders, whitespace ignored): True
+   PDF text == HTML text with all placeholders removed: True
+== clean-case
+   HTML tags used: ['body', 'h1', 'h2', 'h3', 'head', 'header', 'html', 'main', 'meta', 'p', 'section', 'style', 'title']
+   HTML forbidden tags/attributes: none
+   PDF forbidden keys: none; %%EOF count: 1; /Producer: 'ForensicsRE'
+   PDF pages 5, text lines 240, furniture lines 5, placeholders in PDF 0
+   PDF text == HTML text (HTML mapped to placeholders, whitespace ignored): True
+   PDF text == HTML text with all placeholders removed: True
+== broken-case
+   HTML tags used: ['body', 'h1', 'h2', 'h3', 'head', 'header', 'html', 'main', 'meta', 'p', 'section', 'style', 'title']
+   HTML forbidden tags/attributes: none
+   PDF forbidden keys: none; %%EOF count: 1; /Producer: 'ForensicsRE'
+   PDF pages 5, text lines 241, furniture lines 5, placeholders in PDF 0
+   PDF text == HTML text (HTML mapped to placeholders, whitespace ignored): True
+   PDF text == HTML text with all placeholders removed: True
+== hostile-case
+   HTML tags used: ['body', 'h1', 'h2', 'h3', 'head', 'header', 'html', 'main', 'meta', 'p', 'section', 'style', 'title']
+   HTML forbidden tags/attributes: none
+   hostile: raw '<script' in file: False; escaped '&lt;script&gt;' present: True
+   PDF forbidden keys: none; %%EOF count: 1; /Producer: 'ForensicsRE'
+   PDF pages 23, text lines 1350, furniture lines 29, placeholders in PDF 112
+   PDF text == HTML text (HTML mapped to placeholders, whitespace ignored): True
+   PDF text == HTML text with all placeholders removed: True
+RESULT: all checks passed

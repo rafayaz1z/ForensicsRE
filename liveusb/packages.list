@@ -1,0 +1,20 @@
+# ForensicsRE live system packages (Debian 13 trixie, --apt-recommends false). No desktop, no automounter
+# (udisks2, gvfs), no ntfs-3g, no network manager. The kernel (linux-image-amd64) is added by live-build itself.
+# user-setup makes the account (username=examiner): live-config only recommends it and, without it, skips the account
+# with no message, so tty1 says "Authentication failure" (found on a real PC, 2026-12-16).
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+udev
+sudo
+user-setup
+python3
+util-linux
+coreutils
+e2fsprogs
+pv
+hdparm
+less
+procps
+kbd

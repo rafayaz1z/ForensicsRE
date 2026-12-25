@@ -1,0 +1,34 @@
+{
+  "tool": {
+    "name": "ForensicsRE",
+    "version": "0.1.0"
+  },
+  "events": 367,
+  "sources": {
+    "FAT folder entry": 51,
+    "NTFS $FILE_NAME": 128,
+    "NTFS $STANDARD_INFORMATION": 124,
+    "ext inode": 64
+  },
+  "zones": {
+    "local, no zone stored": 51,
+    "UTC": 316
+  },
+  "local_offset": null,
+  "inputs": {
+    "E001-disk-001.json": "1c15be3d5899780deaa0dfcdd436c4899d716f36b11eebf6f75cbeeed423e0b4",
+    "E001-disk-001-fat-V1.json": "8231724941fe653a0829247a0fcfe155e6eeec869b93ca1198a8af5203b21316",
+    "E001-disk-001-ntfs-V2.json": "6e9178945b64526568f1276243a696c76406c7612c2faf7038380a9de2a7dfd3",
+    "E001-disk-001-ext4-V3.json": "61265b51e5d49a115ad80bca8480a5124e05b4624e52eb65cd95479d9626a2a4"
+  },
+  "csv": "timeline-001.csv",
+  "first": "2026-12-14 00:00:00",
+  "last": "2026-12-14 13:04:42.653580",
+  "not_checked": [
+    "times were copied from the work files of the analyses named in custody; the evidence was not read again",
+    "local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount",
+    "the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times",
+    "only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl",
+    "NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)"
+  ]
+}

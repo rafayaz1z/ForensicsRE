@@ -1,0 +1,9 @@
+  UserAssist, last run: ours 62, tool 62, different 0 [] []
+  AmCache files, first noted: ours 124, tool 124, different 0 [] []
+  AmCache programs: ours 90, tool 90, different 0 [] []
+  ShimCache, file last modified: ours 208, tool 208, different 0 [] []
+  jump list, last opened: ours 7, tool 7, different 0 [] []
+  jump list, target created: ours 7, tool 7, different 0 [] []
+  jump list, target modified: ours 7, tool 7, different 0 [] []
+  jump list, target accessed: ours 7, tool 7, different 0 [] []
+TOTAL 512 times, 0 different

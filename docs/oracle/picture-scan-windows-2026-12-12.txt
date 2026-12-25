@@ -1,0 +1,31 @@
+Picture robustness scan (lab/picture_scan.py), 2026-12-12 23:03 local time
+System: Windows 11, Python 3.14.6
+Folders: C:\Windows\Web, C:\Windows\SystemApps, C:\Program Files, C:\Windows\System32; limit 20000; read only, nothing run, links not followed
+Files looked at (first 32 bytes): 50021; unreadable while looking: 273; pictures by content: 4373 (search 478 s, total 587 s)
+
+Status: ok 4269, unparsed 104
+CRASHES (exceptions from our code): 0
+Formats: png 3873, jpeg 304, ico 104, gif 66, webp 23, bmp 3
+Attention: none found 4131, low 220, medium 22
+AI-image estimate: weak 4373
+
+Indicators (id/severity: files):
+  appended_data/medium: 7
+  editing_software/low: 422
+  jpeg_quality/info: 304
+  name_mismatch/medium: 15
+  no_metadata/info: 3487
+  png_crc/low: 2
+  software/info: 368
+
+Incomplete steps (step: reason: files):
+
+Unparsed, by reason (top 15):
+     104  not a picture: the content looks like ico
+
+Slowest 5 files:
+  0.355 s  1860845 bytes  C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_2.jpg
+  0.197 s  1487 bytes  C:\Program Files\Microsoft OneDrive\LogoImages\OneDriveMedTile.contrast-black_scale-150.png
+  0.194 s  195807 bytes  C:\Program Files\Microsoft Office\root\Office16\sdxs\FA000000141\assets\2131178207\freImage1.jpeg
+  0.193 s  137330 bytes  C:\Program Files\Microsoft Office\root\Office16\sdxs\FA000000141\assets\2062923479\FreUpdatedImage.jpg
+  0.19 s  22091 bytes  C:\Program Files\Microsoft OneDrive\26.213.1101.0009\WebAssets\static\images\restyle\PopArt.jpg

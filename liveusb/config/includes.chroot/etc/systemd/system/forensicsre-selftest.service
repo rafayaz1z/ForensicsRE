@@ -1,0 +1,16 @@
+[Unit]
+Description=ForensicsRE live system self-test (only with forensicsre.selftest=1 on the kernel command line)
+ConditionKernelCommandLine=forensicsre.selftest=1
+After=systemd-udev-settle.service systemd-udev-trigger.service local-fs.target
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/forensicsre-selftest
+# Output goes to the console (the serial line ttyS0 in the boot test) and the journal.
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

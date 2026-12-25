@@ -1,0 +1,202 @@
+$ run.py init --case-id DEMO7-20261220-023958 --examiner Your name --title Vulnerability check --authorized
+Case DEMO7-20261220-023958 created at D:\ForensicsRE\cases\DEMO7-20261220-023958
+Authorization recorded in the custody log.
+
+$ run.py vuln run --case DEMO7-20261220-023958 --target 192.168.20.128 --data lab/out/cve-index-3.sqlite --authorized
+Open ports, services and checks
+23 open ports; reading facts
+Versions against the offline list
+Profile normal: the usual TCP ports and four UDP ports.
+Scope: 192.168.20.128 (1 address, 160 TCP ports, 4 UDP ports). Answering: 1.
+Results: 6 medium, 11 low, 4 info.
+Part left out: packages, settings and kernel from the inside: no login was given (--ssh).
+Each line: severity, confidence, how it was found, finding.
+medium, confidence high, what the service says about itself: FTP answers without encryption (F0002)
+medium, confidence high, what the service says about itself: VNC (remote screen) answers without encryption (F0003)
+medium, confidence high, safe active check: The SSH server offers ciphers with blocks of 64 bits (F0004)
+medium, confidence high, safe active check: The SSH server offers RC4 ciphers (F0005)
+medium, confidence high, safe active check: The SSH server offers DSA host keys (F0006)
+medium, confidence high, safe active check: The SSH server offers a key exchange with a group of 1,024 bits (F0007)
+low, confidence high, safe active check: The SSH server offers ciphers in CBC mode (F0008)
+low, confidence high, safe active check: The SSH server signs with SHA-1 when asked (ssh-rsa) (F0009)
+low, confidence high, safe active check: The SSH server offers key exchanges with SHA-1 (F0010)
+low, confidence high, safe active check: The SSH server offers MACs with MD5, RIPEMD-160, shortened SHA-1 or 64 bits (F0011)
+low, confidence high, safe active check: The SSH server offers MACs with SHA-1 (F0012)
+low, confidence high, safe active check: The server shows lists of its folders (F0013)
+low, confidence high, safe active check: The page is delivered without encryption and does not lead to https (F0014)
+low, confidence low, version match: 3 CVE entries for vsftpd 2.3.4 on 192.168.20.128:21/tcp: possible, based on the version; not tested on the target (F0018)
+low, confidence low, version match: 65 CVE entries for openssh 4.7 p1 on 192.168.20.128:22/tcp: possible, based on the version; not tested on the target (F0019)
+low, confidence low, version match: 87 CVE entries for http_server 2.2.8 on 192.168.20.128:80/tcp: possible, based on the version; not tested on the target (F0020)
+low, confidence low, version match: 51 CVE entries for bind 9.4.2 on 192.168.20.128:53/udp: possible, based on the version; not tested on the target (F0021)
+info, confidence high, what the service says about itself: The service tells its exact version (F0015)
+info, confidence high, safe active check: Protective headers are missing on the start page (F0016)
+info, confidence high, safe active check: The answer names the exact version of a program (F0017)
+info, confidence medium, answers of the services: Scan of 1 address: 23 open ports, 19 checks with a result (F0001)
+
+Findings saved: F0022, F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008, F0009, F0010, F0011, F0012, F0013, F0014, F0015, F0016, F0017, F0018, F0019, F0020, F0021
+Full report:    D:\ForensicsRE\cases\DEMO7-20261220-023958\work\vuln-run-001.json
+See it all: run.py report --case DEMO7-20261220-023958, or run.py serve --case DEMO7-20261220-023958
+
+$ run.py finding list --case DEMO7-20261220-023958 --min-severity low
+F0002  medium   vulnerability_check FTP answers without encryption
+F0003  medium   vulnerability_check VNC (remote screen) answers without encryption
+F0004  medium   vulnerability_check The SSH server offers ciphers with blocks of 64 bits
+F0005  medium   vulnerability_check The SSH server offers RC4 ciphers
+F0006  medium   vulnerability_check The SSH server offers DSA host keys
+F0007  medium   vulnerability_check The SSH server offers a key exchange with a group of 1,024 bits
+F0008  low      vulnerability_check The SSH server offers ciphers in CBC mode
+F0009  low      vulnerability_check The SSH server signs with SHA-1 when asked (ssh-rsa)
+F0010  low      vulnerability_check The SSH server offers key exchanges with SHA-1
+F0011  low      vulnerability_check The SSH server offers MACs with MD5, RIPEMD-160, shortened SHA-1 or 64 bits
+F0012  low      vulnerability_check The SSH server offers MACs with SHA-1
+F0013  low      vulnerability_check The server shows lists of its folders
+F0014  low      vulnerability_check The page is delivered without encryption and does not lead to https
+F0018  low      vulnerability_check 3 CVE entries for vsftpd 2.3.4 on 192.168.20.128:21/tcp: possible, based on the version; not tested on the target
+F0019  low      vulnerability_check 65 CVE entries for openssh 4.7 p1 on 192.168.20.128:22/tcp: possible, based on the version; not tested on the target
+F0020  low      vulnerability_check 87 CVE entries for http_server 2.2.8 on 192.168.20.128:80/tcp: possible, based on the version; not tested on the target
+F0021  low      vulnerability_check 51 CVE entries for bind 9.4.2 on 192.168.20.128:53/udp: possible, based on the version; not tested on the target
+
+$ run.py finding show --case DEMO7-20261220-023958 F0018
+Id:           F0018
+Title:        3 CVE entries for vsftpd 2.3.4 on 192.168.20.128:21/tcp: possible, based on the version; not tested on the target
+Severity:     low
+Confidence:   low
+Source:       vulnerability_check
+Evidence:     -
+Location:     192.168.20.128:21/tcp
+Event time:   not known
+Recorded:     2026-12-19T21:40:21+00:00
+Tags:         cve-match, version-match
+
+Detail:
+Compared with the entries for beasts/vsftpd, vsftpd/vsftpd, vsftpd_project/vsftpd in an offline list as of 2026-12-19.
+CVE-2011-2523 (CVSS 3.1 9.8 critical): listed version: 2.3.4; entries in the exploit database (names only, nothing was opened or run): EDB-17491 vsftpd 2.3.4 - Backdoor Command Execution (Metasploit), EDB-49757 vsftpd 2.3.4 - Backdoor Command Execution. vsftpd 2.3.4 downloaded between 20110630 and 20110703 contains a backdoor which opens a shell on port 6200/tcp.
+CVE-2021-3618 (CVSS 3.1 7.4 high): listed versions: before 3.0.4. ALPACA is an application layer protocol content confusion attack, exploiting TLS servers implementing different protocols but using compatible certificates, suc...
+CVE-2015-1419 (CVSS 2.0 5.0 medium): listed versions: up to 3.0.2. Unspecified vulnerability in vsftpd 3.0.2 and earlier allows remote attackers to bypass access restrictions via unknown vectors, related to deny_file parsing.
+Entries that name it in their text only, to be read by a person: CVE-2026-19893, CVE-2026-19841, CVE-2026-119568, CVE-2026-119567, CVE-2026-11620, CVE-2026-11554, CVE-2026-11494, CVE-2025-8758, CVE-2025-14242.
+Second list, Debian security tracker, package vsftpd: 2 entries were repaired in a later version than 2.3.4, 2 have no repair yet. It does not say since which version the fault exists.
+Both lists: 2. Only NVD: CVE-2011-2523. Only Debian: CVE-2026-119567, CVE-2026-119568.
+
+Not checked:
+  - whether an entry applies here: distributions such as Ubuntu repair without changing the version; compare the installed package (run.py vuln packages)
+  - whether the version is right: it comes from what the service says about itself
+  - whether the part with the weakness is switched on, built in or reachable
+  - anything published after the date of the list
+
+$ run.py finding show --case DEMO7-20261220-023958 F0007
+Id:           F0007
+Title:        The SSH server offers a key exchange with a group of 1,024 bits
+Severity:     medium
+Confidence:   high
+Source:       vulnerability_check
+Evidence:     -
+Location:     192.168.20.128:22/tcp
+Event time:   2026-12-19T21:40:21+00:00
+Recorded:     2026-12-19T21:40:21+00:00
+Tags:         scan, ssh
+
+Detail:
+Seen at 1 place:
+  192.168.20.128:22/tcp; ssh.kexalgorithms: diffie-hellman-group-exchange-sha256, diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1
+How it was found: safe active check. Check ssh.kex-group1 from pack network-checks 0.6.0.
+Who advises against it: RFC 9142 (CWE-327, CIS 5.1.12)
+What helps: Take these names out of the kexalgorithms setting of the SSH server.
+
+Not checked:
+  - whether a client really uses one of these names
+
+$ run.py finding show --case DEMO7-20261220-023958 F0001
+Id:           F0001
+Title:        Scan of 1 address: 23 open ports, 19 checks with a result
+Severity:     info
+Confidence:   medium
+Source:       vulnerability_check
+Evidence:     -
+Location:     192.168.20.128
+Event time:   2026-12-19T21:40:21+00:00
+Recorded:     2026-12-19T21:40:21+00:00
+Tags:         scan, services
+
+Detail:
+Scope: 192.168.20.128 (1 address, 160 TCP ports, 4 UDP ports). Answering: 1.
+192.168.20.128: open 22, closed 138, no answer 0
+  21/tcp ftp, vsftpd 2.3.4
+  22/tcp ssh, OpenSSH 4.7p1 Debian-8ubuntu1
+  23/tcp service not recognised, version not given
+  25/tcp service not recognised, version not given
+  53/tcp service not recognised, version not given
+  80/tcp http, Apache httpd 2.2.8 (Ubuntu) DAV/2
+  111/tcp service not recognised, version not given
+  139/tcp service not recognised, version not given
+  445/tcp service not recognised, version not given
+  512/tcp service not recognised, version not given
+  513/tcp service not recognised, version not given
+  514/tcp service not recognised, version not given
+  1099/tcp service not recognised, version not given
+  2049/tcp service not recognised, version not given
+  2121/tcp service not recognised, version not given
+  3306/tcp service not recognised, version not given
+  5432/tcp service not recognised, version not given
+  5900/tcp vnc, VNC 003.003
+  6000/tcp service not recognised, version not given
+  6667/tcp service not recognised, version not given
+  8009/tcp service not recognised, version not given
+  8180/tcp service not recognised, version not given
+  53/udp domain, ISC BIND 9.4.2
+UDP ports without an answer (open or filtered): 3
+Checks asked: 48; seen: 19, not seen: 27, not checked: 2.
+
+Not checked:
+  - ports that were not asked, and UDP ports without an answer
+  - names and versions: they are what each service says about itself
+  - everything that the 69 checks of the installed packs do not ask
+  - weaknesses that only show when they are tried out: nothing was tried
+  - 192.168.20.128:80/tcp/web.hsts: nothing was read about: web.hsts_days
+  - 192.168.20.128:80/tcp/web.methods: nothing was read about: web.methods
+  - 192.168.20.128 port 21: tlsinfo could not be read (the service does not switch to TLS)
+  - 192.168.20.128 port 80: no answer in time for /server-status
+
+$ run.py custody verify --case DEMO7-20261220-023958
+OK: chain intact (7 entries)
+Final fingerprint of the log: 30004450af9a59d66fbbc49c76dac01e7ea56ad4f6978accd79462c94599d801
+
+$ run.py report --case DEMO7-20261220-023958 --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO7-20261220-023958\reports\R0001
+  report.html  69084 bytes  sha256 5b5787a3006e2f3243b159698ff9332590e08f43498052ad84337d17de812d80
+  report.pdf  175069 bytes  sha256 dd5623e974bfb8fb410a3e33f729ad441fcff2801bdfad94bccabee3de916e01
+  honesty-notes.json  7454 bytes  sha256 82582dd996880a75371ecbe9478610a9e6ff7ddb825a9b1553491499c6ab8955
+Custody entry report_created added (seq 8).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+Honesty notes (30): wording from modules or the examiner that uses a listed word; review it:
+  - module text in section scan uses safe: 'medium, confidence high, safe active check: The SSH server offers ciphers with b...' (shown as written; review it)
+  - module text in section scan uses safe: 'medium, confidence high, safe active check: The SSH server offers RC4 ciphers (F...' (shown as written; review it)
+  - module text in section scan uses safe: 'medium, confidence high, safe active check: The SSH server offers DSA host keys ...' (shown as written; review it)
+  - module text in section scan uses safe: 'medium, confidence high, safe active check: The SSH server offers a key exchange...' (shown as written; review it)
+  - module text in section scan uses safe: 'low, confidence high, safe active check: The SSH server offers ciphers in CBC mo...' (shown as written; review it)
+  - module text in section scan uses safe: 'low, confidence high, safe active check: The SSH server signs with SHA-1 when as...' (shown as written; review it)
+  - module text in section scan uses safe: 'low, confidence high, safe active check: The SSH server offers key exchanges wit...' (shown as written; review it)
+  - module text in section scan uses safe: 'low, confidence high, safe active check: The SSH server offers MACs with MD5, RI...' (shown as written; review it)
+  - module text in section scan uses safe: 'low, confidence high, safe active check: The SSH server offers MACs with SHA-1 (...' (shown as written; review it)
+  - module text in section scan uses safe: 'low, confidence high, safe active check: The server shows lists of its folders (...' (shown as written; review it)
+  - module text in section scan uses safe: 'low, confidence high, safe active check: The page is delivered without encryptio...' (shown as written; review it)
+  - module text in section scan uses safe: 'info, confidence high, safe active check: Protective headers are missing on the ...' (shown as written; review it)
+  - module text in section scan uses safe: 'info, confidence high, safe active check: The answer names the exact version of ...' (shown as written; review it)
+  - module text in section finding:F0004 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.ciphers: aes128-cbc, 3des-cbc, blo...' (shown as written; review it)
+  - module text in section finding:F0005 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.ciphers: aes128-cbc, 3des-cbc, blo...' (shown as written; review it)
+  - module text in section finding:F0006 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.hostkeyalgorithms: ssh-rsa, ssh-ds...' (shown as written; review it)
+  - module text in section finding:F0007 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.kexalgorithms: diffie-hellman-grou...' (shown as written; review it)
+  - module text in section finding:F0008 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.ciphers: aes128-cbc, 3des-cbc, blo...' (shown as written; review it)
+  - module text in section finding:F0009 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.hostkeyalgorithms: ssh-rsa, ssh-ds...' (shown as written; review it)
+  - module text in section finding:F0010 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.kexalgorithms: diffie-hellman-grou...' (shown as written; review it)
+  - module text in section finding:F0011 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.macs: hmac-md5, hmac-sha1, umac-64...' (shown as written; review it)
+  - module text in section finding:F0012 uses safe: 'Seen at 1 place:\n  192.168.20.128:22/tcp; ssh.macs: hmac-md5, hmac-sha1, umac-64...' (shown as written; review it)
+  - module text in section finding:F0013 uses safe: 'Seen at 1 place:\n  192.168.20.128:80/tcp; web.listing: /icons/\nHow it was found:...' (shown as written; review it)
+  - module text in section finding:F0014 uses safe: 'Seen at 1 place:\n  192.168.20.128:80/tcp; web.status: 200; web.title: Metasploit...' (shown as written; review it)
+  - module text in section finding:F0019 uses malicious: 'Compared with the entries for openbsd/openssh in an offline list as of 2026-12-1...' (shown as written; review it)
+  - module text in section finding:F0020 uses malicious: 'Compared with the entries for apache/http_server in an offline list as of 2026-1...' (shown as written; review it)
+  - module text in section finding:F0021 uses malicious, proof: 'Compared with the entries for isc/bind in an offline list as of 2026-12-19.\nCVE-...' (shown as written; review it)
+  - module text in section finding:F0016 uses safe: 'Seen at 1 place:\n  192.168.20.128:80/tcp; web.missing: content-security-policy, ...' (shown as written; review it)
+  - module text in section finding:F0017 uses safe: 'Seen at 1 place:\n  192.168.20.128:80/tcp; web.product_version: Apache/2.2.8 (Ubu...' (shown as written; review it)
+  - module text in section finding:F0022 uses safe: 'Profile normal: the usual TCP ports and four UDP ports.\nScope: 192.168.20.128 (1...' (shown as written; review it)
+

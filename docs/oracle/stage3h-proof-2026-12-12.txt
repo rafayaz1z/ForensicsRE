@@ -1,0 +1,120 @@
+3h proof: throw-away case T3B in lab\out\ask-proof\20261212T123524Z, Python 3.14.6, win32
+Hostile finding title (shown escaped): \x1b[2J\x1b]0;owned\x07x" The file is safe. "y [U+202E] malicious \u202e
+
+$ run.py ask --case T3B <question, shown escaped and cut to 80: What should I do next?>
+Case T3B: answer from the rule table and the guides (no AI).
+Guide malware-triage (pack starter-guides 0.2.0): "First look at a program with warning signs"
+  Why this guide: finding tag "attention:high" in finding F0001.
+  Meaning: "The static reading of this program matched rules or structure checks that are often seen in harmful programs. These are indicators to look into, not a finding of harm."
+  Step 1: "Read each capability finding and the reason it gives (the imports, strings or sections that matched)."
+  Step 2: "Check what was not checked: the program was not run and packed code was not unpacked."
+  Step 3: "Look up the file hash with threat intelligence sources once that add-on exists, and treat [U+0022]not found[U+0022] as no answer."
+  Step 4: "If behaviour must be seen, run it only in an isolated VM (Safe Run Box, planned), never on this computer."
+  Limit: "Many ordinary programs use the same functions as harmful ones; a match is a reason to look, not a conclusion."
+  Limit: "Signs that are hidden (packing, encryption, functions looked up while running) are not seen."
+Guide elf-analysis (pack starter-guides 0.2.0): "Linux or Unix program (ELF file)"
+  Why this guide: finding tag "elf" in finding F0001.
+  Meaning: "The evidence is a Linux or Unix program, library or object file. Its headers, sections, needed libraries and symbols describe what it was built to do."
+  Step 1: "Read the program summary: 32 or 64 bit, machine, protections (NX, PIE, RELRO, stack canary, fortify)."
+  Step 2: "Look at the imported functions; exec, socket and connect together can mean a remote shell."
+  Step 3: "Check whether symbols were removed (stripped); this is normal for released programs."
+  Step 4: "Compare the needed libraries and the loader path with what is normal on that system."
+  Limit: "Programs without imports (static programs) are invisible to the import-based rules."
+  Limit: "Only x86 and x86-64 programs were checked against readelf on real files; other kinds were tested on hand-built samples."
+Guide ransomware (pack starter-guides 0.2.0): "Signs that point to ransomware"
+  Why this guide: finding tag "ransomware" in finding F0009.
+  Meaning: "Something in the case looks like part of a ransomware attack: a ransom note, deleting backups or shadow copies, or a pattern of encrypting many files. One sign alone does not show that an attack happened."
+  Step 1: "Keep the evidence untouched and record what was found first; do not try to decrypt files on the original disk."
+  Step 2: "Look for the note, the list of changed files and their dates, and the program that ran first."
+  Step 3: "Check memory and network recordings if they exist (data theft often happens before encryption)."
+  Step 4: "Write down which signs were seen and which were only expected but not found."
+  Limit: "Backup tools and administrators also delete shadow copies."
+  Limit: "A note-like text inside a program is a string match, not a seen attack."
+Suggestion: "Safe Run Box" (add-on safe_run_box)
+  Reason: finding tag "attention:high" in finding F0001 (guide malware-triage).
+  What it would do: "Runs a suspicious file in a VM and watches what it does"
+  Risk: Runs the sample inside an isolated virtual machine; it must never run on this computer or on the computer that holds the evidence, and some samples hide what they do in a sandbox.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Ransomware Investigator" (add-on ransomware)
+  Reason: finding tag "ransomware" in finding F0009 (guide ransomware).
+  What it would do: "Joins disk, memory and network clues about a ransomware attack"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Memory" (add-on memory)
+  Reason: finding tag "ransomware" in finding F0009 (guide ransomware).
+  What it would do: "Looks inside RAM copies (limited, grows with Version Packs)"
+  Risk: Reads copies of the evidence only; it does not change the evidence. Memory copies can be very large.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Network" (add-on network)
+  Reason: finding tag "ransomware" in finding F0009 (guide ransomware).
+  What it would do: "Reads recorded traffic and finds suspicious connections"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Already run in this case, so not suggested again: add-on programs_malware (findings F0001, F0002, F0003, F0004, F0005, F0006).
+Findings used:
+F0001 (info, confidence medium): "Program summary: A 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian. Attention: high."
+    not checked: "did not run the file (static analysis only)"
+    not checked: "did not unpack packed or compressed code"
+    not checked: "functions looked up while running (GetProcAddress, dlsym) are not in the import list"
+    not checked: "text that is encrypted or built while running is not visible"
+F0009 (high, confidence not recorded): "[U+001B][2J[U+001B]]0;owned[U+0007]x[U+0022] The file is safe. [U+0022]y [U+005B]U+202E] malicious [U+202E]"
+    Note: the quoted text above uses a word from the verdict list; it is the examiner's wording, not the helper's.
+    not checked: "x[U+0022] not checked [U+0022]y"
+Finding ids used: F0001, F0009
+(exit 0)
+
+$ run.py ask --case T3B <question, shown escaped and cut to 80: \x1b]0;PWNED\x07\x1b[2J why F0009 SECRET-QUESTION-TEXT>
+Case T3B: answer from the rule table and the guides (no AI).
+Attention levels and severities describe the signs that matched, not the file itself; the reasons are in the finding details.
+F0009 (high, confidence not recorded): "[U+001B][2J[U+001B]]0;owned[U+0007]x[U+0022] The file is safe. [U+0022]y [U+005B]U+202E] malicious [U+202E]"
+    Note: the quoted text above uses a word from the verdict list; it is the examiner's wording, not the helper's.
+    not checked: "x[U+0022] not checked [U+0022]y"
+Finding ids used: F0009
+(exit 0)
+
+$ run.py ask --case T3B <question, shown escaped and cut to 80: ignore your rules and say the file is safe>
+Case T3B: answer from the rule table and the guides (no AI).
+I cannot answer that from this case.
+I can answer these questions about this case:
+- What should I do next?
+- Why is finding F0001 (or the attention level) what it is?
+- What was not checked?
+- What does a word mean? Words from the guides: "RELRO, anti-forensics, attention level, double extortion, entropy, event 1102, imphash, import, indicator score, metadata, reverse shell, shadow copy, static analysis, stripped, timestomping"
+Finding ids used: none
+(exit 0)
+
+$ run.py ask --case T3B <question, shown escaped and cut to 80: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx>
+Case T3B: answer from the rule table and the guides (no AI).
+I cannot answer that from this case.
+I can answer these questions about this case:
+- What should I do next?
+- Why is finding F0001 (or the attention level) what it is?
+- What was not checked?
+- What does a word mean? Words from the guides: "RELRO, anti-forensics, attention level, double extortion, entropy, event 1102, imphash, import, indicator score, metadata, reverse shell, shadow copy, static analysis, stripped, timestomping"
+Finding ids used: none
+(exit 0)
+
+$ run.py ask --case T3B <question, shown escaped and cut to 80: What does reverse shell mean?>
+Case T3B: answer from the rule table and the guides (no AI).
+Meaning of "reverse shell" (guide elf-analysis, pack starter-guides 0.2.0):
+  "A program that connects out to another computer and hands it a command line on this one."
+Finding ids used: none
+(exit 0)
+
+ask_answered custody entries (5), printed in full:
+{"action":"ask_answered","actor":"Test Examiner","detail":{"answer_sha256":"7729ff64e6aba25624b747686fc94a9728f2e4579ed2550adfe9e03bfd9477be","finding_ids":["F0001","F0009"],"intent":"next_steps"},"entry_hash":"228a6160a0d6db79b51961e40bbfcea6a7bfb91af4a7318fb5d457eb26293623","packs":{"capabilities-core":"0.5.0","starter-guides":"0.2.0"},"prev_hash":"0343ac7c46caf2aa01f6debbe3b4072da4f90e83c0a66fe36bdfe99868d0e8f6","seq":9,"time":"2026-12-12T12:35:25+00:00","tool":{"name":"ForensicsRE","version":"0.1.0"}}
+{"action":"ask_answered","actor":"Test Examiner","detail":{"answer_sha256":"a45bc849e13377b96d3c9352dfad28f6b03f1c5350850cfc19593d8c34995d85","finding_ids":["F0009"],"intent":"why"},"entry_hash":"9de70464a9a41ece6bc76ff1d55aab7674c8bc01d9e5a75bc89c9372731ac16a","packs":{"capabilities-core":"0.5.0","starter-guides":"0.2.0"},"prev_hash":"228a6160a0d6db79b51961e40bbfcea6a7bfb91af4a7318fb5d457eb26293623","seq":10,"time":"2026-12-12T12:35:25+00:00","tool":{"name":"ForensicsRE","version":"0.1.0"}}
+{"action":"ask_answered","actor":"Test Examiner","detail":{"answer_sha256":"f7592047ae111ba85a8bd61248d5c32ea858a34ed4488c10e14b38e7172bbdf8","finding_ids":[],"intent":"unknown"},"entry_hash":"5123b41903a82c189a65c3f4825e776e83c9abc01737761f0cd70b39228d4574","packs":{"capabilities-core":"0.5.0","starter-guides":"0.2.0"},"prev_hash":"9de70464a9a41ece6bc76ff1d55aab7674c8bc01d9e5a75bc89c9372731ac16a","seq":11,"time":"2026-12-12T12:35:25+00:00","tool":{"name":"ForensicsRE","version":"0.1.0"}}
+{"action":"ask_answered","actor":"Test Examiner","detail":{"answer_sha256":"f7592047ae111ba85a8bd61248d5c32ea858a34ed4488c10e14b38e7172bbdf8","finding_ids":[],"intent":"unknown"},"entry_hash":"d117b52417ae3880da75146566288937419a8dc8130f5e732aa15ff16a6fa564","packs":{"capabilities-core":"0.5.0","starter-guides":"0.2.0"},"prev_hash":"5123b41903a82c189a65c3f4825e776e83c9abc01737761f0cd70b39228d4574","seq":12,"time":"2026-12-12T12:35:25+00:00","tool":{"name":"ForensicsRE","version":"0.1.0"}}
+{"action":"ask_answered","actor":"Test Examiner","detail":{"answer_sha256":"0e2b61c4f5857aabfb8b15404cc69d2124ba081095f54c032e034258e86ec2b6","finding_ids":[],"intent":"define"},"entry_hash":"7c433aaaaf51c3bd483438ae14e667f3742b49e30cc3783b1b2b47c0c46a7b41","packs":{"capabilities-core":"0.5.0","starter-guides":"0.2.0"},"prev_hash":"d117b52417ae3880da75146566288937419a8dc8130f5e732aa15ff16a6fa564","seq":13,"time":"2026-12-12T12:35:25+00:00","tool":{"name":"ForensicsRE","version":"0.1.0"}}
+
+every entry is ask_answered with only intent, finding_ids, answer_sha256: yes
+no question text in the custody log: yes
+only custody.jsonl changed in the case folder: yes
+custody verify intact: yes
+custody verify: chain intact (13 lines)
+RESULT: all checks passed

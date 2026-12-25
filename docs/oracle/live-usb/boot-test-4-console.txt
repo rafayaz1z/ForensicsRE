@@ -1,0 +1,4 @@
+a4ef31662fd8014567fcc2357c402c0e04f8460ed9ef1a1c29bb9dd65f2281a7  disk1.img
+545d5728d67ae73687653b1c54ba061d89496b0ddcbd367991d2bf054f445051  disk2.img
+HOST-CHECK cdrom-boot ok (Command line: BOOT_IMAGE=/live/vmlinuz boot=live components live-media=removable nopersistence username=examiner hostname=forensicsre locales=en_US.UTF-8 consol)
+HOST-CHECK disks-unchanged ok

@@ -1,0 +1,100 @@
+Tests first for the lab ransomware simulator and Accuracy Scoring 0.2.0 (indicators), branch demo-evidence, run on Windows 11 on the OLD code (main 54cdaca plus the new tests/test_ransom_sim.py and tests/test_scoring_indicators.py; no other file changed). test_ransom_sim cannot import lab/demo/ransom_sim.py yet, so it is one error.
+Python 3.14.6; ran 7, failures 2, errors 5
+
+test_ransom_sim (unittest.loader._FailedTest.test_ransom_sim) ... ERROR
+test_manifest (test_scoring_indicators.CaseTests.test_manifest) ... FAIL
+test_score_case_uses_case_findings_and_sheet_says_so (test_scoring_indicators.CaseTests.test_score_case_uses_case_findings_and_sheet_says_so) ... FAIL
+test_files_wrong_is_content_differs (test_scoring_indicators.EngineTests.test_files_wrong_is_content_differs) ... ERROR
+test_format_accepts_and_checks_indicators (test_scoring_indicators.EngineTests.test_format_accepts_and_checks_indicators) ... ERROR
+test_found_missed_wrong (test_scoring_indicators.EngineTests.test_found_missed_wrong) ... ERROR
+test_other_tools_not_compared (test_scoring_indicators.EngineTests.test_other_tools_not_compared) ... ERROR
+
+======================================================================
+ERROR: test_ransom_sim (unittest.loader._FailedTest.test_ransom_sim)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ransom_sim
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\tests\test_ransom_sim.py", line 25, in <module>
+    spec.loader.exec_module(sim)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 755, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 892, in get_code
+  File "<frozen importlib._bootstrap_external>", line 950, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\lab\\demo\\ransom_sim.py'
+
+
+======================================================================
+ERROR: test_files_wrong_is_content_differs (test_scoring_indicators.EngineTests.test_files_wrong_is_content_differs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_scoring_indicators.py", line 76, in test_files_wrong_is_content_differs
+    self.assertEqual(s["wrong"], ["T2"])
+                     ~^^^^^^^^^
+KeyError: 'wrong'
+
+======================================================================
+ERROR: test_format_accepts_and_checks_indicators (test_scoring_indicators.EngineTests.test_format_accepts_and_checks_indicators)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_scoring_indicators.py", line 52, in test_format_accepts_and_checks_indicators
+    t = acc.check_truth(truth(self.img, IND))
+  File "D:\ForensicsRE\addons\accuracy_scoring\analyze.py", line 129, in check_truth
+    raise ValueError(f"{what}: kind must be one of {', '.join(KINDS)}")
+ValueError: ground truth item 6: kind must be one of file, deleted_file, carve
+
+======================================================================
+ERROR: test_found_missed_wrong (test_scoring_indicators.EngineTests.test_found_missed_wrong)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_scoring_indicators.py", line 62, in test_found_missed_wrong
+    s = acc.score(truth(self.img, IND), {"format": acc.FOUND_FORMAT, "tool": {"name": "x", "version": "1"},
+        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                         "image_sha256": "0" * 64, "items": []}, findings=findings)["indicator"]
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() got an unexpected keyword argument 'findings'
+
+======================================================================
+ERROR: test_other_tools_not_compared (test_scoring_indicators.EngineTests.test_other_tools_not_compared)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_scoring_indicators.py", line 70, in test_other_tools_not_compared
+    s = acc.score(truth(self.img, IND), A.other_tool(self.img))["indicator"]
+        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\addons\accuracy_scoring\analyze.py", line 226, in score
+    s = out[it["kind"]]
+        ~~~^^^^^^^^^^^^
+KeyError: 'indicator'
+
+======================================================================
+FAIL: test_manifest (test_scoring_indicators.CaseTests.test_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_scoring_indicators.py", line 113, in test_manifest
+    self.assertEqual(m["version"], "0.2.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.1.0' != '0.2.0'
+- 0.1.0
+?   ^
++ 0.2.0
+?   ^
+
+
+======================================================================
+FAIL: test_score_case_uses_case_findings_and_sheet_says_so (test_scoring_indicators.CaseTests.test_score_case_uses_case_findings_and_sheet_says_so)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_scoring_indicators.py", line 100, in test_score_case_uses_case_findings_and_sheet_says_so
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : ground truth item 6: kind must be one of file, deleted_file, carve; nothing was scored.
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.457s
+
+FAILED (failures=2, errors=5)

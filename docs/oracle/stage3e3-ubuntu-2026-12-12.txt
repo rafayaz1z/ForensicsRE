@@ -1,0 +1,91 @@
+Stage 3e3 check on Ubuntu (docs only), 2026-12-12.
+System: Ubuntu 26.04.1 LTS, Python 3.14.4, poppler pdftotext 26.01.0. Run by Claude over ssh (alias forensicsre-vm,
+key login, host-only network), no sudo, nothing installed, written only inside ~/forensicsre-6e3/src-3e3.
+Source: zip of commit 38fa979 made on Windows with `git -c core.autocrlf=false archive --format=zip`
+(lab/out/src-3e3.zip, git-ignored): 653,056 bytes, 226 files, 0 files with CR bytes,
+SHA-256 d9ac2f25f9736909df1a6f6d7ff80936971faa31a540900a1da91ddb49bac173 (the same value on both systems, below).
+Samples: the 8 HTML/PDF pairs written on Windows by `py -3.14 lab/stage3_proof_3e3.py`
+(lab/out/overnight/3e3-20261212T073441Z, git-ignored): the 4 regenerated samples plus spoof-seq, spoof-workfile,
+spoof-newlines, spoof-literal. Steps (scratch script lab/out/run_3e3_vm.sh): checksum, unzip, CR check, full tests,
+pdftotext -layout on each sample PDF compared with the HTML text (scratch lab/out/compare_pdftotext_3e3.py: whitespace
+ignored, page furniture removed, linear token walk; a "placeholder difference" is an HTML character that the PDF shows
+as [U+XXXX]), and pdftoppm page images.
+
+Result: 531 tests OK. pdftotext text equals the HTML text in all 8 samples; the only differences are the 100
+placeholders of the hostile sample (Urdu, Chinese, emoji, joiner: the same 100 as in the 3e and 3e2 checks). The 14 new
+line-break codes of the hostile sample and the [U+0022], [U+000A], [U+000D] and [U+005B]U+ codes of the spoof samples
+are text in both files, so they are equal, not differences.
+Page images looked at (copied back to lab/out/review-png-3e3/, git-ignored): spoof-literal page 1 (the lines
+"typed [U+005B]U+202E] here" and "real [U+202E] here" are clearly different, placeholder note at the foot) and
+spoof-newlines page 1 (readable, nothing cut off; this page ends before the Warnings section, whose lines pdftotext
+covers). The hostile and broken page images were made but not looked at again (they were reviewed in 3e2).
+Not done: qpdf --check (not installed) and a second, different PDF reader (G29).
+
+Output of the run, unchanged:
+== checksum
+d9ac2f25f9736909df1a6f6d7ff80936971faa31a540900a1da91ddb49bac173  src-3e3.zip
+== unzip
+== files with CR bytes (none expected):
+== tests
+----------------------------------------------------------------------
+Ran 531 tests in 12.023s
+
+OK
+== pdftotext vs HTML
+== synthetic: HTML tokens 2459, PDF tokens 2459, furniture lines 2
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== clean-case: HTML tokens 9774, PDF tokens 9774, furniture lines 5
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== broken-case: HTML tokens 10231, PDF tokens 10231, furniture lines 5
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== hostile-case: HTML tokens 105980, PDF tokens 105980, furniture lines 30
+   placeholder differences: 100 (18 distinct characters)
+     HTML 'ا' -> PDF [U+0627] x5
+     HTML 'ن' -> PDF [U+0646] x5
+     HTML 'و' -> PDF [U+0648] x5
+     HTML 'ٹ' -> PDF [U+0679] x5
+     HTML 'ک' -> PDF [U+06A9] x5
+     HTML 'ہ' -> PDF [U+06C1] x10
+     HTML 'ی' -> PDF [U+06CC] x10
+     HTML 'ے' -> PDF [U+06D2] x5
+     HTML '👩' -> PDF [U+1F469] x5
+     HTML '💻' -> PDF [U+1F4BB] x5
+     HTML '🔍' -> PDF [U+1F50D] x5
+     HTML '\u200d' -> PDF [U+200D] x5
+     HTML '一' -> PDF [U+4E00] x5
+     HTML '个' -> PDF [U+4E2A] x5
+     HTML '明' -> PDF [U+660E] x5
+     HTML '是' -> PDF [U+662F] x5
+     HTML '说' -> PDF [U+8BF4] x5
+     HTML '这' -> PDF [U+8FD9] x5
+   other differences: 0
+
+== spoof-seq: HTML tokens 10158, PDF tokens 10158, furniture lines 6
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== spoof-workfile: HTML tokens 10076, PDF tokens 10076, furniture lines 6
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== spoof-newlines: HTML tokens 10310, PDF tokens 10310, furniture lines 6
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== spoof-literal: HTML tokens 2107, PDF tokens 2107, furniture lines 3
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== page images
+total 260
+-rw-rw-r-- 1 labuser labuser 42070 Dec 12 12:37 broken-3e3-p5-5.png
+-rw-rw-r-- 1 labuser labuser 24840 Dec 12 12:37 hostile-3e3-p2-02.png
+-rw-rw-r-- 1 labuser labuser 22582 Dec 12 12:37 hostile-3e3-p24-24.png
+-rw-rw-r-- 1 labuser labuser 83438 Dec 12 12:37 spoof-literal-p1-1.png
+-rw-rw-r-- 1 labuser labuser 81232 Dec 12 12:37 spoof-newlines-p1-1.png

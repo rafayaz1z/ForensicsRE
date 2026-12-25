@@ -1,0 +1,49 @@
+Tools: mkntfs found, ntfsinfo found, ntfscp found
+ntfsinfo v2022.10.3 (libntfs-3g) - Display information about an NTFS Volume.
+
+A. mkntfs images: our boot sector against ntfsinfo -m -f
+  ntfs-16m (ntfsinfo exit 0; our boot sector usable=True, problems=[]):
+    sector size: ntfsinfo 512, ours 512
+    cluster size: ntfsinfo 4096, ours 4096
+    MFT record size: ntfsinfo 1024, ours 1024
+    MFT cluster: ntfsinfo 4, ours 4
+    MFT mirror cluster: ntfsinfo 2047, ours 2047
+    volume size in clusters: ntfsinfo 4095, ours 4095
+  ntfs-64m-c512 (ntfsinfo exit 0; our boot sector usable=True, problems=[]):
+    sector size: ntfsinfo 512, ours 512
+    cluster size: ntfsinfo 512, ours 512
+    MFT record size: ntfsinfo 1024, ours 1024
+    MFT cluster: ntfsinfo 32, ours 32
+    MFT mirror cluster: ntfsinfo 65535, ours 65535
+    volume size in clusters: ntfsinfo 131071, ours 131071
+  ntfs-64m-c65536 (ntfsinfo exit 0; our boot sector usable=True, problems=[]):
+    sector size: ntfsinfo 512, ours 512
+    cluster size: ntfsinfo 65536, ours 65536
+    MFT record size: ntfsinfo 1024, ours 1024
+    MFT cluster: ntfsinfo 2, ours 2
+    MFT mirror cluster: ntfsinfo 511, ours 511
+    volume size in clusters: ntfsinfo 1023, ours 1023
+  ntfs-32m-s4096 (ntfsinfo exit 0; our boot sector usable=True, problems=[]):
+    sector size: ntfsinfo 4096, ours 4096
+    cluster size: ntfsinfo 4096, ours 4096
+    MFT record size: ntfsinfo 4096, ours 4096
+    MFT cluster: ntfsinfo 4, ours 4
+    MFT mirror cluster: ntfsinfo 4095, ours 4095
+    volume size in clusters: ntfsinfo 8191, ours 8191
+  ntfs-32m-c1024 (ntfsinfo exit 0; our boot sector usable=True, problems=[]):
+    sector size: ntfsinfo 512, ours 512
+    cluster size: ntfsinfo 1024, ours 1024
+    MFT record size: ntfsinfo 1024, ours 1024
+    MFT cluster: ntfsinfo 16, ours 16
+    MFT mirror cluster: ntfsinfo 16383, ours 16383
+    volume size in clusters: ntfsinfo 32767, ours 32767
+
+B. Files copied in with ntfscp; every in-use MFT record compared with ntfsinfo -i N -f
+  ntfs-16m record 0: $STANDARD_INFORMATION created is raw 0 (ours 'not set', ntfsinfo 1601-01-01); compared as the same raw value
+  ntfs-16m: 24 in-use records (8 at number 16 or above: '$Quota', '$ObjId', '$Reparse', 'hello world.txt', 'اردو فائل.txt', '中文.bin', 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt', 'big.bin'); 230 values compared, 0 different; our fixup errors 0, record problems 0
+  ntfs-64m-c512 record 0: $STANDARD_INFORMATION created is raw 0 (ours 'not set', ntfsinfo 1601-01-01); compared as the same raw value
+  ntfs-64m-c512: 24 in-use records (8 at number 16 or above: '$Quota', '$ObjId', '$Reparse', 'hello world.txt', 'اردو فائل.txt', '中文.bin', 'nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt', 'big.bin'); 230 values compared, 0 different; our fixup errors 0, record problems 0
+
+C. Deleted records: not compared (deleting a file needs mounting or ntfsrm; no root, no install).
+
+Total: 490 of 490 compared values equal

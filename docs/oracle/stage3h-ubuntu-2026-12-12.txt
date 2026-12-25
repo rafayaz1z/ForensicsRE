@@ -1,0 +1,18 @@
+Stage 3h (chat helper without AI) full tests on Ubuntu 26.04.1, session 2026-12-12b.
+Run by Claude over ssh (alias forensicsre-vm, key login); written only inside ~/forensicsre-6e3; no sudo; no scanned file run.
+Source: git -c core.autocrlf=false archive --format=zip of commit 55798e7 (branch stage3).
+
+zip: src-3h.zip 783022 bytes
+sha256: cc39f6d161e9e833ce08016b11f16a911d1bf3d0e7dd9bec012a4ad0c38e9be8
+files: 267
+files with CR bytes: 0 []
+
+On the VM (folder ~/forensicsre-6e3/src-3h, made new for this run):
+== checksum
+cc39f6d161e9e833ce08016b11f16a911d1bf3d0e7dd9bec012a4ad0c38e9be8  src-3h.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 663 tests in 14.663s
+
+OK (skipped=2)

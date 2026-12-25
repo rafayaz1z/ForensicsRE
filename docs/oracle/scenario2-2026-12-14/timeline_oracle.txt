@@ -1,0 +1,15 @@
+Timeline oracle: ours (cases/DEMO-B/work/timeline-001.csv) against Sleuth Kit The Sleuth Kit ver 4.12.1 fls -m and mactime
+Partitions read by Sleuth Kit: [1048576, 1469054976]; our volumes: {'partition MBR 1': 1048576, 'partition MBR 2': 1469054976}
+Sleuth Kit body times: 294 (left out: {'virtual or orphan': 5, 'volume label': 1}); mactime lines: 81
+Our times compared: 298 (FAT, NTFS, ext; ext 'deleted' and picture times have no body field)
+Deleted FAT short names whose lost first character we show as '?' (Sleuth Kit: '_'), compared with '_': 0 times
+
+== volume at byte 1048576: equal 288, only Sleuth Kit 0, only ours 4
+  ONLY OURS / A 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+  ONLY OURS / B 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+  ONLY OURS / C 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+  ONLY OURS / M 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+
+== volume at byte 1469054976: equal 6, only Sleuth Kit 0, only ours 0
+
+TOTAL: equal 294, only Sleuth Kit 0, only ours 4; differences by reason: {'root folder: fls -m does not list it': 4}

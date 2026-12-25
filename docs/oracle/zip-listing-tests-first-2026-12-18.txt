@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: test_zip_listing (unittest.loader._FailedTest.test_zip_listing)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_zip_listing
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "D:\ForensicsRE\tests\test_zip_listing.py", line 10, in <module>
+    from forensicsre.engines.binary import ziplist
+ImportError: cannot import name 'ziplist' from 'forensicsre.engines.binary' (D:\ForensicsRE\forensicsre\engines\binary\__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

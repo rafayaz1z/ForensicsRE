@@ -1,0 +1,30 @@
+vx-16: safe questions for LDAP, SQL Server, LLMNR and DHCP, 2026-12-22. Second tool: nmap 7.98 scripts (lab VM, Ubuntu 26.04.1).
+Test services, all on the lab VM or 127.0.0.1, all stopped after the comparison:
+
+LDAP (TCP): slapd 2.6.13 (Ubuntu package, unpacked into /tmp), two servers on 127.0.0.1:10389 (no TLS) and :10390 (StartTLS with a
+self-signed lab certificate). Our question: one search for the root entry, attributes * and + (45 bytes, no bind).
+  nmap -sV --script ldap-rootdse: 5 of 5 attributes equal for both servers, values and order (namingContexts, supportedLDAPVersion,
+  supportedSASLMechanisms 12, supportedExtension 5 and 6, supportedControl 9). nmap also shows subschemaSubentry, which we do not show.
+  Ours in addition: StartTLS offered (no / yes, nmap lists the same number 1.3.6.1.4.1.1466.20037), weak SASL ways (DIGEST-MD5, NTLM, CRAM-MD5).
+  Product: nmap guesses "OpenLDAP 2.2.X - 2.3.X" (for a 2.6.13); we say "OpenLDAP (from its own control numbers)" without a version.
+
+SQL Server (TCP): no real SQL Server runs in the lab (it needs Windows or a 1 GB package, the VM disk is full). lab/fake_mssql.py answers
+PRELOGIN as MS-TDS 2.2.6.5 describes; it compares the readers on the same answer, not the behaviour of a real server.
+  nmap -sV --script ms-sql-info on 4 versions (15.0.2000.5, 14.0.1000.169, 10.50.6000.34, 16.0.1000.6): product and number 4 of 4 equal
+  (SQL Server 2019, 2017, 2008 R2, 2022). The encryption value (not supported, on, required, off) is ours only: nmap does not show it.
+
+LLMNR: systemd-resolved 260 of the VM with LLMNR switched on for the test (/etc/systemd/resolved.conf; set back afterwards, file
+byte-equal to the copy taken before, `cmp`). It does not answer LLMNR over UDP sent to its own address (only to the group address
+224.0.0.252), nor questions from its own addresses, so nmap's llmnr-resolve run on the VM got nothing. nmap is not installed on Windows.
+  Asked from the Windows host (192.168.20.1): our UDP question: no answer; the same question over TCP: "labhost".
+  Answer key: Windows' own LLMNR client (Resolve-DnsName -LlmnrOnly, PTR for 192.168.20.129); tcpdump on the VM showed resolved's reply
+  to it: the name "labhost", the same as ours. (Windows itself printed "labhost-2.local" with TTL 120, an answer of another responder, not the VM.)
+
+DHCP: dnsmasq 2.91 on a dummy interface fre0 (10.99.0.1/24) in the VM, no DNS (port 0); removed afterwards. Our question: DHCPINFORM
+from port 68 (needs root on Linux; as a normal user the tool says "not asked" and why).
+  dnsmasq's own log of what it sent to our question: 8 options; ours shows 8 of 8 with the same values (server, mask, broadcast, domain,
+  time server, name server, router). The lease file stayed empty: no address was handed out.
+  nmap --script dhcp-discover: dnsmasq logged nmap's DHCPINFORM and its DHCPACK, but the script stopped with "Script execution failed"
+  (on the dummy interface; the reason was not found), so nmap's reading could not be compared.
+Not compared: a real SQL Server, Active Directory's root entry, Windows' own LLMNR responder, a DHCP server on a real network, the SQL
+Server browser (UDP 1434) against a server.

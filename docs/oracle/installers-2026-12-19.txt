@@ -1,0 +1,58 @@
+re-27: installers, 2026-12-19. Answer keys in the Ubuntu VM: 7z 26.00 (NSIS), cabextract 1.11, msiinfo (msitools 0.106), innoextract 1.9.
+ns-bzip2--false.exe
+  its header stands at byte 116736; bzip2, every file packed by itself, ANSI, 8 commands: equal 4 of 4 []
+ns-bzip2-SOLID-false.exe
+  its header stands at byte 117248; bzip2, one packed stream, ANSI, 8 commands: equal 4 of 4 []
+ns-bzip2-SOLID-true.exe
+  its header stands at byte 119296; bzip2, one packed stream, Unicode, 8 commands: equal 4 of 4 []
+ns-bzip2--true.exe
+  its header stands at byte 118272; bzip2, every file packed by itself, Unicode, 8 commands: equal 4 of 4 []
+ns-lzma--false.exe
+  its header stands at byte 117248; LZMA, every file packed by itself, ANSI, 8 commands: equal 4 of 4 []
+ns-lzma-SOLID-false.exe
+  its header stands at byte 118272; LZMA, one packed stream, ANSI, 8 commands: equal 4 of 4 []
+ns-lzma-SOLID-true.exe
+  its header stands at byte 119808; LZMA, one packed stream, Unicode, 8 commands: equal 4 of 4 []
+ns-lzma--true.exe
+  its header stands at byte 119296; LZMA, every file packed by itself, Unicode, 8 commands: equal 4 of 4 []
+ns-zlib--false.exe
+  its header stands at byte 117760; deflate, every file packed by itself, ANSI, 8 commands: equal 4 of 4 []
+ns-zlib-SOLID-false.exe
+  its header stands at byte 118272; deflate, one packed stream, ANSI, 8 commands: equal 4 of 4 []
+ns-zlib-SOLID-true.exe
+  its header stands at byte 120320; deflate, one packed stream, Unicode, 8 commands: equal 4 of 4 []
+ns-zlib--true.exe
+  its header stands at byte 119296; deflate, every file packed by itself, Unicode, 8 commands: equal 4 of 4 []
+m.cab
+  m: 4 files, equal 4, no others
+n.cab
+  n: 2 files, equal 2, no others
+p.msi
+  file table equal: True 4 custom actions: 0
+  p-d.cab: 4 files, equal 4, no others
+innosetup-6.0.5.exe
+  its place table stands at byte 776996; header at byte 3386440: Inno Setup Setup Data (6.0.0) (u): paths 101; innoextract lists 86, of them found 86; missing []
+innosetup-6.2.2.exe
+  its place table stands at byte 828476; header at byte 3752627: Inno Setup Setup Data (6.1.0) (u): paths 119; innoextract lists 92, of them found 92; missing []
+innosetup-6.7.4.exe
+  its place table stands at byte 945992; header at byte 9001174: Inno Setup Setup Data (6.7.0): paths 152; innoextract lists 0, of them found 0; missing []
+wix314.exe
+  cabinet-of-the-installer-window: 34 files, equal 0, {'packing method LZX is not read': 34}
+  attached-cabinet-1: 16 files, equal 0, {'packing method LZX is not read': 16}
+{'NSIS files equal': 48, 'NSIS files different': 0, 'cabinet files equal': 10, 'cabinet files different': 0, 'MSI file tables equal': 1, 'MSI file tables different': 0, 'Inno paths found': 178, 'Inno paths missing': 0}
+innoextract 1.9 does not know data version 6.7.0 (its output: Could not determine setup data version), so there is no answer key for that file.
+
+False alarms on ordinary programs (lab/falsealarm_packages.py):
+{'no package': 1200} 16 s
+{'no package': 1200} 19 s
+
+Random bytes against names hidden as numbers (lab/hash_false_rate.py):
+100 blocks of 4 MiB, with a hit: 0, 43 s []
+One earlier Ubuntu run had a chance hit in 4 MiB of new random bytes (branch re-26 gate: 1 failed); the test now uses fixed random bytes.
+
+Samples: ns-*.exe, p.msi, m.cab, n.cab made in the VM (makensis 3.10, wixl 0.106, gcab 1.6). Downloaded 2026-12-19, never run:
+ae6823b523df87e9441789e51845434e4e0e70aac0b88afe80f94f20f4b98acb *innosetup-6.0.5.exe
+8117d10d00a2ad33a1390978ea3872861c330e087914410a6377b22c4c5b8563 *innosetup-6.2.2.exe
+a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c *innosetup-6.7.4.exe
+6bf6d03d6923d9ef827ae1d943b90b42b8ebb1b0f68ef6d55f868fa34c738a29 *wix314.exe
+https://github.com/jrsoftware/issrc/releases (is-6_0_5, is-6_2_2, is-6_7_4), https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314.exe

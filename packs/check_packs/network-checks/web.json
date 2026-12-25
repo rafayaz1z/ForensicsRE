@@ -1,0 +1,317 @@
+{
+ "format": "forensicsre-checks/1",
+ "checks": [
+  {
+   "id": "web.no-https",
+   "title": "The page is delivered without encryption and does not lead to https",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "fact": "web.https",
+      "true": false
+     },
+     {
+      "fact": "web.to_https",
+      "true": false
+     }
+    ]
+   },
+   "show": [
+    "web.status",
+    "web.title"
+   ],
+   "cwe": [
+    "CWE-319"
+   ],
+   "source": "CWE-319",
+   "fix": "Offer https and redirect to it.",
+   "not_checked": "whether the pages hold anything private"
+  },
+  {
+   "id": "web.listing",
+   "title": "The server shows lists of its folders",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "not": {
+     "fact": "web.listing",
+     "empty": true
+    }
+   },
+   "show": [
+    "web.listing"
+   ],
+   "cwe": [
+    "CWE-548"
+   ],
+   "source": "CWE-548",
+   "fix": "Switch off folder lists (autoindex off, Options -Indexes).",
+   "not_checked": "other folders: only /, /icons/, /images/ and /files/ were asked"
+  },
+  {
+   "id": "web.git",
+   "title": "A Git folder can be read by everybody",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "fact": "web.open_places",
+    "any_matches": "^/\\.git/"
+   },
+   "show": [
+    "web.open_places"
+   ],
+   "cwe": [
+    "CWE-527"
+   ],
+   "source": "CWE-527 (source code and passwords may be in it)",
+   "fix": "Keep .git out of the folder of the web server.",
+   "not_checked": "what is in it: only the file HEAD was asked"
+  },
+  {
+   "id": "web.status-page",
+   "title": "The status page of the server can be read by everybody",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "medium",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "fact": "web.open_places",
+    "any_matches": "status$"
+   },
+   "show": [
+    "web.open_places"
+   ],
+   "cwe": [
+    "CWE-200"
+   ],
+   "source": "CWE-200",
+   "fix": "Allow the status page only for 127.0.0.1.",
+   "not_checked": "what it shows; when the tool runs on the server itself, the page may be open only for it"
+  },
+  {
+   "id": "web.default-page",
+   "title": "The start page is the one that came with the server",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "not": {
+     "fact": "web.default_page",
+     "empty": true
+    }
+   },
+   "show": [
+    "web.default_page"
+   ],
+   "source": "a sign of a server that nobody looks after",
+   "fix": "Remove the server when it is not needed.",
+   "not_checked": "other sites on the same server (other names)"
+  },
+  {
+   "id": "web.version",
+   "title": "The answer names the exact version of a program",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "not": {
+     "fact": "web.product_version",
+     "empty": true
+    }
+   },
+   "show": [
+    "web.product_version"
+   ],
+   "cwe": [
+    "CWE-200"
+   ],
+   "source": "CWE-200 (hiding it repairs nothing)",
+   "fix": "server_tokens off, ServerTokens Prod, expose_php Off.",
+   "not_checked": "whether the version is true"
+  },
+  {
+   "id": "web.headers",
+   "title": "Protective headers are missing on the start page",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "not": {
+     "fact": "web.missing",
+     "empty": true
+    }
+   },
+   "show": [
+    "web.missing"
+   ],
+   "cwe": [
+    "CWE-693"
+   ],
+   "source": "OWASP Secure Headers Project",
+   "fix": "Add the named headers.",
+   "not_checked": "other pages of the server: only the start page was read; whether the page needs them"
+  },
+  {
+   "id": "web.hsts",
+   "title": "The https server does not ask browsers to stay with https (HSTS)",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "fact": "web.hsts_days",
+    "below": 180
+   },
+   "show": [
+    "web.hsts_days"
+   ],
+   "source": "RFC 6797",
+   "fix": "Send Strict-Transport-Security with a max-age of half a year or more.",
+   "not_checked": "other pages of the server: only the start page was read"
+  },
+  {
+   "id": "web.cookie-open",
+   "title": "Cookies of an https page are not marked Secure",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "not": {
+     "fact": "web.cookies_open",
+     "empty": true
+    }
+   },
+   "show": [
+    "web.cookies_open"
+   ],
+   "cwe": [
+    "CWE-614"
+   ],
+   "source": "RFC 6265 section 4.1.2.5; CWE-614",
+   "fix": "Mark them Secure.",
+   "not_checked": "other pages of the server: only the start page was read; what the cookies are for"
+  },
+  {
+   "id": "web.cookie-script",
+   "title": "Cookies can be read by scripts (not marked HttpOnly)",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "not": {
+     "fact": "web.cookies_script",
+     "empty": true
+    }
+   },
+   "show": [
+    "web.cookies_script"
+   ],
+   "cwe": [
+    "CWE-1004"
+   ],
+   "source": "CWE-1004",
+   "fix": "Mark them HttpOnly when no script needs them.",
+   "not_checked": "other pages of the server: only the start page was read; what the cookies are for"
+  },
+  {
+   "id": "web.methods",
+   "title": "The server names methods that can change files or echo requests (PUT, DELETE, TRACE, CONNECT)",
+   "family": "web",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "low",
+   "requires": {
+    "facts": [
+     "web"
+    ]
+   },
+   "when": {
+    "fact": "web.methods",
+    "any_matches": "^(PUT|DELETE|TRACE|TRACK|CONNECT)$"
+   },
+   "show": [
+    "web.methods"
+   ],
+   "cwe": [
+    "CWE-650"
+   ],
+   "source": "CWE-650",
+   "fix": "Allow only the methods that are needed.",
+   "not_checked": "whether they work: none of them was tried"
+  }
+ ]
+}

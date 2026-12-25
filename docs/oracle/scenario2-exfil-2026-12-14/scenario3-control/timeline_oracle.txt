@@ -1,0 +1,45 @@
+Timeline oracle: ours (cases/DEMO-C/work/timeline-001.csv) against Sleuth Kit The Sleuth Kit ver 4.12.1 fls -m and mactime
+Partitions read by Sleuth Kit: [1048576, 630194176, 1469054976]; our volumes: {'partition MBR 1': 1048576, 'partition MBR 2': 630194176, 'partition MBR 3': 1469054976}
+Sleuth Kit body times: 343 (left out: {'volume label': 1, 'virtual or orphan': 17, 'named stream': 9}); mactime lines: 147
+Our times compared: 367 (FAT, NTFS, ext; ext 'deleted' and picture times have no body field)
+Deleted FAT short names whose lost first character we show as '?' (Sleuth Kit: '_'), compared with '_': 0 times
+
+== volume at byte 1048576: equal 51, only Sleuth Kit 0, only ours 0
+
+== volume at byte 630194176: equal 228, only Sleuth Kit 4, only ours 24
+  ONLY SLEUTH KIT /$MFT A 2076-11-29 08:54:34  [no time of this kind for this path in our list (ours: not set)]
+  ONLY SLEUTH KIT /$MFT B 2076-11-29 08:54:34  [no time of this kind for this path in our list (ours: not set)]
+  ONLY SLEUTH KIT /$MFT C 2076-11-29 08:54:34  [no time of this kind for this path in our list (ours: not set)]
+  ONLY SLEUTH KIT /$MFT M 2076-11-29 08:54:34  [no time of this kind for this path in our list (ours: not set)]
+  ONLY OURS / A 2026-12-14 18:22:41  [root folder: fls -m does not list it]
+  ONLY OURS / B 2026-12-14 18:22:40  [root folder: fls -m does not list it]
+  ONLY OURS / C 2026-12-14 18:22:41  [root folder: fls -m does not list it]
+  ONLY OURS / M 2026-12-14 18:22:41  [root folder: fls -m does not list it]
+  ONLY OURS / ($FILE_NAME) A 2026-12-14 18:22:40  [root folder: fls -m does not list it]
+  ONLY OURS / ($FILE_NAME) B 2026-12-14 18:22:40  [root folder: fls -m does not list it]
+  ONLY OURS / ($FILE_NAME) C 2026-12-14 18:22:40  [root folder: fls -m does not list it]
+  ONLY OURS / ($FILE_NAME) M 2026-12-14 18:22:40  [root folder: fls -m does not list it]
+  ONLY OURS /$Extend/$ObjId A 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$ObjId B 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$ObjId C 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$ObjId M 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Quota A 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Quota B 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Quota C 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Quota M 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse A 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse B 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse C 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse M 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure A 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure B 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure C 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure M 2026-12-14 18:22:40  [Sleuth Kit lists this file only as named streams (left out above)]
+
+== volume at byte 1469054976: equal 60, only Sleuth Kit 0, only ours 4
+  ONLY OURS / A 2026-12-14 18:22:41  [root folder: fls -m does not list it]
+  ONLY OURS / B 2026-12-14 18:22:40  [root folder: fls -m does not list it]
+  ONLY OURS / C 2026-12-14 18:22:41  [root folder: fls -m does not list it]
+  ONLY OURS / M 2026-12-14 18:22:41  [root folder: fls -m does not list it]
+
+TOTAL: equal 339, only Sleuth Kit 4, only ours 28; differences by reason: {'no time of this kind for this path in our list (ours: not set)': 4, 'root folder: fls -m does not list it': 12, 'Sleuth Kit lists this file only as named streams (left out above)': 16}

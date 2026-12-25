@@ -1,0 +1,510 @@
+{
+ "from": "lab/demo/truth/scenario2.json (deleted_file items only)",
+ "image": {
+  "name": "scenario2.img",
+  "size": 2147483648,
+  "sha256": "5a898ec90439cb970f60054b6135337297fbb82d0c6c585b03113a46115592b3"
+ },
+ "volumes": [
+  {
+   "id": "V1",
+   "start": 1048576,
+   "fs": "ext4"
+  },
+  {
+   "id": "V2",
+   "start": 1469054976,
+   "fs": "FAT32"
+  }
+ ],
+ "items": [
+  {
+   "id": "O01",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_03.zip",
+   "size": 3154,
+   "sha256": "020b9a3d14afc401046cdad8f3fa3e61565136896843ef778f92f5ea02abae9e"
+  },
+  {
+   "id": "O02",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_09.zip",
+   "size": 3154,
+   "sha256": "7c90cdcc64e3e236cc58a3b179c3daf5be3a8285a30ecbee8cecd2211f9d1fe0"
+  },
+  {
+   "id": "O03",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_15.zip",
+   "size": 3154,
+   "sha256": "8355bdb5ceb601f84f53a0455aa96f58f371c8538a5a485fcc5ad3a59099a231"
+  },
+  {
+   "id": "O04",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_21.zip",
+   "size": 3154,
+   "sha256": "126e58af6c0eaaedc70250597382c15ea0892db46427b86a9aeb333396b381b9"
+  },
+  {
+   "id": "O05",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_27.zip",
+   "size": 3154,
+   "sha256": "17bde30cded824114d65616eea960f32ac99f5ea2fe4d8cd6d6a1342ea882da1"
+  },
+  {
+   "id": "O06",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_33.zip",
+   "size": 3154,
+   "sha256": "c2b219d9ffcdf389c71487cf3d34ac07798e3737d27b316bd15fa16ecbb9f491"
+  },
+  {
+   "id": "O07",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_39.zip",
+   "size": 3154,
+   "sha256": "2aa199d37bc9fb72a634e1329590eb9fab4d2182974d26e38633cf872ca83109"
+  },
+  {
+   "id": "O08",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_45.zip",
+   "size": 3154,
+   "sha256": "9b7466b36d96f1ade9ee12fe1c42b957973bacf4aafd2129d8cec2441f9ecf40"
+  },
+  {
+   "id": "O09",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_51.zip",
+   "size": 3154,
+   "sha256": "1d392b96b03aad70a4ae411887355a2fde62ff116b0f37668c09fbe4273ed4a0"
+  },
+  {
+   "id": "O10",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/bundle_57.zip",
+   "size": 3154,
+   "sha256": "4e17c56b186b8380150baee22c6c099199c701b3e5694fc9f7af96bf6969877d"
+  },
+  {
+   "id": "O11",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_06.txt",
+   "size": 2200,
+   "sha256": "92fee3b714849face719e86b71d823b5e1fa46363852bcd910fa48234ff9004c"
+  },
+  {
+   "id": "O12",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_12.txt",
+   "size": 2240,
+   "sha256": "d4cfecbde2d12eb4389f242f507ff0fe1bb8fe59bbc193d78948868fd08d07c0"
+  },
+  {
+   "id": "O13",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_18.txt",
+   "size": 2240,
+   "sha256": "0231f64dbeb165688a09cf93b484e4315abfdcd48b86beeb98f3e8f402612ccf"
+  },
+  {
+   "id": "O14",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_24.txt",
+   "size": 2240,
+   "sha256": "d17e371505f40dd4a7c73c60b0bfb9d27132fcef87523e097078ea205778099a"
+  },
+  {
+   "id": "O15",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_30.txt",
+   "size": 2240,
+   "sha256": "13099d8198fef146fd15bfa8529b28c730543e7af961b5eccc226a8bca1e7708"
+  },
+  {
+   "id": "O16",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_36.txt",
+   "size": 2240,
+   "sha256": "61010c80d79c9ba392ff7153f1800208903609f978f7c95022ab4ab4652a33f6"
+  },
+  {
+   "id": "O17",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_42.txt",
+   "size": 2240,
+   "sha256": "1b060add7efe9e9df6ce2e3a3743881421b9f8dbbf2f45d39d6974b5d17efadd"
+  },
+  {
+   "id": "O18",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_48.txt",
+   "size": 2240,
+   "sha256": "6a3c021e16e3196a4ef65e302a4185ac785aae36d21d91a8a2bc7522f7fe7b17"
+  },
+  {
+   "id": "O19",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_54.txt",
+   "size": 2240,
+   "sha256": "c3b96a648db499f1946423c164b0c1cd6c5ba7a19f08c696a90449267a19f585"
+  },
+  {
+   "id": "O20",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/finance/memo_60.txt",
+   "size": 2240,
+   "sha256": "3e63f6d6dd15af365f829eb74b4388d7849c4d3291a7806b3830fc6feba0b269"
+  },
+  {
+   "id": "O21",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_01.csv",
+   "size": 1551,
+   "sha256": "4ad2bf360425874e88c2ccb77f28fe0464551cf50be4c446e59d409309ab8077"
+  },
+  {
+   "id": "O22",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_07.csv",
+   "size": 1549,
+   "sha256": "5ecc4af9feb937e652f3a3f37e094afdf877a901ac8f2ecb0e392f9cd3ef7965"
+  },
+  {
+   "id": "O23",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_13.csv",
+   "size": 1559,
+   "sha256": "4b11261890773a6a9957cdf0489a34fe61a5b07cee27cf5a32d59a6413b5ef84"
+  },
+  {
+   "id": "O24",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_19.csv",
+   "size": 1557,
+   "sha256": "cadb831e65995c52fddf34abb6b71d51f525c068607be50a67548522a84658b4"
+  },
+  {
+   "id": "O25",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_25.csv",
+   "size": 1566,
+   "sha256": "76fb2be0a98080b82e91b9c85ff72af162c85270a30fb1e7ebe973059d3edb38"
+  },
+  {
+   "id": "O26",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_31.csv",
+   "size": 1557,
+   "sha256": "51cd2b8238462f28e6471b1d27d5179e84146ec22ab34dc08de7efef619e0e0a"
+  },
+  {
+   "id": "O27",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_37.csv",
+   "size": 1554,
+   "sha256": "8d69ee22608f1bb776afe7b7c3ec3e7b16526031f77c4eba90492c0bf4cd5c42"
+  },
+  {
+   "id": "O28",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_43.csv",
+   "size": 1555,
+   "sha256": "3900d37706b1dbe92a68252cfd2b76cb4b14fedfb812e20fe1abc5178bd8c44d"
+  },
+  {
+   "id": "O29",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_49.csv",
+   "size": 1565,
+   "sha256": "1734043e8da60bb86188d8101efa879de73c0376c9ff24fd2dc264aa620b6701"
+  },
+  {
+   "id": "O30",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/ledger_55.csv",
+   "size": 1552,
+   "sha256": "5321be0f6873faf3a66bfd535e05729a4263c78f3f05cfc2a15a81881839ebb7"
+  },
+  {
+   "id": "O31",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_04.jpg",
+   "size": 623,
+   "sha256": "39d0bf74b87700f51538df639e2566678f21a2e7cc6c5b19759050454c61d021"
+  },
+  {
+   "id": "O32",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_10.jpg",
+   "size": 683,
+   "sha256": "4e11e8b82a84be33ee202a836822ffb36e53270a9ee18347a658b5a725311216"
+  },
+  {
+   "id": "O33",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_16.jpg",
+   "size": 683,
+   "sha256": "0325f015f605a0f0257b99b47c716bd3e8934e0989e009949f27081c5cc365ec"
+  },
+  {
+   "id": "O34",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_22.jpg",
+   "size": 683,
+   "sha256": "d7590e940aedeae54f9a563da29b287eb26b381caf8ede3bcedd08176025e7e5"
+  },
+  {
+   "id": "O35",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_28.jpg",
+   "size": 683,
+   "sha256": "8866be7209fc6a527e0e111e7ff98028621d0da8f792e542c08901fb67f696ba"
+  },
+  {
+   "id": "O36",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_34.jpg",
+   "size": 683,
+   "sha256": "282fec185d45788900765f7e100f4d35cf17c3b3272eb000f5ce4b8f71aa29b8"
+  },
+  {
+   "id": "O37",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_40.jpg",
+   "size": 683,
+   "sha256": "b37f8f54e68f188a8366424cbeeb27f0f5f5bd85299194344a3b1cf4d725a678"
+  },
+  {
+   "id": "O38",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_46.jpg",
+   "size": 683,
+   "sha256": "8d4454fc97ea487e5591046fa57206602531f0e4b7a28bd2e816507a60259edc"
+  },
+  {
+   "id": "O39",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_52.jpg",
+   "size": 683,
+   "sha256": "e869cd1e595a12c8c3a0522b4223dee38f9b65f2a04d5714a8d5930eb6cc6b57"
+  },
+  {
+   "id": "O40",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/hr/scan_58.jpg",
+   "size": 683,
+   "sha256": "9fb3a4913ca72278e851e08fe12fac79e434ca77304d13eb8bf95dff2e54e767"
+  },
+  {
+   "id": "O41",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_05.png",
+   "size": 1175,
+   "sha256": "10aaee597bc8e72afdf1d1267c61803606475045a46b23253a81ce85c3a94022"
+  },
+  {
+   "id": "O42",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_11.png",
+   "size": 1217,
+   "sha256": "0d1b806a46a6a6e146536a17caff1320b832a126902ecaa94c629ad719d125b1"
+  },
+  {
+   "id": "O43",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_17.png",
+   "size": 1220,
+   "sha256": "18053e5da312a00619c96cbdbb463e055d70a6792048276cefacd1dabdfe39c6"
+  },
+  {
+   "id": "O44",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_23.png",
+   "size": 1222,
+   "sha256": "df33247901464117513dd4049cab054ca4a6cfaa1022abe5af27c938b0e8fc91"
+  },
+  {
+   "id": "O45",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_29.png",
+   "size": 1223,
+   "sha256": "95201b1c7db5f2d316e6edca84fcfb12e1639bdcacbb295ab3819cae14d24791"
+  },
+  {
+   "id": "O46",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_35.png",
+   "size": 1226,
+   "sha256": "04cab071fcc062d7c10f07a884309eae4f026af563929eb6b658ba2dc195411d"
+  },
+  {
+   "id": "O47",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_41.png",
+   "size": 1228,
+   "sha256": "04781bbe5ac5710062ada077bff72d19f40279c3ea96bdaa2da62077ea4936ad"
+  },
+  {
+   "id": "O48",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_47.png",
+   "size": 1230,
+   "sha256": "b6ca995acd31ea1f9eb222ef2fe6d56830d9c306ca98d8b423021134fd37a5bd"
+  },
+  {
+   "id": "O49",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_53.png",
+   "size": 1232,
+   "sha256": "9ad74b96a75c3a7522c80950e9b995ad0efedbcb1645b95f92b28a436b76b40a"
+  },
+  {
+   "id": "O50",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/chart_59.png",
+   "size": 1234,
+   "sha256": "c0c527556c445ab068c7f71deea2c4b8525f01d6732372bc42190d1b26138dd8"
+  },
+  {
+   "id": "O51",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_02.pdf",
+   "size": 1359,
+   "sha256": "c5d09f4f305bdb0220c6d7161ad486af04b4f6d5517ede2aaf33a6cf40d07916"
+  },
+  {
+   "id": "O52",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_08.pdf",
+   "size": 1359,
+   "sha256": "937f6837f318345f770edf2559a89b30458608c1fb1d223afb4cf53169e2ee93"
+  },
+  {
+   "id": "O53",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_14.pdf",
+   "size": 1360,
+   "sha256": "4e335ae19305405fc2c2c507fa7a46f97561bab9f441dfd71849dfe9ebe2562b"
+  },
+  {
+   "id": "O54",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_20.pdf",
+   "size": 1360,
+   "sha256": "cc18424a7f6c1f66ac3bb79364e2a424311ff6dc2dd212876d8be62bc9731177"
+  },
+  {
+   "id": "O55",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_26.pdf",
+   "size": 1360,
+   "sha256": "973a434af44448e7d93aadbefdaf4a0cf62ccdc0aebbaf360b0317ad33c7efd9"
+  },
+  {
+   "id": "O56",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_32.pdf",
+   "size": 1360,
+   "sha256": "9c6015b8577be9ea0a3778a3baa724bb8bf6995746785286aee86e9556caec38"
+  },
+  {
+   "id": "O57",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_38.pdf",
+   "size": 1360,
+   "sha256": "6a6233a6b8ee0d676e53b3fe02c521330f0a4359075d6d7d0b6e1b265599f9e8"
+  },
+  {
+   "id": "O58",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_44.pdf",
+   "size": 1360,
+   "sha256": "e0ee9fdc4a9e343814c0b5f2fa5eccc46ce007886c18ecf5a5029bd059daa751"
+  },
+  {
+   "id": "O59",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_50.pdf",
+   "size": 1360,
+   "sha256": "23cbe74df634738440e7c072e413033514c0bad4a42a9440ae7c91bb28fee63d"
+  },
+  {
+   "id": "O60",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/docs/projects/contract_56.pdf",
+   "size": 1360,
+   "sha256": "b5fc56b853a812584d5f8fba211ff4c790850e7199eea2f066ebc37efa995c51"
+  },
+  {
+   "id": "ZIP-DEL",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/x.zip",
+   "size": 21346,
+   "sha256": "4f5982c73c16efc8bb028bba48a3c1dfe5793090f0e52b0e252a9329037cc40b"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+re-34, 2026-12-20, Ubuntu VM: lab/oracle_more_archives.py against 7z 26.00, cabextract, innoextract 1.9. Samples: hwzip 2.4 (old ZIP methods), Windows makecab (LZX, windows 15 to 21), Windows' own help files, Inno Setup's own installers.
+7z does not read Reduce (it writes empty files, counted as only_theirs); own files were checked against their CRC-32 there. innoextract 1.9 knows Inno Setup up to 6.0.5 by its own words; 6.2.2 worked, 6.7.4 did not.
+implode-text.zip: 7z exit 0, its files 3, ours 3, equal 3  
+implode.zip: 7z exit 0, its files 7, ours 7, equal 7  
+own-old.zip: 7z exit 2, its files 9, ours 9, equal 5  ERROR: Unsupported Method : reduce1.txt
+   only ours: []
+reduce-text.zip: 7z exit 2, its files 3, ours 3, equal 1  ERROR: Unsupported Method : hamlet.txt
+   only ours: ['hamlet.txt', 'numbers.txt']
+reduce.zip: 7z exit 2, its files 7, ours 7, equal 3  ERROR: Unsupported Method : hamlet.txt
+   only ours: ['hamlet.txt', 'ls.bin', 'numbers.txt', 'zero.bin']
+shrink-text.zip: 7z exit 0, its files 3, ours 3, equal 3  
+shrink.zip: 7z exit 0, its files 7, ours 7, equal 7  
+small-shrink.zip: 7z exit 0, its files 1, ours 1, equal 1  
+x93.zip: 7z exit 0, its files 3, ours 3, equal 3  
+x95.zip: 7z exit 0, its files 2, ours 2, equal 2  
+own-swap2.7z: 7z exit 0, its files 1, ours 1, equal 1  
+own-swap4.7z: 7z exit 0, its files 1, ours 1, equal 1  
+swap2.7z: 7z exit 0, its files 1, ours 1, equal 1  
+swap4.7z: 7z exit 0, its files 1, ours 1, equal 1  
+total: {'equal': 39, 'only_ours': 10, 'only_theirs': 10}
+lzx15.cab: cabextract exit 0, its files 8, ours 8, equal 8  
+lzx16.cab: cabextract exit 0, its files 8, ours 8, equal 8  
+lzx17.cab: cabextract exit 0, its files 8, ours 8, equal 8  
+lzx18.cab: cabextract exit 0, its files 8, ours 8, equal 8  
+lzx19.cab: cabextract exit 0, its files 8, ours 8, equal 8  
+lzx20.cab: cabextract exit 0, its files 8, ours 8, equal 8  
+lzx21.cab: cabextract exit 0, its files 8, ours 8, equal 8  
+total: {'equal': 56, 'only_ours': 0, 'only_theirs': 0}
+cliconf.chm: 7z exit 0, its files 161, ours 161, equal 161  
+mmc.chm: 7z exit 0, its files 34, ours 34, equal 34  
+msdasc.chm: 7z exit 0, its files 133, ours 133, equal 133  
+msorcl32.chm: 7z exit 0, its files 130, ours 130, equal 130  
+odbcinst.chm: 7z exit 0, its files 134, ours 134, equal 134  
+odbcjet.chm: 7z exit 0, its files 148, ours 148, equal 148  
+sqlsodbc.chm: 7z exit 0, its files 129, ours 129, equal 129  
+sqlsoldb.chm: 7z exit 0, its files 125, ours 125, equal 125  
+total: {'equal': 994, 'only_ours': 0, 'only_theirs': 0}
+innosetup-6.0.5.exe: innoextract exit 0, its files 86, ours 86, equal 86  
+innosetup-6.2.2.exe: innoextract exit 0, its files 92, ours 92, equal 92  
+innosetup-6.7.4.exe: innoextract exit 2, its files 0, ours 122, equal 0  Warning: Unexpected setup loader revision: 2
+   only ours: ['{tmp}/isdonate.bmp', '{tmp}/isdonate_dark.bmp', '{tmp}/ismail.bmp', '{tmp}/ismail_dark.bmp', '{app}/license.txt', '{app}/ISetup.chm', '{app}/ISetup-dark.chm', '{app}/Compil32.exe']
+total: {'equal': 178, 'only_ours': 122, 'only_theirs': 0}

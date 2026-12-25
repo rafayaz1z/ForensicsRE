@@ -1,0 +1,212 @@
+$ run.py init --case-id DEMO7-offline-20261220-040608 --examiner Your name --title Vulnerability check, saved scan --authorized
+Case DEMO7-offline-20261220-040608 created at D:\ForensicsRE\cases\DEMO7-offline-20261220-040608
+Authorization recorded in the custody log.
+
+$ run.py evidence add lab/demo_files/metasploitable-nmap.xml --case DEMO7-offline-20261220-040608 --note our own Nmap scan of our lab server
+E001 added: D:\ForensicsRE\lab\demo_files\metasploitable-nmap.xml
+  size   15215 bytes
+  sha256 eb8f6b70de84274a00a7eeb71a3b30d08d95ae391822b09593d46fadadf7a705
+  md5    d161971e08a7d6bb9ce1d0f53ebbbeb2
+
+$ run.py analyze --case DEMO7-offline-20261220-040608 --evidence E001 --addon vulnerability_check
+Analyzing E001 with Vulnerability Check v0.22.2 (static: the file is read, never run)...
+
+Nmap scan read: 1 host, 30 open ports
+  Host 192.168.20.128: up; other ports: 65505 closed
+    21/tcp open: ftp, vsftpd 2.3.4
+    22/tcp open: ssh, OpenSSH 4.7p1 Debian 8ubuntu1, protocol 2.0
+    23/tcp open: telnet, Linux telnetd
+    25/tcp open: smtp, Postfix smtpd
+    53/tcp open: domain, ISC BIND 9.4.2
+    80/tcp open: http, Apache httpd 2.2.8, (Ubuntu) DAV/2
+    111/tcp open: rpcbind, 2, RPC #100000
+    139/tcp open: netbios-ssn, Samba smbd 3.X - 4.X, workgroup: WORKGROUP
+    445/tcp open: netbios-ssn, Samba smbd 3.0.20-Debian, workgroup: WORKGROUP
+    512/tcp open: exec, netkit-rsh rexecd
+    513/tcp open: login, version not given
+    514/tcp open: shell, Netkit rshd
+    1099/tcp open: java-rmi, GNU Classpath grmiregistry
+    1524/tcp open: bindshell, Metasploitable root shell
+    2049/tcp open: nfs, 2-4, RPC #100003
+    2121/tcp open: ftp, ProFTPD 1.3.1
+    3306/tcp open: mysql, version not given
+    3632/tcp open: distccd, distccd v1, (GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4)
+    5432/tcp open: postgresql, PostgreSQL DB 8.3.0 - 8.3.7
+    5900/tcp open: vnc, VNC, protocol 3.3
+    6000/tcp open: X11, version not given, access denied
+    6667/tcp open: irc, UnrealIRCd
+    6697/tcp open: irc, UnrealIRCd
+    8009/tcp open: ajp13, Apache Jserv, Protocol v1.3
+    8180/tcp open: http, Apache Tomcat/Coyote JSP engine 1.1
+    8787/tcp open: drb, Ruby DRb RMI, Ruby 1.8; path /usr/lib/ruby/1.8/drb
+    35628/tcp open: mountd, 1-3, RPC #100005
+    36936/tcp open: nlockmgr, 1-4, RPC #100021
+    37400/tcp open: java-rmi, GNU Classpath grmiregistry
+    47204/tcp open: status, 1, RPC #100024
+  No ids are listed in this file. This says nothing about the target: the list only comes from the vulners script.
+  Other fields of the scan (scripts, closed ports, system guesses): in a finding of their own.
+
+Findings saved: F0001, F0002
+Full report:    D:\ForensicsRE\cases\DEMO7-offline-20261220-040608\work\E001-vulnerability_check-001.json
+
+$ run.py vuln match --case DEMO7-offline-20261220-040608 --evidence E001 --data lab/out/cve-index-3.sqlite
+CVE list: 430168 entries, as of 2026-12-19; 99756 of them name no product and version, so no version match can find them.
+3 CVE entries for vsftpd 2.3.4 on 192.168.20.128 port 21/tcp: possible, based on the version; not tested on the target
+  CVE-2011-2523 (CVSS 3.1 9.8 critical): listed version: 2.3.4; entries in the exploit database (names only, nothing was opened or run): EDB-17491 vsftpd 2.3.4 - Backdoor C
+  CVE-2021-3618 (CVSS 3.1 7.4 high): listed versions: before 3.0.4. ALPACA is an application layer protocol content confusion attack, exploiting TLS servers implementing di
+  CVE-2015-1419 (CVSS 2.0 5.0 medium): listed versions: up to 3.0.2. Unspecified vulnerability in vsftpd 3.0.2 and earlier allows remote attackers to bypass access restrict
+65 CVE entries for openssh 4.7 p1 on 192.168.20.128 port 22/tcp: possible, based on the version; not tested on the target
+  CVE-2010-4478 (CVSS 3.1 9.8 critical): listed versions: up to 5.6. OpenSSH 5.6 and earlier, when J-PAKE is enabled, does not properly validate the public parameters in th
+  CVE-2016-1908 (CVSS 3.1 9.8 critical): listed versions: before 7.2. The client in OpenSSH before 7.2 mishandles failed cookie generation for untrusted X11 forwarding and 
+  CVE-2023-38408 (CVSS 3.1 9.8 critical): listed versions: before 9.3. The PKCS#11 feature in ssh-agent in OpenSSH before 9.3p2 has an insufficiently trustworthy search pat
+  CVE-2026-60002 (CVSS 3.1 9.4 critical): listed versions: before 10.4. ssh in OpenSSH before 10.4 can have a use-after-free when a server changes its host key during a key
+  CVE-2015-5600 (CVSS 3.1 8.1 high): listed versions: up to 6.9. The kbdint_next_device function in auth2-chall.c in sshd in OpenSSH through 6.9 does not properly restrict 
+0 CVE entries for postfix without a version on 192.168.20.128 port 25/tcp: possible, based on the version; not tested on the target
+51 CVE entries for bind 9.4.2 on 192.168.20.128 port 53/tcp: possible, based on the version; not tested on the target
+  CVE-2021-25216 (CVSS 3.1 9.8 critical): listed versions: from 9.0.0 and before 9.11.31. In BIND 9.5.0 -> 9.11.29, 9.12.0 -> 9.16.13, and versions BIND 9.11.3-S1 -> 9.11.2
+  CVE-2016-1286 (CVSS 3.1 8.6 high): listed versions: from 9.0.0 and before 9.9.8. named in ISC BIND 9.x before 9.9.8-P4 and 9.10.x before 9.10.3-P4 allows remote attackers
+  CVE-2020-8616 (CVSS 3.1 8.6 high): listed versions: from 9.0.0 and up to 9.11.18. A malicious actor who intentionally exploits this lack of effective limitation on the nu
+  CVE-2012-1667 (CVSS 2.0 8.5 high): listed version: 9.4.2. ISC BIND 9.x before 9.7.6-P1, 9.8.x before 9.8.3-P1, 9.9.x before 9.9.1-P1, and 9.4-ESV and 9.6-ESV before 9.6-E
+  CVE-2012-3817 (CVSS 2.0 7.8 high): listed version: 9.4.2. ISC BIND 9.4.x, 9.5.x, 9.6.x, and 9.7.x before 9.7.6-P2; 9.8.x before 9.8.3-P2; 9.9.x before 9.9.1-P2; and 9.6-E
+87 CVE entries for http_server 2.2.8 on 192.168.20.128 port 80/tcp: possible, based on the version; not tested on the target
+  CVE-2009-3555 (CVSS 3.1 9.8 critical): listed versions: up to 2.2.14; entries in the exploit database (names only, nothing was opened or run): EDB-10071 Mozilla NSS - NUL
+  CVE-2017-3167 (CVSS 3.1 9.8 critical): listed versions: from 2.2.0 and before 2.2.33. In Apache httpd 2.2.x before 2.2.33 and 2.4.x before 2.4.26, use of the ap_get_basic
+  CVE-2017-7679 (CVSS 3.0 9.8 critical): listed versions: from 2.2.0 and before 2.2.33. In Apache httpd 2.2.x before 2.2.33 and 2.4.x before 2.4.26, mod_mime can read one b
+  CVE-2021-39275 (CVSS 3.1 9.8 critical): listed versions: before 2.4.49. ap_escape_quotes() may write beyond the end of a buffer when given malicious input. No included mo
+  CVE-2021-44790 (CVSS 3.1 9.8 critical): listed versions: before 2.4.52; entries in the exploit database (names only, nothing was opened or run): EDB-51193 Apache 2.4.x - 
+1 CVE entry for samba without a version on 192.168.20.128 port 139/tcp: possible, based on the version; not tested on the target
+  CVE-2011-2411 (CVSS 2.0 9.0 high): the entry names every version; only together with: another listed part. Unspecified vulnerability on HP NonStop Servers with software H
+1 CVE entry for samba without a version on 192.168.20.128 port 445/tcp: possible, based on the version; not tested on the target
+  CVE-2011-2411 (CVSS 2.0 9.0 high): the entry names every version; only together with: another listed part. Unspecified vulnerability on HP NonStop Servers with software H
+0 CVE entries for netkit without a version on 192.168.20.128 port 512/tcp: possible, based on the version; not tested on the target
+0 CVE entries for netkit_rsh without a version on 192.168.20.128 port 514/tcp: possible, based on the version; not tested on the target
+28 CVE entries for proftpd 1.3.1 on 192.168.20.128 port 2121/tcp: possible, based on the version; not tested on the target
+  CVE-2019-12815 (CVSS 3.1 9.8 critical): listed versions: up to 1.3.5b. An arbitrary file copy vulnerability in mod_copy in ProFTPD up to 1.3.5b allows for remote code exe
+  CVE-2011-4130 (CVSS 2.0 9.0 high): listed versions: up to 1.3.3. Use-after-free vulnerability in the Response API in ProFTPD before 1.3.3g allows remote authenticated use
+  CVE-2026-63090 (CVSS 4.0 8.7 high): listed versions: before 1.3.9c. ProFTPD before 1.3.9c and 1.3.10rc3 contains a heap-based buffer overflow vulnerability in the mod_sft
+  CVE-2026-35025 (CVSS 4.0 8.6 high): listed versions: up to 1.3.9b. ProFTPD through 1.3.9b and 1.3.10rc2 contains an access control bypass vulnerability that allows authen
+  CVE-2026-42167 (CVSS 3.1 8.1 high): listed versions: up to 1.3.9b; entries in the exploit database (names only, nothing was opened or run): EDB-52658 ProFTPD mod_sql - Au
+61 CVE entries for postgresql 8.3 on 192.168.20.128 port 5432/tcp: possible, based on the version; not tested on the target
+  CVE-2013-1902 (CVSS 2.0 10.0 high): listed version: 8.3. PostgreSQL, 9.2.x before 9.2.4, 9.1.x before 9.1.9, 9.0.x before 9.0.13, 8.4.x before 8.4.17, and 8.3.x before 8.
+  CVE-2013-1903 (CVSS 2.0 10.0 high): listed version: 8.3. PostgreSQL, possibly 9.2.x before 9.2.4, 9.1.x before 9.1.9, 9.0.x before 9.0.13, 8.4.x before 8.4.17, and 8.3.x 
+  CVE-2015-0244 (CVSS 3.1 9.8 critical): listed versions: before 9.0.19. PostgreSQL before 9.0.19, 9.1.x before 9.1.15, 9.2.x before 9.2.10, 9.3.x before 9.3.6, and 9.4.x b
+  CVE-2015-3166 (CVSS 3.1 9.8 critical): listed versions: before 9.0.20. The snprintf implementation in PostgreSQL before 9.0.20, 9.1.x before 9.1.16, 9.2.x before 9.2.11, 
+  CVE-2018-1115 (CVSS 3.1 9.1 critical): listed versions: before 9.6.9. postgresql before versions 10.4, 9.6.9 is vulnerable in the adminpack extension, the pg_catalog.pg_l
+0 CVE entries for unrealircd without a version on 192.168.20.128 port 6667/tcp: possible, based on the version; not tested on the target
+0 CVE entries for unrealircd without a version on 192.168.20.128 port 6697/tcp: possible, based on the version; not tested on the target
+0 CVE entries for coyote_http_connector 1.1 on 192.168.20.128 port 8180/tcp: possible, based on the version; not tested on the target
+41 CVE entries for ruby 1.8 on 192.168.20.128 port 8787/tcp: possible, based on the version; not tested on the target
+  CVE-2017-14064 (CVSS 3.0 9.8 critical): listed versions: up to 2.2.7. Ruby through 2.2.7, 2.3.x through 2.3.4, and 2.4.x through 2.4.1 can expose arbitrary memory during 
+  CVE-2018-8780 (CVSS 3.0 9.1 critical): listed versions: before 2.2.10. In Ruby before 2.2.10, 2.3.x before 2.3.7, 2.4.x before 2.4.4, 2.5.x before 2.5.1, and 2.6.0-previe
+  CVE-2017-10784 (CVSS 3.0 8.8 high): listed versions: up to 2.2.7. The Basic authentication code in WEBrick library in Ruby before 2.2.8, 2.3.x before 2.3.5, and 2.4.x thr
+  CVE-2015-7551 (CVSS 3.0 8.4 high): listed versions: up to 2.0.0-p647. The Fiddle::Handle implementation in ext/fiddle/handle.c in Ruby before 2.0.0-p648, 2.1 before 2.1.8
+  CVE-2008-3656 (CVSS 2.0 7.8 high): listed version: 1.8.0; entries in the exploit database (names only, nothing was opened or run): EDB-32222 Ruby 1.9 - 'WEBrick::HTTP::De
+
+Findings saved: F0003, F0004, F0005, F0006, F0007, F0008, F0009, F0010, F0011, F0012, F0013, F0014, F0015, F0016, F0017
+Full report:    D:\ForensicsRE\cases\DEMO7-offline-20261220-040608\work\vuln-match-001.json
+
+$ run.py finding show --case DEMO7-offline-20261220-040608 F0003
+Id:           F0003
+Title:        3 CVE entries for vsftpd 2.3.4 on 192.168.20.128 port 21/tcp: possible, based on the version; not tested on the target
+Severity:     low
+Confidence:   low
+Source:       vulnerability_check
+Evidence:     E001
+Location:     192.168.20.128 port 21/tcp
+Event time:   not known
+Recorded:     2026-12-19T23:06:09+00:00
+Tags:         cve-match, version-match
+
+Detail:
+Compared with the entries for beasts/vsftpd, vsftpd/vsftpd, vsftpd_project/vsftpd in an offline list as of 2026-12-19.
+CVE-2011-2523 (CVSS 3.1 9.8 critical): listed version: 2.3.4; entries in the exploit database (names only, nothing was opened or run): EDB-17491 vsftpd 2.3.4 - Backdoor Command Execution (Metasploit), EDB-49757 vsftpd 2.3.4 - Backdoor Command Execution. vsftpd 2.3.4 downloaded between 20110630 and 20110703 contains a backdoor which opens a shell on port 6200/tcp.
+CVE-2021-3618 (CVSS 3.1 7.4 high): listed versions: before 3.0.4. ALPACA is an application layer protocol content confusion attack, exploiting TLS servers implementing different protocols but using compatible certificates, suc...
+CVE-2015-1419 (CVSS 2.0 5.0 medium): listed versions: up to 3.0.2. Unspecified vulnerability in vsftpd 3.0.2 and earlier allows remote attackers to bypass access restrictions via unknown vectors, related to deny_file parsing.
+Entries that name it in their text only, to be read by a person: CVE-2026-19893, CVE-2026-19841, CVE-2026-119568, CVE-2026-119567, CVE-2026-11620, CVE-2026-11554, CVE-2026-11494, CVE-2025-8758, CVE-2025-14242.
+Second list, Debian security tracker, package vsftpd: 2 entries were repaired in a later version than 2.3.4, 2 have no repair yet. It does not say since which version the fault exists.
+Both lists: 2. Only NVD: CVE-2011-2523. Only Debian: CVE-2026-119567, CVE-2026-119568.
+
+Not checked:
+  - whether an entry applies here: distributions such as Ubuntu repair without changing the version; compare the installed package (run.py vuln packages)
+  - whether the version is right: it comes from what the service says about itself
+  - whether the part with the weakness is switched on, built in or reachable
+  - anything published after the date of the list
+
+$ run.py finding show --case DEMO7-offline-20261220-040608 F0001
+Id:           F0001
+Title:        Nmap scan read: 1 host, 30 open ports
+Severity:     info
+Confidence:   high
+Source:       vulnerability_check
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\demo_files\metasploitable-nmap.xml
+Event time:   2026-12-19T23:00:22+00:00
+Recorded:     2026-12-19T23:06:08+00:00
+Tags:         nmap
+
+Detail:
+Command: nmap -n -sT -sV -p- -T3 --script "default and safe and not (external or broadcast or brute or exploit or dos or intrusive or vuln or ftp-bounce or dns-recursion)" -oX metasploitable-nmap.xml 192.168.2
+Nmap version: 7.98; started 2026-12-19 23:00:22 UTC, finished 2026-12-19 23:04:40 UTC
+Host 192.168.20.128: up; other ports: 65505 closed
+  21/tcp open: ftp, vsftpd 2.3.4
+  22/tcp open: ssh, OpenSSH 4.7p1 Debian 8ubuntu1, protocol 2.0
+  23/tcp open: telnet, Linux telnetd
+  25/tcp open: smtp, Postfix smtpd
+  53/tcp open: domain, ISC BIND 9.4.2
+  80/tcp open: http, Apache httpd 2.2.8, (Ubuntu) DAV/2
+  111/tcp open: rpcbind, 2, RPC #100000
+  139/tcp open: netbios-ssn, Samba smbd 3.X - 4.X, workgroup: WORKGROUP
+  445/tcp open: netbios-ssn, Samba smbd 3.0.20-Debian, workgroup: WORKGROUP
+  512/tcp open: exec, netkit-rsh rexecd
+  513/tcp open: login, version not given
+  514/tcp open: shell, Netkit rshd
+  1099/tcp open: java-rmi, GNU Classpath grmiregistry
+  1524/tcp open: bindshell, Metasploitable root shell
+  2049/tcp open: nfs, 2-4, RPC #100003
+  2121/tcp open: ftp, ProFTPD 1.3.1
+  3306/tcp open: mysql, version not given
+  3632/tcp open: distccd, distccd v1, (GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4)
+  5432/tcp open: postgresql, PostgreSQL DB 8.3.0 - 8.3.7
+  5900/tcp open: vnc, VNC, protocol 3.3
+  6000/tcp open: X11, version not given, access denied
+  6667/tcp open: irc, UnrealIRCd
+  6697/tcp open: irc, UnrealIRCd
+  8009/tcp open: ajp13, Apache Jserv, Protocol v1.3
+  8180/tcp open: http, Apache Tomcat/Coyote JSP engine 1.1
+  8787/tcp open: drb, Ruby DRb RMI, Ruby 1.8; path /usr/lib/ruby/1.8/drb
+  35628/tcp open: mountd, 1-3, RPC #100005
+  36936/tcp open: nlockmgr, 1-4, RPC #100021
+  37400/tcp open: java-rmi, GNU Classpath grmiregistry
+  47204/tcp open: status, 1, RPC #100024
+No ids are listed in this file. This says nothing about the target: the list only comes from the vulners script.
+
+Not checked:
+  - whether any listed id applies to the target: compare the installed package version with the notices of the distribution
+  - whether the service version Nmap saw is right: it comes from what the service says about itself
+  - which CVSS version a score uses, and whether the database was complete and up to date on the day of the scan
+  - ports and services the scan did not reach
+  - results of other Nmap scripts are only quoted, not judged: ajp-methods, clock-skew, dns-nsid, ftp-anon, ftp-syst, http-favicon, http-server-header, http-title, nbstat, rpcinfo, smb-os-discovery, smb-security-mode, smb2-time, smtp-commands, ssh-hostkey, ssl-date, vnc-info
+
+$ run.py evidence verify --case DEMO7-offline-20261220-040608
+E001  OK        fingerprints match
+
+$ run.py custody verify --case DEMO7-offline-20261220-040608
+OK: chain intact (7 entries)
+Final fingerprint of the log: a53aa636182c4fcc7d55561be1239d5f130f4cb677c8035caa581cb01321f004
+
+$ run.py report --case DEMO7-offline-20261220-040608 --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO7-offline-20261220-040608\reports\R0001
+  report.html  95476 bytes  sha256 dec7c5c926bf175e86119b4bf2a61e1cb08ea493892d60ad17953844a0ca8936
+  report.pdf  243386 bytes  sha256 7d9f40deeb47d34696b8ede476a1940a90bf09d3155d77160757c5866ab5ac09
+  honesty-notes.json  1598 bytes  sha256 3b3789e0f8c2a59cc9bfd0083eeebd24e7f0da3bd3f246cd14b9396e6758629f
+Custody entry report_created added (seq 8).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+Honesty notes (6): wording from modules or the examiner that uses a listed word; review it:
+  - module text in section finding:F0004 uses malicious: 'Compared with the entries for openbsd/openssh in an offline list as of 2026-12-1...' (shown as written; review it)
+  - module text in section finding:F0006 uses malicious, proof: 'Compared with the entries for isc/bind in an offline list as of 2026-12-19.\nCVE-...' (shown as written; review it)
+  - module text in section finding:F0007 uses malicious: 'Compared with the entries for apache/http_server in an offline list as of 2026-1...' (shown as written; review it)
+  - module text in section finding:F0013 uses safe: 'Compared with the entries for postgresql/postgresql in an offline list as of 202...' (shown as written; review it)
+  - module text in section finding:F0017 uses malicious, safe: 'Compared with the entries for ruby-lang/ruby in an offline list as of 2026-12-19...' (shown as written; review it)
+  - module text in section finding:F0001 uses safe: 'Command: nmap -n -sT -sV -p- -T3 --script "default and safe and not (external or...' (shown as written; review it)
+

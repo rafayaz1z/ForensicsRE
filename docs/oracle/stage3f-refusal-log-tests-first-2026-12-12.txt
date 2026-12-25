@@ -1,0 +1,36 @@
+Tests first for the G32 point 11 fix (a refused report always prints its reasons and exits 2, also when its report_refused entry cannot be written), session 2026-12-12b, run on Windows 11 on the OLD code (commit 5e24f68 on branch stage3 plus the new tests/test_stage3f_refusal_log.py; no other test changed).
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.........F.F.......................
+======================================================================
+FAIL: test_append_fails_reasons_still_printed (test_stage3f_refusal_log.RefusalLoggingTests.test_append_fails_reasons_still_printed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f_refusal_log.py", line 70, in test_append_fails_reasons_still_printed
+    self.assert_refused_screen(code, out, err)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f_refusal_log.py", line 53, in assert_refused_screen
+    self.assertEqual(code, 2, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : Error: [Errno 28] No space left on device
+
+
+======================================================================
+FAIL: test_lock_timeout_reasons_still_printed (test_stage3f_refusal_log.RefusalLoggingTests.test_lock_timeout_reasons_still_printed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f_refusal_log.py", line 81, in test_lock_timeout_reasons_still_printed
+    self.assert_refused_screen(code, out, err)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f_refusal_log.py", line 53, in assert_refused_screen
+    self.assertEqual(code, 2, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : Error: [Errno 10060] could not lock the custody log within 0.3 seconds (another ForensicsRE program is writing to it, lock file custody.lock); nothing was written
+
+
+----------------------------------------------------------------------
+Ran 613 tests in 42.315s
+
+FAILED (failures=2, skipped=2)

@@ -1,0 +1,27 @@
+3f2 proof on case DC3F-WIN2, Python 3.14.6, win32
+evidence: E001 notepad.exe sha256 468ffe129c395abf6b21a09efdf261910a95fb98aa982ead73caa7b2b684577e
+$ run.py report --case DC3F-WIN2 --share
+Report R0003 saved in D:\ForensicsRE\cases\DC3F-WIN2\reports\R0003
+  report.html  10306 bytes  sha256 e7781d1c7f6a02aeefcebe44219bcfa2ec42f0073f7094ce1ef23291f835ae7a
+  report.pdf  23338 bytes  sha256 a0c9fe012f48fa9f909d7771f9707d14d3c7e811e8aaec01cfebc5a4cf8abaeb
+  honesty-notes.json  42 bytes  sha256 88c7265eebc55cca50c5d7904c6f151ff3a88ccf3582831a3f25cd5b29e984f6
+Custody entry report_created added (seq 8).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+(exit 0)
+newest normal report R0002: SHA-256 values only in it: 1 (the custody fingerprint changes with every new entry; evidence and work-file values must be shared)
+lines with a local path in R0002: 5; in the shared report: 0
+honesty notes in the shared report: 0
+report_created detail: {"custody_intact": true, "custody_lines_before": 7, "files": {"honesty-notes.json": {"sha256": "88c7265eebc55cca50c5d7904c6f151ff3a88ccf3582831a3f25cd5b29e984f6", "size": 42}, "report.html": {"sha256": "e7781d1c7f6a02aeefcebe44219bcfa2ec42f0073f7094ce1ef23291f835ae7a", "size": 10306}, "report.pdf": {"sha256": "a0c9fe012f48fa9f909d7771f9707d14d3c7e811e8aaec01cfebc5a4cf8abaeb", "size": 23338}}, "fingerprint_mismatch": false, "fingerprint_shown": "d6a5f3d038aa5ac54e9443435df02be9cb184e106b1b929a985e39f30cf4c409", "formats": ["html", "pdf"], "honesty_notes": 0, "honesty_ok": true, "rechecked": true, "report_id": "R0003", "report_time": "2026-12-12T12:41:59+00:00", "share": true}
+exit 0: yes
+report_created with share true: yes
+no drive-letter, UNC or home path in the shared HTML: yes
+case folder absent: yes
+evidence folders absent: yes
+evidence file names present: yes
+left-out line present: yes
+evidence SHA-256 present: yes
+same finding ids as the newest normal report: yes
+custody verify intact: yes
+evidence unchanged (SHA-256 before = after): yes
+custody verify: chain intact (8 lines)
+RESULT: all checks passed

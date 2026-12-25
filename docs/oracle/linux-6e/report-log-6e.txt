@@ -1,0 +1,4 @@
+Wrote /home/labuser/out6e/FALSE_ALARMS_linux-0.3.0.md
+Analyzed 4228 of 4229; could not open 1; too large 0; crashed 0; not parsed 0
+Attention: HIGH 41 (1.0%), MEDIUM 127 (3.0%), LOW 505 (11.9%), NONE FOUND 3555 (84.1%)
+Most frequent rules: any.indicators.network (info) 758 = 17.9%; any.net.sockets (info) 340 = 8.0%; any.obfuscation.base64 (low) 52 = 1.2%; elf.exec.bind_shell (high) 33 = 0.8%; elf.credentials.shadow (medium) 28 = 0.7%; elf.exec.reverse_shell (high) 16 = 0.4%; elf.anti.debug (low) 16 = 0.4%; any.embedded.windows_program (medium) 11 = 0.3%; elf.persist.ssh_keys (medium) 3 = 0.1%; elf.persist.ld_preload (high) 3 = 0.1%

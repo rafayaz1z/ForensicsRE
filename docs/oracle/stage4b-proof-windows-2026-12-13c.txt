@@ -1,0 +1,264 @@
+Stage 4b proof: real run.py processes on a hostile hand-built FAT16-in-MBR image (lab/out/proof-4b-c)
+
+$ run.py init --case-id P4B --examiner Lab Examiner --title Stage 4b proof --authorized
+exit 0
+Case P4B created at D:\ForensicsRE\lab\out\proof-4b-c\cases\P4B
+Authorization recorded in the custody log.
+
+$ run.py evidence add D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd --case P4B
+exit 0
+E001 added: D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+  size   5382144 bytes
+  sha256 d83050087462642234506572a2d89465a4edf0161b1596dcd54c6ed1131cbaf8
+  md5    c1d0ae3186ee301baded99687d3156e3
+
+$ run.py analyze --case P4B --evidence E001 --addon disk
+exit 0
+Analyzing E001 with Disk images v0.3.0 (static: the file is read, never run)...
+
+Disk image: MBR, 1 partition.
+Size: 5,382,144 bytes (10,512 sectors of 512 bytes).
+MBR boot signature: present; disk signature 12345678
+Partitions:
+  MBR 1: sectors 2048 to 10447 (4.1 MiB), type 0x06 (FAT16)
+FAT volume in partition MBR 1: FAT16, label "TESTVOL", serial 1234-ABCD; 512 bytes per sector, 1 sector per cluster, 8301 clusters (8287 free in the FAT that was read).
+  Files 7, folders 1, deleted entries 1, extracted 5; FAT copies: differ.
+Attention: medium
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008
+Full report:    D:\ForensicsRE\lab\out\proof-4b-c\cases\P4B\work\E001-disk-001.json
+
+$ run.py finding list --case P4B
+exit 0
+F0001  info     disk       Disk image summary: MBR, 1 partition
+F0002  medium   disk       FAT1 and FAT2 differ in 1 entry (partition MBR 1)
+F0003  medium   disk       Cross-linked clusters: 2 (partition MBR 1)
+F0004  medium   disk       Cluster chains that loop: 1 (partition MBR 1)
+F0005  low      disk       Cluster chains that do not fit their files: 1 (partition MBR 1)
+F0006  info     disk       Deleted directory entries: 1 (1 with a recovery guess) (partition MBR 1)
+F0007  low      disk       Unusual time stamps: 1 entry (partition MBR 1)
+F0008  info     disk       Files extracted to the case work folder: 5 (partition MBR 1)
+
+$ run.py finding show --case P4B F0001
+exit 0
+Id:           F0001
+Title:        Disk image summary: MBR, 1 partition
+Severity:     info
+Confidence:   medium
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         summary, disk_image, disk, attention:medium
+
+Detail:
+Disk image: MBR, 1 partition.
+Size: 5,382,144 bytes (10,512 sectors of 512 bytes).
+MBR boot signature: present; disk signature 12345678
+Partitions:
+  MBR 1: sectors 2048 to 10447 (4.1 MiB), type 0x06 (FAT16)
+FAT volume in partition MBR 1: FAT16, label "TESTVOL", serial 1234-ABCD; 512 bytes per sector, 1 sector per cluster, 8301 clusters (8287 free in the FAT that was read).
+  Files 7, folders 1, deleted entries 1, extracted 5; FAT copies: differ.
+Attention: medium
+
+Not checked:
+  - gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)
+  - only 512-byte sectors are read; 4,096-byte-sector tables are only noticed
+  - the image was not compared with the original disk (only the image file was read)
+  - filesystems other than FAT and NTFS were not read (ext4 and others later)
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+  - unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)
+  - times are FAT local times without a time zone; they were not compared with any other source
+
+$ run.py finding show --case P4B F0002
+exit 0
+Id:           F0002
+Title:        FAT1 and FAT2 differ in 1 entry (partition MBR 1)
+Severity:     medium
+Confidence:   high
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         disk, fat, fat_copies_differ
+
+Detail:
+The two copies of the file allocation table should be the same. Entries that differ (first 20):
+  cluster 300: FAT1 0, FAT2 90
+The structure does not show which copy was written last.
+
+Not checked:
+  - which copy matches the files on the volume
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+
+$ run.py finding show --case P4B F0003
+exit 0
+Id:           F0003
+Title:        Cross-linked clusters: 2 (partition MBR 1)
+Severity:     medium
+Confidence:   high
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         disk, fat, fat_cross_link
+
+Detail:
+Two chains use the same cluster, so the content read for at least one of these files may not be that file's own data:
+  cluster 10: "/DOCS/a.bin" and "/DOCS/b.bin"
+  cluster 11: "/DOCS/a.bin" and "/DOCS/b.bin"
+
+Not checked:
+  - which file the shared clusters belonged to first
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+
+$ run.py finding show --case P4B F0004
+exit 0
+Id:           F0004
+Title:        Cluster chains that loop: 1 (partition MBR 1)
+Severity:     medium
+Confidence:   high
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         disk, fat, fat_chain_loop
+
+Detail:
+Each loop was detected and not followed again:
+  "/DOCS/loop.bin": loop: cluster 4 comes again after 4 clusters
+
+Not checked:
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+
+$ run.py finding show --case P4B F0005
+exit 0
+Id:           F0005
+Title:        Cluster chains that do not fit their files: 1 (partition MBR 1)
+Severity:     low
+Confidence:   high
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         disk, fat, fat_chain_problem
+
+Detail:
+  "/DOCS/a.bin": the chain has 4 clusters; the size needs 2
+
+Not checked:
+  - the content of files with a damaged chain (not extracted)
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+
+$ run.py finding show --case P4B F0006
+exit 0
+Id:           F0006
+Title:        Deleted directory entries: 1 (1 with a recovery guess) (partition MBR 1)
+Severity:     info
+Confidence:   high
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         disk, fat, fat_deleted, deleted_files
+
+Detail:
+Entries whose first byte is 0xE5 (marked deleted). The first character of a deleted short name is lost and shown as '?'. A recovery guess assumes the file's clusters were one after another from its first cluster and are still unallocated; its confidence is low: the data may be overwritten or the file may have been fragmented. Recovery guesses were not extracted.
+  "/DOCS/gone [U+001B][2J[U+0007][U+202E]evil<script>alert(1).txt": 1500 bytes, first cluster 13, modified 2021-06-01 12:00:00, recovery possible (confidence low)
+
+Not checked:
+  - the content of deleted files (only the entries and the guess were read)
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+
+$ run.py finding show --case P4B F0007
+exit 0
+Id:           F0007
+Title:        Unusual time stamps: 1 entry (partition MBR 1)
+Severity:     low
+Confidence:   medium
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         disk, fat, fat_time_anomaly, timestamps
+
+Detail:
+Each line states what the time fields show. A modification time before the creation time also happens when Windows copies a file (the copy keeps the modification time and gets a new creation time); a time after the analysis can come from a wrong clock. FAT cannot store a date before 1980.
+  "/DOCS/when.txt": modified 2023-01-01 09:00:00 is before created 2024-05-01 09:00:00
+
+Not checked:
+  - the clock of the computer that wrote them
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+
+$ run.py finding show --case P4B F0008
+exit 0
+Id:           F0008
+Title:        Files extracted to the case work folder: 5 (partition MBR 1)
+Severity:     info
+Confidence:   high
+Source:       disk
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\out\proof-4b-c\hostile-fat.dd
+Event time:   not known
+Recorded:     2026-12-13T18:09:12+00:00
+Tags:         disk, fat, fat_extracted
+
+Detail:
+Each file was copied from the image (read only) into the case's work folder under a generated name, with its SHA-256. Files whose cluster chain does not fit their size were not extracted:
+  "/DOCS/b.bin" -> E001-disk-001-files/V1-0001.bin (700 bytes, SHA-256 53d39e415108906b0c5ba67b0855442b0bb34a2f2b3e50cad4da59e7b6cb7de4); shares clusters with another file (cross-link); the content as read may belong to it
+  "/DOCS/when.txt" -> E001-disk-001-files/V1-0002.bin (1 byte, SHA-256 e3b98a4da31a127d4bde6e43033f66ba274cab0eb7eb1c70ec41402bf6273dd8)
+  "/[U+001B][2J[U+0007][U+202E]evil<script>alert(1).txt" -> E001-disk-001-files/V1-0003.bin (13 bytes, SHA-256 d01735c641350f41bc538cefb37194908c5038208a189ce93b85eba6c19ae728)
+  "/[U+0627][U+0631][U+062F][U+0648] [U+0641][U+0627][U+0626][U+0644].txt" -> E001-disk-001-files/V1-0004.bin (5 bytes, SHA-256 ce14ccb7daffd8e44e95faa5fab3d098e67cdcf624910263fcd6da4fc46a2111)
+  "/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt" -> E001-disk-001-files/V1-0005.bin (5 bytes, SHA-256 bbdbb75b415ee9a40f0b3796a8b41a0b7723afe5726b870474ad220a4886d06d)
+
+Not checked:
+  - the extracted files were not analyzed
+  - file contents were not analyzed (extracted files can be given to other add-ons)
+
+$ run.py report --case P4B --format both
+exit 0
+Report R0001 saved in D:\ForensicsRE\lab\out\proof-4b-c\cases\P4B\reports\R0001
+  report.html  14505 bytes  sha256 57e0cbee838ca17ba2deb23e63c478196739c423091e2ee25e7dd44b56fe13a7
+  report.pdf  33660 bytes  sha256 ab21d0b3c8b191e2f90e64cd34d31004eee175aaafc03ea58d0a2b799f019785
+  honesty-notes.json  226 bytes  sha256 3d8950e181ec897351c81e7e3a960fc8521350a56125958dc26613820021f562
+Custody entry report_created added (seq 6).
+Honesty notes (1): wording from modules or the examiner that uses a listed word; review it:
+  - examiner text in section case uses proof: 'Case name: Stage 4b proof' (shown as written; review it)
+
+$ run.py custody verify --case P4B
+exit 0
+OK: chain intact (6 entries)
+Final fingerprint of the log: 786a4c9a1303b26055534fa8027f281ce2b9a0ae4569c38658e345fb9e27e190
+
+
+PASS  init exit 0
+PASS  evidence add exit 0
+PASS  analyze exit 0
+PASS  analyze output has no raw ESC, BEL or RLO
+PASS  analyze names the FAT16 volume in partition MBR 1
+PASS  attention medium
+PASS  finding list has no raw control characters
+PASS  finding show has no raw control characters, shows [U+202E]
+PASS  findings mention 'cross-linked'
+PASS  findings mention 'loop'
+PASS  findings mention 'FAT1 and FAT2 differ'
+PASS  findings mention 'Deleted directory entries'
+PASS  findings mention 'modified 2023-01-01'
+PASS  findings mention 'recovery possible (confidence low)'
+PASS  report saved (exit 0)
+PASS  report HTML has no <script>alert and no raw ESC, BEL, RLO
+PASS  report HTML shows [U+001B] and [U+202E]
+PASS  custody chain intact
+PASS  evidence file unchanged
+PASS  work files: report, listing, files folder
+PASS  5 extracted files exist and match their recorded SHA-256
+PASS  extracted files have generated names only
+PASS  hostile-name file content equals the builder content
+23 of 23 checks passed

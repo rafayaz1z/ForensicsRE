@@ -1,0 +1,76 @@
+Stage 4 board: new tests/test_stage4_board.py on a copy of 48b86a9
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.........................................................................................................................FFFE.E.........................................................................
+======================================================================
+ERROR: test_saved_board_file_is_current (test_stage4_board.BoardTests.test_saved_board_file_is_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4board\tests\test_stage4_board.py", line 45, in test_saved_board_file_is_current
+    line = next(ln for ln in text.splitlines() if name in ln)
+StopIteration
+
+======================================================================
+ERROR: test_disk_format_doc (test_stage4_board.FormatDocTests.test_disk_format_doc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4board\tests\test_stage4_board.py", line 52, in test_disk_format_doc
+    text = (ROOT / "docs" / "DISK_FORMAT.md").read_text(encoding="utf-8")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\lab\\out\\old-4board\\docs\\DISK_FORMAT.md'
+
+======================================================================
+FAIL: test_board_rows (test_stage4_board.BoardTests.test_board_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4board\tests\test_stage4_board.py", line 40, in test_board_rows
+    self.assertEqual(rows["File and disk explorer"]["status"], "partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'planned' != 'partial'
+- planned
++ partial
+
+
+======================================================================
+FAIL: test_disk_addon_manifest (test_stage4_board.BoardTests.test_disk_addon_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4board\tests\test_stage4_board.py", line 33, in test_disk_addon_manifest
+    self.assertEqual((m["status"], m["version"]), ("partial", "0.2.0"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('partial', '0.1.0') != ('partial', '0.2.0')
+
+First differing element 1:
+'0.1.0'
+'0.2.0'
+
+- ('partial', '0.1.0')
+?                ^
+
++ ('partial', '0.2.0')
+?                ^
+
+
+======================================================================
+FAIL: test_file_and_disk_explorer_partial (test_stage4_board.BoardTests.test_file_and_disk_explorer_partial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4board\tests\test_stage4_board.py", line 23, in test_file_and_disk_explorer_partial
+    self.assertEqual(row["status"], "partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'planned' != 'partial'
+- planned
++ partial
+
+
+----------------------------------------------------------------------
+Ran 905 tests in 154.280s
+
+FAILED (failures=3, errors=2, skipped=2)

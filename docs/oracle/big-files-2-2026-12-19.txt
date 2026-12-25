@@ -1,0 +1,26 @@
+re-20 (2026-12-19), owner's PC, Python 3.14: files over 512 MiB through a read-only memory map (lab/bigfile_make.py, lab/bigfile_time.py).
+Test file: notepad.exe with a long tail of random bytes and one known text near the end.
+
+  read             0.0 s   peak 20 MiB with the mapped file, own memory 14 MiB
+big-700.bin 696 MiB
+  parse           36.7 s   peak 730 MiB with the mapped file, own memory 27 MiB
+  signature        0.0 s   peak 730 MiB with the mapped file, own memory 27 MiB
+  chain            0.0 s   peak 730 MiB with the mapped file, own memory 27 MiB
+  strings         32.4 s   peak 730 MiB with the mapped file, own memory 27 MiB
+  rules           51.3 s   peak 983 MiB with the mapped file, own memory 280 MiB
+  summary          0.0 s   peak 983 MiB with the mapped file, own memory 280 MiB
+total 120 s, strings 20001, cut: True, rules ['any.net.chat_service', 'any.indicators.network'], rule notes []
+
+The "mapped file" part is memory Windows can take back at any time; "own memory" is what the tool itself holds. Before (re-10) the whole file was
+held in memory, about twice its size at the peak. The rule any.net.chat_service fired on the text near the end of the file.
+Larger (2,096 MiB, 555 s; reading the texts takes most of it):
+
+  read             0.4 s   peak 21 MiB with the mapped file, own memory 17 MiB
+big-2100.bin 2096 MiB
+  parse          127.4 s   peak 2155 MiB with the mapped file, own memory 56 MiB
+  signature        0.0 s   peak 2155 MiB with the mapped file, own memory 56 MiB
+  chain            0.0 s   peak 2155 MiB with the mapped file, own memory 56 MiB
+  strings        319.9 s   peak 2155 MiB with the mapped file, own memory 56 MiB
+  rules          107.2 s   peak 2384 MiB with the mapped file, own memory 285 MiB
+  summary          0.0 s   peak 2384 MiB with the mapped file, own memory 285 MiB
+total 555 s, strings 20001, cut: True, rules ['any.net.chat_service', 'any.indicators.network'], rule notes []

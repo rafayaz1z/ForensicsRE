@@ -1,0 +1,13 @@
+vx-08: host keys of SSH servers, 2026-12-20
+
+1. Own servers in the lab VM (lab/oracle_ssh_keys.py), OpenSSH 10.2p1, compared with `ssh-keygen -l` and `ssh-keygen -L`: 43 of 43 equal
+   RSA 1024, 2048, 3072, 4096, 8192; ECDSA 256, 384, 521; Ed25519: kind, length, fingerprint, each also with a host certificate (name, days, signer)
+   every way of exchanging keys that `ssh -Q kex` names (15): group 1, 14 (two), 16, 18, group exchange (two), ecdh 256, 384, 521, curve25519 (two),
+   sntrup761 (two), mlkem768. The smallest group given out: 2048, and 1024 was refused.
+
+2. ssh-audit 3.3.0
+   Metasploitable (OpenSSH 4.7p1): ssh-rsa 2048 and its fingerprint equal; DSA 1024 equal; smallest group 1024 equal
+   lab VM: ssh-rsa 3072, Ed25519 and their fingerprints equal. ssh-audit marks the NIST curves as a failure; ours names them for information, because no
+   weakness is known.
+
+No exchange was finished and no login was tried. One look at a server makes 4 to 6 connections, at most 10.

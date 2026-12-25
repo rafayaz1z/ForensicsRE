@@ -1,0 +1,146 @@
+{
+  "format": "forensicsre-rules/1",
+  "rules": [
+    {
+      "id": "elf.exec.reverse_shell",
+      "title": "Can give a remote computer a command shell (reverse shell)",
+      "description": "Connects out, copies the connection onto input and output (dup2) and starts a shell. 0.4.0 (G6 6e-3, S1 and S3): only the C library's real exec functions count (before, any import starting with exec, such as a program's own exec_context_done); no longer alone is enough, because large programs (ssh, perl, gdb) have the same building blocks. A small program with this combination is reported by elf.exec.compact_remote_shell. 0.6.0 (G23): a statically linked program that keeps its symbol names is checked by the library functions linked into it (fact linked), not only by its imports.",
+      "severity": "high", "confidence": "medium", "attack": ["T1059.004"], "scope": ["elf"],
+      "strings": {"$sh": {"regex": "/bin/(ba|z|da)?sh"}},
+      "condition": "(import(\"dup2\") or linked(\"dup2\")) and (import(\"connect\") or linked(\"connect\")) and ((import(\"execl\") or linked(\"execl\")) or (import(\"execle\") or linked(\"execle\")) or (import(\"execlp\") or linked(\"execlp\")) or (import(\"execv\") or linked(\"execv\")) or (import(\"execve\") or linked(\"execve\")) or (import(\"execvp\") or linked(\"execvp\")) or (import(\"execvpe\") or linked(\"execvpe\")) or (import(\"execveat\") or linked(\"execveat\")) or (import(\"fexecve\") or linked(\"fexecve\")) or (import(\"system\") or linked(\"system\")) or (import(\"posix_spawn\") or linked(\"posix_spawn\")) or (import(\"posix_spawnp\") or linked(\"posix_spawnp\"))) and $sh"
+    },
+    {
+      "id": "elf.exec.bind_shell",
+      "title": "Can open a port that hands out a command shell (bind shell)",
+      "description": "Listens, accepts a connection, copies it onto input and output (dup2) and starts a shell. 0.4.0 (G6 6e-3): only real exec functions count (S1); a shell path is needed too (S2); no longer alone is enough (S3, see elf.exec.compact_remote_shell). 0.6.0 (G23): a statically linked program that keeps its symbol names is checked by the library functions linked into it (fact linked), not only by its imports.",
+      "severity": "high", "confidence": "medium", "attack": ["T1059.004"], "scope": ["elf"],
+      "strings": {"$sh": {"regex": "/bin/(ba|z|da)?sh"}},
+      "condition": "(import(\"bind\") or linked(\"bind\")) and (import(\"listen\") or linked(\"listen\")) and (import(\"accept*\") or linked(\"accept*\")) and (import(\"dup2\") or linked(\"dup2\")) and ((import(\"execl\") or linked(\"execl\")) or (import(\"execle\") or linked(\"execle\")) or (import(\"execlp\") or linked(\"execlp\")) or (import(\"execv\") or linked(\"execv\")) or (import(\"execve\") or linked(\"execve\")) or (import(\"execvp\") or linked(\"execvp\")) or (import(\"execvpe\") or linked(\"execvpe\")) or (import(\"execveat\") or linked(\"execveat\")) or (import(\"fexecve\") or linked(\"fexecve\")) or (import(\"system\") or linked(\"system\"))) and $sh"
+    },
+    {
+      "id": "elf.exec.compact_remote_shell",
+      "title": "Small program built around a network shell (reverse or bind shell)",
+      "description": "The reverse-shell or bind-shell combination in a program with at most 40 imported names, so it does little else. Added in 0.4.0 (G6 6e-3, S3). The limit of 40 is PROVISIONAL: chosen from harmless Ubuntu files (the smallest harmless program with the combination has 49) and hand-built samples, not yet checked on real implants (gap G7).",
+      "severity": "high", "confidence": "medium", "attack": ["T1059.004"], "scope": ["elf"],
+      "alone_is_enough": true,
+      "strings": {"$sh": {"regex": "/bin/(ba|z|da)?sh"}},
+      "condition": "$sh and import(\"dup2\") and import_count >= 1 and import_count <= 40 and ((import(\"connect\") and (import(\"execl\") or import(\"execle\") or import(\"execlp\") or import(\"execv\") or import(\"execve\") or import(\"execvp\") or import(\"execvpe\") or import(\"execveat\") or import(\"fexecve\") or import(\"system\") or import(\"posix_spawn\") or import(\"posix_spawnp\"))) or (import(\"bind\") and import(\"listen\") and import(\"accept*\") and (import(\"execl\") or import(\"execle\") or import(\"execlp\") or import(\"execv\") or import(\"execve\") or import(\"execvp\") or import(\"execvpe\") or import(\"execveat\") or import(\"fexecve\") or import(\"system\"))))",
+      "not_checked": ["a program without an import list (statically linked) is not seen by this rule (gap G23)", "the limit of 40 imports is provisional until checked on real samples (gap G7)"]
+    },
+    {
+      "id": "elf.persist.cron",
+      "title": "Mentions cron job locations (can schedule itself)",
+      "severity": "medium", "confidence": "medium", "attack": ["T1053.003"], "scope": ["elf"],
+      "strings": {
+        "$c1": {"text": "/etc/crontab"},
+        "$c2": {"text": "/var/spool/cron"},
+        "$c3": {"text": "/etc/cron.d"}
+      },
+      "condition": "any of them"
+    },
+    {
+      "id": "elf.persist.systemd",
+      "title": "Can install itself as a systemd service",
+      "severity": "medium", "confidence": "medium", "attack": ["T1543.002"], "scope": ["elf"],
+      "strings": {
+        "$dir": {"text": "/etc/systemd/system"},
+        "$svc": {"text": "[Service]"},
+        "$exec": {"text": "ExecStart="}
+      },
+      "condition": "$dir and ($svc or $exec)"
+    },
+    {
+      "id": "elf.persist.ld_preload",
+      "title": "Mentions /etc/ld.so.preload (can force its code into every program)",
+      "description": "A mention only. 0.4.0 (G6 6e-3, L1a): medium, low confidence (was high): on Ubuntu the dynamic loader, snapd and man-db mention it for legitimate reasons. A library that really hooks C library functions is planned as a separate rule (L1b, after the next Linux scan).",
+      "severity": "medium", "confidence": "low", "attack": ["T1574.006"], "scope": ["elf"],
+      "strings": {"$p": {"text": "/etc/ld.so.preload"}},
+      "condition": "$p"
+    },
+    {
+      "id": "elf.evasion.libc_hooks",
+      "title": "Replaces C library functions (can hide files, processes or log-ins when preloaded)",
+      "description": "Exports 2 or more of the C library names that hiding libraries replace (readdir, readdir64, opendir, fopen, fopen64, open, open64, stat, lstat, __xstat, accept, pam_authenticate) and imports dlsym to call the real ones. Added in 0.5.0 (G6 6e-5, L1b, owner decision 2026-12-12). Preload tools do the same for harmless reasons: on Ubuntu libeatmydata, gprofng's I/O tracer and libv4l2tracer (true abilities).",
+      "severity": "high", "confidence": "medium", "attack": ["T1574.006", "T1014"], "scope": ["elf"],
+      "condition": "import(\"dlsym\") and 2 of (export(\"readdir\"), export(\"readdir64\"), export(\"opendir\"), export(\"fopen\"), export(\"fopen64\"), export(\"open\"), export(\"open64\"), export(\"stat\"), export(\"lstat\"), export(\"__xstat\"), export(\"accept\"), export(\"pam_authenticate\"))",
+      "not_checked": ["replacements under other names (for example stat64, fstatat, unlink, kill, write) are not counted", "a library that finds the real functions without dlsym (dlvsym, direct system calls) is not seen", "not yet checked on real samples (gap G7)"]
+    },
+    {
+      "id": "elf.evasion.preload_rootkit",
+      "title": "Replaces C library functions and names /etc/ld.so.preload (preload rootkit pattern)",
+      "description": "The elf.evasion.libc_hooks combination plus the text /etc/ld.so.preload, the file that forces a library into every program. Added in 0.5.0 (G6 6e-5, L1b combined rule, owner decision 2026-12-12); alone is enough. 0 of 4,233 harmless Ubuntu files had both.",
+      "severity": "high", "confidence": "medium", "attack": ["T1574.006", "T1014"], "scope": ["elf"],
+      "alone_is_enough": true,
+      "strings": {"$p": {"text": "/etc/ld.so.preload"}},
+      "condition": "$p and import(\"dlsym\") and 2 of (export(\"readdir\"), export(\"readdir64\"), export(\"opendir\"), export(\"fopen\"), export(\"fopen64\"), export(\"open\"), export(\"open64\"), export(\"stat\"), export(\"lstat\"), export(\"__xstat\"), export(\"accept\"), export(\"pam_authenticate\"))",
+      "not_checked": ["a library that builds or encodes the path (gap G5) is seen only by elf.evasion.libc_hooks", "not yet checked on real samples (gap G7)"]
+    },
+    {
+      "id": "elf.net.connect",
+      "title": "Can connect to other computers",
+      "description": "Imports socket and connect plus a function that turns a name or text into a network address (getaddrinfo, gethostbyname*, getnameinfo, inet_pton, inet_aton, inet_addr, inet_ntop). Added in 0.5.0 (G6 6e-5, N1). A program that writes the address directly into the socket structure gets only any.net.sockets.",
+      "severity": "info", "confidence": "medium", "scope": ["elf"],
+      "condition": "import(\"socket\") and import(\"connect\") and (import(\"getaddrinfo\") or import(\"gethostbyname*\") or import(\"getnameinfo\") or import(\"inet_pton\") or import(\"inet_aton\") or import(\"inet_addr\") or import(\"inet_ntop\"))"
+    },
+    {
+      "id": "elf.net.accept",
+      "title": "Can accept network connections",
+      "description": "Imports socket, bind, listen and accept (or accept4). Added in 0.5.0 (G6 6e-5, N1). The socket may still be a local (UNIX) socket; the imports do not tell.",
+      "severity": "info", "confidence": "medium", "scope": ["elf"],
+      "condition": "import(\"socket\") and import(\"bind\") and import(\"listen\") and import(\"accept*\")"
+    },
+    {
+      "id": "elf.persist.ssh_keys",
+      "title": "Mentions SSH authorized_keys (can add a log-in key)",
+      "description": "Also normal for SSH servers and admin tools.",
+      "severity": "medium", "confidence": "low", "attack": ["T1098.004"], "scope": ["elf"],
+      "strings": {"$k": {"text": "authorized_keys"}},
+      "condition": "$k"
+    },
+    {
+      "id": "elf.anti.debug",
+      "title": "Checks whether it is being debugged",
+      "description": "Uses ptrace or reads TracerPid. Debuggers and sandboxes use ptrace legitimately. 0.6.0 (G23): a statically linked program that keeps its symbol names is checked by the library functions linked into it (fact linked), not only by its imports.",
+      "severity": "low", "confidence": "low", "attack": ["T1622"], "scope": ["elf"],
+      "strings": {"$t": {"text": "TracerPid"}},
+      "condition": "(import(\"ptrace\") or linked(\"ptrace\")) or $t"
+    },
+    {
+      "id": "elf.evasion.clear_history",
+      "title": "Can clear or disable shell command history",
+      "severity": "medium", "confidence": "medium", "attack": ["T1070.003"], "scope": ["elf"],
+      "strings": {
+        "$h1": {"text": "history -c"},
+        "$h2": {"text": "unset HISTFILE"},
+        "$h3": {"text": "HISTFILE=/dev/null"},
+        "$h4": {"text": "HISTSIZE=0"}
+      },
+      "condition": "any of them"
+    },
+    {
+      "id": "elf.evasion.packed",
+      "title": "Looks packed or compressed (real code hidden until it runs)",
+      "severity": "medium", "confidence": "medium", "attack": ["T1027.002"], "scope": ["elf"],
+      "condition": "anomaly(\"packer_upx\") or (anomaly(\"no_section_table\") and max_section_entropy >= 7.2)"
+    },
+    {
+      "id": "elf.net.download_exec",
+      "title": "Can download a file and make it runnable",
+      "severity": "medium", "confidence": "medium", "attack": ["T1105"], "scope": ["elf"],
+      "strings": {
+        "$wget": {"text": "wget "},
+        "$curl": {"text": "curl "},
+        "$chmod": {"regex": "chmod\\s+(\\+x|[0-7]{3,4})"}
+      },
+      "condition": "($wget or $curl) and $chmod"
+    },
+    {
+      "id": "elf.credentials.shadow",
+      "title": "Mentions /etc/shadow (where Linux keeps password hashes)",
+      "description": "Also normal for log-in and password tools.",
+      "severity": "medium", "confidence": "low", "attack": ["T1003.008"], "scope": ["elf"],
+      "strings": {"$s": {"text": "/etc/shadow"}},
+      "condition": "$s"
+    }
+  ]
+}

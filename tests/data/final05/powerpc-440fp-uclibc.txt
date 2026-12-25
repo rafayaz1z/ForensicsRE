@@ -1,0 +1,357 @@
+100000d4 _init
+10000100 main
+10000224 _start
+10000270 deregister_tm_clones
+100002a0 register_tm_clones
+100002dc __do_global_dtors_aux
+100003ac call___do_global_dtors_aux
+100003c8 frame_dummy
+1000040c call_frame_dummy
+10000428 _restgpr_14_x
+1000042c _restgpr_15_x
+10000430 _restgpr_16_x
+10000434 _restgpr_17_x
+10000438 _restgpr_18_x
+1000043c _restgpr_19_x
+10000440 _restgpr_20_x
+10000444 _restgpr_21_x
+10000448 _restgpr_22_x
+1000044c _restgpr_23_x
+10000450 _restgpr_24_x
+10000454 _restgpr_25_x
+10000458 _restgpr_26_x
+1000045c _restgpr_27_x
+10000460 _restgpr_28_x
+10000464 _restgpr_29_x
+10000468 _restgpr_30_x
+1000046c _restgpr_31_x
+10000480 __GI_dup2 dup2
+100004d0 __GI_execve execve
+10000520 __GI_printf printf
+100005c8 __GI_snprintf snprintf
+10000644 __GI_vsnprintf vsnprintf
+100006f8 _stdio_term
+10000810 _stdio_init
+10000890 __stdio_wcommit
+100008d0 __GI_vfprintf vfprintf
+100009f0 _charpad
+10000a48 _fp_out_narrow
+10000adc _vfprintf_internal
+10001178 _ppfs_init
+100012ac _ppfs_prepargs
+10001308 _ppfs_setargs
+10001560 _promoted_size
+100015bc _ppfs_parsespec
+10001b24 __GI_fputs_unlocked fputs_unlocked
+10001b70 __GI_fwrite_unlocked fwrite_unlocked
+10001c28 __GI_memcpy memcpy
+10001cf8 __GI_memset memset
+10001d94 __GI_strcmp strcmp
+10001dc4 __GI_strlen strlen
+10001e68 __GI_strnlen strnlen
+10001f54 __GI___glibc_strerror_r __glibc_strerror_r strerror_r
+10001f78 __GI___xpg_strerror_r __xpg_strerror_r
+10002084 __GI_isatty isatty
+100020b0 __GI_tcgetattr tcgetattr
+10002140 __check_pf
+100021bc gaih_inet_serv
+10002290 gaih_inet
+10002e08 __GI_freeaddrinfo freeaddrinfo
+10002e4c __GI_getaddrinfo getaddrinfo
+10003250 map_newlink
+100032b8 __netlink_sendreq
+1000337c __netlink_free_handle
+100033c4 __netlink_request
+10003704 __netlink_close
+10003744 __netlink_open
+100037ec getifaddrs_internal
+100040f8 __GI_getifaddrs getifaddrs
+10004124 __GI_freeifaddrs freeifaddrs
+1000415c inet_ntop4
+1000427c inet_pton4
+10004350 __GI_inet_ntop inet_ntop
+10004630 __GI_inet_pton inet_pton
+10004890 __GI_gethostbyaddr_r gethostbyaddr_r
+10004b4c __GI_gethostbyname2_r gethostbyname2_r
+10004e90 __GI___dn_expand __dn_expand
+10004ecc __GI___dn_comp __dn_comp
+10004ed0 labellen
+10004f2c __GI___ns_name_ntop __ns_name_ntop
+100050dc __GI___ns_name_pton __ns_name_pton
+100054cc __hnbad
+100055ec __GI___ns_name_unpack __ns_name_unpack
+10005708 __GI___ns_name_uncompress __ns_name_uncompress
+10005768 __GI___ns_name_pack __ns_name_pack
+10005a7c __GI___ns_name_compress __ns_name_compress
+10005ad4 __GI___ns_name_skip __ns_name_skip
+10005b8c __GI___dn_skipname __dn_skipname
+10005bc4 __GI_bind bind
+10005c14 __GI_connect connect
+10005cc8 __GI_getsockname getsockname
+10005d18 __GI_recvmsg recvmsg
+10005dcc __sendto_nocancel
+10005e1c __GI_sendto sendto
+10005e90 __GI_socket socket
+10005ee0 __libc_calloc calloc
+10005fdc __malloc_trim.constprop.0
+10006098 __malloc_consolidate
+10006254 malloc_trim
+100062c4 __libc_free free
+100064b8 __malloc_largebin_index
+10006524 __libc_malloc malloc
+10006d98 __libc_realloc realloc
+100070d8 __GI_abort abort
+100071d4 __GI_getenv getenv
+10007258 __GI_atoi atoi atol
+10007264 __GI_strtol strtol
+1000726c __GI_strtoul strtoul
+10007274 _stdlib_strto_l
+100072cc _stdlib_strto_l_l
+10007498 __GI_strtod strtod
+100074c8 __strtofpmax
+10007514 __fp_range_check
+10007580 __strtofpmax_l
+10007928 __check_one_fd
+10007988 __pthread_mutex_lock __pthread_mutex_trylock __pthread_mutex_unlock __pthread_return_0
+10007990 __pthread_mutex_init
+10007998 _pthread_cleanup_push_defer
+100079a4 _pthread_cleanup_pop_restore
+100079d8 __uClibc_init
+10007a54 __uClibc_fini
+10007adc __uClibc_main
+10007dbc __GI_fork fork
+10008084 __linkin_atfork
+100080dc __GI___register_atfork __register_atfork
+1000822c __GI_raise raise
+10008300 __libc_enable_asynccancel
+100083b0 __libc_disable_asynccancel
+10008428 __libc_setup_tls
+10008608 _dl_tls_setup
+1000868c __pthread_initialize_minimal
+100086cc _dl_nothread_init_static_tls
+10008738 _dl_aux_init
+100087e4 _dl_build_local_scope
+10008850 check_match
+100088e8 remove_slotinfo.isra.0
+10008a1c _dl_run_init_array
+10008a74 _dl_app_init_array
+10008ab4 _dl_run_fini_array
+10008b08 do_dlclose
+1000900c _dl_app_fini_array
+1000904c _dl_init_got
+10009214 _dl_parse_lazy_relocation_information
+10009360 _dl_add_elf_hash_table
+1000945c _dl_find_hash
+1000964c _dl_linux_resolver
+100097a8 _dl_parse_relocation_information
+10009af4 _dl_protect_relro
+10009ba4 _dl_fixup _dl_fixup.localalias
+10009da4 _dl_parse_dynamic_info
+1000a03c _dl_load_elf_shared_library
+1000ab00 search_for_named_library
+1000acf4 _dl_load_shared_library
+1000af24 do_dlopen
+1000b59c dlopen
+1000b614 dlsym
+1000b798 dlclose
+1000b804 dlerror
+1000b858 dladdr
+1000ba20 _dl_linux_resolve
+1000baa4 __GI_sin sin
+1000bb80 __lll_lock_wait_private
+1000bbf8 __lll_lock_wait
+1000bc78 __lll_timedlock_wait
+1000bd74 __lll_timedwait_tid
+1000be60 __errno_location
+1000be94 __h_errno_location
+1000bed0 __GI_ioctl ioctl
+1000bfb0 _setjmp
+1000bfb8 __close_nocancel
+1000c008 __close_nocancel_no_status
+1000c018 __GI_close close
+1000c064 _Exit __GI__exit _exit
+1000c0ac __GI_getegid getegid
+1000c0bc __GI_geteuid geteuid
+1000c0cc __GI_getgid getgid
+1000c0dc __GI_getpagesize __getpagesize getpagesize
+1000c110 __GI_gettimeofday gettimeofday
+1000c170 __GI_getuid getuid
+1000c180 __GI_mmap _mmap mmap
+1000c1d0 __GI_mremap mremap
+1000c220 __GI_munmap munmap
+1000c270 __open_nocancel __syscall_open
+1000c2c0 __open2_nocancel
+1000c310 __GI_open open
+1000c3fc __GI_sbrk sbrk
+1000c470 __GI_sigprocmask sigprocmask
+1000c4fc __fcntl_nocancel
+1000c55c __GI_fcntl fcntl
+1000c5f8 __GI_time time
+1000c638 __GI___ctype_b_loc __ctype_b_loc
+1000c658 __GI_isspace_l __isspace_l isspace_l
+1000c680 __GI_config_open
+1000c6dc __GI_config_close
+1000c730 __GI_config_read
+1000ca60 __GI___curlocale __curlocale
+1000ca94 __GI___curlocale_set __curlocale_set
+1000cad0 __GI_wcrtomb wcrtomb
+1000cb28 __GI_mbsrtowcs mbsrtowcs
+1000cb68 __GI_wcsrtombs wcsrtombs
+1000cb78 __GI_mbsnrtowcs mbsnrtowcs
+1000cd00 __GI_wcsnrtombs wcsnrtombs
+1000ced8 __GI_fclose fclose
+1000d178 __GI_fopen fopen
+1000d184 dprintf
+1000d204 __GI_sprintf sprintf
+1000d28c __GI_vdprintf vdprintf
+1000d324 __stdio_WRITE
+1000d484 _stdio_fopen
+1000d84c __stdio_fwrite
+1000d9a4 __stdio_trans2w_o
+1000daa8 _load_inttype
+1000db18 _store_inttype
+1000db54 _uintmaxtostr
+1000dcf0 _fpmaxtostr
+1000e4e0 __GI_fgetc fgetc getc
+1000e608 __GI_fgets fgets
+1000e6fc _stdio_openlist_dec_use
+1000e8f8 __GI_fflush_unlocked fflush_unlocked
+1000ebc4 __GI___fgetc_unlocked __GI_fgetc_unlocked __GI_getc_unlocked __fgetc_unlocked fgetc_unlocked getc_unlocked
+1000ed00 __GI_fgets_unlocked fgets_unlocked
+1000edc4 __GI_memmove memmove
+1000ee94 __GI_memchr memchr
+1000ef90 __GI_memcmp bcmp memcmp
+1000f254 __GI_mempcpy __mempcpy mempcpy
+1000f27c __GI_memrchr memrchr
+1000f374 __GI_strcat strcat
+1000f3ac __GI_strchr index strchr
+1000f498 __GI_strchrnul strchrnul
+1000f570 __GI_strcpy strcpy
+1000f590 __GI_strcspn strcspn
+1000f5dc __GI_strncmp strncmp
+1000f6d0 __GI_strncpy strncpy
+1000f7b0 __GI_strrchr rindex strrchr
+1000f814 __GI_strspn strspn
+1000f850 __GI_strdup strdup
+1000f8a4 __GI_tcsetattr tcsetattr
+1000f9cc __initbuf
+1000fa1c __GI_setservent setservent
+1000faa4 __GI_endservent endservent
+1000fb1c __GI_getservent_r getservent_r
+1000fc44 getservent
+1000fc98 __GI_getservbyname_r getservbyname_r
+1000fdb4 getservbyname
+1000fe0c __GI_getservbyport_r getservbyport_r
+1000fefc __GI_getservbyport getservbyport
+1000ff54 __GI_if_nametoindex if_nametoindex
+1000ffc8 __GI_if_freenameindex if_freenameindex
+10010024 __GI_if_nameindex if_nameindex
+10010274 if_indextoname
+10010320 _dnsrand_getrandom_urandom
+100103a4 _dnsrand_getrandom_clock
+1001041c _dnsrand_getrandom_urcl
+10010464 clock_getcursec
+100104d4 _dnsrand_getrandom_prng
+10010678 dnsrand_next
+100106c0 dnsrand_setup
+100106c4 __dns_lookup
+10010e00 skip_nospace
+10010e58 skip_and_NUL_space
+10010ebc __open_nameservers
+100112e4 __close_nameservers
+1001136c __get_hosts_byaddr_r
+10011408 __get_hosts_byname_r
+1001144c __GI_gethostbyname_r gethostbyname_r
+10011734 __GI_recv recv
+100117f0 __GI_send send
+100118ac __opensock
+100118fc __GI_sigaction __libc_sigaction sigaction
+10011938 __GI_random_r random_r
+100119cc __GI_srandom_r srandom_r
+10011ab8 __GI_initstate_r initstate_r
+10011bb4 __GI_setstate_r setstate_r
+10011cac __GI_exit exit
+10011d38 allocate_dtv
+10011d94 _dl_memalign
+10011dd0 _dl_allocate_static_tls
+10011e9c _dl_next_tls_modid
+10011f54 _dl_get_tls_static_info
+10011f98 _dl_allocate_tls_storage
+1001202c _dl_allocate_tls_init
+10012138 _dl_allocate_tls
+10012184 _dl_deallocate_tls
+1001222c _dl_add_to_slotinfo
+10012308 __ieee754_rem_pio2
+10012684 __kernel_cos
+100127ac __kernel_rem_pio2
+10013040 __kernel_sin
+1001312c __GI_fabs fabs
+10013154 __GI_floor floor
+100132e0 __GI_scalbln __GI_scalbn scalbln scalbn
+10013400 __libc_clock_gettime
+10013488 clock_gettime
+100134c0 __sigsetjmp
+1001356c __GI_brk brk
+100135b8 __GI_gethostname gethostname
+10013638 __GI_poll poll
+100136ec __read_nocancel
+1001373c __GI_read read
+10013798 __GI_stat stat
+10013824 __cp_stat64_statx
+10013934 __cp_stat_statx
+10013a2c __syscall_rt_sigaction
+10013a7c __GI_uname uname
+10013acc __write_nocancel
+10013b1c __GI_write write
+10013b78 _locale_set_l
+100141dc _locale_init_l
+100142e4 _locale_init
+10014318 __locale_mbrtowc_l
+100143d4 _wchar_utf8sntowcs
+100145bc _wchar_wcsntoutf8s
+10014738 __GI_fseek fseek fseeko
+10014748 __GI_fprintf fprintf
+100147c8 __GI_fseeko64 fseeko64
+10014998 __stdio_READ
+10014a40 __stdio_adjust_position
+10014b38 __stdio_rfill
+10014b74 __stdio_trans2r_o
+10014c20 __stdio_seek
+10014c6c __GI_strndup strndup
+10014cc8 __GI_inet_aton inet_aton
+10014d90 __encode_header
+10014e84 __decode_header
+10014f04 labellen
+10015b48 __encode_question
+10015cb8 __open_etc_hosts
+10015ce8 __read_etc_hosts_r
+10015ee8 __sigjmp_save
+10015f2c __GI_copysign copysign
+10015f5c __syscall_error
+10015f98 __lseek64_nocancel
+10016014 __GI_lseek64 lseek64
+10016080 __GI_strcasecmp strcasecmp
+100160c0 __GI_strcasecmp_l strcasecmp_l
+1001612c __GI_tolower_l tolower_l
+10016148 __moddi3
+100164e0 _restfpr_14_x
+100164e4 _restfpr_15_x
+100164e8 _restfpr_16_x
+100164ec _restfpr_17_x
+100164f0 _restfpr_18_x
+100164f4 _restfpr_19_x
+100164f8 _restfpr_20_x
+100164fc _restfpr_21_x
+10016500 _restfpr_22_x
+10016504 _restfpr_23_x
+10016508 _restfpr_24_x
+1001650c _restfpr_25_x
+10016510 _restfpr_26_x
+10016514 _restfpr_27_x
+10016518 _restfpr_28_x
+1001651c _restfpr_29_x
+10016520 _restfpr_30_x
+10016524 _restfpr_31_x
+10016538 __do_global_ctors_aux
+10016588 call___do_global_ctors_aux
+100165a4 _fini

@@ -1,0 +1,4 @@
+ImportError: Failed to import test module: test_pe_resources
+ImportError: cannot import name 'resources' from 'forensicsre.engines.binary' (D:\ForensicsRE\forensicsre\engines\binary\__init__.py)
+Ran 1 test in 0.001s
+FAILED (errors=1)

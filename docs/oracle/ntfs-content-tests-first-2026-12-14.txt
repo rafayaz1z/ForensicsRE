@@ -1,0 +1,192 @@
+Tests first for NTFS file content (owner request 2026-12-14, branch ntfs-content), run on Windows 11 on the OLD code (main 7a266d7 plus the new tests/test_ntfs_content.py and the extended tests/ntfs_builders.py, whose sample image is byte-identical: SHA-256 c91ab256...6101 before and after; no product file changed).
+Python 3.14.6; ran 16, failures 4, errors 13
+
+test_disk_addon_hashes_extracts_and_scores (test_ntfs_content.AddonTests.test_disk_addon_hashes_extracts_and_scores) ... FAIL
+test_manifest (test_ntfs_content.AddonTests.test_manifest) ... FAIL
+test_bytes_past_initialized_size_are_zeros (test_ntfs_content.ContentTests.test_bytes_past_initialized_size_are_zeros) ... ERROR
+test_compressed_and_encrypted_not_read (test_ntfs_content.ContentTests.test_compressed_and_encrypted_not_read) ... 
+  test_compressed_and_encrypted_not_read (test_ntfs_content.ContentTests.test_compressed_and_encrypted_not_read) (name='packed.bin') ... ERROR
+  test_compressed_and_encrypted_not_read (test_ntfs_content.ContentTests.test_compressed_and_encrypted_not_read) (name='secret.bin') ... ERROR
+test_compressed_and_encrypted_not_read (test_ntfs_content.ContentTests.test_compressed_and_encrypted_not_read) ... ERROR
+test_deleted_file_hashed_with_note_never_extracted (test_ntfs_content.ContentTests.test_deleted_file_hashed_with_note_never_extracted) ... ERROR
+test_extension_record_followed_or_reported (test_ntfs_content.ContentTests.test_extension_record_followed_or_reported) ... ERROR
+test_extraction_caps (test_ntfs_content.ContentTests.test_extraction_caps) ... ERROR
+test_folders_have_no_hash (test_ntfs_content.ContentTests.test_folders_have_no_hash) ... ok
+test_fragments_in_order_without_slack (test_ntfs_content.ContentTests.test_fragments_in_order_without_slack) ... ERROR
+test_listing_is_json_with_hashes (test_ntfs_content.ContentTests.test_listing_is_json_with_hashes) ... ERROR
+test_named_stream_counted_not_mixed_in (test_ntfs_content.ContentTests.test_named_stream_counted_not_mixed_in) ... ERROR
+test_not_checked_and_summary (test_ntfs_content.ContentTests.test_not_checked_and_summary) ... FAIL
+test_read_limit_stops_content_step (test_ntfs_content.ContentTests.test_read_limit_stops_content_step) ... FAIL
+test_resident_and_single_run (test_ntfs_content.ContentTests.test_resident_and_single_run) ... ERROR
+test_run_past_volume_end_not_read (test_ntfs_content.ContentTests.test_run_past_volume_end_not_read) ... ERROR
+test_sparse_runs_read_as_zeros_with_note (test_ntfs_content.ContentTests.test_sparse_runs_read_as_zeros_with_note) ... ERROR
+
+======================================================================
+ERROR: test_bytes_past_initialized_size_are_zeros (test_ntfs_content.ContentTests.test_bytes_past_initialized_size_are_zeros)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 95, in test_bytes_past_initialized_size_are_zeros
+    self.assertEqual(r["sha256"], sha(INIT[:CS + 100] + bytes(CS - 100)))
+                     ~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+ERROR: test_compressed_and_encrypted_not_read (test_ntfs_content.ContentTests.test_compressed_and_encrypted_not_read) (name='packed.bin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 103, in test_compressed_and_encrypted_not_read
+    self.assertTrue(r["content"].startswith("not read"), r["content"])
+                    ~^^^^^^^^^^^
+KeyError: 'content'
+
+======================================================================
+ERROR: test_compressed_and_encrypted_not_read (test_ntfs_content.ContentTests.test_compressed_and_encrypted_not_read) (name='secret.bin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 103, in test_compressed_and_encrypted_not_read
+    self.assertTrue(r["content"].startswith("not read"), r["content"])
+                    ~^^^^^^^^^^^
+KeyError: 'content'
+
+======================================================================
+ERROR: test_compressed_and_encrypted_not_read (test_ntfs_content.ContentTests.test_compressed_and_encrypted_not_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 105, in test_compressed_and_encrypted_not_read
+    c = self.res["content"]
+        ~~~~~~~~^^^^^^^^^^^
+KeyError: 'content'
+
+======================================================================
+ERROR: test_deleted_file_hashed_with_note_never_extracted (test_ntfs_content.ContentTests.test_deleted_file_hashed_with_note_never_extracted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 117, in test_deleted_file_hashed_with_note_never_extracted
+    self.assertEqual(r["sha256"], sha(DEL))
+                     ~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+ERROR: test_extension_record_followed_or_reported (test_ntfs_content.ContentTests.test_extension_record_followed_or_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 109, in test_extension_record_followed_or_reported
+    self.assertEqual(rec(self.res, "split.bin")["sha256"], sha(SPLIT))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+ERROR: test_extraction_caps (test_ntfs_content.ContentTests.test_extraction_caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 150, in test_extraction_caps
+    with mock.patch.object(ntfs, "MAX_EXTRACT_FILES", 2):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'forensicsre.engines.disk.ntfs' from 'D:\\ForensicsRE\\forensicsre\\engines\\disk\\ntfs.py'> does not have the attribute 'MAX_EXTRACT_FILES'
+
+======================================================================
+ERROR: test_fragments_in_order_without_slack (test_ntfs_content.ContentTests.test_fragments_in_order_without_slack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 85, in test_fragments_in_order_without_slack
+    self.assertEqual(r["sha256"], sha(FRAG))
+                     ~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+ERROR: test_listing_is_json_with_hashes (test_ntfs_content.ContentTests.test_listing_is_json_with_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 161, in test_listing_is_json_with_hashes
+    self.assertEqual(row["sha256"], sha(FRAG))
+                     ~~~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+ERROR: test_named_stream_counted_not_mixed_in (test_ntfs_content.ContentTests.test_named_stream_counted_not_mixed_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 128, in test_named_stream_counted_not_mixed_in
+    self.assertEqual(rec(self.res, "notes.txt")["sha256"], sha(b"n"))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+ERROR: test_resident_and_single_run (test_ntfs_content.ContentTests.test_resident_and_single_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 78, in test_resident_and_single_run
+    self.assertEqual(rec(self.res, "report.docx")["sha256"], sha(b"R" * 300))
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+ERROR: test_run_past_volume_end_not_read (test_ntfs_content.ContentTests.test_run_past_volume_end_not_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 141, in test_run_past_volume_end_not_read
+    self.assertIn("past the end", r["content"])
+                                  ~^^^^^^^^^^^
+KeyError: 'content'
+
+======================================================================
+ERROR: test_sparse_runs_read_as_zeros_with_note (test_ntfs_content.ContentTests.test_sparse_runs_read_as_zeros_with_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 90, in test_sparse_runs_read_as_zeros_with_note
+    self.assertEqual(r["sha256"], sha(SPARSE))
+                     ~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+FAIL: test_disk_addon_hashes_extracts_and_scores (test_ntfs_content.AddonTests.test_disk_addon_hashes_extracts_and_scores)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 186, in test_disk_addon_hashes_extracts_and_scores
+    self.assertIn("File contents", r["summary_text"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'File contents' not found in 'Disk image: no partition table; sector 0 is an NTFS boot sector (a volume image).\nSize: 4,194,304 bytes (8,192 sectors of 512 bytes).\nBoot sector signature (55 AA): present (sector 0 is a filesystem boot sector, not a partition table)\nCarving: not run (off by default; run.py analyze --addon disk --carve searches unused space for possible files).\nNTFS volume in the whole image: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 1122334455667788.\n  MFT records read: 64 (the first 64 only); MFT data runs: 1; not in use with a name 2; fixup errors 0.\n  Folder paths (from $FILE_NAME parent references): 1 of 15 named records have a full path; the others list the reason in the work file (parent not read, reused or not a folder).\nNTFS record limit changed by the examiner: 64 records (default 200).\nAttention: low'
+
+======================================================================
+FAIL: test_manifest (test_ntfs_content.AddonTests.test_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 203, in test_manifest
+    self.assertEqual(m["version"], "0.6.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.5.0' != '0.6.0'
+- 0.5.0
+?   ^
++ 0.6.0
+?   ^
+
+
+======================================================================
+FAIL: test_not_checked_and_summary (test_ntfs_content.ContentTests.test_not_checked_and_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 164, in test_not_checked_and_summary
+    self.assertNotIn("no file contents", " ".join(checks.NTFS_NOT_CHECKED))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'no file contents' unexpectedly found in 'only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no file contents, no $LogFile, no $UsnJrnl, no $Bitmap deleted MFT records were listed by their flag only; their data was not recovered NTFS times are UTC; they were not compared with any other source'
+
+======================================================================
+FAIL: test_read_limit_stops_content_step (test_ntfs_content.ContentTests.test_read_limit_stops_content_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_content.py", line 146, in test_read_limit_stops_content_step
+    self.assertTrue(any("content" in s for s in steps), steps)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.316s
+
+FAILED (failures=4, errors=13)

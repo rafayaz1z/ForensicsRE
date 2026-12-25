@@ -1,0 +1,75 @@
+Tests first for the UEFI boot test (item 3), live-usb, 2026-12-14, Windows 11, py -3.14 -m unittest tests.test_live_usb.
+Honest note: liveusb/qemu_uefi_test.sh and liveusb/qemu_keys.py were written BEFORE these tests. To show the tests fail
+without them, this run used a scratch copy of tests/ and liveusb/ with those two files moved out.
+
+FEE.......................E
+======================================================================
+ERROR: test_files_exist_with_unix_line_endings_and_strict_shell (tests.test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [qemu_uefi_test.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\tests\test_live_usb.py", line 47, in test_files_exist_with_unix_line_endings_and_strict_shell
+    first = text(p).splitlines()[0]
+            ~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\tests\test_live_usb.py", line 28, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\claude\\s\\442655468194\\scratchpad\\uefi-first\\liveusb\\qemu_uefi_test.sh'
+
+======================================================================
+ERROR: test_gitattributes_keeps_lf (tests.test_live_usb.FilesTests.test_gitattributes_keeps_lf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\tests\test_live_usb.py", line 52, in test_gitattributes_keeps_lf
+    self.assertIn("liveusb/** text eol=lf", text(ROOT / ".gitattributes"))
+                                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\tests\test_live_usb.py", line 28, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\claude\\s\\442655468194\\scratchpad\\uefi-first\\.gitattributes'
+
+======================================================================
+ERROR: test_uefi_test_uses_ovmf_and_secure_boot_firmware (tests.test_live_usb.UefiTests.test_uefi_test_uses_ovmf_and_secure_boot_firmware)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\tests\test_live_usb.py", line 270, in test_uefi_test_uses_ovmf_and_secure_boot_firmware
+    q = text(LIVE / "qemu_uefi_test.sh")
+  File "C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\tests\test_live_usb.py", line 28, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\claude\\s\\442655468194\\scratchpad\\uefi-first\\liveusb\\qemu_uefi_test.sh'
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (tests.test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [qemu_uefi_test.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\tests\test_live_usb.py", line 43, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : C:\Users\labuser\AppData\Local\Temp\claude\s\442655468194\scratchpad\uefi-first\liveusb\qemu_uefi_test.sh
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.715s
+
+FAILED (failures=1, errors=3)
+
+Notes on this run: test_key_names PASSED here because qemu_keys.py, moved to the scratch folder root, was still
+importable from the current folder, so this run does not show that test failing. test_gitattributes_keeps_lf errored
+only because .gitattributes was not copied to the scratch folder (not related to the change).

@@ -1,0 +1,57 @@
+Stage 3d proof (HTML report), Windows 11, Python 3.14.6
+Working folder (git-ignored, left in place): lab\out\overnight\3d-20261212T030323Z
+
+A. Synthetic report data (fixed values; the golden file)
+  synthetic: saved lab\out\overnight\3d-20261212T030323Z\synthetic.html (5174 bytes, SHA-256 8765221c1acb480e...)
+    honesty: ok=True, notes=0 (notes are returned, not printed: True)
+    tags used: body, h1, h2, h3, head, header, html, main, meta, p, section, style, title
+    attributes used: charset, class, content, http-equiv, lang, name
+    text elements = checked segments, same order and text: True (73 of 73); loose text outside elements: 0; comments: 0
+    segment origins: evidence 2, examiner 12, module 5, tool 54
+    contains <script: False; <img: False; <link: False; url(: False
+    equals tests/data/golden_report_3d.html: True
+
+B. Hand-built analyzed case (one ELF program, a manual finding and its correction)
+  clean case: saved lab\out\overnight\3d-20261212T030323Z\clean-case.html (14560 bytes, SHA-256 9016fe714c6525ee...)
+    honesty: ok=True, notes=2 (notes are returned, not printed: True)
+      note: examiner text in section case uses clean: 'Case folder: D:\\ForensicsRE\\lab\\out\\overnight\\3d-20261212T030323Z\\clean\\cases\\T3...' (shown as written; review it)
+      note: module text in section finding:F0002 uses harmless: 'The reverse-shell or bind-shell combination in a program with at most 40 importe...' (shown as written; review it)
+    tags used: body, h1, h2, h3, head, header, html, main, meta, p, section, style, title
+    attributes used: charset, class, content, http-equiv, lang, name
+    text elements = checked segments, same order and text: True (156 of 156); loose text outside elements: 0; comments: 0
+    segment origins: evidence 7, examiner 9, module 50, tool 90
+    contains <script: False; <img: False; <link: False; url(: False
+    case folder unchanged by building and rendering: True
+
+C. Hand-built case with a damaged findings line and a broken custody chain
+  broken case: saved lab\out\overnight\3d-20261212T030323Z\broken-case.html (14910 bytes, SHA-256 ced80e72ae3aa962...)
+    honesty: ok=True, notes=1 (notes are returned, not printed: True)
+      note: module text in section finding:F0002 uses harmless: 'The reverse-shell or bind-shell combination in a program with at most 40 importe...' (shown as written; review it)
+    tags used: body, h1, h2, h3, head, header, html, main, meta, p, section, style, title
+    attributes used: charset, class, content, http-equiv, lang, name
+    text elements = checked segments, same order and text: True (157 of 157); loose text outside elements: 0; comments: 0
+    segment origins: evidence 7, examiner 9, module 50, tool 91
+    contains <script: False; <img: False; <link: False; url(: False
+    every warning shown: True (2 warnings: findings_line_skipped, custody_not_intact)
+    'NOT intact' shown: True; a final fingerprint shown: False
+    a dishonest sentence added by the writer: refused (verdict or proof word 'clean' in the report maker's own text (section summary): 'Nothing t...)
+
+D. Hostile text from an examiner and from evidence (script, attribute break, RLO, NUL, lone surrogate, 20,000-character line, Urdu, Chinese, emoji)
+  hostile case: saved lab\out\overnight\3d-20261212T030323Z\hostile-case.html (130056 bytes, SHA-256 b027a9a2acd3a871...)
+    honesty: ok=True, notes=0 (notes are returned, not printed: True)
+    tags used: body, h1, h2, h3, head, header, html, main, meta, p, section, style, title
+    attributes used: charset, class, content, http-equiv, lang, name
+    text elements = checked segments, same order and text: True (180 of 180); loose text outside elements: 0; comments: 0
+    segment origins: evidence 12, examiner 62, tool 106
+    contains <script: False; <img: False; <link: False; url(: False
+    script tag shown as text: True
+    attribute break shown as text: True
+    20,000-character line kept whole: True
+    Urdu kept: True
+    Chinese kept: True
+    emoji with joiner kept: True
+    RLO shown as a code: True
+    NUL shown as a code: True
+    lone surrogate shown as a code: True
+    raw RLO, NUL or LRI characters in the page: False
+    page encodes as UTF-8 (no lone surrogate left): True

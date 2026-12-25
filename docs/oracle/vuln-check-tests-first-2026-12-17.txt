@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_vuln_check (unittest.loader._FailedTest.test_vuln_check)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_vuln_check
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "D:\ForensicsRE\tests\test_vuln_check.py", line 21, in <module>
+    from forensicsre.engines.scan import nmap  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'forensicsre.engines.scan'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

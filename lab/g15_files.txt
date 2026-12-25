@@ -1,0 +1,39 @@
+# G15 oracle set (6d-2 Part B, 2026-12-12): 21 files from the Program Files set, one or two per criterion,
+# plus 3 files added by the owner (last block).
+# Picked with a read-only selector over lab/out/falsealarm-programfiles-0.2.0.jsonl and each file's first 64 KiB.
+# Used by: D:\ForensicsRE\.venv-lab\Scripts\python.exe lab\oracle_pe_check.py (one path per line, # = comment)
+# Go programs
+C:\Program Files\Tailscale\tailscale.exe
+C:\Program Files\VMware\VMware Workstation\vmrest.exe
+# MinGW-built DLLs (OneDrive: signed, small extra data; IObit: overlay, odd section names)
+C:\Program Files\Microsoft OneDrive\26.213.1101.0009\zlib1.dll
+C:\Program Files\Microsoft OneDrive\26.213.1101.0009\libiconv-2.dll
+C:\Program Files (x86)\IObit\Driver Booster\14.1.0\sqlite3.dll
+# Really packed or protected (writable + executable section, raw size zero, code entropy 8.00)
+C:\Program Files (x86)\IObit\Driver Booster\14.1.0\HWiNFO\HWiNFO32.dll
+# Installers and other files with an overlay
+C:\Program Files (x86)\Common Files\Steam\drivers.exe
+C:\Program Files\Microsoft Office\root\Integration\Addons\vc_redist.x86.exe
+C:\Program Files\Microsoft MPI\Redist\MSMpiSetup.exe
+C:\Program Files\Intel\SUR\QUEENCREEK\Updater\bin\IntelSoftwareAssetManagerService.exe
+# Third-party driver
+C:\Program Files (x86)\Common Files\Steam\drivers\Windows10\x64\steamxbox.sys
+# .NET: x64 EXE (entry point 0), ARM64 EXE, PE32 EXE, ARM64 DLL, future date (Q4), timestamp zero
+C:\Program Files (x86)\Microsoft SDKs\Windows\v10.0A\bin\NETFX 4.8 Tools\x64\SvcUtil.exe
+C:\Program Files (x86)\Microsoft Visual Studio\Installer\Feedback\dump64a.exe
+C:\Program Files (x86)\IIS\Microsoft Web Deploy V3\msdeploy.exe
+C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\arm64\AccChecker\AccCheck.dll
+C:\Program Files\Microsoft Office\root\Office16\ADDINS\Microsoft Power Query for Excel Integrated\bin\Microsoft.ProgramSynthesis.dll
+C:\Program Files (x86)\Reference Assemblies\Microsoft\MOData\3.0\Microsoft.Management.OData.dll
+# ARM64 native EXE and DLL
+C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\arm64\certmgr.exe
+C:\Program Files (x86)\Microsoft Visual Studio\Installer\Feedback\arm64\KernelTraceControl.dll
+# 32-bit with ordinal and delay imports
+C:\Program Files (x86)\Common Files\Microsoft Shared\DAO\dao360.dll
+# Python (third-party, many exports)
+C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\python314.dll
+# --- Added by the owner (2026-12-12), reported separately in docs/ORACLE_CHECKS.md.
+# Large files: the parser time limit (G18) may leave parts unread; those fields are "not evaluated", not mismatches.
+C:\Program Files\Windows Defender Advanced Threat Protection\SenseNAS.exe
+C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE
+C:\Program Files\VMware\VMware Workstation\x64\vmware-vmx.exe

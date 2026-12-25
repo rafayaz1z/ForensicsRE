@@ -1,0 +1,15 @@
+va-10 (2026-12-19): run.py vuln ssh against ssh-audit 3.3.0 and sshd -T (lab/oracle_ssh_lists.py), in the lab VM.
+== OpenSSH, port 22
+banner SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8 | theirs SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8
+kexalgorithms: 10 names, equal to ssh-audit; ours weak: []; only ssh-audit complains about: ['ecdh-sha2-nistp256', 'ecdh-sha2-nistp384', 'ecdh-sha2-nistp521']; only we: []
+hostkeyalgorithms: 4 names, equal to ssh-audit; ours weak: []; only ssh-audit complains about: ['ecdsa-sha2-nistp256']; only we: []
+ciphers: 6 names, equal to ssh-audit; ours weak: []; only ssh-audit complains about: []; only we: []
+macs: 10 names, equal to ssh-audit; ours weak: ['hmac-sha1', 'hmac-sha1-etm@openssh.com', 'umac-64-etm@openssh.com', 'umac-64@openssh.com']; only ssh-audit complains about: ['hmac-sha2-256', 'hmac-sha2-512', 'umac-128@openssh.com']; only we: []
+sshd -T ciphers equal
+sshd -T macs equal
+sshd -T kexalgorithms equal
+ 5.1.6 as recommended: none of the known weak ones (output of sshd -T)
+5.1.12 as recommended: none of the known weak ones (output of sshd -T)
+5.1.15 differs: weak: umac-64-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, hmac-sha1 (output of sshd -T)
+== Dropbear 2025.89: banner and all four lists equal (11 key exchanges, 1 host key, 3 ciphers, 1 MAC)
+A second sshd with old ciphers switched on ended every connection, for ssh-audit too, so no comparison with a real old server.

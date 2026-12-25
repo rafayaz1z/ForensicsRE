@@ -1,0 +1,83 @@
+{
+ "format": "forensicsre-checks/1",
+ "checks": [
+  {
+   "id": "login.manual",
+   "title": "The service accepts a login that stands in a manual, or none at all",
+   "family": "login",
+   "type": "active",
+   "scope": "service",
+   "severity": "high",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "logins"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "not": {
+       "fact": "logins.accepted",
+       "empty": true
+      }
+     },
+     {
+      "fact": "service",
+      "in": [
+       "http",
+       "redis",
+       "snmp"
+      ]
+     }
+    ]
+   },
+   "show": [
+    "logins.accepted"
+   ],
+   "cwe": [
+    "CWE-1392"
+   ],
+   "source": "CWE-1392 (default credentials)",
+   "fix": "Set an own password or name, and limit who can connect.",
+   "not_checked": "what the login allows: nothing was done after it; other names and passwords were not tried"
+  },
+  {
+   "id": "login.anonymous-ftp",
+   "title": "The FTP server lets everybody in (anonymous)",
+   "family": "login",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "logins"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "not": {
+       "fact": "logins.accepted",
+       "empty": true
+      }
+     },
+     {
+      "fact": "service",
+      "equals": "ftp"
+     }
+    ]
+   },
+   "show": [
+    "logins.accepted"
+   ],
+   "cwe": [
+    "CWE-306"
+   ],
+   "source": "CWE-306",
+   "fix": "Switch off anonymous access when it is not wanted.",
+   "not_checked": "which files can be read or written: no folder was listed"
+  }
+ ]
+}

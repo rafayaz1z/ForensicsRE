@@ -1,0 +1,9 @@
+vx-02: all 65,535 TCP ports of the owner's practice VM (Metasploitable 2, 192.168.20.128, VMnet2 only), 2026-12-20
+
+  our tool, Windows 11, 200 connections per second: 339 s, 30 open, 65,505 closed, none without an answer
+  our tool, Ubuntu VM, 500 per second:              131 s, 30 open, the same ones
+  nmap 7.98 -n -sT -p- -T4, Ubuntu VM:              3 s, 30 open, the same ones
+  21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,37158,46252,48401,56700
+Before: 4,000 ports took 66 s on Windows, whatever rate was allowed (about 18 minutes for all), because Windows needs 2 s to report a closed port.
+The real command (vuln scan --ports all --rate 300) with names and checks: 383 s. The ports 46252, 48401, 56700 got their names from the port mapper:
+status, nlockmgr, mountd, the same as nmap -sV earlier that day (other numbers since the restart of the VM).

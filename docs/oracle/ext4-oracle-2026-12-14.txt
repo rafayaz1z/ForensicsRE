@@ -1,0 +1,44 @@
+ext4 oracle, session 2026-12-14b (lab/ext4_oracle.py). Oracle tools: mke2fs 1.47.2 (1-Jan-2025)
+Python 3.14.4; lab folder src: 435 items
+== ext4-4k-64bit-csum
+    groups 1, inode checksums matching 436, group descriptor checksums matching 1, storage kinds ['block map', 'extents'], sparse files 1
+    /many inode flags (debugfs): 0x80000 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext4-1k-64bit-csum
+    groups 8, inode checksums matching 436, group descriptor checksums matching 8, storage kinds ['block map', 'extents'], sparse files 1
+    /many inode flags (debugfs): 0x80000 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext4-4k-no64bit-nocsum
+    groups 1, inode checksums matching 0, group descriptor checksums matching 0, storage kinds ['block map', 'extents'], sparse files 1
+    /many inode flags (debugfs): 0x80000 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext4-1k-no64bit-nocsum
+    groups 8, inode checksums matching 0, group descriptor checksums matching 0, storage kinds ['block map', 'extents'], sparse files 1
+    /many inode flags (debugfs): 0x80000 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext4-2k-inline
+    groups 2, inode checksums matching 436, group descriptor checksums matching 2, storage kinds ['block map', 'extents', 'inline'], sparse files 1
+    /many inode flags (debugfs): 0x80000 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2; inline files whose debugfs cat output was cut to the file size: 407
+== ext4-1k-htree
+    groups 8, inode checksums matching 436, group descriptor checksums matching 8, storage kinds ['block map', 'extents'], sparse files 1
+    /many inode flags (debugfs): 0x81000 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext3-4k
+    groups 1, inode checksums matching 0, group descriptor checksums matching 0, storage kinds ['block map'], sparse files 1
+    /many inode flags (debugfs): 0x0 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext3-1k
+    groups 8, inode checksums matching 0, group descriptor checksums matching 0, storage kinds ['block map'], sparse files 1
+    /many inode flags (debugfs): 0x0 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext2-1k-inode128
+    groups 8, inode checksums matching 0, group descriptor checksums matching 0, storage kinds ['block map'], sparse files 1
+    /many inode flags (debugfs): 0x0 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+== ext2-4k
+    groups 1, inode checksums matching 0, group descriptor checksums matching 0, storage kinds ['block map'], sparse files 1
+    /many inode flags (debugfs): 0x0 (0x1000 = htree index)
+    paths 436, files hashed 410, links 2
+
+RESULT: 21236/21236 checks equal

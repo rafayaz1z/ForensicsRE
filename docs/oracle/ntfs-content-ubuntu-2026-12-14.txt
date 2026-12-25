@@ -1,0 +1,1267 @@
+NTFS content oracle: our SHA-256 of the unnamed $DATA against Sleuth Kit icat (The Sleuth Kit ver 4.12.1); Python 3.14.4
+
+== ntfs-16m.img (volume at byte 0, image 16,777,216 bytes): 76 records read; content counts {'files': 14, 'read': 14, 'deleted_read': 0, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 70,656 bytes 7112836eec2f0d2a
+  equal record 1 /$MFTMirr: 4,096 bytes c896244ab6ffd089
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 512 bytes 61d9d1fdc669b785
+  equal record 7 /$Boot: 8,192 bytes 46d6b21d31702402
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  equal record 64 /hello world.txt: 6 bytes 5891b5b522d5df08
+  equal record 65 /اردو فائل.txt: 5 bytes ce14ccb7daffd8e4
+  equal record 66 /中文.bin: 300 bytes 0d4e2ca9e9cbced7
+  equal record 67 /nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt: 5 bytes bbdbb75b415ee9a4
+  equal record 68 /big.bin: 102,400 bytes 27783e87963a4efb
+  ntfs-16m.img: {'equal': 14, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+== ntfs-32m-c1024.img (volume at byte 0, image 33,554,432 bytes): 27 records read; content counts {'files': 9, 'read': 9, 'deleted_read': 0, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 27,648 bytes 133f503c835c8766
+  equal record 1 /$MFTMirr: 4,096 bytes b38827afebfdb3b3
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 4,096 bytes 57538f28726554f3
+  equal record 7 /$Boot: 8,192 bytes b56d28951828303f
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  ntfs-32m-c1024.img: {'equal': 9, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+== ntfs-32m-s4096.img (volume at byte 0, image 33,554,432 bytes): 27 records read; content counts {'files': 9, 'read': 9, 'deleted_read': 0, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 110,592 bytes e3011cb5e06a52ac
+  equal record 1 /$MFTMirr: 16,384 bytes 40c98fc87fced927
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 1,024 bytes e5c5def5192e44bc
+  equal record 7 /$Boot: 8,192 bytes 095b3884c67e30ef
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  ntfs-32m-s4096.img: {'equal': 9, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+== ntfs-64m-c512.img (volume at byte 0, image 67,108,864 bytes): 75 records read; content counts {'files': 14, 'read': 14, 'deleted_read': 0, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 70,656 bytes 860f84635bbbd33b
+  equal record 1 /$MFTMirr: 4,096 bytes a1505bd6c310cb4e
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 16,384 bytes e522cb20bae52eb5
+  equal record 7 /$Boot: 8,192 bytes e742f0327b9c1cc3
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  equal record 64 /hello world.txt: 6 bytes 5891b5b522d5df08
+  equal record 65 /اردو فائل.txt: 5 bytes ce14ccb7daffd8e4
+  equal record 66 /中文.bin: 300 bytes 0d4e2ca9e9cbced7
+  equal record 67 /nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.txt: 5 bytes bbdbb75b415ee9a4
+  equal record 68 /big.bin: 102,400 bytes 27783e87963a4efb
+  ntfs-64m-c512.img: {'equal': 14, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+== ntfs-64m-c65536.img (volume at byte 0, image 67,108,864 bytes): 64 records read; content counts {'files': 9, 'read': 9, 'deleted_read': 0, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 65,536 bytes 4799a6d2f6fec69c
+  equal record 1 /$MFTMirr: 65,536 bytes 4799a6d2f6fec69c
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 128 bytes 329687cf4e42b5dc
+  equal record 7 /$Boot: 8,192 bytes 9d47ab6d265ab29f
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  ntfs-64m-c65536.img: {'equal': 9, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+== nested.img (volume at byte 0, image 67,108,864 bytes): 92 records read; content counts {'files': 18, 'read': 18, 'deleted_read': 3, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 83,968 bytes b650c65b7830fe87
+  equal record 1 /$MFTMirr: 4,096 bytes 6ae9b84dd1b54c15
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 2,048 bytes d10b9e5c759ea714
+  equal record 7 /$Boot: 8,192 bytes 5ac5404c7717d756
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  equal record 68 /Projects/Falcon/2024/Q4/plan.txt: 5 bytes 1b4025dc7b8d27cf
+  equal deleted record 69 /Projects/Falcon/2024/Q4/budget.csv: 8 bytes 492d5ea496056f1a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 70 /Projects/Falcon/notes with spaces.txt: 2 bytes a4fb621495a01224
+  equal record 72 /Projects/اردو/فائل.txt: 5 bytes ce14ccb7daffd8e4
+  equal record 74 /Projects/中文/文件.txt: 3 bytes b0c5a64c451c7514
+  equal deleted record 76 /Docs/report.docx: 5,000 bytes 0b530f59c51926f2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 77 /Docs/big.bin: 102,400 bytes 27783e87963a4efb
+  equal record 79 /Old/keep.txt: 2 bytes 19732980d68fbd00
+  equal deleted record 81 /Old/Sub/deep.txt: 2 bytes 8d74beec1be99632 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  nested.img: {'equal': 18, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+== compare.img (volume at byte 630194176, image 2,684,354,560 bytes): 92 records read; content counts {'files': 19, 'read': 19, 'deleted_read': 3, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 82,944 bytes f8d64068af475177
+  equal record 1 /$MFTMirr: 4,096 bytes 9bc0b7fa27bec10f
+  equal record 2 /$LogFile: 4,190,208 bytes f638c9506b8c8943
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 25,600 bytes d09fd4e7ea661a19
+  equal record 7 /$Boot: 8,192 bytes d769120012c80f8a
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  equal record 68 /Projects/Falcon/2024/Q4/plan.txt: 680 bytes 82230e67c2f2473f
+  equal deleted record 69 /Projects/Falcon/2024/Q4/budget.csv: 750 bytes 8de1be08819a691d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 70 /Projects/Falcon/notes with spaces.txt: 135 bytes 2e0db480844a803f
+  equal record 72 /Projects/اردو/فائل.txt: 80 bytes b7fa15a21fac3cb1
+  equal deleted record 74 /Docs/report.pdf: 465 bytes 6d888ee991153a3b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 75 /Docs/archive.zip: 2,854 bytes e49f7f3eaeedd8f5
+  equal record 76 /Docs/big.bin: 6,291,456 bytes 97bd82b0a57f7d5f
+  equal record 78 /Pictures/photo.jpg: 211 bytes 6844790d94b01d0c
+  equal deleted record 79 /Pictures/diagram.png: 83 bytes c42ef93bfe0dd0d9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 80 /Pictures/anim.gif: 45 bytes 5d79d1e27af10311
+  compare.img: {'equal': 19, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+== content.img (volume at byte 0, image 134,217,728 bytes): 108 records read; content counts {'files': 50, 'read': 49, 'deleted_read': 13, 'sparse_or_uninitialized': 1, 'compressed': 1, 'encrypted': 0, 'not_read': 0, 'named_streams': 4, 'extracted': 0}
+  equal record 0 /$MFT: 109,568 bytes 55eaf45f4430d751
+  equal record 1 /$MFTMirr: 4,096 bytes 097fca96caa4a3e8
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 4,096 bytes 6ac1fa936ddf2b73
+  equal record 7 /$Boot: 8,192 bytes f4916c5c3321d129
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  equal record 64 /small.txt: 14 bytes d9ab052e73265d00
+  equal record 65 /three-mib.bin: 3,145,851 bytes 0dc54fae26bb50a2
+  equal record 67 /fragmented.bin: 71,685 bytes fbe7746a0a8e5e53
+  equal record 68 /gaps/f01.bin: 4,096 bytes 5432f50e4286cf90
+  equal record 69 /interleaved-a.bin: 196,608 bytes 7ef91d55379403bf
+  equal record 70 /gaps/f03.bin: 4,096 bytes 9ae468768f81086f
+  equal record 71 /interleaved-b.bin: 196,608 bytes 2acb32dfc507d474
+  equal record 72 /gaps/f05.bin: 4,096 bytes b10ab844f48636b2
+  equal record 73 /sparse.bin: 9,437,191 bytes 64c7025527fd50c5, 4 data runs (sparse: holes in the file were read as zeros; bytes after the initialized size (5,248,880) were read as zeros, as Windows does)
+  equal record 74 /gaps/f07.bin: 4,096 bytes d10b8ce87baf344c
+  equal record 76 /gaps/f09.bin: 4,096 bytes 210cb5b8e44ffc05
+  NOT READ BY US record 77 /packed/text.txt: not read (compressed $DATA: NTFS compression is not decoded yet); icat 380,000 bytes aa3041b092facf7c
+  equal record 78 /gaps/f11.bin: 4,096 bytes 3a02e5770e633e3c
+  equal record 79 /with-ads.txt: 12 bytes b645f12e851607fc
+  equal record 80 /gaps/f13.bin: 4,096 bytes 7e5e4a64697e683e
+  equal deleted record 81 /doomed.bin: 204,800 bytes b2d80f989fe44840 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 82 /gaps/f15.bin: 4,096 bytes 378b566335d851ef
+  equal deleted record 83 /gaps/f16.bin: 4,096 bytes 3ed6898d123b243c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 84 /gaps/f17.bin: 4,096 bytes 25a4b98e8adc600e
+  equal deleted record 85 /gaps/f18.bin: 4,096 bytes 33265eca9cd93c86 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 86 /gaps/f19.bin: 4,096 bytes eae9663afeccc183
+  equal deleted record 87 /gaps/f20.bin: 4,096 bytes dabcc354bd651df8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 88 /gaps/f21.bin: 4,096 bytes 97f17e88483e9eaa
+  equal deleted record 89 /gaps/f22.bin: 4,096 bytes 7da3cd1f5a2c0354 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 90 /gaps/f23.bin: 4,096 bytes be9c4fb44129cd66
+  equal deleted record 91 /gaps/f24.bin: 4,096 bytes ecbcb0557d099c5d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 92 /gaps/f25.bin: 4,096 bytes 14127c8fe8b4c146
+  equal deleted record 93 /gaps/f26.bin: 4,096 bytes 434874bf985af61b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 94 /gaps/f27.bin: 4,096 bytes 99d57f179e5dcaf8
+  equal deleted record 95 /gaps/f28.bin: 4,096 bytes fac2081836a83686 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 96 /gaps/f29.bin: 4,096 bytes 873ed990bc3c204d
+  equal deleted record 97 /gaps/f30.bin: 4,096 bytes 952de8b1e910fa8d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 98 /gaps/f31.bin: 4,096 bytes 517beafe9e5d5be9
+  equal deleted record 99 /gaps/f32.bin: 4,096 bytes 049549d92a3f9f05 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 100 /gaps/f33.bin: 4,096 bytes 7c6d1be52b02fd57
+  equal deleted record 101 /gaps/f34.bin: 4,096 bytes 5667b09fcc67a348 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 102 /gaps/f35.bin: 4,096 bytes f1e443772d736a43
+  equal deleted record 103 /gaps/f36.bin: 4,096 bytes 9c61ed17acdc04e9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 104 /gaps/f37.bin: 4,096 bytes 5f4f1f515976b69d
+  equal deleted record 105 /gaps/f38.bin: 4,096 bytes ec5e5964e637c841 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 106 /gaps/f39.bin: 4,096 bytes 688cd0df88f47168
+  content.img: {'equal': 49, 'differ': 0, 'not_read_by_us': 1, 'icat_failed': 0}
+
+== frag.img (volume at byte 0, image 8,388,608 bytes): 1152 records read; content counts {'files': 1095, 'read': 1095, 'deleted_read': 542, 'sparse_or_uninitialized': 0, 'compressed': 0, 'encrypted': 0, 'not_read': 0, 'named_streams': 3, 'extracted': 0}
+  equal record 0 /$MFT: 1,178,624 bytes c0b13ff8445e031f, 10 data runs
+  equal record 1 /$MFTMirr: 4,096 bytes f3e82e3d75e852b6
+  equal record 2 /$LogFile: 2,097,152 bytes 4bda3a28f4ffe603
+  equal record 3 /$Volume: 0 bytes e3b0c44298fc1c14
+  equal record 4 /$AttrDef: 2,560 bytes d7de5b1b2f79f45f
+  equal record 6 /$Bitmap: 256 bytes 307a429ba93ac9c4
+  equal record 7 /$Boot: 8,192 bytes 3ccf2af1a9bb8e16
+  equal record 8 /$BadClus: 0 bytes e3b0c44298fc1c14
+  equal record 10 /$UpCase: 131,072 bytes 41c26bc7a12bdaeb
+  equal record 65 /pieces.bin: 163,849 bytes 75c687db412327de, 5 data runs
+  equal record 66 /fill/0001.bin: 4,096 bytes bd30dfb8637c0e73
+  equal deleted record 67 /fill/0002.bin: 4,096 bytes 72b06da693fa934f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 68 /fill/0003.bin: 4,096 bytes 2fe24ef60e8a3d57
+  equal deleted record 69 /fill/0004.bin: 4,096 bytes 724991bcd5b2c502 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 70 /fill/0005.bin: 4,096 bytes d59b404a30981b94
+  equal deleted record 71 /fill/0006.bin: 4,096 bytes 147bdb4dab4b351e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 72 /fill/0007.bin: 4,096 bytes de3f45ee8d9accbe
+  equal deleted record 73 /fill/0008.bin: 4,096 bytes dd580da4e952f38e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 74 /fill/0009.bin: 4,096 bytes cceff14e5d5612ca
+  equal deleted record 75 /fill/0010.bin: 4,096 bytes 99464a4b3846ed72 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 76 /fill/0011.bin: 4,096 bytes f28173abc93a3e88
+  equal deleted record 77 /fill/0012.bin: 4,096 bytes 76a292f42494824f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 78 /fill/0013.bin: 4,096 bytes 89636467aa41cb94
+  equal deleted record 79 /fill/0014.bin: 4,096 bytes 2d34f804e0232146 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 80 /fill/0015.bin: 4,096 bytes 558097a64ad2fcba
+  equal deleted record 81 /fill/0016.bin: 4,096 bytes b0f571030bec5754 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 82 /fill/0017.bin: 4,096 bytes c8d83de80fa03051
+  equal deleted record 83 /fill/0018.bin: 4,096 bytes 918a2f0eba46205e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 84 /fill/0019.bin: 4,096 bytes 0cc4f06fb3477803
+  equal deleted record 85 /fill/0020.bin: 4,096 bytes f09484595f76febb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 86 /fill/0021.bin: 4,096 bytes e97e86fa3bb04359
+  equal deleted record 87 /fill/0022.bin: 4,096 bytes b0b7f4dde944630e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 88 /fill/0023.bin: 4,096 bytes ef9cfa59e1747919
+  equal deleted record 89 /fill/0024.bin: 4,096 bytes 69a72f55ebdb8637 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 90 /fill/0025.bin: 4,096 bytes 357d4a51e4e06191
+  equal deleted record 91 /fill/0026.bin: 4,096 bytes 7d829a365317418d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 92 /fill/0027.bin: 4,096 bytes 998b9739f70230ec
+  equal deleted record 93 /fill/0028.bin: 4,096 bytes be03b10920d3b2ca (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 94 /fill/0029.bin: 4,096 bytes 2e91ef4656fb38c9
+  equal deleted record 95 /fill/0030.bin: 4,096 bytes 093edbe8c23a3ad1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 96 /fill/0031.bin: 4,096 bytes cb938a429032c6f9
+  equal deleted record 97 /fill/0032.bin: 4,096 bytes fa27a39a877c914b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 98 /fill/0033.bin: 4,096 bytes 8a16e45b1d4c477f
+  equal deleted record 99 /fill/0034.bin: 4,096 bytes 55c8561efa914cef (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 100 /fill/0035.bin: 4,096 bytes 8ab5d501a114fbd7
+  equal deleted record 101 /fill/0036.bin: 4,096 bytes ad3f50e0405a9eae (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 102 /fill/0037.bin: 4,096 bytes ba7ad1f00f9ba5e8
+  equal deleted record 103 /fill/0038.bin: 4,096 bytes 93e184fc4d6bfa60 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 104 /fill/0039.bin: 4,096 bytes 8591c74a667b251a
+  equal deleted record 105 /fill/0040.bin: 4,096 bytes d556f1e97d13d901 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 106 /fill/0041.bin: 4,096 bytes 18889ef966187232
+  equal deleted record 107 /fill/0042.bin: 4,096 bytes e09a7be32c34a16f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 108 /fill/0043.bin: 4,096 bytes d1ac9411bfbad434
+  equal deleted record 109 /fill/0044.bin: 4,096 bytes 3e75eaa944d9f853 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 110 /fill/0045.bin: 4,096 bytes dbbb74e2ee7298d3
+  equal deleted record 111 /fill/0046.bin: 4,096 bytes eb4cafc63b158e82 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 112 /fill/0047.bin: 4,096 bytes 169b5800e9d3ed02
+  equal deleted record 113 /fill/0048.bin: 4,096 bytes e14d54f5c28dbdad (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 114 /fill/0049.bin: 4,096 bytes 0a549119b048ac6e
+  equal deleted record 115 /fill/0050.bin: 4,096 bytes 1924b17b2818f6e5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 116 /fill/0051.bin: 4,096 bytes 32723b748665c793
+  equal deleted record 117 /fill/0052.bin: 4,096 bytes 70b2544a2ca7a1d8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 118 /fill/0053.bin: 4,096 bytes 0047e1f46a8e0813
+  equal deleted record 119 /fill/0054.bin: 4,096 bytes b7c4040d0a1459f0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 120 /fill/0055.bin: 4,096 bytes d8dd12791a15d699
+  equal deleted record 121 /fill/0056.bin: 4,096 bytes 954ae926925a55d8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 122 /fill/0057.bin: 4,096 bytes 9f5055eda1cf6d41
+  equal deleted record 123 /fill/0058.bin: 4,096 bytes d039b67abe6ffa00 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 124 /fill/0059.bin: 4,096 bytes 09589f00d3fc998f
+  equal deleted record 125 /fill/0060.bin: 4,096 bytes 9c1280c6896f4362 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 126 /fill/0061.bin: 4,096 bytes e29f5365c0f8c1b6
+  equal deleted record 127 /fill/0062.bin: 4,096 bytes 1aad848e54e67779 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 128 /fill/0063.bin: 4,096 bytes 19aa5a9746fd37d0
+  equal deleted record 129 /fill/0064.bin: 4,096 bytes 96ef8e2fac3ac8f7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 130 /fill/0065.bin: 4,096 bytes b581ea31b4b7593f
+  equal deleted record 131 /fill/0066.bin: 4,096 bytes c12760415fbc26b4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 132 /fill/0067.bin: 4,096 bytes ea1b2e50d1501fad
+  equal deleted record 133 /fill/0068.bin: 4,096 bytes d022dafd566d78b7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 134 /fill/0069.bin: 4,096 bytes 1d510758f0fff679
+  equal deleted record 135 /fill/0070.bin: 4,096 bytes 4a3847c6a84daa6c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 136 /fill/0071.bin: 4,096 bytes ea5941b95f8b5fba
+  equal deleted record 137 /fill/0072.bin: 4,096 bytes 41baf1f0184b96f5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 138 /fill/0073.bin: 4,096 bytes 30c5a49103ead6c3
+  equal deleted record 139 /fill/0074.bin: 4,096 bytes 7e9f8ed287d9594a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 140 /fill/0075.bin: 4,096 bytes d92bc19d030a34d9
+  equal deleted record 141 /fill/0076.bin: 4,096 bytes edeb9e959a2c5294 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 142 /fill/0077.bin: 4,096 bytes 641cd4a68eed7cb6
+  equal deleted record 143 /fill/0078.bin: 4,096 bytes c9dc6c4fa1a58694 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 144 /fill/0079.bin: 4,096 bytes 9e1bf1593b15cdd2
+  equal deleted record 145 /fill/0080.bin: 4,096 bytes d2f1af135cd9b3fa (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 146 /fill/0081.bin: 4,096 bytes a0ef5bbcea98c5ca
+  equal deleted record 147 /fill/0082.bin: 4,096 bytes 6a6f8a21d0cc8838 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 148 /fill/0083.bin: 4,096 bytes 6b95bf7f3c3fa9a4
+  equal deleted record 149 /fill/0084.bin: 4,096 bytes d3d4f3b2bb66138a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 150 /fill/0085.bin: 4,096 bytes 1576af0b8514eedf
+  equal deleted record 151 /fill/0086.bin: 4,096 bytes 210d7947ffa9c018 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 152 /fill/0087.bin: 4,096 bytes 560b5930cf2aec22
+  equal deleted record 153 /fill/0088.bin: 4,096 bytes 57da7db40e48e26b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 154 /fill/0089.bin: 4,096 bytes 57d919158721dd32
+  equal deleted record 155 /fill/0090.bin: 4,096 bytes 11480e10b92fd09b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 156 /fill/0091.bin: 4,096 bytes 858f1d0513e21129
+  equal deleted record 157 /fill/0092.bin: 4,096 bytes 431d7540c8ca47c6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 158 /fill/0093.bin: 4,096 bytes 99c02aa3accdcb11
+  equal deleted record 159 /fill/0094.bin: 4,096 bytes 6007df04dfa549cb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 160 /fill/0095.bin: 4,096 bytes 67dd308e4e67e25b
+  equal deleted record 161 /fill/0096.bin: 4,096 bytes a79982e57d588175 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 162 /fill/0097.bin: 4,096 bytes 889e460ce94cecab
+  equal deleted record 163 /fill/0098.bin: 4,096 bytes 9b82b0a2c0f5aeff (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 164 /fill/0099.bin: 4,096 bytes f5d11314211c9db7
+  equal deleted record 165 /fill/0100.bin: 4,096 bytes deb2573f3867b46b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 166 /fill/0101.bin: 4,096 bytes d476c099cdc2c957
+  equal deleted record 167 /fill/0102.bin: 4,096 bytes f2d52637f35b879c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 168 /fill/0103.bin: 4,096 bytes 4393901473aae759
+  equal deleted record 169 /fill/0104.bin: 4,096 bytes afc8ec8c97c23d40 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 170 /fill/0105.bin: 4,096 bytes eba5d3fa3cd2f115
+  equal deleted record 171 /fill/0106.bin: 4,096 bytes 4b21a03b24b5efc6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 172 /fill/0107.bin: 4,096 bytes 489f84a0c0f326f1
+  equal deleted record 173 /fill/0108.bin: 4,096 bytes 612cf6a54f5aa208 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 174 /fill/0109.bin: 4,096 bytes 543eac2855773d78
+  equal deleted record 175 /fill/0110.bin: 4,096 bytes c3d61c7240158add (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 176 /fill/0111.bin: 4,096 bytes d13bc4bbff14d70a
+  equal deleted record 177 /fill/0112.bin: 4,096 bytes dde7082f2da6b2e0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 178 /fill/0113.bin: 4,096 bytes 351d4e121cf7ff50
+  equal deleted record 179 /fill/0114.bin: 4,096 bytes 23aefabcc6454efb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 180 /fill/0115.bin: 4,096 bytes 6786e4db2b620a3e
+  equal deleted record 181 /fill/0116.bin: 4,096 bytes 7999183771d9684d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 182 /fill/0117.bin: 4,096 bytes b6bf12b2ac86f967
+  equal deleted record 183 /fill/0118.bin: 4,096 bytes a76313118a53b792 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 184 /fill/0119.bin: 4,096 bytes 391b5c87c9391722
+  equal deleted record 185 /fill/0120.bin: 4,096 bytes c0660be451bd0610 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 186 /fill/0121.bin: 4,096 bytes 52f167548dde9411
+  equal deleted record 187 /fill/0122.bin: 4,096 bytes 8d32b6286603f9c9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 188 /fill/0123.bin: 4,096 bytes d801c6cace8cd7a9
+  equal deleted record 189 /fill/0124.bin: 4,096 bytes b09a31064dfd49f8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 190 /fill/0125.bin: 4,096 bytes 40b22498e9079e65
+  equal deleted record 191 /fill/0126.bin: 4,096 bytes 878b630961f37bfd (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 192 /fill/0127.bin: 4,096 bytes d6c4f1a2e4d5b3dd
+  equal deleted record 193 /fill/0128.bin: 4,096 bytes e49ef7bf041236df (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 194 /fill/0129.bin: 4,096 bytes 7fb5ad1dacfab06b
+  equal deleted record 195 /fill/0130.bin: 4,096 bytes 749fd84923f881d2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 196 /fill/0131.bin: 4,096 bytes 0da7d2599179f602
+  equal deleted record 197 /fill/0132.bin: 4,096 bytes 568f5b0321f2b902 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 198 /fill/0133.bin: 4,096 bytes 19f659393f91acc6
+  equal deleted record 199 /fill/0134.bin: 4,096 bytes 26cb742403e4c486 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 200 /fill/0135.bin: 4,096 bytes 47860682055ddb96
+  equal deleted record 201 /fill/0136.bin: 4,096 bytes 63207c3bc1475ea5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 202 /fill/0137.bin: 4,096 bytes 3e1705618168573c
+  equal deleted record 203 /fill/0138.bin: 4,096 bytes 0136b7d79c301fa2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 204 /fill/0139.bin: 4,096 bytes f4f175679e50227e
+  equal deleted record 205 /fill/0140.bin: 4,096 bytes e6f3a71b63dec7b5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 206 /fill/0141.bin: 4,096 bytes 6558248ff1f7af19
+  equal deleted record 207 /fill/0142.bin: 4,096 bytes 4e288aa2f1216d45 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 208 /fill/0143.bin: 4,096 bytes 231b604148c429e7
+  equal deleted record 209 /fill/0144.bin: 4,096 bytes fb40cafab674af57 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 210 /fill/0145.bin: 4,096 bytes 913802842c73c73c
+  equal deleted record 211 /fill/0146.bin: 4,096 bytes e1405b7c8e6ce226 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 212 /fill/0147.bin: 4,096 bytes 21585c115df0a841
+  equal deleted record 213 /fill/0148.bin: 4,096 bytes 9eb878b5d814ac13 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 214 /fill/0149.bin: 4,096 bytes 144505b831e065e2
+  equal deleted record 215 /fill/0150.bin: 4,096 bytes 94551370fcc6e217 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 216 /fill/0151.bin: 4,096 bytes a8b3596b8ac3c6a8
+  equal deleted record 217 /fill/0152.bin: 4,096 bytes 1def0ed0048614f4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 218 /fill/0153.bin: 4,096 bytes 64bb33236af6b70e
+  equal deleted record 219 /fill/0154.bin: 4,096 bytes 96cd70ca91b6bf65 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 220 /fill/0155.bin: 4,096 bytes 98dc4de07903b09e
+  equal deleted record 221 /fill/0156.bin: 4,096 bytes 3a535ecde3da56a0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 222 /fill/0157.bin: 4,096 bytes 7b8b371036a893dd
+  equal deleted record 223 /fill/0158.bin: 4,096 bytes eebff87109e9a985 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 224 /fill/0159.bin: 4,096 bytes 3fd13e0c27ecbb23
+  equal deleted record 225 /fill/0160.bin: 4,096 bytes e630c25f406c7ed6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 226 /fill/0161.bin: 4,096 bytes 86dc4502de4cab8a
+  equal deleted record 227 /fill/0162.bin: 4,096 bytes c558666d713e3199 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 228 /fill/0163.bin: 4,096 bytes 117da723e085ad0b
+  equal deleted record 229 /fill/0164.bin: 4,096 bytes 113c8e89e54d8bfa (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 230 /fill/0165.bin: 4,096 bytes 50ca083bffbc53eb
+  equal deleted record 231 /fill/0166.bin: 4,096 bytes d688745e46d4736c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 232 /fill/0167.bin: 4,096 bytes 599fdd6f0ab413ff
+  equal deleted record 233 /fill/0168.bin: 4,096 bytes 4d0f9239e0595163 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 234 /fill/0169.bin: 4,096 bytes 90ce47c27e0adb7a
+  equal deleted record 235 /fill/0170.bin: 4,096 bytes d749221bcfd0280f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 236 /fill/0171.bin: 4,096 bytes 8fd2694b334dea0a
+  equal deleted record 237 /fill/0172.bin: 4,096 bytes 748ce182ed1755b9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 238 /fill/0173.bin: 4,096 bytes d07213113a1cee2c
+  equal deleted record 239 /fill/0174.bin: 4,096 bytes bce1e5e6822a45da (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 240 /fill/0175.bin: 4,096 bytes 6059b639c1fd1b52
+  equal deleted record 241 /fill/0176.bin: 4,096 bytes a7c52d63b5f89838 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 242 /fill/0177.bin: 4,096 bytes 22c59129caeffee2
+  equal deleted record 243 /fill/0178.bin: 4,096 bytes 5c3e3f4d140664a6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 244 /fill/0179.bin: 4,096 bytes c265cbf8495b1498
+  equal deleted record 245 /fill/0180.bin: 4,096 bytes fc98b7f4dd6adbdb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 246 /fill/0181.bin: 4,096 bytes 2dac00eaae5ce67e
+  equal deleted record 247 /fill/0182.bin: 4,096 bytes de2ba8b32bb0c922 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 248 /fill/0183.bin: 4,096 bytes 51e24968aa224c66
+  equal deleted record 249 /fill/0184.bin: 4,096 bytes f2c79b4a06448167 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 250 /fill/0185.bin: 4,096 bytes c46e9f0556cd1f6a
+  equal deleted record 251 /fill/0186.bin: 4,096 bytes aa6ecc73a6106c1c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 252 /fill/0187.bin: 4,096 bytes 6ce1bc013acdfe0a
+  equal deleted record 253 /fill/0188.bin: 4,096 bytes 529c08cd57925635 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 254 /fill/0189.bin: 4,096 bytes 87bf439395a973ca
+  equal deleted record 255 /fill/0190.bin: 4,096 bytes 367b4f4489c9cd8a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 256 /fill/0191.bin: 4,096 bytes 96bcc9cd111e5bc8
+  equal deleted record 257 /fill/0192.bin: 4,096 bytes 3e6893c1ba1f7a95 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 258 /fill/0193.bin: 4,096 bytes cb8aee05f90d79a5
+  equal deleted record 259 /fill/0194.bin: 4,096 bytes cec360a2a1bd9649 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 260 /fill/0195.bin: 4,096 bytes c53a4c7988b9f58b
+  equal deleted record 261 /fill/0196.bin: 4,096 bytes 3b5daae1d5910c95 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 262 /fill/0197.bin: 4,096 bytes 4fb000d8d41e2bd3
+  equal deleted record 263 /fill/0198.bin: 4,096 bytes b228df0e67c6b81a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 264 /fill/0199.bin: 4,096 bytes e9f1e49edf762189
+  equal deleted record 265 /fill/0200.bin: 4,096 bytes a84e4ee7931a47ae (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 266 /fill/0201.bin: 4,096 bytes df953547d6437f94
+  equal deleted record 267 /fill/0202.bin: 4,096 bytes 4ddfdc747dc7f75d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 268 /fill/0203.bin: 4,096 bytes 8df4b4bfe7ba147d
+  equal deleted record 269 /fill/0204.bin: 4,096 bytes bcd4c3674b8c46a2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 270 /fill/0205.bin: 4,096 bytes f0fe7fc44a4ea71e
+  equal deleted record 271 /fill/0206.bin: 4,096 bytes 060da806adcd86f0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 272 /fill/0207.bin: 4,096 bytes 15e4e9b02ea4b241
+  equal deleted record 273 /fill/0208.bin: 4,096 bytes 4fd8016cea344b70 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 274 /fill/0209.bin: 4,096 bytes 52542a4d967ac219
+  equal deleted record 275 /fill/0210.bin: 4,096 bytes 13d1e17c9e7bdb2e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 276 /fill/0211.bin: 4,096 bytes f535094ce64a7ba2
+  equal deleted record 277 /fill/0212.bin: 4,096 bytes 992934f8f8eccdab (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 278 /fill/0213.bin: 4,096 bytes 1588d49f37e2ee2f
+  equal deleted record 279 /fill/0214.bin: 4,096 bytes 6b0b2376e149ebb7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 280 /fill/0215.bin: 4,096 bytes 482a80e2e48c9d78
+  equal deleted record 281 /fill/0216.bin: 4,096 bytes b8f38f8a7c66f65c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 282 /fill/0217.bin: 4,096 bytes b485c479a56a02d1
+  equal deleted record 283 /fill/0218.bin: 4,096 bytes 7d43910c75824156 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 284 /fill/0219.bin: 4,096 bytes 3bfcb8ce3e9bd8ea
+  equal deleted record 285 /fill/0220.bin: 4,096 bytes 5def41dff384723b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 286 /fill/0221.bin: 4,096 bytes dc8cd32da194de5c
+  equal deleted record 287 /fill/0222.bin: 4,096 bytes c7f9da825006f773 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 288 /fill/0223.bin: 4,096 bytes 9804d503ed441158
+  equal deleted record 289 /fill/0224.bin: 4,096 bytes 5413bc96d976139c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 290 /fill/0225.bin: 4,096 bytes a6a407ebba7fc015
+  equal deleted record 291 /fill/0226.bin: 4,096 bytes a761e5d04d44ad26 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 292 /fill/0227.bin: 4,096 bytes a4742c4547a048ca
+  equal deleted record 293 /fill/0228.bin: 4,096 bytes 2e09d51dac05bd03 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 294 /fill/0229.bin: 4,096 bytes aa5b6c0700b05f11
+  equal deleted record 295 /fill/0230.bin: 4,096 bytes c3d8848e75fc84d0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 296 /fill/0231.bin: 4,096 bytes 1cb748d3891080dc
+  equal deleted record 297 /fill/0232.bin: 4,096 bytes bfa0d81c5fca15bd (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 298 /fill/0233.bin: 4,096 bytes aee996e89196a81c
+  equal deleted record 299 /fill/0234.bin: 4,096 bytes ab9949da9d8ad18d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 300 /fill/0235.bin: 4,096 bytes def3b5780ec52b9a
+  equal deleted record 301 /fill/0236.bin: 4,096 bytes 34c10dabec361ec7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 302 /fill/0237.bin: 4,096 bytes 7cc6df98cda167e7
+  equal deleted record 303 /fill/0238.bin: 4,096 bytes d549677e2c5dd643 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 304 /fill/0239.bin: 4,096 bytes 8d91e05b900ad28d
+  equal deleted record 305 /fill/0240.bin: 4,096 bytes 03ba46868a079f9b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 306 /fill/0241.bin: 4,096 bytes d9a01aec2a7e3958
+  equal deleted record 307 /fill/0242.bin: 4,096 bytes ed8a453080d349f9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 308 /fill/0243.bin: 4,096 bytes 50526b6bf67d0de2
+  equal deleted record 309 /fill/0244.bin: 4,096 bytes d5da181d739644f1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 310 /fill/0245.bin: 4,096 bytes 402670f28ed77ece
+  equal deleted record 311 /fill/0246.bin: 4,096 bytes 4b160bf1ea835d95 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 312 /fill/0247.bin: 4,096 bytes 8bcfa442f37234e7
+  equal deleted record 313 /fill/0248.bin: 4,096 bytes 430151b60d7232ea (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 314 /fill/0249.bin: 4,096 bytes f79273a134d01ddb
+  equal deleted record 315 /fill/0250.bin: 4,096 bytes 6d33b174658b0d75 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 316 /fill/0251.bin: 4,096 bytes f55dac9de5c1ad01
+  equal deleted record 317 /fill/0252.bin: 4,096 bytes b27780f76d35b419 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 318 /fill/0253.bin: 4,096 bytes 92b2962519cfc13f
+  equal deleted record 319 /fill/0254.bin: 4,096 bytes f706ed4336905fbe (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 320 /fill/0255.bin: 4,096 bytes 18b9203be1771eb1
+  equal deleted record 321 /fill/0256.bin: 4,096 bytes 55b09219beccf0b5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 322 /fill/0257.bin: 4,096 bytes 3807087610ed6b02
+  equal deleted record 323 /fill/0258.bin: 4,096 bytes 09b37b50d3c2b6a9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 324 /fill/0259.bin: 4,096 bytes baed17f42b2246ff
+  equal deleted record 325 /fill/0260.bin: 4,096 bytes 640ac6fed2a08793 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 326 /fill/0261.bin: 4,096 bytes 66fb030c95cbe6ec
+  equal deleted record 327 /fill/0262.bin: 4,096 bytes deb4aa76eac6275f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 328 /fill/0263.bin: 4,096 bytes 0ca9814cb78c1efb
+  equal deleted record 329 /fill/0264.bin: 4,096 bytes d885815b387e3484 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 330 /fill/0265.bin: 4,096 bytes f1892b016bc16389
+  equal deleted record 331 /fill/0266.bin: 4,096 bytes 8f033ab6afbdca75 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 332 /fill/0267.bin: 4,096 bytes dd18731edf52ea67
+  equal deleted record 333 /fill/0268.bin: 4,096 bytes a928556ff00a3de8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 334 /fill/0269.bin: 4,096 bytes a49e0482c39278ae
+  equal deleted record 335 /fill/0270.bin: 4,096 bytes 67b2e745320c9da3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 336 /fill/0271.bin: 4,096 bytes 0370dec8ddc13648
+  equal deleted record 337 /fill/0272.bin: 4,096 bytes 59efea2ff324f73c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 338 /fill/0273.bin: 4,096 bytes dd2d7abb39dcd6a6
+  equal deleted record 339 /fill/0274.bin: 4,096 bytes 60b212f81803906e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 340 /fill/0275.bin: 4,096 bytes 054c764ecd68419e
+  equal deleted record 341 /fill/0276.bin: 4,096 bytes f9ede9e5291d2c0a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 342 /fill/0277.bin: 4,096 bytes 8270cebd73876d25
+  equal deleted record 343 /fill/0278.bin: 4,096 bytes 3e15359beb1a3d36 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 344 /fill/0279.bin: 4,096 bytes 9849e6a0934e1160
+  equal deleted record 345 /fill/0280.bin: 4,096 bytes f81e03c81a7348cb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 346 /fill/0281.bin: 4,096 bytes 6912a5f1876468b3
+  equal deleted record 347 /fill/0282.bin: 4,096 bytes 99e191d1053ca3e4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 348 /fill/0283.bin: 4,096 bytes c9a9f6d42159f837
+  equal deleted record 349 /fill/0284.bin: 4,096 bytes 8d33c97de63f9c68 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 350 /fill/0285.bin: 4,096 bytes 8e80d651e4c3a44e
+  equal deleted record 351 /fill/0286.bin: 4,096 bytes 1d99081aa1802ecb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 352 /fill/0287.bin: 4,096 bytes 5d5bfb240daeef84
+  equal deleted record 353 /fill/0288.bin: 4,096 bytes e1b8bf2534a70b4f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 354 /fill/0289.bin: 4,096 bytes 83287fd1b36070ea
+  equal deleted record 355 /fill/0290.bin: 4,096 bytes a978ce5e7de4554c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 356 /fill/0291.bin: 4,096 bytes 630c0e8bb7aac1b6
+  equal deleted record 357 /fill/0292.bin: 4,096 bytes f13ae3137749df2b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 358 /fill/0293.bin: 4,096 bytes a78e8d1046183ad2
+  equal deleted record 359 /fill/0294.bin: 4,096 bytes c36eb284103132e1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 360 /fill/0295.bin: 4,096 bytes 82f3bf3f90c9ec01
+  equal deleted record 361 /fill/0296.bin: 4,096 bytes 6e5a0250bb2186bf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 362 /fill/0297.bin: 4,096 bytes 3478aa15b89d061b
+  equal deleted record 363 /fill/0298.bin: 4,096 bytes b385f124616bb2be (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 364 /fill/0299.bin: 4,096 bytes bc136f58fe60580e
+  equal deleted record 365 /fill/0300.bin: 4,096 bytes a72921f26bc35d04 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 366 /fill/0301.bin: 4,096 bytes 1045eb5bce386009
+  equal deleted record 367 /fill/0302.bin: 4,096 bytes 6c3024c565f34e66 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 368 /fill/0303.bin: 4,096 bytes 5fd32558faacc11d
+  equal deleted record 369 /fill/0304.bin: 4,096 bytes 273543b1366f63bd (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 370 /fill/0305.bin: 4,096 bytes e39c9046c44782db
+  equal deleted record 371 /fill/0306.bin: 4,096 bytes db9717f3f73a56ac (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 372 /fill/0307.bin: 4,096 bytes ed508d26c0034d0c
+  equal deleted record 373 /fill/0308.bin: 4,096 bytes dab3e6f243b78085 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 374 /fill/0309.bin: 4,096 bytes 18021a82e28a2039
+  equal deleted record 375 /fill/0310.bin: 4,096 bytes a6abad61b7f54024 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 376 /fill/0311.bin: 4,096 bytes 42059eafe813087d
+  equal deleted record 377 /fill/0312.bin: 4,096 bytes ce3ab8a21d03bcaf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 378 /fill/0313.bin: 4,096 bytes 88def125ecadbdbc
+  equal deleted record 379 /fill/0314.bin: 4,096 bytes f48ff33a6f38a3ae (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 380 /fill/0315.bin: 4,096 bytes d1b1bc3093e92d82
+  equal deleted record 381 /fill/0316.bin: 4,096 bytes b73d6e8db93fe5ac (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 382 /fill/0317.bin: 4,096 bytes 3ea688158c237e09
+  equal deleted record 383 /fill/0318.bin: 4,096 bytes c8d46b3519deed72 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 384 /fill/0319.bin: 4,096 bytes c91f579236784758
+  equal deleted record 385 /fill/0320.bin: 4,096 bytes 69983e724dc55170 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 386 /fill/0321.bin: 4,096 bytes 2032ad1587e2bd92
+  equal deleted record 387 /fill/0322.bin: 4,096 bytes 65eae2c5f19e89f5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 388 /fill/0323.bin: 4,096 bytes 83ea3b78a173a3bb
+  equal deleted record 389 /fill/0324.bin: 4,096 bytes 57eda964994e2759 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 390 /fill/0325.bin: 4,096 bytes 90711bc904bb6ef1
+  equal deleted record 391 /fill/0326.bin: 4,096 bytes 3e178ee7ebe0adb2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 392 /fill/0327.bin: 4,096 bytes 3f725cf544e7d7f8
+  equal deleted record 393 /fill/0328.bin: 4,096 bytes dbaf112f8e6df8f6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 394 /fill/0329.bin: 4,096 bytes 3ee77308b06ff7c6
+  equal deleted record 395 /fill/0330.bin: 4,096 bytes 87c40a2cdc584ab3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 396 /fill/0331.bin: 4,096 bytes 53a5479104b7995e
+  equal deleted record 397 /fill/0332.bin: 4,096 bytes d38ada22c15a01d9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 398 /fill/0333.bin: 4,096 bytes 549381996270db8b
+  equal deleted record 399 /fill/0334.bin: 4,096 bytes ac1d64476e4c01e1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 400 /fill/0335.bin: 4,096 bytes 98fa3708a38f20f5
+  equal deleted record 401 /fill/0336.bin: 4,096 bytes 235bde398cde6b57 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 402 /fill/0337.bin: 4,096 bytes addaa020d2ce2368
+  equal deleted record 403 /fill/0338.bin: 4,096 bytes dbe0c7675b29b906 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 404 /fill/0339.bin: 4,096 bytes 4324c2ac73280411
+  equal deleted record 405 /fill/0340.bin: 4,096 bytes f66d4069c8915161 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 406 /fill/0341.bin: 4,096 bytes b1cc83fc33a1494f
+  equal deleted record 407 /fill/0342.bin: 4,096 bytes 86650150278a35d6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 408 /fill/0343.bin: 4,096 bytes b26a8eb8edf47e1e
+  equal deleted record 409 /fill/0344.bin: 4,096 bytes 14af8518f5d86924 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 410 /fill/0345.bin: 4,096 bytes 7359247aa5c84fe5
+  equal deleted record 411 /fill/0346.bin: 4,096 bytes acc8a30c9d30d5f0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 412 /fill/0347.bin: 4,096 bytes 36b9bb4aaf0111c8
+  equal deleted record 413 /fill/0348.bin: 4,096 bytes 9416c637036e7c7b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 414 /fill/0349.bin: 4,096 bytes 5174a245e1b517fd
+  equal deleted record 415 /fill/0350.bin: 4,096 bytes 64b1d62b4185fb87 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 416 /fill/0351.bin: 4,096 bytes 5fcb9ae0f87cfc1a
+  equal deleted record 417 /fill/0352.bin: 4,096 bytes a438dd7c34cecd1c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 418 /fill/0353.bin: 4,096 bytes c9b56d4f667abe80
+  equal deleted record 419 /fill/0354.bin: 4,096 bytes 3ba3483020500399 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 420 /fill/0355.bin: 4,096 bytes e5e0dff0e63174dd
+  equal deleted record 421 /fill/0356.bin: 4,096 bytes 03b0b4248117ada5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 422 /fill/0357.bin: 4,096 bytes 50911a4f2950caed
+  equal deleted record 423 /fill/0358.bin: 4,096 bytes 7a34f420022f5590 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 424 /fill/0359.bin: 4,096 bytes ffb44118b7e8fc4a
+  equal deleted record 425 /fill/0360.bin: 4,096 bytes 843d769b3f97a734 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 426 /fill/0361.bin: 4,096 bytes 833508c9d8f76285
+  equal deleted record 427 /fill/0362.bin: 4,096 bytes 3e29b011f0aff48e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 428 /fill/0363.bin: 4,096 bytes c2858a2182bfc3f1
+  equal deleted record 429 /fill/0364.bin: 4,096 bytes 4898ffc9d8e69f2e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 430 /fill/0365.bin: 4,096 bytes f82f3ce6fd4411ec
+  equal deleted record 431 /fill/0366.bin: 4,096 bytes 70ef1914e22f1b18 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 432 /fill/0367.bin: 4,096 bytes 03ebd60321c1f82c
+  equal deleted record 433 /fill/0368.bin: 4,096 bytes 42ab581252ac97a7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 434 /fill/0369.bin: 4,096 bytes 24941a0b804bea0f
+  equal deleted record 435 /fill/0370.bin: 4,096 bytes 721e7627e6049f7a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 436 /fill/0371.bin: 4,096 bytes 50e8c28d886a4d23
+  equal deleted record 437 /fill/0372.bin: 4,096 bytes 3e2f914eaaf82559 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 438 /fill/0373.bin: 4,096 bytes 42185f9ba70d0d44
+  equal deleted record 439 /fill/0374.bin: 4,096 bytes 749ce70d8533c5eb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 440 /fill/0375.bin: 4,096 bytes fdf0556a7ab736bd
+  equal deleted record 441 /fill/0376.bin: 4,096 bytes 526585b7e42403dc (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 442 /fill/0377.bin: 4,096 bytes a0a7e56d36ace6f1
+  equal deleted record 443 /fill/0378.bin: 4,096 bytes 0b4c8f938e43fc69 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 444 /fill/0379.bin: 4,096 bytes 007acc3c2b1bd2e1
+  equal deleted record 445 /fill/0380.bin: 4,096 bytes 162c2a6c7e5c2ee6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 446 /fill/0381.bin: 4,096 bytes a2d44030c4d4023f
+  equal deleted record 447 /fill/0382.bin: 4,096 bytes 7a408e7e80287330 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 448 /fill/0383.bin: 4,096 bytes a4aa996a3365cb32
+  equal deleted record 449 /fill/0384.bin: 4,096 bytes c45636db94f60d2b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 450 /fill/0385.bin: 4,096 bytes a21c6c5b775d39e4
+  equal deleted record 451 /fill/0386.bin: 4,096 bytes 9b76113ed7467cf1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 452 /fill/0387.bin: 4,096 bytes df79fe833523e4b8
+  equal deleted record 453 /fill/0388.bin: 4,096 bytes 2d92e8964fadeb4e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 454 /fill/0389.bin: 4,096 bytes 600ef3c093c66217
+  equal deleted record 455 /fill/0390.bin: 4,096 bytes 708e7b453dda0ac7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 456 /fill/0391.bin: 4,096 bytes 1e454840d6533657
+  equal deleted record 457 /fill/0392.bin: 4,096 bytes e07135728c14621c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 458 /fill/0393.bin: 4,096 bytes 00edf34ee29e25dc
+  equal deleted record 459 /fill/0394.bin: 4,096 bytes 0f159a81c9731d58 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 460 /fill/0395.bin: 4,096 bytes bbaf8d2c8bcac54e
+  equal deleted record 461 /fill/0396.bin: 4,096 bytes 903004cf6f6b45b7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 462 /fill/0397.bin: 4,096 bytes 804f081e14b18bbf
+  equal deleted record 463 /fill/0398.bin: 4,096 bytes 0beaa809145cc246 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 464 /fill/0399.bin: 4,096 bytes cc170fc411590f80
+  equal deleted record 465 /fill/0400.bin: 4,096 bytes 8d4cad958bae710e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 466 /fill/0401.bin: 4,096 bytes fe8fb26a18cd3eee
+  equal deleted record 467 /fill/0402.bin: 4,096 bytes deaac5d304b829d5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 468 /fill/0403.bin: 4,096 bytes 76ea7539965bde97
+  equal deleted record 469 /fill/0404.bin: 4,096 bytes f830656aa0299d6e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 470 /fill/0405.bin: 4,096 bytes e530a77a39d410d6
+  equal deleted record 471 /fill/0406.bin: 4,096 bytes 71d9629c6b7a8af1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 472 /fill/0407.bin: 4,096 bytes 6345d65c0e85b303
+  equal deleted record 473 /fill/0408.bin: 4,096 bytes 78cfcdf18a8399de (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 474 /fill/0409.bin: 4,096 bytes f15df60d1ecf60ba
+  equal deleted record 475 /fill/0410.bin: 4,096 bytes 1761dd32de92da0e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 476 /fill/0411.bin: 4,096 bytes f566da3562c4beda
+  equal deleted record 477 /fill/0412.bin: 4,096 bytes 0772f7fd6bc504bc (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 478 /fill/0413.bin: 4,096 bytes d2c5356b17314768
+  equal deleted record 479 /fill/0414.bin: 4,096 bytes 1300e3203e7dd34b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 480 /fill/0415.bin: 4,096 bytes 4828a937a8b227e6
+  equal deleted record 481 /fill/0416.bin: 4,096 bytes 3754199260c5b7c2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 482 /fill/0417.bin: 4,096 bytes 157bdc7075fbbd64
+  equal deleted record 483 /fill/0418.bin: 4,096 bytes 30978c629076efb9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 484 /fill/0419.bin: 4,096 bytes 9a74a4ea77dad94d
+  equal deleted record 485 /fill/0420.bin: 4,096 bytes 4db65a477a24b10b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 486 /fill/0421.bin: 4,096 bytes 148692f1e9e89c06
+  equal deleted record 487 /fill/0422.bin: 4,096 bytes 560f098000e69807 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 488 /fill/0423.bin: 4,096 bytes ac67ad8645c0bb71
+  equal deleted record 489 /fill/0424.bin: 4,096 bytes 1ce3c0e5c0e695e7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 490 /fill/0425.bin: 4,096 bytes 867c3de61f1ddb08
+  equal deleted record 491 /fill/0426.bin: 4,096 bytes 72d7ed60ed3e784b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 492 /fill/0427.bin: 4,096 bytes f2ed0d7657e55e0b
+  equal deleted record 493 /fill/0428.bin: 4,096 bytes a91254b03a37a8d3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 494 /fill/0429.bin: 4,096 bytes 810664bf945c18cd
+  equal deleted record 495 /fill/0430.bin: 4,096 bytes dffb205246c8e66d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 496 /fill/0431.bin: 4,096 bytes 9d4fe5aec4d8530f
+  equal deleted record 497 /fill/0432.bin: 4,096 bytes 8c9f63aaa514984e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 498 /fill/0433.bin: 4,096 bytes d91ad3c1e5c35e6b
+  equal deleted record 499 /fill/0434.bin: 4,096 bytes d7af2f10c3d6d900 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 500 /fill/0435.bin: 4,096 bytes f2742bb8879f9aed
+  equal deleted record 501 /fill/0436.bin: 4,096 bytes e15a0ac94affb2ca (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 502 /fill/0437.bin: 4,096 bytes 9f5d6cdf9daee78f
+  equal deleted record 503 /fill/0438.bin: 4,096 bytes 2bbee9bb761e2dc0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 504 /fill/0439.bin: 4,096 bytes 37e488cd841171b7
+  equal deleted record 505 /fill/0440.bin: 4,096 bytes ec765fd1da118870 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 506 /fill/0441.bin: 4,096 bytes 16bf190a117f939b
+  equal deleted record 507 /fill/0442.bin: 4,096 bytes 97438a261f6df3e7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 508 /fill/0443.bin: 4,096 bytes b29363fcdb1763b5
+  equal deleted record 509 /fill/0444.bin: 4,096 bytes 01d3956f40282b98 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 510 /fill/0445.bin: 4,096 bytes c6620490b2e8c30a
+  equal deleted record 511 /fill/0446.bin: 4,096 bytes abd16dd5e339beb9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 512 /fill/0447.bin: 4,096 bytes 14af2fba321f5179
+  equal deleted record 513 /fill/0448.bin: 4,096 bytes 7f63fcea68e17d99 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 514 /fill/0449.bin: 4,096 bytes 207ada255c059745
+  equal deleted record 515 /fill/0450.bin: 4,096 bytes 01373bfeaf436d2a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 516 /fill/0451.bin: 4,096 bytes 36fe2b1aec86f50b
+  equal deleted record 517 /fill/0452.bin: 4,096 bytes c33a6e499fe70da4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 518 /fill/0453.bin: 4,096 bytes 7147205a7aa457f5
+  equal deleted record 519 /fill/0454.bin: 4,096 bytes 51fc37867c04d80d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 520 /fill/0455.bin: 4,096 bytes 2a87258d24c07bde
+  equal deleted record 521 /fill/0456.bin: 4,096 bytes 80ee584e73ae6776 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 522 /fill/0457.bin: 4,096 bytes 21f7db5da387acae
+  equal deleted record 523 /fill/0458.bin: 4,096 bytes f8a789f181b1dcce (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 524 /fill/0459.bin: 4,096 bytes 4b1614c861ae14ba
+  equal deleted record 525 /fill/0460.bin: 4,096 bytes ea722c4e3951b950 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 526 /fill/0461.bin: 4,096 bytes 3ac1489b12ca4e32
+  equal deleted record 527 /fill/0462.bin: 4,096 bytes 7498a094258f80e4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 528 /fill/0463.bin: 4,096 bytes a806becbb75de672
+  equal deleted record 529 /fill/0464.bin: 4,096 bytes 55e1903a04fa01a8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 530 /fill/0465.bin: 4,096 bytes 9cca5dd3f51d2920
+  equal deleted record 531 /fill/0466.bin: 4,096 bytes 4b7e609b8e514ee7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 532 /fill/0467.bin: 4,096 bytes 2788dcb1fd4e9afe
+  equal deleted record 533 /fill/0468.bin: 4,096 bytes 5bd0abe5b5dbcb49 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 534 /fill/0469.bin: 4,096 bytes 15120e79622436ea
+  equal deleted record 535 /fill/0470.bin: 4,096 bytes 1467657faa0d61cf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 536 /fill/0471.bin: 4,096 bytes bebf4b7009bad673
+  equal deleted record 537 /fill/0472.bin: 4,096 bytes 0b1906e9125c72f0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 538 /fill/0473.bin: 4,096 bytes d19506e0f394adb6
+  equal deleted record 539 /fill/0474.bin: 4,096 bytes 171ee8dbe44fe827 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 540 /fill/0475.bin: 4,096 bytes 1e94945445a2430d
+  equal deleted record 541 /fill/0476.bin: 4,096 bytes 4e2215735e9c8a62 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 542 /fill/0477.bin: 4,096 bytes f943ac91e7199090
+  equal deleted record 543 /fill/0478.bin: 4,096 bytes 2a5e9cdb3b452763 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 544 /fill/0479.bin: 4,096 bytes b4e24dbde9884f34
+  equal deleted record 545 /fill/0480.bin: 4,096 bytes 0fbdf019c16fb4a4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 546 /fill/0481.bin: 4,096 bytes bc7622a958d3eace
+  equal deleted record 547 /fill/0482.bin: 4,096 bytes 36c5fdecf2ca9aeb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 548 /fill/0483.bin: 4,096 bytes 2c8a68a113ba41c9
+  equal deleted record 549 /fill/0484.bin: 4,096 bytes c2cf21e708c44540 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 550 /fill/0485.bin: 4,096 bytes e98270f11e832c4e
+  equal deleted record 551 /fill/0486.bin: 4,096 bytes 8764b2bf56b42e0d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 552 /fill/0487.bin: 4,096 bytes 6afd6dbb7e98fc47
+  equal deleted record 553 /fill/0488.bin: 4,096 bytes d4d179c8d51063f2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 554 /fill/0489.bin: 4,096 bytes c54a344e489e095b
+  equal deleted record 555 /fill/0490.bin: 4,096 bytes 845e8b2439c72d8a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 556 /fill/0491.bin: 4,096 bytes c645dfda4325e75b
+  equal deleted record 557 /fill/0492.bin: 4,096 bytes 2e6b86cbfe6faa93 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 558 /fill/0493.bin: 4,096 bytes 8c4c8b108f341eb3
+  equal deleted record 559 /fill/0494.bin: 4,096 bytes 5e66d8c149f74501 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 560 /fill/0495.bin: 4,096 bytes 8329e8f3ed8cb05a
+  equal deleted record 561 /fill/0496.bin: 4,096 bytes c4445e9da29eba9a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 562 /fill/0497.bin: 4,096 bytes 15029ba1b1b80a88
+  equal deleted record 563 /fill/0498.bin: 4,096 bytes 58593d061340e73b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 564 /fill/0499.bin: 4,096 bytes 14cbe6db944658ff
+  equal deleted record 565 /fill/0500.bin: 4,096 bytes d5ebba6bda96fea3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 566 /fill/0501.bin: 4,096 bytes 46650262f28ea8d1
+  equal deleted record 567 /fill/0502.bin: 4,096 bytes 75776b5077fad370 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 568 /fill/0503.bin: 4,096 bytes 3d45fa177d5e19c8
+  equal deleted record 569 /fill/0504.bin: 4,096 bytes 3473e6d4e10960f2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 570 /fill/0505.bin: 4,096 bytes bc0f82466f5ad157
+  equal deleted record 571 /fill/0506.bin: 4,096 bytes 216d7763c006ee18 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 572 /fill/0507.bin: 4,096 bytes 363214d3cafc5178
+  equal deleted record 573 /fill/0508.bin: 4,096 bytes 3281277a5ee5febd (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 574 /fill/0509.bin: 4,096 bytes 47938c8f4d1d7098
+  equal deleted record 575 /fill/0510.bin: 4,096 bytes c7f5f62f9ff8f260 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 576 /fill/0511.bin: 4,096 bytes 5b815bf0ed52e0ea
+  equal deleted record 577 /fill/0512.bin: 4,096 bytes 40c1ff08675b4670 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 578 /fill/0513.bin: 4,096 bytes 49c0559e923d3ae8
+  equal deleted record 579 /fill/0514.bin: 4,096 bytes 4090063a07a49608 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 580 /fill/0515.bin: 4,096 bytes d7bbd6ac652d91f7
+  equal deleted record 581 /fill/0516.bin: 4,096 bytes 418a3513434af675 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 582 /fill/0517.bin: 4,096 bytes 868ac1e4f304fd8c
+  equal deleted record 583 /fill/0518.bin: 4,096 bytes fa28d5c6d0dc0dfb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 584 /fill/0519.bin: 4,096 bytes dee5742c2ecb8be3
+  equal deleted record 585 /fill/0520.bin: 4,096 bytes 664aec524cd0b1ff (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 586 /fill/0521.bin: 4,096 bytes f2f81c0226340174
+  equal deleted record 587 /fill/0522.bin: 4,096 bytes 026b7fc1a21f7b54 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 588 /fill/0523.bin: 4,096 bytes 2307684c0c400eae
+  equal deleted record 589 /fill/0524.bin: 4,096 bytes f11ed81781df8783 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 590 /fill/0525.bin: 4,096 bytes 0557f5738510fb4e
+  equal deleted record 591 /fill/0526.bin: 4,096 bytes c968654a907a808f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 592 /fill/0527.bin: 4,096 bytes 777c3a7b5f99ade8
+  equal deleted record 593 /fill/0528.bin: 4,096 bytes 62ee9846a67020fb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 594 /fill/0529.bin: 4,096 bytes 64101ed47234e8c2
+  equal deleted record 595 /fill/0530.bin: 4,096 bytes d6337592da467805 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 596 /fill/0531.bin: 4,096 bytes a25f75649ce3e904
+  equal deleted record 597 /fill/0532.bin: 4,096 bytes f39b905efc4538b2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 598 /fill/0533.bin: 4,096 bytes 4bc757dcef2bf471
+  equal deleted record 599 /fill/0534.bin: 4,096 bytes c3248b2124c6081b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 600 /fill/0535.bin: 4,096 bytes 07e04ed45b9a198d
+  equal deleted record 601 /fill/0536.bin: 4,096 bytes 8452301e144e8d52 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 602 /fill/0537.bin: 4,096 bytes 2c935f4a77153f37
+  equal deleted record 603 /fill/0538.bin: 4,096 bytes 29a79b1cc1ae9d0b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 604 /fill/0539.bin: 4,096 bytes e395050cadb0d8db
+  equal deleted record 605 /fill/0540.bin: 4,096 bytes 7499d73ff6a88ba3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 606 /fill/0541.bin: 4,096 bytes af531fc638195742
+  equal deleted record 607 /fill/0542.bin: 4,096 bytes 34d9f69352c9415c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 608 /fill/0543.bin: 4,096 bytes d7f35c7900f92aee
+  equal deleted record 609 /fill/0544.bin: 4,096 bytes bd07162c73f0a0a8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 610 /fill/0545.bin: 4,096 bytes adbd7dec6c0f5b02
+  equal deleted record 611 /fill/0546.bin: 4,096 bytes e9e172d8ef7ca7b2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 612 /fill/0547.bin: 4,096 bytes bdc7f38225982a0c
+  equal deleted record 613 /fill/0548.bin: 4,096 bytes 7f0c55e43c05eb21 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 614 /fill/0549.bin: 4,096 bytes 0449777c24d22ba2
+  equal deleted record 615 /fill/0550.bin: 4,096 bytes 83c583fbf8db176b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 616 /fill/0551.bin: 4,096 bytes cdc924616443654d
+  equal deleted record 617 /fill/0552.bin: 4,096 bytes d820a8d8649e9ab4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 618 /fill/0553.bin: 4,096 bytes 802727ddd1e29ba9
+  equal deleted record 619 /fill/0554.bin: 4,096 bytes 06b4fa3835bda3e0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 620 /fill/0555.bin: 4,096 bytes 8b366443fa20f493
+  equal deleted record 621 /fill/0556.bin: 4,096 bytes 874384db2b69e2e2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 622 /fill/0557.bin: 4,096 bytes edd981088056e2e3
+  equal deleted record 623 /fill/0558.bin: 4,096 bytes 8ee790e683db1d01 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 624 /fill/0559.bin: 4,096 bytes 3952beccdd47870e
+  equal deleted record 625 /fill/0560.bin: 4,096 bytes 8da3d63c8156a40c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 626 /fill/0561.bin: 4,096 bytes f03956166c995bb1
+  equal deleted record 627 /fill/0562.bin: 4,096 bytes c6eb0669ad3d5cd2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 628 /fill/0563.bin: 4,096 bytes cf57d278867ec39b
+  equal deleted record 629 /fill/0564.bin: 4,096 bytes 64fd957fe114a48c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 630 /fill/0565.bin: 4,096 bytes 4b2b8b2f7db175ed
+  equal deleted record 631 /fill/0566.bin: 4,096 bytes 823671180bbdf507 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 632 /fill/0567.bin: 4,096 bytes b870c3ef18eda8e9
+  equal deleted record 633 /fill/0568.bin: 4,096 bytes 3753f7b6bb99c4da (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 634 /fill/0569.bin: 4,096 bytes 9c87a935390a1194
+  equal deleted record 635 /fill/0570.bin: 4,096 bytes 50550dce5815ffb2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 636 /fill/0571.bin: 4,096 bytes b52d12bba0380207
+  equal deleted record 637 /fill/0572.bin: 4,096 bytes 36104cbe272b5fc4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 638 /fill/0573.bin: 4,096 bytes e16e3f9549322d5c
+  equal deleted record 639 /fill/0574.bin: 4,096 bytes 4459e8f38dfca45d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 640 /fill/0575.bin: 4,096 bytes e0889cf4e50fda01
+  equal deleted record 641 /fill/0576.bin: 4,096 bytes fc88877166341b4c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 642 /fill/0577.bin: 4,096 bytes 93640f0c0eb4f73c
+  equal deleted record 643 /fill/0578.bin: 4,096 bytes 332066ecd1de15bc (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 644 /fill/0579.bin: 4,096 bytes e686b4ee681d750c
+  equal deleted record 645 /fill/0580.bin: 4,096 bytes 89e6afd831db5f5b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 646 /fill/0581.bin: 4,096 bytes 19bcacd96a7b6e19
+  equal deleted record 647 /fill/0582.bin: 4,096 bytes cc4c26ad6f67d871 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 648 /fill/0583.bin: 4,096 bytes 6583391af25731bd
+  equal deleted record 649 /fill/0584.bin: 4,096 bytes dd7f0c721ff3d8d9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 650 /fill/0585.bin: 4,096 bytes 6a420c6aaeed2688
+  equal deleted record 651 /fill/0586.bin: 4,096 bytes ce73ebfe0a653db3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 652 /fill/0587.bin: 4,096 bytes 62391d379a3956a1
+  equal deleted record 653 /fill/0588.bin: 4,096 bytes 3bcc3e7a7331ce02 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 654 /fill/0589.bin: 4,096 bytes 80f647e7fed27aca
+  equal deleted record 655 /fill/0590.bin: 4,096 bytes 556e5a91f1eb01c8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 656 /fill/0591.bin: 4,096 bytes f8cb85cfc81ad64d
+  equal deleted record 657 /fill/0592.bin: 4,096 bytes d3cbb52d752d29b3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 658 /fill/0593.bin: 4,096 bytes 8c7fd43f92a50d38
+  equal deleted record 659 /fill/0594.bin: 4,096 bytes 32c78cc45cc14043 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 660 /fill/0595.bin: 4,096 bytes 70c97659f8840a4c
+  equal deleted record 661 /fill/0596.bin: 4,096 bytes 4ab8ebe68692c0c5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 662 /fill/0597.bin: 4,096 bytes 5acb043a26a3c0a7
+  equal deleted record 663 /fill/0598.bin: 4,096 bytes 09858e9c6685fe12 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 664 /fill/0599.bin: 4,096 bytes 567e691284ec5e8c
+  equal deleted record 665 /fill/0600.bin: 4,096 bytes fbb4ede344b08e39 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 666 /fill/0601.bin: 4,096 bytes 2ff7a50cb677f59e
+  equal deleted record 667 /fill/0602.bin: 4,096 bytes dd4c3dcb33637dde (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 668 /fill/0603.bin: 4,096 bytes d719341cffe4b47a
+  equal deleted record 669 /fill/0604.bin: 4,096 bytes 0e25c9c5748ae4a3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 670 /fill/0605.bin: 4,096 bytes fe4cc5c267b30cfa
+  equal deleted record 671 /fill/0606.bin: 4,096 bytes cd2345ef34219e91 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 672 /fill/0607.bin: 4,096 bytes ce0f807814b5cdee
+  equal deleted record 673 /fill/0608.bin: 4,096 bytes 3505586243e6b2d7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 674 /fill/0609.bin: 4,096 bytes b32e4110b46d7a8e
+  equal deleted record 675 /fill/0610.bin: 4,096 bytes 8b523f1c019071cc (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 676 /fill/0611.bin: 4,096 bytes e36ff0ae546bb340
+  equal deleted record 677 /fill/0612.bin: 4,096 bytes 0a76e98687c7ff2f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 678 /fill/0613.bin: 4,096 bytes d6bb377398a9ca4f
+  equal deleted record 679 /fill/0614.bin: 4,096 bytes 4139d985091541d9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 680 /fill/0615.bin: 4,096 bytes 23c22c4af0cc9f31
+  equal deleted record 681 /fill/0616.bin: 4,096 bytes 4d513b9b005a6d94 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 682 /fill/0617.bin: 4,096 bytes 1b072e7928446066
+  equal deleted record 683 /fill/0618.bin: 4,096 bytes 4571ca215664dc81 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 684 /fill/0619.bin: 4,096 bytes 1a02994ac5ab4912
+  equal deleted record 685 /fill/0620.bin: 4,096 bytes ced83dafab62d34c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 686 /fill/0621.bin: 4,096 bytes 1f231e86f4c2a606
+  equal deleted record 687 /fill/0622.bin: 4,096 bytes 1a820805c3220fa0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 688 /fill/0623.bin: 4,096 bytes 90f6872f0fa9a8c3
+  equal deleted record 689 /fill/0624.bin: 4,096 bytes c6d69a47239ecae5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 690 /fill/0625.bin: 4,096 bytes 456e3bda86328d9c
+  equal deleted record 691 /fill/0626.bin: 4,096 bytes b41983ce8a90cf35 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 692 /fill/0627.bin: 4,096 bytes 74e00f10c93dfdeb
+  equal deleted record 693 /fill/0628.bin: 4,096 bytes 03780f434597f636 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 694 /fill/0629.bin: 4,096 bytes d543956dadc60e35
+  equal deleted record 695 /fill/0630.bin: 4,096 bytes 7cf8de68ea4f3250 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 696 /fill/0631.bin: 4,096 bytes 8ecdd2a9a94ba1d0
+  equal deleted record 697 /fill/0632.bin: 4,096 bytes 1940c144502ea8d0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 698 /fill/0633.bin: 4,096 bytes 27971793ebba581f
+  equal deleted record 699 /fill/0634.bin: 4,096 bytes 5df4d0144f6316d1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 700 /fill/0635.bin: 4,096 bytes 7250a17a9fd30c42
+  equal deleted record 701 /fill/0636.bin: 4,096 bytes 409d558fcdd51366 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 702 /fill/0637.bin: 4,096 bytes 125bb20d8c1f401d
+  equal deleted record 703 /fill/0638.bin: 4,096 bytes fe21de19ca3b27ef (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 704 /fill/0639.bin: 4,096 bytes bc9b08da0df455b7
+  equal deleted record 705 /fill/0640.bin: 4,096 bytes c507f1a07fda0ed3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 706 /fill/0641.bin: 4,096 bytes 27fab51cf6e44677
+  equal deleted record 707 /fill/0642.bin: 4,096 bytes 329a2b311bad63c4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 708 /fill/0643.bin: 4,096 bytes c9ce565a40eeb9ed
+  equal deleted record 709 /fill/0644.bin: 4,096 bytes 7fec5254b502ed2e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 710 /fill/0645.bin: 4,096 bytes e24d5f0f2c8a4366
+  equal deleted record 711 /fill/0646.bin: 4,096 bytes 41be2d5b4a885904 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 712 /fill/0647.bin: 4,096 bytes 6a2ea8a366b13bd4
+  equal deleted record 713 /fill/0648.bin: 4,096 bytes 98e48337cbe7ddba (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 714 /fill/0649.bin: 4,096 bytes 0c07d4b43066483c
+  equal deleted record 715 /fill/0650.bin: 4,096 bytes dcb225ef582e670c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 716 /fill/0651.bin: 4,096 bytes baa9d798c54fa650
+  equal deleted record 717 /fill/0652.bin: 4,096 bytes 2ab15014e6bb3bba (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 718 /fill/0653.bin: 4,096 bytes 2e4b2dbe2609002e
+  equal deleted record 719 /fill/0654.bin: 4,096 bytes 3767c6138c54a3d9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 720 /fill/0655.bin: 4,096 bytes 173da3592938ce53
+  equal deleted record 721 /fill/0656.bin: 4,096 bytes 827f037a12020a0c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 722 /fill/0657.bin: 4,096 bytes b944fe125dc9841c
+  equal deleted record 723 /fill/0658.bin: 4,096 bytes 2495b933406d6ff5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 724 /fill/0659.bin: 4,096 bytes 7c65fdb6ee9dcb94
+  equal deleted record 725 /fill/0660.bin: 4,096 bytes 700ccc1eae7338fa (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 726 /fill/0661.bin: 4,096 bytes 2012655887c6ce49
+  equal deleted record 727 /fill/0662.bin: 4,096 bytes 6d1f27a859963019 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 728 /fill/0663.bin: 4,096 bytes d5706a2747ba756d
+  equal deleted record 729 /fill/0664.bin: 4,096 bytes 1fc484d3f304cfdb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 730 /fill/0665.bin: 4,096 bytes b17225c3fa0fcb0a
+  equal deleted record 731 /fill/0666.bin: 4,096 bytes 8ed260ecb7a868d1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 732 /fill/0667.bin: 4,096 bytes 91d46c8ee1f0b207
+  equal deleted record 733 /fill/0668.bin: 4,096 bytes cf3dc4a75785c1bc (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 734 /fill/0669.bin: 4,096 bytes 3191a645b324fe2a
+  equal deleted record 735 /fill/0670.bin: 4,096 bytes 1aff8e3f04b1fd47 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 736 /fill/0671.bin: 4,096 bytes 4dc2454639965282
+  equal deleted record 737 /fill/0672.bin: 4,096 bytes ffe0c57ba3e2de30 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 738 /fill/0673.bin: 4,096 bytes 8f98b57a5d71add5
+  equal deleted record 739 /fill/0674.bin: 4,096 bytes 2356461fc0cb77ec (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 740 /fill/0675.bin: 4,096 bytes 334b7c3a4d07166c
+  equal deleted record 741 /fill/0676.bin: 4,096 bytes 2f7d32c3cdf0127b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 742 /fill/0677.bin: 4,096 bytes ca48e195050e8615
+  equal deleted record 743 /fill/0678.bin: 4,096 bytes 4282cba32f8a83f1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 744 /fill/0679.bin: 4,096 bytes 772f0a7a966cb744
+  equal deleted record 745 /fill/0680.bin: 4,096 bytes 43e3ee482250f344 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 746 /fill/0681.bin: 4,096 bytes 79e16f534af39775
+  equal deleted record 747 /fill/0682.bin: 4,096 bytes b2c69582b36421df (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 748 /fill/0683.bin: 4,096 bytes d709fcaf9fb1d79c
+  equal deleted record 749 /fill/0684.bin: 4,096 bytes cfa06955abf22072 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 750 /fill/0685.bin: 4,096 bytes a473e4140562c1dc
+  equal deleted record 751 /fill/0686.bin: 4,096 bytes fd0b9c50009bef0b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 752 /fill/0687.bin: 4,096 bytes 751fa0c0b9b1ecf2
+  equal deleted record 753 /fill/0688.bin: 4,096 bytes 7dd884aa1b2c9ba5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 754 /fill/0689.bin: 4,096 bytes 086e908fd8035de9
+  equal deleted record 755 /fill/0690.bin: 4,096 bytes 53c946f8c4fdf354 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 756 /fill/0691.bin: 4,096 bytes 77f1bcb3335e3b4c
+  equal deleted record 757 /fill/0692.bin: 4,096 bytes e194211248df4d1a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 758 /fill/0693.bin: 4,096 bytes 73e62b74957fff30
+  equal deleted record 759 /fill/0694.bin: 4,096 bytes 69b0f712dfcadd01 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 760 /fill/0695.bin: 4,096 bytes d09ea03056486803
+  equal deleted record 761 /fill/0696.bin: 4,096 bytes dd4aecb579a6ce65 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 762 /fill/0697.bin: 4,096 bytes f957b973f628f937
+  equal deleted record 763 /fill/0698.bin: 4,096 bytes cf6eb7c8fe956620 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 764 /fill/0699.bin: 4,096 bytes 55eb129708bfced1
+  equal deleted record 765 /fill/0700.bin: 4,096 bytes 2418a827c298649f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 766 /fill/0701.bin: 4,096 bytes 5e291ea94cc4ca2a
+  equal deleted record 767 /fill/0702.bin: 4,096 bytes a5d928d426e46560 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 768 /fill/0703.bin: 4,096 bytes 8358bd8dcdcc444f
+  equal deleted record 769 /fill/0704.bin: 4,096 bytes 6c351db7fc7f648e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 770 /fill/0705.bin: 4,096 bytes d6b19cdbf81ed2c8
+  equal deleted record 771 /fill/0706.bin: 4,096 bytes 7275b58e13cff41a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 772 /fill/0707.bin: 4,096 bytes 6c9a718c9aa48892
+  equal deleted record 773 /fill/0708.bin: 4,096 bytes a11345e42fe7615f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 774 /fill/0709.bin: 4,096 bytes 522d9f115c408b86
+  equal deleted record 775 /fill/0710.bin: 4,096 bytes 62aaca9feaa49b80 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 776 /fill/0711.bin: 4,096 bytes b186bfee84125d6f
+  equal deleted record 777 /fill/0712.bin: 4,096 bytes 4f275375da2ff9ab (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 778 /fill/0713.bin: 4,096 bytes 966ff69d3569e606
+  equal deleted record 779 /fill/0714.bin: 4,096 bytes ae925aebe717cef2 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 780 /fill/0715.bin: 4,096 bytes 30070c97e814a878
+  equal deleted record 781 /fill/0716.bin: 4,096 bytes b3bfb7075625c46b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 782 /fill/0717.bin: 4,096 bytes 4854cae7c75066c3
+  equal deleted record 783 /fill/0718.bin: 4,096 bytes 0b2903f10ee06cdf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 784 /fill/0719.bin: 4,096 bytes 87da65b8d68e9c76
+  equal deleted record 785 /fill/0720.bin: 4,096 bytes db9b0885f1c7c428 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 786 /fill/0721.bin: 4,096 bytes e8bcb0301feaad50
+  equal deleted record 787 /fill/0722.bin: 4,096 bytes d215a806e33e5818 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 788 /fill/0723.bin: 4,096 bytes 9573502e58bd56d9
+  equal deleted record 789 /fill/0724.bin: 4,096 bytes 4659a67b4c239e44 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 790 /fill/0725.bin: 4,096 bytes ba65f953d583c74f
+  equal deleted record 791 /fill/0726.bin: 4,096 bytes f2ff89214c4cd208 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 792 /fill/0727.bin: 4,096 bytes edabe4c3888a93b7
+  equal deleted record 793 /fill/0728.bin: 4,096 bytes 323659912a131e4a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 794 /fill/0729.bin: 4,096 bytes bc6cbe784fb29998
+  equal deleted record 795 /fill/0730.bin: 4,096 bytes f24c38cd8c131f28 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 796 /fill/0731.bin: 4,096 bytes e920528c5115c3f6
+  equal deleted record 797 /fill/0732.bin: 4,096 bytes fb32b9c0a1391e00 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 798 /fill/0733.bin: 4,096 bytes 4fd64069dd5bf2fa
+  equal deleted record 799 /fill/0734.bin: 4,096 bytes 18d3606bfc279435 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 800 /fill/0735.bin: 4,096 bytes 26db0bfaf1f86b9c
+  equal deleted record 801 /fill/0736.bin: 4,096 bytes ecba75802ab14dad (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 802 /fill/0737.bin: 4,096 bytes 2cbd408567f423d7
+  equal deleted record 803 /fill/0738.bin: 4,096 bytes 25c5cd880700664f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 804 /fill/0739.bin: 4,096 bytes 458cb87f351cb5ac
+  equal deleted record 805 /fill/0740.bin: 4,096 bytes 29a930fb3a2c7693 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 806 /fill/0741.bin: 4,096 bytes f95df99471fa85e9
+  equal deleted record 807 /fill/0742.bin: 4,096 bytes 064729a46b2d199a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 808 /fill/0743.bin: 4,096 bytes e98cc29a5aa68115
+  equal deleted record 809 /fill/0744.bin: 4,096 bytes 09c6b9c214b0ef86 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 810 /fill/0745.bin: 4,096 bytes 556c331ef2403037
+  equal deleted record 811 /fill/0746.bin: 4,096 bytes 5d45e44e94f90fbe (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 812 /fill/0747.bin: 4,096 bytes f10d7e7ed6a8c260
+  equal deleted record 813 /fill/0748.bin: 4,096 bytes 6332838d8c40e6eb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 814 /fill/0749.bin: 4,096 bytes 21c457f6ac605937
+  equal deleted record 815 /fill/0750.bin: 4,096 bytes a08ac29cc2930877 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 816 /fill/0751.bin: 4,096 bytes 42eb46067ef0a135
+  equal deleted record 817 /fill/0752.bin: 4,096 bytes 0e1d11a42d7aa346 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 818 /fill/0753.bin: 4,096 bytes d3dd7e233b745b30
+  equal deleted record 819 /fill/0754.bin: 4,096 bytes df20f19b30163db4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 820 /fill/0755.bin: 4,096 bytes 2db7145f8e89cf5f
+  equal deleted record 821 /fill/0756.bin: 4,096 bytes cb07c07d44d8c904 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 822 /fill/0757.bin: 4,096 bytes 4581cf6adfb9c523
+  equal deleted record 823 /fill/0758.bin: 4,096 bytes 0b216642c0124860 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 824 /fill/0759.bin: 4,096 bytes 184bdd83e0836620
+  equal deleted record 825 /fill/0760.bin: 4,096 bytes 2925a99c469b8359 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 826 /fill/0761.bin: 4,096 bytes 88e3dc439d35fa99
+  equal deleted record 827 /fill/0762.bin: 4,096 bytes 811f3edb3edaecaf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 828 /fill/0763.bin: 4,096 bytes 967deda3ab08ee24
+  equal deleted record 829 /fill/0764.bin: 4,096 bytes fc8f9e6b13d6faf5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 830 /fill/0765.bin: 4,096 bytes c7bad1b033e310bc
+  equal deleted record 831 /fill/0766.bin: 4,096 bytes cf75466d738fae3d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 832 /fill/0767.bin: 4,096 bytes ef444f43114d893a
+  equal deleted record 833 /fill/0768.bin: 4,096 bytes c5ec3e31388cc3c9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 834 /fill/0769.bin: 4,096 bytes 1fe933eab424b036
+  equal deleted record 835 /fill/0770.bin: 4,096 bytes d5f91d5c4d10c0b6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 836 /fill/0771.bin: 4,096 bytes 2c084a0074772538
+  equal deleted record 837 /fill/0772.bin: 4,096 bytes 16c09e3ed24975e8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 838 /fill/0773.bin: 4,096 bytes d3582d213aef02c5
+  equal deleted record 839 /fill/0774.bin: 4,096 bytes 54adb1e76a732998 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 840 /fill/0775.bin: 4,096 bytes ef2e276e4bf3630d
+  equal deleted record 841 /fill/0776.bin: 4,096 bytes 5172d2c84d06e462 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 842 /fill/0777.bin: 4,096 bytes a38ffa9f3553c047
+  equal deleted record 843 /fill/0778.bin: 4,096 bytes eba356a74bd762c6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 844 /fill/0779.bin: 4,096 bytes 0266deca39d1eaac
+  equal deleted record 845 /fill/0780.bin: 4,096 bytes 9f347128cc561a14 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 846 /fill/0781.bin: 4,096 bytes 1f084119076bee05
+  equal deleted record 847 /fill/0782.bin: 4,096 bytes 2a4921135907feb8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 848 /fill/0783.bin: 4,096 bytes 1215ca23e1d0df9b
+  equal deleted record 849 /fill/0784.bin: 4,096 bytes 9c07992bfdb3266c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 850 /fill/0785.bin: 4,096 bytes ba7ecfd76270b637
+  equal deleted record 851 /fill/0786.bin: 4,096 bytes 79d557d3d227b790 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 852 /fill/0787.bin: 4,096 bytes a0a45d2ac3c41ad0
+  equal deleted record 853 /fill/0788.bin: 4,096 bytes 883549133d6e6c96 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 854 /fill/0789.bin: 4,096 bytes de7ba310ea959851
+  equal deleted record 855 /fill/0790.bin: 4,096 bytes 3646a5f176ea5608 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 856 /fill/0791.bin: 4,096 bytes 61ab4470865d6ca0
+  equal deleted record 857 /fill/0792.bin: 4,096 bytes e37d89007517038f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 858 /fill/0793.bin: 4,096 bytes 23254ec953fc80c7
+  equal deleted record 859 /fill/0794.bin: 4,096 bytes 6c07195744415705 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 860 /fill/0795.bin: 4,096 bytes 9172e017c00e2bde
+  equal deleted record 861 /fill/0796.bin: 4,096 bytes ac0e20955dc47705 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 862 /fill/0797.bin: 4,096 bytes 80e25e94b0869849
+  equal deleted record 863 /fill/0798.bin: 4,096 bytes 2aa2369392c1e66a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 864 /fill/0799.bin: 4,096 bytes 93a9bc1344ed5329
+  equal deleted record 865 /fill/0800.bin: 4,096 bytes 5d6a9e787add9dcb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 866 /fill/0801.bin: 4,096 bytes 2d714ba5aa34c8bb
+  equal deleted record 867 /fill/0802.bin: 4,096 bytes 33d086eb763909ec (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 868 /fill/0803.bin: 4,096 bytes 527ecde49993bb31
+  equal deleted record 869 /fill/0804.bin: 4,096 bytes fea8b66e785cb49c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 870 /fill/0805.bin: 4,096 bytes 75b9d4dac7845e17
+  equal deleted record 871 /fill/0806.bin: 4,096 bytes 8cd6cdd4257e42b3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 872 /fill/0807.bin: 4,096 bytes 85e641a7fae45832
+  equal deleted record 873 /fill/0808.bin: 4,096 bytes 5b0dea290c212dd8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 874 /fill/0809.bin: 4,096 bytes 0a494c53f6a3db7e
+  equal deleted record 875 /fill/0810.bin: 4,096 bytes 2e4625bd241f00a7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 876 /fill/0811.bin: 4,096 bytes b958e7a6453ebbcd
+  equal deleted record 877 /fill/0812.bin: 4,096 bytes fdb2430c87f20e0e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 878 /fill/0813.bin: 4,096 bytes 78237a6fc3fe60a5
+  equal deleted record 879 /fill/0814.bin: 4,096 bytes 8b57a0d583c6ed6a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 880 /fill/0815.bin: 4,096 bytes 118929f163d10b83
+  equal deleted record 881 /fill/0816.bin: 4,096 bytes 87537e9155e91e49 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 882 /fill/0817.bin: 4,096 bytes 4d9e9368f97a116a
+  equal deleted record 883 /fill/0818.bin: 4,096 bytes 3876c4838e00c4eb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 884 /fill/0819.bin: 4,096 bytes 6d5c013e3e006a43
+  equal deleted record 885 /fill/0820.bin: 4,096 bytes 9947cf4568d9ccbf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 886 /fill/0821.bin: 4,096 bytes 4b4ebf2c8f8e30ee
+  equal deleted record 887 /fill/0822.bin: 4,096 bytes b417ccfbf407d560 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 888 /fill/0823.bin: 4,096 bytes de7c4591f422787e
+  equal deleted record 889 /fill/0824.bin: 4,096 bytes 6909347f0405abbf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 890 /fill/0825.bin: 4,096 bytes 1aef78ff898c6baf
+  equal deleted record 891 /fill/0826.bin: 4,096 bytes 9e5b157a3bdef18a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 892 /fill/0827.bin: 4,096 bytes 152da72ae4503c5e
+  equal deleted record 893 /fill/0828.bin: 4,096 bytes 2ea7a5d282b5b365 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 894 /fill/0829.bin: 4,096 bytes a28bb236e16b3620
+  equal deleted record 895 /fill/0830.bin: 4,096 bytes ee151725d642de79 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 896 /fill/0831.bin: 4,096 bytes 8e8179b266f9e2af
+  equal deleted record 897 /fill/0832.bin: 4,096 bytes d3537d55e3565646 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 898 /fill/0833.bin: 4,096 bytes 8e41dfec0478731b
+  equal deleted record 899 /fill/0834.bin: 4,096 bytes 9bd6d4f2da521192 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 900 /fill/0835.bin: 4,096 bytes 262120ea08166300
+  equal deleted record 901 /fill/0836.bin: 4,096 bytes 2149c34594899b73 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 902 /fill/0837.bin: 4,096 bytes a0d6e4961df0762e
+  equal deleted record 903 /fill/0838.bin: 4,096 bytes 8479c3048851d58e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 904 /fill/0839.bin: 4,096 bytes 535375a5bf331f7a
+  equal deleted record 905 /fill/0840.bin: 4,096 bytes 0c4849e4bf664afa (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 906 /fill/0841.bin: 4,096 bytes fbea2b42c2ddcfed
+  equal deleted record 907 /fill/0842.bin: 4,096 bytes 7a75843d4960b076 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 908 /fill/0843.bin: 4,096 bytes 1952330b88232c72
+  equal deleted record 909 /fill/0844.bin: 4,096 bytes 331ec9f86e3b78c9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 910 /fill/0845.bin: 4,096 bytes 49dd1fba5ebf3866
+  equal deleted record 911 /fill/0846.bin: 4,096 bytes 60d4a9cc711c8046 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 912 /fill/0847.bin: 4,096 bytes 858a9c007dff2bf8
+  equal deleted record 913 /fill/0848.bin: 4,096 bytes b6861ddef005a4b8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 914 /fill/0849.bin: 4,096 bytes 61272aa448cb1551
+  equal deleted record 915 /fill/0850.bin: 4,096 bytes bcd31e57754d70fa (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 916 /fill/0851.bin: 4,096 bytes 534a4a7c72d813a4
+  equal deleted record 917 /fill/0852.bin: 4,096 bytes 7eaeda65b31fb8d0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 918 /fill/0853.bin: 4,096 bytes 775185fe398303bb
+  equal deleted record 919 /fill/0854.bin: 4,096 bytes c5eae85d4b26f323 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 920 /fill/0855.bin: 4,096 bytes a570006d91f6653d
+  equal deleted record 921 /fill/0856.bin: 4,096 bytes 84301c3f41b8a1af (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 922 /fill/0857.bin: 4,096 bytes c6c33b3567d12984
+  equal deleted record 923 /fill/0858.bin: 4,096 bytes 26a8373fb9f019ce (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 924 /fill/0859.bin: 4,096 bytes 4ecbe663435ced06
+  equal deleted record 925 /fill/0860.bin: 4,096 bytes 3f58a11fe91769b3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 926 /fill/0861.bin: 4,096 bytes 207642bea254fec9
+  equal deleted record 927 /fill/0862.bin: 4,096 bytes b959801ddf10d4c8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 928 /fill/0863.bin: 4,096 bytes b3158c015d943838
+  equal deleted record 929 /fill/0864.bin: 4,096 bytes 71ee9ca0318ce056 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 930 /fill/0865.bin: 4,096 bytes 762b60c9ec13cf02
+  equal deleted record 931 /fill/0866.bin: 4,096 bytes b2e824dc5b3ff467 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 932 /fill/0867.bin: 4,096 bytes d468198ae764b55f
+  equal deleted record 933 /fill/0868.bin: 4,096 bytes 51990555bd7b850b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 934 /fill/0869.bin: 4,096 bytes c46a4a6f7297dc97
+  equal deleted record 935 /fill/0870.bin: 4,096 bytes b612f110f3d06eb8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 936 /fill/0871.bin: 4,096 bytes 4715d74a513895c6
+  equal deleted record 937 /fill/0872.bin: 4,096 bytes 7f56a8af9b232d20 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 938 /fill/0873.bin: 4,096 bytes 07b86580f2f2d887
+  equal deleted record 939 /fill/0874.bin: 4,096 bytes f30d84f82ae7e6a6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 940 /fill/0875.bin: 4,096 bytes 80517efc3d21f2b8
+  equal deleted record 941 /fill/0876.bin: 4,096 bytes 2ee7b79015b31c38 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 942 /fill/0877.bin: 4,096 bytes 7ca10cb408d0221e
+  equal deleted record 943 /fill/0878.bin: 4,096 bytes 8ba2a1d6c19fd77e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 944 /fill/0879.bin: 4,096 bytes d65c794c94d82d97
+  equal deleted record 945 /fill/0880.bin: 4,096 bytes 89960993925721b1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 946 /fill/0881.bin: 4,096 bytes ce48a1e07fcc9d09
+  equal deleted record 947 /fill/0882.bin: 4,096 bytes 998f392c8bb22f8b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 948 /fill/0883.bin: 4,096 bytes 9e6ba53ebb76470e
+  equal deleted record 949 /fill/0884.bin: 4,096 bytes 90b8bd55074a3f65 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 950 /fill/0885.bin: 4,096 bytes 39e1e1a6ac4fbaf5
+  equal deleted record 951 /fill/0886.bin: 4,096 bytes b87a24c79afd11ee (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 952 /fill/0887.bin: 4,096 bytes b77d3a16012cfee4
+  equal deleted record 953 /fill/0888.bin: 4,096 bytes 41297fcaba5a2e42 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 954 /fill/0889.bin: 4,096 bytes 38c512fa07939162
+  equal deleted record 955 /fill/0890.bin: 4,096 bytes 3f8234c38bab0023 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 956 /fill/0891.bin: 4,096 bytes 58481a2891669fc8
+  equal deleted record 957 /fill/0892.bin: 4,096 bytes f2a06a9086afd669 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 958 /fill/0893.bin: 4,096 bytes 9287adddae069814
+  equal deleted record 959 /fill/0894.bin: 4,096 bytes aa053801dbb37bd8 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 960 /fill/0895.bin: 4,096 bytes d2256ae6cdf77e67
+  equal deleted record 961 /fill/0896.bin: 4,096 bytes 3674e66e89ebcbad (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 962 /fill/0897.bin: 4,096 bytes 7ccebd12fec86dd2
+  equal deleted record 963 /fill/0898.bin: 4,096 bytes a9f0ad4aa5aeef4b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 964 /fill/0899.bin: 4,096 bytes 5bbf57cb27924482
+  equal deleted record 965 /fill/0900.bin: 4,096 bytes fb04fc28f38edf35 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 966 /fill/0901.bin: 4,096 bytes 57c9c6920ce2452f
+  equal deleted record 967 /fill/0902.bin: 4,096 bytes 0f3179509961029d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 968 /fill/0903.bin: 4,096 bytes 79986804293fde7c
+  equal deleted record 969 /fill/0904.bin: 4,096 bytes 739bbdd57e8121fa (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 970 /fill/0905.bin: 4,096 bytes 761dbba670df6096
+  equal deleted record 971 /fill/0906.bin: 4,096 bytes a06e02e563cee881 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 972 /fill/0907.bin: 4,096 bytes e63079139bcef2e2
+  equal deleted record 973 /fill/0908.bin: 4,096 bytes df0d8a20e5e797be (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 974 /fill/0909.bin: 4,096 bytes 20cae8880b3dc43b
+  equal deleted record 975 /fill/0910.bin: 4,096 bytes 72335df8ca389802 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 976 /fill/0911.bin: 4,096 bytes 10d55d3a6e3066d5
+  equal deleted record 977 /fill/0912.bin: 4,096 bytes 204d094b2d7e142f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 978 /fill/0913.bin: 4,096 bytes 2f44f22731a77523
+  equal deleted record 979 /fill/0914.bin: 4,096 bytes 0e40f2c8bc0196ef (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 980 /fill/0915.bin: 4,096 bytes 5a27c7c13111d311
+  equal deleted record 981 /fill/0916.bin: 4,096 bytes db4a4e661c2aa4c0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 982 /fill/0917.bin: 4,096 bytes 3ecd70b3fdbc677f
+  equal deleted record 983 /fill/0918.bin: 4,096 bytes c2a70508bb22e050 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 984 /fill/0919.bin: 4,096 bytes f1dbc3e5d0397df4
+  equal deleted record 985 /fill/0920.bin: 4,096 bytes 2463648798c63fd0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 986 /fill/0921.bin: 4,096 bytes 9cc2d173e101d011
+  equal deleted record 987 /fill/0922.bin: 4,096 bytes 83fa7b2ffa83e247 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 988 /fill/0923.bin: 4,096 bytes b4cee866021d2018
+  equal deleted record 989 /fill/0924.bin: 4,096 bytes d3e87f5548d19fb6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 990 /fill/0925.bin: 4,096 bytes 4524ebe03755bf56
+  equal deleted record 991 /fill/0926.bin: 4,096 bytes bb604ab038279ede (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 992 /fill/0927.bin: 4,096 bytes 5a4793baa0086064
+  equal deleted record 993 /fill/0928.bin: 4,096 bytes de960df4a2c810ba (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 994 /fill/0929.bin: 4,096 bytes a1a12868aefd394e
+  equal deleted record 995 /fill/0930.bin: 4,096 bytes ecc1cb86e10342a7 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 996 /fill/0931.bin: 4,096 bytes e09a10453ecfe5bf
+  equal deleted record 997 /fill/0932.bin: 4,096 bytes e706374b6207f27c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 998 /fill/0933.bin: 4,096 bytes e576a63ce510d0c3
+  equal deleted record 999 /fill/0934.bin: 4,096 bytes b60d16c70ebd97cb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1000 /fill/0935.bin: 4,096 bytes 83d8a3d37a03861d
+  equal deleted record 1001 /fill/0936.bin: 4,096 bytes e9801abfc207381f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1002 /fill/0937.bin: 4,096 bytes 08630092b1f7e5fd
+  equal deleted record 1003 /fill/0938.bin: 4,096 bytes c2820589703edb0c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1004 /fill/0939.bin: 4,096 bytes 8464d57d788574c0
+  equal deleted record 1005 /fill/0940.bin: 4,096 bytes 5681a69499b59db4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1006 /fill/0941.bin: 4,096 bytes 82982bfb32af0039
+  equal deleted record 1007 /fill/0942.bin: 4,096 bytes e03519a7d8b45c7a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1008 /fill/0943.bin: 4,096 bytes 596c4db32e7bd8b3
+  equal deleted record 1009 /fill/0944.bin: 4,096 bytes 1885c10c9f9dd63c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1010 /fill/0945.bin: 4,096 bytes cf57636a313add98
+  equal deleted record 1011 /fill/0946.bin: 4,096 bytes 223529d238e02e12 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1012 /fill/0947.bin: 4,096 bytes dbcc82f350ed99b0
+  equal deleted record 1013 /fill/0948.bin: 4,096 bytes 24ac6ac9980889a1 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1014 /fill/0949.bin: 4,096 bytes 38f00bf885e8efb0
+  equal deleted record 1015 /fill/0950.bin: 4,096 bytes 82d0a6f5ead83aab (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1016 /fill/0951.bin: 4,096 bytes 6e00aa7328ec468b
+  equal deleted record 1017 /fill/0952.bin: 4,096 bytes 9b327d7346d42f0b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1018 /fill/0953.bin: 4,096 bytes 5447c703555f4c86
+  equal deleted record 1019 /fill/0954.bin: 4,096 bytes 5c6ee8d141e7d38f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1020 /fill/0955.bin: 4,096 bytes 7007b9266cea7e38
+  equal deleted record 1021 /fill/0956.bin: 4,096 bytes 8b664d6f43f5c9ca (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1022 /fill/0957.bin: 4,096 bytes 02020951e843de49
+  equal deleted record 1023 /fill/0958.bin: 4,096 bytes d3a9f7f458ef5fb9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1024 /fill/0959.bin: 4,096 bytes ed4d18255a65a866
+  equal deleted record 1025 /fill/0960.bin: 4,096 bytes f56c0de39894182a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1026 /fill/0961.bin: 4,096 bytes 70a9b66271881454
+  equal deleted record 1027 /fill/0962.bin: 4,096 bytes 78be3499a016eee9 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1028 /fill/0963.bin: 4,096 bytes 3c51e6df1d765d79
+  equal deleted record 1029 /fill/0964.bin: 4,096 bytes 6ecb3183179027fc (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1030 /fill/0965.bin: 4,096 bytes 678e0bcd5a593028
+  equal deleted record 1031 /fill/0966.bin: 4,096 bytes e876b37c46d0c2ad (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1032 /fill/0967.bin: 4,096 bytes e3bbdcac75ac964e
+  equal deleted record 1033 /fill/0968.bin: 4,096 bytes 7bcfffdc915c2a99 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1034 /fill/0969.bin: 4,096 bytes d713eaac2d0699c7
+  equal deleted record 1035 /fill/0970.bin: 4,096 bytes f75a3c302fd4b128 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1036 /fill/0971.bin: 4,096 bytes f2f9138ccf4a84a1
+  equal deleted record 1037 /fill/0972.bin: 4,096 bytes 622794254587087c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1038 /fill/0973.bin: 4,096 bytes 799ab9c3a96ca26c
+  equal deleted record 1039 /fill/0974.bin: 4,096 bytes dcae37d9c788fd40 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1040 /fill/0975.bin: 4,096 bytes 18374b280f3bcc68
+  equal deleted record 1041 /fill/0976.bin: 4,096 bytes bfc05ec3a24ab01c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1042 /fill/0977.bin: 4,096 bytes 6675275d7deef604
+  equal deleted record 1043 /fill/0978.bin: 4,096 bytes 4e7e4d32da6e508b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1044 /fill/0979.bin: 4,096 bytes d39c4b5614233c1d
+  equal deleted record 1045 /fill/0980.bin: 4,096 bytes 11f4f3570e07137f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1046 /fill/0981.bin: 4,096 bytes 11032d23b4471e0c
+  equal deleted record 1047 /fill/0982.bin: 4,096 bytes 97272a330af9bbf3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1048 /fill/0983.bin: 4,096 bytes 44df1c64b09da0c6
+  equal deleted record 1049 /fill/0984.bin: 4,096 bytes 1f402a505df7c707 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1050 /fill/0985.bin: 4,096 bytes edc681cfa9623dc3
+  equal deleted record 1051 /fill/0986.bin: 4,096 bytes 42ec6c93e3b34663 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1052 /fill/0987.bin: 4,096 bytes e09d6596fffd4fa7
+  equal deleted record 1053 /fill/0988.bin: 4,096 bytes afc7d1652e89720f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1054 /fill/0989.bin: 4,096 bytes d57f6d65a3db25fb
+  equal deleted record 1055 /fill/0990.bin: 4,096 bytes ef726764ca2d9e20 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1056 /fill/0991.bin: 4,096 bytes c2ee74561e0208e2
+  equal deleted record 1057 /fill/0992.bin: 4,096 bytes fd73d643cd3a9f8b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1058 /fill/0993.bin: 4,096 bytes 6d83a145eb0e2c7d
+  equal deleted record 1059 /fill/0994.bin: 4,096 bytes e328b7bbea1772cf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1060 /fill/0995.bin: 4,096 bytes 8d3613bad666f510
+  equal deleted record 1061 /fill/0996.bin: 4,096 bytes e32c25b950af6ca5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1062 /fill/0997.bin: 4,096 bytes f685711730a9a801
+  equal deleted record 1063 /fill/0998.bin: 4,096 bytes 5b00a544ff965a09 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1064 /fill/0999.bin: 4,096 bytes 7ac70413bd21d2e8
+  equal deleted record 1065 /fill/1000.bin: 4,096 bytes ed9fa7ef7e0dfe8a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1066 /fill/1001.bin: 4,096 bytes f538df5df486ba6a
+  equal deleted record 1067 /fill/1002.bin: 4,096 bytes 1651f18ba51e2ff4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1068 /fill/1003.bin: 4,096 bytes 079f6d21af1bc5b4
+  equal deleted record 1069 /fill/1004.bin: 4,096 bytes e4cd3131b4d6c201 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1070 /fill/1005.bin: 4,096 bytes 1ec25e86502acaf1
+  equal deleted record 1071 /fill/1006.bin: 4,096 bytes 0d3c05a375023f5d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1072 /fill/1007.bin: 4,096 bytes 8593ceb363f40a7e
+  equal deleted record 1073 /fill/1008.bin: 4,096 bytes f33fac71be0753ac (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1074 /fill/1009.bin: 4,096 bytes eb58cea5d933c9e9
+  equal deleted record 1075 /fill/1010.bin: 4,096 bytes 0c635a8bc8df82ef (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1076 /fill/1011.bin: 4,096 bytes 0271b1669e2a825c
+  equal deleted record 1077 /fill/1012.bin: 4,096 bytes accd40708c09f4b5 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1078 /fill/1013.bin: 4,096 bytes 610b7282ccdd710c
+  equal deleted record 1079 /fill/1014.bin: 4,096 bytes 282eebc83a67615a (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1080 /fill/1015.bin: 4,096 bytes e1085a978c779b2f
+  equal deleted record 1081 /fill/1016.bin: 4,096 bytes f472fb481b01b86b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1082 /fill/1017.bin: 4,096 bytes 7760ee42e5dc1a10
+  equal deleted record 1083 /fill/1018.bin: 4,096 bytes a40794d5eb3ac0bd (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1084 /fill/1019.bin: 4,096 bytes 77e311e7b15605d0
+  equal deleted record 1085 /fill/1020.bin: 4,096 bytes 0cdebcde007ba82e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1086 /fill/1021.bin: 4,096 bytes 77ee751678d2eda2
+  equal deleted record 1087 /fill/1022.bin: 4,096 bytes f9dc15ce79ff7dcf (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1088 /fill/1023.bin: 4,096 bytes bc66b58fc4c462fd
+  equal deleted record 1089 /fill/1024.bin: 4,096 bytes 6cf78f3c0f9a2fd6 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1090 /fill/1025.bin: 4,096 bytes f07a393e37c63fc7
+  equal deleted record 1091 /fill/1026.bin: 4,096 bytes db6ac088a15b3018 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1092 /fill/1027.bin: 4,096 bytes 64cd8115944277dd
+  equal deleted record 1093 /fill/1028.bin: 4,096 bytes b21d8dc94ce27bfb (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1094 /fill/1029.bin: 4,096 bytes d81a7ecaa3e72c6c
+  equal deleted record 1095 /fill/1030.bin: 4,096 bytes ae0f54c90addfbee (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1096 /fill/1031.bin: 4,096 bytes d0cc8a3ce915d327
+  equal deleted record 1097 /fill/1032.bin: 4,096 bytes 23115c35c386fc26 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1098 /fill/1033.bin: 4,096 bytes bbb90a02e2615480
+  equal deleted record 1099 /fill/1034.bin: 4,096 bytes b552a1a2087d3a7d (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1100 /fill/1035.bin: 4,096 bytes e5cedf52e6307710
+  equal deleted record 1101 /fill/1036.bin: 4,096 bytes 5f5edf970585ba27 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1102 /fill/1037.bin: 4,096 bytes 113487073988534a
+  equal deleted record 1103 /fill/1038.bin: 4,096 bytes 59023927c1ad4ec0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1104 /fill/1039.bin: 4,096 bytes cdec1c370786535e
+  equal deleted record 1105 /fill/1040.bin: 4,096 bytes 09737b8b54ff9c9c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1106 /fill/1041.bin: 4,096 bytes f4f746fcc5bfa091
+  equal deleted record 1107 /fill/1042.bin: 4,096 bytes efc7b1a2dc7f4a1f (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1108 /fill/1043.bin: 4,096 bytes c0cf64d207256ccf
+  equal deleted record 1109 /fill/1044.bin: 4,096 bytes a312caedb2732025 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1110 /fill/1045.bin: 4,096 bytes 005a0ce36f073e94
+  equal deleted record 1111 /fill/1046.bin: 4,096 bytes 7ce5ed79b7fe1c76 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1112 /fill/1047.bin: 4,096 bytes 6f2e58f08910c6f7
+  equal deleted record 1113 /fill/1048.bin: 4,096 bytes 73d84c0ba30c38c3 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1114 /fill/1049.bin: 4,096 bytes 94ea6c3111063399
+  equal deleted record 1115 /fill/1050.bin: 4,096 bytes 136a6450396eea69 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1116 /fill/1051.bin: 4,096 bytes 53ad9441b24d1f94
+  equal deleted record 1117 /fill/1052.bin: 4,096 bytes 0af2932bcb092108 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1118 /fill/1053.bin: 4,096 bytes 7d1b225b81f3b18d
+  equal deleted record 1119 /fill/1054.bin: 4,096 bytes 2b555d4319095826 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1120 /fill/1055.bin: 4,096 bytes 73817a9abfac26c3
+  equal deleted record 1121 /fill/1056.bin: 4,096 bytes b97722b361b039fd (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1122 /fill/1057.bin: 4,096 bytes 62873ba04f64cd4d
+  equal deleted record 1123 /fill/1058.bin: 4,096 bytes 1e12cb3940885024 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1124 /fill/1059.bin: 4,096 bytes 6369a4f341746390
+  equal deleted record 1125 /fill/1060.bin: 4,096 bytes bb81386d62d4d76c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1126 /fill/1061.bin: 4,096 bytes 99d330bac2f43385
+  equal deleted record 1127 /fill/1062.bin: 4,096 bytes a87ee5d4f886ff6b (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1128 /fill/1063.bin: 4,096 bytes 487fd69800516a11
+  equal deleted record 1129 /fill/1064.bin: 4,096 bytes 608766aa4bddd677 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1130 /fill/1065.bin: 4,096 bytes fba95b35c378c865
+  equal deleted record 1131 /fill/1066.bin: 4,096 bytes 1a3f813b83754e1e (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1132 /fill/1067.bin: 4,096 bytes 8c19b5607962b03e
+  equal deleted record 1133 /fill/1068.bin: 4,096 bytes 55c07271e9edeeba (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1134 /fill/1069.bin: 4,096 bytes 22c1806521f63eed
+  equal deleted record 1135 /fill/1070.bin: 4,096 bytes b4dfc3211ef434b0 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1136 /fill/1071.bin: 4,096 bytes a30768a25ebf139d
+  equal deleted record 1137 /fill/1072.bin: 4,096 bytes f5e9e96e0db35d65 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1138 /fill/1073.bin: 4,096 bytes 5ef51cf7537a83d7
+  equal deleted record 1139 /fill/1074.bin: 4,096 bytes 2c0cf73cc96e8a08 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1140 /fill/1075.bin: 4,096 bytes c253cc7af46cfe36
+  equal deleted record 1141 /fill/1076.bin: 4,096 bytes 2a0045d272a6f6b4 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1142 /fill/1077.bin: 4,096 bytes afd46e032e17a904
+  equal deleted record 1143 /fill/1078.bin: 4,096 bytes cc60f8981470e8ad (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1144 /fill/1079.bin: 4,096 bytes ec21151e75ec470c
+  equal deleted record 1145 /fill/1080.bin: 4,096 bytes f76e90779dedbd57 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1146 /fill/1081.bin: 4,096 bytes 6a2418df4c03d4dd
+  equal deleted record 1147 /fill/1082.bin: 4,096 bytes deba92600425663c (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1148 /fill/1083.bin: 4,096 bytes a51068fc77a4d2d0
+  equal deleted record 1149 /fill/1084.bin: 4,096 bytes 00a3e78a23f94f19 (deleted file: its clusters may have been reused since; the hash is of what is there now)
+  equal record 1150 /fill/1085.bin: 0 bytes e3b0c44298fc1c14
+  frag.img: {'equal': 1095, 'differ': 0, 'not_read_by_us': 0, 'icat_failed': 0}
+
+TOTAL over 9 images: {'equal': 1236, 'differ': 0, 'not_read_by_us': 1, 'icat_failed': 0}

@@ -1,0 +1,13 @@
+{
+ "about": "SHA-256 of our own harmless test files. Only from these the tool takes the AutoIt script out.",
+ "files": {
+  "18006eb5eba92755e6d701ee2dc9b9139121087a4de2b4d1426bdf645a4e134e": "raw.a3x (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)",
+  "abfe83f591ab44c2c0218cadfdc3bbc6db77337784b74f326e7099071889e629": "a32.exe (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)",
+  "5d0a8cc282a59d037dd8953fed3a4d013cc412b36c1ebb6f7d2e579da8e454e5": "a64.exe (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)",
+  "1df7a089769fbe6729ea20bfcdfe2ecc4c779bbb1e495bdbb8b051075519aa16": "u32.exe (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)",
+  "e98ad63df15abb1248b6ca38e9be0bd2bc01d33e934903c501522f7639e7321d": "w32.exe (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)",
+  "209a05bf22710694764419f709212bcfb3b4dbeb1cb2714555e18a0e4e38fd0c": "w64.exe (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)",
+  "20bd46f58eb637a629832d0e6c25351734d41e4eb0e7cea665dacecdbbe27566": "wu32.exe (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)",
+  "b597d7af466ec10fce224dc7989844bdf1157edd840305031e6b13633b4f4d21": "words.a3x (made with Aut2Exe 3.3.18.0 from our own script, 2026-12)"
+ }
+}

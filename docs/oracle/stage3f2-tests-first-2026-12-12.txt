@@ -1,0 +1,311 @@
+Tests first for Stage 3 checkpoint 3f2 (run.py report --share), session 2026-12-12b, run on Windows 11 on the OLD code (commit 28823de on branch stage3 plus the new tests/test_stage3f2_share.py; no other file changed).
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................EEEEE..EEEEEEEEEEEE.s.....s.....................................................................................
+======================================================================
+ERROR: test_fingerprints_ids_and_findings_unchanged (test_stage3f2_share.ShareDataTests.test_fingerprints_ids_and_findings_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 78, in test_fingerprints_ids_and_findings_unchanged
+    shared = share().share_data(normal)
+             ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_non_path_location_kept (test_stage3f2_share.ShareDataTests.test_non_path_location_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 74, in test_non_path_location_kept
+    self.assertEqual(share().share_data(data)["findings"][0]["location"], "offset 0x40, section .text")
+                     ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_original_data_not_changed (test_stage3f2_share.ShareDataTests.test_original_data_not_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 68, in test_original_data_not_changed
+    share().share_data(original)
+    ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_path_detector (test_stage3f2_share.ShareDataTests.test_path_detector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 91, in test_path_detector
+    self.assertTrue(share().path_problem(t), t)
+                    ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_paths_are_shortened (test_stage3f2_share.ShareDataTests.test_paths_are_shortened)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 57, in test_paths_are_shortened
+    data = share().share_data(hostile_paths_data())
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_shared_report_text (test_stage3f2_share.ShareDocumentTests.test_shared_report_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 98, in test_shared_report_text
+    data = share().share_data(hostile_paths_data())
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_clean_shared_report_passes (test_stage3f2_share.ShareHonestyTests.test_clean_shared_report_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 128, in test_clean_shared_report_passes
+    self.assertEqual(self.problems(share().share_data(hostile_paths_data())), [])
+                                   ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_missing_share_note_refused (test_stage3f2_share.ShareHonestyTests.test_missing_share_note_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 145, in test_missing_share_note_refused
+    data = share().share_data(hostile_paths_data())
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_path_left_in_a_known_field_refused (test_stage3f2_share.ShareHonestyTests.test_path_left_in_a_known_field_refused) (field='folder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 133, in test_path_left_in_a_known_field_refused
+    data = share().share_data(hostile_paths_data())
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_path_left_in_a_known_field_refused (test_stage3f2_share.ShareHonestyTests.test_path_left_in_a_known_field_refused) (field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 133, in test_path_left_in_a_known_field_refused
+    data = share().share_data(hostile_paths_data())
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_path_left_in_a_known_field_refused (test_stage3f2_share.ShareHonestyTests.test_path_left_in_a_known_field_refused) (field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 133, in test_path_left_in_a_known_field_refused
+    data = share().share_data(hostile_paths_data())
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_paths_elsewhere_give_notes_not_refusals (test_stage3f2_share.ShareHonestyTests.test_paths_elsewhere_give_notes_not_refusals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 159, in test_paths_elsewhere_give_notes_not_refusals
+    data = share().share_data(data)
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_share_note_in_a_normal_report_refused (test_stage3f2_share.ShareHonestyTests.test_share_note_in_a_normal_report_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 151, in test_share_note_in_a_normal_report_refused
+    segs = document.build_segments(share().share_data(hostile_paths_data()))
+                                   ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_full_evidence_path_in_a_warning_is_shortened (test_stage3f2_share.ShareSaveTests.test_full_evidence_path_in_a_warning_is_shortened)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 217, in test_full_evidence_path_in_a_warning_is_shortened
+    data = share().share_data(build_report_data(self.case, NOW))
+           ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_normal_report_logs_share_false (test_stage3f2_share.ShareSaveTests.test_normal_report_logs_share_false)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 197, in test_normal_report_logs_share_false
+    self.assertIs(self.case.custody.entries()[-1]["detail"]["share"], False)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'share'
+
+======================================================================
+ERROR: test_same_fingerprints_and_findings_as_a_normal_report (test_stage3f2_share.ShareSaveTests.test_same_fingerprints_and_findings_as_a_normal_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 203, in test_same_fingerprints_and_findings_as_a_normal_report
+    shared = share().share_data(build_report_data(self.case, NOW))
+             ~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 38, in share
+    return importlib.import_module("forensicsre.report.share")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.report.share'
+
+======================================================================
+ERROR: test_shared_report_saved_and_logged (test_stage3f2_share.ShareSaveTests.test_shared_report_saved_and_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 180, in test_shared_report_saved_and_logged
+    code, out, err = self.run_cli("report", "--case", "T3B", "--share")
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 176, in run_cli
+    code = cli.main(["--root", str(self.base), *args])
+  File "D:\ForensicsRE\forensicsre\cli.py", line 349, in main
+    args = build_parser().parse_args(argv)
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2009, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2782, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2769, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+----------------------------------------------------------------------
+Ran 680 tests in 53.110s
+
+FAILED (errors=17, skipped=2)

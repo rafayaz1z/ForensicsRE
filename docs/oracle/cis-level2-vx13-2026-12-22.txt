@@ -1,0 +1,30 @@
+vx-13: CIS Ubuntu Linux 24.04 LTS Benchmark, Level 2 server (the points Level 2 adds to Level 1), 2026-12-22
+Second tool: OpenSCAP 1.4.3 with SCAP Security Guide, profile cis_level2_server (507 rules; 102 of them are not in cis_level1_server,
+for 54 CIS numbers), on the lab VM (Ubuntu 26.04, release condition taken out in a lab copy, as in vx-06).
+Scripts: lab/oracle_cis_level2.py (compares number by number), lab/cis_level2_roots.py (two small systems in folders).
+
+1. The VM itself (no audit system installed, desktop installed): 48 of 49 numbers equal.
+   5.1.9  GSSAPIAuthentication is not written; OpenSSH's own default is "no", which the CIS audit (sshd -T) accepts; OpenSCAP wants it written.
+2. A folder system set up as Level 2 asks ("good"), read by OpenSCAP with OSCAP_PROBE_ROOT: 40 of 58 numbers equal.
+3. The same with planted mistakes ("bad"): 45 of 58 numbers equal. Every planted mistake was found by us (b32 rules missing, -e 1,
+   PASS_MIN_DAYS 0, NOPASSWD, max_log_file_action ROTATE, audit.log 644, sha512 missing for one tool in AIDE, overlay not blacklisted,
+   gdm3 installed, two file systems missing, no audit_backlog_limit, DisableForwarding no, nologin in /etc/shells, a program with
+   set-user-id rights and no rule).
+The differences of 2 and 3, each a different reading or a thing OpenSCAP cannot see in a folder:
+  1.1.2.x.1 (5)  OpenSCAP reads the file systems in use (/proc/mounts); a folder has none, so it fails; we read /etc/fstab.
+  1.1.1.6        OpenSCAP looks for "overlayfs"; the kernel module is named "overlay", as in the CIS audit script; we look for that name.
+  5.3.3.1.3      OpenSCAP also wants pam_faillock lines in common-auth; our folder systems have no PAM files (that is Level 1 point 5.3.2.2).
+  6.2.1.2        OpenSCAP asks systemd itself, which it cannot do in a folder; we read the links below /etc/systemd/system.
+  6.2.2.4        OpenSCAP accepts only its chosen value for admin_space_left_action; CIS allows single or halt.
+  6.2.3.1, .8, .14  OpenSCAP wants its own spelling of a path (/etc/sudoers.d/ and /etc/pam.d/ with the last slash,
+                 /etc/apparmor without it); auditd treats both the same, and so do we.
+  6.2.3.2        OpenSCAP wants -S execve before -C euid!=uid; the order of the fields does not change the rule.
+  5.1.8 (bad)    the file says "DisableForwarding no"; OpenSCAP's rule passed. Its check finds the line (sshd_config and sshd_config.d);
+                 why its value test did not fail it was not found out. The benchmark asks for yes, so we say it differs.
+  6.2.3.6        OpenSCAP wants rules for a fixed list of 20 programs (chage, chfn, sudo ...); CIS asks for every program with
+                 set-user-id or set-group-id rights that is on the system, which is what we list.
+  6.2.3.9        OpenSCAP also wants a second rule with -F auid=0 for each call; that is not in CIS.
+  6.2.3.19       OpenSCAP also wants 32-bit rules; CIS 24.04 asks for 64-bit ones only.
+  6.2.4.3        log_group = adm: CIS allows the group adm; OpenSCAP wants root.
+  6.2.4.5        OpenSCAP wants 600 for rules.d files; CIS says 640.
+Not compared: what the running audit system holds (auditctl -l) - we read the files only, OpenSCAP's auditctl side was not used.

@@ -1,0 +1,2 @@
+root sha1 Fingerprint=7B:47:66:5B:60:87:ED:C3:4C:1F:8D:ED:77:70:E0:A4:04:77:2A:D6
+tsa sha1 Fingerprint=DB:31:3F:2F:3E:44:89:20:AD:2C:91:DD:7E:B5:EB:C6:A2:F4:EC:2F

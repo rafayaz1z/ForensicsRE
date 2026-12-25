@@ -1,0 +1,15 @@
+va-22 rpm-real, checked 2026-12-19
+
+Databases: rpmdb.sqlite of the official container images Fedora 43 (1.6) and Rocky Linux 9 (latest, 9.9), SHA-256 equal to the
+published CHECKSUM files. The images were unpacked in the lab VM and their own rpm and dnf were asked there (chroot).
+
+Version order (lab/oracle_rpm.py): 20000 pairs against rpm.vercmp of rpm 6.0.0, different: 0
+Packages:   Fedora 141 of 141 equal to rpm -qa, Rocky 146 of 146 (name, epoch, version, release, processor; gpg-pubkey left out)
+Advisories against dnf updateinfo list --security (advisory id, package and repaired version):
+            Fedora  ours 46, dnf 46, equal 46
+            Rocky   ours 24, dnf 24, equal 24
+dnf asked the live repositories on the same day; our side used Fedora's updateinfo file and OSV's Rocky Linux list, both offline.
+
+First version of the oracle script reported 0 differences with 0 answers (rpmlua is not in the image); the script now stops
+when rpm does not answer every pair.
+Not checked against a real system: AlmaLinux, Red Hat Enterprise Linux, module streams.

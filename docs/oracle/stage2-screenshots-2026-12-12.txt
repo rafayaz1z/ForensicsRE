@@ -1,0 +1,31 @@
+Session 2026-12-12d task 3c: headless Chrome full-length screenshots of the 4 sample reports and one picture report.
+
+Samples: regenerated with the code of e12a931 by lab/stage3k_samples.py into lab/out/samples-3k-20261212T175336Z/
+(synthetic, clean-case, broken-case, hostile-case); picture report: lab/out/proof-2b/cases/P2B/reports/R0001/report.html
+(the hand-built hostile picture of lab/stage2b_proof.py). All git-ignored.
+Browser: Google Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe (already installed), command per file
+(no security-lowering flags; throw-away profile inside lab/out):
+  chrome.exe --headless=new --user-data-dir=D:/ForensicsRE/lab/out/shots-2c/profile --window-size=1200,6000
+             --screenshot=D:/ForensicsRE/lab/out/shots-2c/<name>.png file:///D:/ForensicsRE/<sample>.html
+All 5 exit 0. Images (git-ignored, lab/out/shots-2c/): synthetic 177,337 bytes, clean-case 446,578, broken-case 448,051,
+hostile-case 318,271, picture-report 449,111. Each cut into 1200x1500 parts with Pillow (lab Python only) to look at.
+
+Measured (Pillow): last row with content: synthetic 2,635, picture-report 5,503; clean, broken and hostile reach the
+6,000 px bottom (longer than the window). Non-background pixels in the 8 right-most columns: 0 for synthetic and the
+picture report; for clean/broken/hostile they are the VERTICAL scroll bar (seen in the images), no horizontal bar.
+
+Looked at (Claude, Read tool):
+- picture report part 1: header, case, summary ("8 findings (critical 0, high 1 ...)", "chain intact"), evidence
+  with attention high and "not proof"; the high finding "204 bytes after the end of the picture look like a program
+  (pe)" with not checked; the hostile Software value shown as [U+001B][2J[U+001B]]0;owned[U+0007]<script>alert(1)
+  </script> [U+202E]GIMP ... as plain text, wrapped, nothing run.
+- picture report part 4 (lower sections): Not checked list, Limits (code legend), Warnings none, Chain of custody
+  (intact, final fingerprint wording), Work files with "fingerprint matches the custody log". Readable.
+- clean-case part 4: capability and indicator findings, the case-wide Not checked list, start of Limits. Readable;
+  only a vertical scroll bar.
+- hostile-case part 4: the 20,000-character line wraps inside the column (no sideways scroll).
+- synthetic part 2: corrections, Not checked, Limits, Warnings, Chain of custody, Work files. Readable.
+Found and fixed: the AI finding's not-checked line said "C2PA manifests were found but not verified" even when no
+C2PA block exists; now "a C2PA / JUMBF block, where present, was not verified or read in full".
+Limits: pages longer than 6,000 px (clean, broken, hostile) were not seen below that line in a browser; one browser,
+one width; no print, zoom or screen-reader check.

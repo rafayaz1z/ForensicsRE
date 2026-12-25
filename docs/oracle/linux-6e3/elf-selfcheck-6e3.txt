@@ -1,0 +1,25 @@
+Candidates: ['tree/a_hardlink', 'tree/noname', 'tree/sub/c']
+Selection: {'not_a_regular_file': 1, 'not_elf': 1, 'hard_link_already_counted': 1, 'link_to_counted_file': 2, 'link_outside_folders': 1, 'link_broken': 1, 'links_seen': 4}
+
+PASS  3 candidates: a.so (or its hard link), noname, sub/c  (3 files, 3 real files)
+PASS  hard link counted once  (1)
+PASS  text file not taken (no ELF magic)  (1)
+PASS  nothing from the outside folder
+PASS  no folder could not be listed  ([])
+PASS  FIFO skipped without hanging  (1)
+PASS  4 file links seen (the folder link is not a file link)  (4)
+PASS  link and link chain to a counted file skipped  (2)
+PASS  link to a file outside the folders skipped  (1)
+PASS  broken link skipped  (1)
+PASS  linked folder not entered
+PASS  no link followed (every target was counted or outside)  (0)
+PASS  a second folder that is a link to the first adds nothing (like /usr/sbin -> bin)  (3 files, 1)
+
+Record keys: ['anomalies', 'attention', 'attention_reason', 'bits', 'capabilities', 'delay_imports', 'elf', 'exports', 'exports_total', 'imports', 'incomplete_steps', 'indicators', 'is_dll', 'kind', 'parse_error', 'parsed_ok', 'path', 'rules_fired', 'rules_truncated', 'seconds', 'sections', 'sha256', 'size', 'status', 'strings_truncated']
+PASS  record analyzed  (analyzed)
+PASS  exports saved  (['fopen', 'readdir'])
+PASS  section names, flags and entropy saved  (['', '.interp', '.note.gnu.build-id', '.dynsym', '.dynstr', '.text', '.dynamic', '.shstrtab'])
+PASS  indicator values saved  ({'url': ['http://example.org/help'], 'ip': ['10.1.2.3'], 'domain': ['example.org'], 'email': []})
+PASS  ELF facts saved  ({'machine': 'x86-64', 'endian': 'little', 'type': 'DYN (shared object or PIE)', 'linking': 'dynamic', 'stripped': True})
+
+SELF-CHECK: 18 passed, 0 failed

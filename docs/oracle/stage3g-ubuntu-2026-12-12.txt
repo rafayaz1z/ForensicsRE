@@ -1,0 +1,10 @@
+Stage 3g full tests on Ubuntu 26.04.1, session 2026-12-12b, over ssh (alias forensicsre-vm). Zip of commit ccaa5ea made with git -c core.autocrlf=false archive: 260 files, 0 with CR bytes, SHA-256 9ec228f917b4d1cdadea65ac016b4f60436769c30dcfd6b2b2be8adef928281d (checked on the VM below). Folder ~/forensicsre-6e3/src-3g; no sudo. Output copied unchanged from lab/out/vm-3g.txt.
+
+== checksum
+9ec228f917b4d1cdadea65ac016b4f60436769c30dcfd6b2b2be8adef928281d  src-3g.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 637 tests in 13.856s
+
+OK (skipped=2)

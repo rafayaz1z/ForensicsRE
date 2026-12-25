@@ -1,0 +1,22 @@
+Files inside programs (gap G14, re-08), 2026-12-19. Samples: lab/nested_samples.sh (harmless, built in the VM).
+lab/oracle_nested.py: SHA-256 of every program, ZIP and PNG found inside, layer by layer, against 7z:
+equal  s1.exe ours 1 7z 1 []
+equal  s2.exe ours 2 7z 2 []
+equal  s3.exe ours 2 7z 2 []
+equal  s4.exe ours 4 7z 4 []
+equal  s5.exe ours 4 7z 4 []
+equal  s6.exe ours 2 7z 2 []
+equal  s7.exe ours 5 7z 5 []
+equal  s8.exe ours 1 7z 1 []
+21 files by 7z; samples that differ: 0
+
+.NET program built with csc and three embedded files (program, ZIP with two programs, PNG): all 5 found, the 3 direct ones with the known SHA-256.
+
+Ordinary programs, lab/nested_scan.py, random samples (seed 9), System32/SysWOW64 set:
+1200 files | 1189 analyzed | 11 skipped | 0 crashes
+with a finding: 1 Counter({'info': 1}) | slowest (13.91, 'media_bin_64.dll')
+rules of medium or more: []
+Program Files set:
+1200 files | 1158 analyzed | 42 skipped | 0 crashes
+with a finding: 2 Counter({'info': 2}) | slowest (22.43, 'msmdlocal.dll')
+rules of medium or more: []

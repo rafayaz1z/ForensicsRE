@@ -1,0 +1,44 @@
+rx-19 (2026-12-22, gap G23): function names in stripped static programs built with uClibc-ng and with the C libraries of 32-bit MIPS;
+Go programs whose names were replaced on purpose.
+
+1. C library fingerprints (forensicsre/data/libc_patterns_extra.json, made by lab/make_libc_patterns.py)
+   Source: Bootlin prebuilt toolchains (lab/get_toolchains.py; each tarball checked against the SHA-256 Bootlin publishes; 20 of 20 OK):
+     uClibc-ng 1.0.54 (stable-2025.08) and 1.0.50 (stable-2024.05) for x86-64, i686, ARMv7 (hard float), AArch64, MIPS32 and MIPS32el;
+     glibc 2.41 / 2.39 and musl 1.2.5 for MIPS32 and MIPS32el; libgcc of the 2025.08 toolchains.
+   New in the maker and the matcher: 32-bit MIPS in both byte orders (groups "mips" and "mipsel"); every word a relocation touches is left out
+   whole; a MIPS fingerprint needs 40 fixed bytes when it has holes (24 without), and is looked up by its first 8 bytes without a hole.
+   MIPS64 is not read (its relocations are packed differently).
+
+2. Against unstripped twins (lab/functions_samples_tc.sh: two programs of our own, -O2, -Os, -O1, built with the 2025.08 toolchains = 60
+   programs; lab/oracle_functions.py, answer key = the symbols of the unstripped twin), in the Ubuntu VM:
+   aarch64-uclibc files 6 | function starts found 2745 of 2775 (98.9%), not in the answer key 39 | named right 2070, wrong 0, at no function 30 | 0.5 s per file
+   armv7-eabihf-uclibc files 6 | function starts found 2684 of 2805 (95.7%), not in the answer key 416 | named right 2087, wrong 0, at no function 30 | 0.3 s per file
+   mips32-glibc   files 6 | function starts found 6282 of 8019 (78.3%), not in the answer key 150 | named right 5011, wrong 0, at no function 0 | 0.5 s per file
+   mips32-musl    files 6 | function starts found 1234 of 1614 (76.5%), not in the answer key 6 | named right 966, wrong 0, at no function 0 | 0.1 s per file
+   mips32-uclibc  files 6 | function starts found 2256 of 2664 (84.7%), not in the answer key 12 | named right 1779, wrong 0, at no function 6 | 0.2 s per file
+   mips32el-glibc files 6 | function starts found 6285 of 8022 (78.3%), not in the answer key 150 | named right 5014, wrong 0, at no function 0 | 0.5 s per file
+   mips32el-musl  files 6 | function starts found 1234 of 1614 (76.5%), not in the answer key 6 | named right 966, wrong 0, at no function 0 | 0.1 s per file
+   mips32el-uclibc files 6 | function starts found 2259 of 2673 (84.5%), not in the answer key 12 | named right 1782, wrong 0, at no function 6 | 0.2 s per file
+   x86-64-uclibc  files 6 | function starts found 2985 of 3051 (97.8%), not in the answer key 45 | named right 2091, wrong 0, at no function 33 | 0.6 s per file
+   x86-i686-uclibc files 6 | function starts found 2712 of 2784 (97.4%), not in the answer key 39 | named right 2067, wrong 0, at no function 33 | 1.0 s per file
+   Before rx-19 (same twins, code of rx-18): named right per group 0 to 39, 6 wrong (ARMv7 uClibc); MIPS: no names at all.
+   Repaired on the way: 33 wrong MIPS names with the first threshold (short bodies that differ only in relocated words) -> stricter
+   threshold; 9 wrong names "htonl" where the key says "__bswapsi2" (the same bytes) -> libgcc added, the body now carries both names.
+   Speed: MIPS lookups first took up to 19 s per file (empty keys); with the hole-free window 0.1 to 0.5 s.
+   Older twin sets repeated (named right / wrong, rx-18 -> rx-19): re40/s4 63,096/0 -> 63,264/0; rx06s1 67,855/0 -> 67,855/0;
+   fn-1 45,297/6 -> 45,321/6 (the same 6 as before); re31/s2 13,717/0 -> 13,717/0.
+   Function starts on MIPS are found from calls only (no table): 76.5 to 84.7 % of the starts.
+
+3. Go programs with replaced names (gocode.replaced, lab/go_garble_samples.sh, lab/oracle_go_garble.py)
+   garble 0.17.0 with Go 1.26.8; three programs of our own, six processors (amd64, 386, arm64, arm, mips, mipsle), each built plain,
+   stripped (-s -w), with garble and with garble -literals; and one Windows x64 pair. Answer key: the build (file name).
+   Also 100 ordinary Go programs (the official Go toolchains in ~/gotools and garble itself): none may be called replaced.
+   Result: TOTAL right 174, wrong 0.
+   Found on the way: garble also replaces the first number of the table of functions; on Windows (no section names) the table was not
+   found at all -> the table is now also found by its shape (only when Go's runtime is named in the file).
+   The real names are NOT found again: the finding says which share of names is made up, not what they were.
+
+Does NOT check: MIPS64, MIPS16/microMIPS C libraries, other uClibc builds (other options than Bootlin's), big-endian ARM, PowerPC, RISC-V;
+functions behind a switch or a call that never comes back in programs without a table (MIPS starts 76 to 85 %); the real names of a
+garbled Go program; garble's -tiny and -seed options; Go programs from before 1.20 with a replaced first number.
+   Totals: named right 23,833, wrong 0 (rx-18 on the same twins: 102 right, 6 wrong).

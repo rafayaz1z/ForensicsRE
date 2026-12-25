@@ -1,0 +1,15 @@
+vx-03: guess of the operating system, 2026-12-20. Only lab targets: Metasploitable 2 (192.168.20.128), the Ubuntu VM, 127.0.0.1.
+
+target (what it really is)        from               all signs                          without greetings                     nmap 7.98 -O
+Metasploitable (Ubuntu 8.04,      Windows            Linux, Ubuntu 8.04: 183 points     Linux 2.6: 48, low                   -
+  kernel 2.6.24)                  Ubuntu, no root    Linux, Ubuntu 8.04: 183            -                                    -
+                                  Ubuntu, --raw      Linux, Ubuntu 8.04: 208            Linux 2.6: 73, medium                Linux 2.6.9 to 2.6.33
+Ubuntu VM (26.04, kernel 7.0)     Windows            Linux, Ubuntu 26.04: 80, medium    Linux: 30, low                       -
+                                  itself, --raw      Linux, Ubuntu 26.04: 105, medium   Linux: 55, low                       Linux 5.0 to 6.2 (97 %), no exact match
+Windows 11                        itself             Windows: 58, low                   Windows: 58, low                     not asked
+Runner-up in every case: BSD and macOS with 8 to 12 points (the same hop counter).
+
+Signs used: name in an answer, OpenSSH version of an Ubuntu or Debian release, ports 135+445, 3389, 5985, 111, hop counter of one ping, first TCP window
+(Windows: SIO_TCP_INFO, rounded; Linux: TCP_INFO), and with --raw the hop counter, window and order of options of one answer to a SYN made by hand.
+Measured here: Linux 2.6.24: window 5792 (5840 without time stamps), order MSTNW; Linux 7.0: 65160/64240, MSTNW; Windows 11 to itself: 65535, hop counter 128.
+From general descriptions, not measured: Linux 3 and 4, older Windows, BSD, macOS, Cisco. OpenSSH versions: package lists of Ubuntu and Debian.

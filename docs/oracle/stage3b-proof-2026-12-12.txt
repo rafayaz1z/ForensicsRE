@@ -1,0 +1,42 @@
+Stage 3b proof, 2026-12-12, Windows 11, Python 3.14.6 | code: working tree on top of b7dbbdd
+
+A. Real case: C:\Windows\System32\notepad.exe (registered in place, static analysis, read only)
+  analysis attention: none found | findings: ['F0001', 'F0002', 'F0003']
+  format: forensicsre-report-data/1 | tool {'name': 'ForensicsRE', 'version': '0.1.0'} | packs {'capabilities-core': '0.5.0', 'starter-guides': '0.1.0'}
+  case: NOTEPAD3B | authorization confirmed: True
+  evidence E001: C:\Windows\System32\notepad.exe | recheck unchanged | attention [{'finding_id': 'F0001', 'level': 'none found'}]
+  findings: 3 {'critical': 0, 'high': 0, 'medium': 0, 'low': 0, 'info': 3} | lines skipped: 0
+    F0001 info    conf=medium       not_checked=yes          Program summary: A 64-bit Windows program (EXE), with windows (GUI), f
+    F0002 info    conf=high         not_checked=yes          Contains web addresses or IP addresses
+    F0003 info    conf=medium       not_checked=yes          Indicators extracted: 3 URLs, 0 IPs, 2 domains, 0 e-mail addresses, pl
+  case-wide not checked: 6 entries; general limits: 5
+  custody: intact True | chain intact | lines 5 | final fingerprint b28f364fc6fc7762cb2a6f6e2f2060ab1f1d7816b6bfe2c2e02b4b6b7dc050e6 | damaged lines []
+  work files: [('E001-programs_malware-001-indicators.json', 'matches'), ('E001-programs_malware-001-strings.json', 'matches'), ('E001-programs_malware-001.json', 'matches')]
+  warnings: 0
+  case folder unchanged after building the data (every file: bytes and time): True
+  notepad.exe SHA-256 unchanged: True 468ffe129c395abf...
+  JSON size of the report data: 8200 bytes; same data when built again: True
+
+B. Hand-built case with a damaged findings line and a broken custody chain
+  format: forensicsre-report-data/1 | tool {'name': 'ForensicsRE', 'version': '0.1.0'} | packs {'capabilities-core': '0.5.0', 'starter-guides': '0.1.0'}
+  case: T3B | authorization confirmed: True
+  evidence E001: D:\fre-3b-proof\B\evidence-files\tool.elf | recheck unchanged | attention [{'finding_id': 'F0001', 'level': 'high'}]
+  findings: 8 {'critical': 0, 'high': 2, 'medium': 0, 'low': 2, 'info': 4} | lines skipped: 1
+    F0002 high    conf=medium       not_checked=yes          Small program built around a network shell (reverse or bind shell)
+    F0003 high    conf=medium       not_checked=yes          Can give a remote computer a command shell (reverse shell)
+    F0007 low     conf=not recorded not_checked=not recorded Manual note: seen on the desktop
+    F0008 low     conf=high         not_checked=yes          Correction: seen in the Downloads folder
+    F0001 info    conf=medium       not_checked=yes          Program summary: A 64-bit Linux/Unix dynamically linked program (PIE) 
+    F0004 info    conf=high         not_checked=yes          Uses socket functions (local or network; not decided)
+    F0005 info    conf=medium       not_checked=yes          Can connect to other computers
+    F0006 info    conf=medium       not_checked=yes          Indicators extracted: 0 URLs, 0 IPs, 0 domains, 0 e-mail addresses, pl
+  case-wide not checked: 9 entries; general limits: 5
+  custody: intact False | at line 4: content was changed after it was written (entry_hash does not match) | lines 7 | final fingerprint None | damaged lines []
+  work files: [('E001-programs_malware-001-indicators.json', 'matches'), ('E001-programs_malware-001-strings.json', 'matches'), ('E001-programs_malware-001.json', 'matches')]
+  warnings: 2
+    [findings_line_skipped] Findings file: could not read line 9: not valid JSON (Expecting value). The line was skipped in this report (the file was not changed).
+    [custody_not_intact] The custody log is NOT intact: at line 4: content was changed after it was written (entry_hash does not match). No final fingerprint is given for it.
+  damaged findings line written at line 9
+  case folder unchanged after building the data: True
+
+throw-away folder removed: True

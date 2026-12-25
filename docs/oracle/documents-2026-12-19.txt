@@ -1,0 +1,11 @@
+Documents and scripts (gap G8, re-09), 2026-12-19. Only harmless files; nothing was run.
+
+Macros (lab/oracle_vba.py, olevba 0.60.2), nine files that come with Microsoft Office:
+  145 of 145 macro modules, 548,239 characters, the source text is the same. olevba also lists a "VBA_P-code" text for
+  EXPTOOWS.XLA; that is its view of the compiled form, which our reader does not show.
+PDF (lab/oracle_pdf.py, files written by pikepdf/qpdf): JavaScript in 4 places and one embedded file, saved in 5 forms
+  (plain, objects packed, linearized, not compressed, encrypted): 20 of 20 as expected; in the 4 encrypted ones the reader says
+  that nothing inside was read. 22 ordinary PDFs of the Ubuntu VM: no signs; never fewer objects than qpdf (old versions of
+  objects count too).
+Scripts (lab/script_scan.py), 2,169 ordinary scripts of this PC: 1,991 without a sign above info, 92 low, 86 medium (4.0%), 0 high.
+  There is no oracle and no planted set beyond the unit tests: the hit rate on real unwanted scripts is not known.

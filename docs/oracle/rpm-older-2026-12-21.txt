@@ -1,0 +1,27 @@
+vx-10 rpm-older: our readers of the RPM database against rpm 6.0.1 itself
+Date: 2026-12-21. Made in the Ubuntu VM with lab/vx10_make_rpmdbs.sh (lab only).
+
+Test files: 300 small noarch packages we built ourselves with rpmbuild (names fre-test-1 ... fre-test-300, epochs 0 to 3,
+descriptions of 0 to 3,000 bytes so that the Berkeley DB file needs chains of overflow pages). They were put only into
+throwaway database folders (rpm -i --justdb --dbpath ~/vx10/sqlite); nothing was installed on the VM.
+  ndb form:          rpmdb --rebuilddb --define '_db_backend ndb'  (Packages.db, 1,059,936 bytes)
+  Berkeley DB form:  db5.3_load (Berkeley DB 5.3.28, Ubuntu package db5.3-util) with the package heads of the sqlite
+                     database as values and the package numbers as keys, page sizes 4,096 and 16,384
+                     (Packages, 1,576,960 and 2,670,592 bytes). rpm cannot write this form any more; it reads it with
+                     its own read-only reader (bdb_ro).
+  SHA-256: sqlite cf318a57e7408bb072633c5a73aa980d5aaf05e0726a5ac1c33246e70ca2105a, ndb 19409345eb5c63a166258c3f76e782c27306391bdcaba548fe90838fef551551,
+           bdb c7a6a3e6f82bda830846797d03e2f3461cf6f95000cdd209d2b4a1d7abb1c12a, bdb16k 7be84b7d02b8b37f5f9149f287598c2735d85387d4306319280cb1f74e4b06e5
+
+Oracle: rpm -qa --dbpath DIR [--define '_db_backend bdb_ro' | ndb] --qf '%{NAME} %{EPOCHNUM}:%{VERSION}-%{RELEASE} %{ARCH}\n'
+  rpm reads 300 of 300 from each form.
+Ours (morepackages.rpm, own code, standard library only):
+  sqlite  300 of 300 equal
+  ndb     300 of 300 equal; 300 of 300 check values (Adler-32 over head, value and filling) fit
+  bdb     300 of 300 equal (4,096 bytes per page)
+  bdb16k  300 of 300 equal (16,384 bytes per page)
+Small copies (12 packages) are in tests/data/rpmdb; rpm reads 12 of 12 from each.
+
+Module streams: files /etc/dnf/modules.d/*.module are read and named in the finding. Not tested on a real RHEL 8 or 9
+(none in the lab); the lists do not say for which stream an entry is, so this is not compared.
+Not tried: a database written by a real CentOS 7 or SUSE system (no such system in the lab; only rpm's own forms made here);
+Berkeley DB files in big-endian order (code reads both; no file to try); Berkeley DB with checksums or encryption.

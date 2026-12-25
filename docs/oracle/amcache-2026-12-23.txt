@@ -1,0 +1,15 @@
+  plaso10/Amcache.hve
+    files (path, time, SHA-1, maker, product, version): ours 30, tool 30, rows that differ 0
+    programs (name, time, version, maker, source, folder): ours 75, tool 75, rows that differ 0
+  plaso2017/Amcache.hve
+    files (path, time, SHA-1, maker, product, version): ours 247, tool 247, rows that differ 2
+      only ours ('c:\\program files (x86)\\windows kits\\10\\debuggers\\x64\\list.exe', '2017-08-03 11:34:09', 'aba9747c6f8a4a1c000003e337aa142f1e9ab855', '', '', '')
+      only tool ('c:\\program files (x86)\\windows kits\\10\\debuggers\\x64\\list.exe', '2017-08-03 11:34:09', 'aba9747c6f8a4a1c03e337aa142f1e9ab855', '', '', '')
+    programs (name, time, version, maker, source, folder): ours 74, tool 74, rows that differ 0
+  APTSimulatorVM/Amcache.hve
+    files (path, time, SHA-1, maker, product, version): ours 123, tool 123, rows that differ 0
+    programs (name, time, version, maker, source, folder): ours 90, tool 90, rows that differ 0
+TOTAL 3834 checks, 2 rows that differ
+
+The two rows are one entry. SHA-1 values have 40 characters; ours has 40, the plugin's has 36: it removes every "0000" from the stored text, also the
+one in the middle, not only the four zeros at the start. Ours is the stored value.

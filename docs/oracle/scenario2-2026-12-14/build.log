@@ -1,0 +1,3 @@
+V1 ext4: 60 documents encrypted to .locked, 3 notes, log line
+V2 FAT32: archive x.zip 21346 bytes written then deleted (zip header at byte 1470308352)
+image scenario2.img 2147483648 bytes sha256 20a8f72a14df1cfbde33ec3b5839ee0843f3b640e4bde555620ed8be5983c635; 129 ground-truth items

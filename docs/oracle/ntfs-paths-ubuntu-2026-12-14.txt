@@ -1,0 +1,23 @@
+Run on Ubuntu 26.04.1 over ssh from the zip of exactly commit fcf40b7 (SHA-256 0f52aab0...6f1a, 534 files, 0 CR bytes), folder ~/forensicsre-6e3/src-ntfs-paths-fcf40b7:
+  python3 lab/ntfs_paths_oracle.py --images ~/forensicsre-6e3/ntfs-oracle-1214c --work ~/forensicsre-6e3/ntfs-paths-fcf40b7 --out ...
+
+NTFS path oracle: our ntfs.read_volume() paths against ntfsls (ntfs-3g)
+ntfsls v2022.10.3 (libntfs-3g) - Display information about an NTFS Volume.
+Python 3.14.4
+
+A. Existing oracle images (/home/labuser/forensicsre-6e3/ntfs-oracle-1214c)
+  ntfs-16m.img: ntfsls exit 0, 19 entries; same path 19, different 0; records read 76, paths {'named_records': 20, 'complete': 20, 'without_path': 0}
+  ntfs-32m-c1024.img: ntfsls exit 0, 14 entries; same path 14, different 0; records read 27, paths {'named_records': 15, 'complete': 15, 'without_path': 0}
+  ntfs-32m-s4096.img: ntfsls exit 0, 14 entries; same path 14, different 0; records read 27, paths {'named_records': 15, 'complete': 15, 'without_path': 0}
+  ntfs-64m-c512.img: ntfsls exit 0, 19 entries; same path 19, different 0; records read 75, paths {'named_records': 20, 'complete': 20, 'without_path': 0}
+  ntfs-64m-c65536.img: ntfsls exit 0, 14 entries; same path 14, different 0; records read 64, paths {'named_records': 15, 'complete': 15, 'without_path': 0}
+
+B. New image: nested folders, Urdu/Chinese/space names, deleted files and a deleted folder
+  planted: 9 files; deleted files ['Docs/report.docx', 'Projects/Falcon/2024/Q4/budget.csv']; deleted folder ['Old/Sub']
+  nested.img: ntfsls exit 0, 28 entries; same path 28, different 0; records read 92, paths {'named_records': 33, 'complete': 33, 'without_path': 0}
+    deleted record 69: our path '/Projects/Falcon/2024/Q4/budget.csv'
+    deleted record 76: our path '/Docs/report.docx'
+    deleted record 80: our path '/Old/Sub'
+    deleted record 81: our path '/Old/Sub/deep.txt'
+
+TOTAL: 108 of 108 ntfsls paths equal to ours; 0 different

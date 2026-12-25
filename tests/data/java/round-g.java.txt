@@ -1,0 +1,459 @@
+public class JavaRound {
+    static int log;
+    int count;
+    boolean on;
+    float part;
+    java.lang.String name;
+
+    JavaRound(java.lang.String n, int c) {
+        super();
+        this.part = 1.5f;
+        this.name = n + "!";
+        this.count = c;
+    }
+
+    int add(int x) {
+        JavaRound stack0 = null;
+        int stack0_ = 0;
+        int stack1 = 0;
+        this.count = this.count + x;
+        stack0 = this;
+        if (!this.on)
+        {
+            stack1 = 1;
+        }
+        else
+        {
+            stack1 = 0;
+        }
+        stack0.on = stack1 != 0;
+        if (this.on)
+        {
+            stack0_ = this.count;
+        }
+        else
+        {
+            stack0_ = -this.count;
+        }
+        return stack0_;
+    }
+
+    static boolean T(java.lang.String s, boolean v) {
+        int stack0 = 0;
+        int stack1 = 0;
+        stack0 = log * 2;
+        if (v)
+        {
+            stack1 = 1;
+        }
+        else
+        {
+            stack1 = 0;
+        }
+        log = stack0 + stack1;
+        java.lang.System.out.print(s);
+        return v;
+    }
+
+    static int gcd(int a, int b) {
+        int t = 0;
+        while (true)
+        {
+            if (b == 0)
+            {
+                break;
+            }
+            t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
+    }
+
+    static java.lang.String kind(int n) {
+        String stack0 = null;
+        if (n < 0)
+        {
+            return "negative";
+        }
+        if (n == 0)
+        {
+            return "zero";
+        }
+        if (!(n >= 10 || n % 2 != 1))
+        {
+            return "small odd";
+        }
+        if (!(n <= 1000 && n != 500))
+        {
+            stack0 = "big";
+        }
+        else
+        {
+            stack0 = "plain";
+        }
+        return stack0;
+    }
+
+    static int loops(int n) {
+        int s = 0;
+        int i = 0;
+        int j = 0;
+        s = 0;
+        i = 0;
+        while (true)
+        {
+            if (i >= n)
+            {
+                break;
+            }
+            if (i != 3)
+            {
+                if (i > 12)
+                {
+                    break;
+                }
+                j = i;
+                while (true)
+                {
+                    if (j <= 0)
+                    {
+                        break;
+                    }
+                    if (j % 5 == 4)
+                    {
+                        break;
+                    }
+                    s = s + j * i;
+                    j -= 1;
+                }
+            }
+            i += 1;
+        }
+        do
+        {
+            s -= 7;
+            n -= 1;
+        } while (n > 0);
+        return s;
+    }
+
+    static java.lang.String pick(int k) {
+        String r = null;
+        r = "x";
+        switch (k)
+        {
+            case 0:
+                r = "a";
+                break;
+            case 1:
+            case 2:
+                r = r + "bc";
+                break;
+            case 3:
+                return "ret";
+            case 1000:
+                r = r + k;
+                break;
+            default:
+                r = "def";
+                break;
+        }
+        return r + k;
+    }
+
+    static int safe(java.lang.String s) {
+        int r = 0;
+        java.lang.NumberFormatException e = null;
+        java.lang.IllegalStateException e_3 = null;
+        r = 1;
+        try
+        {
+            r = java.lang.Integer.parseInt(s);
+            if (r == 5)
+            {
+                throw new java.lang.IllegalStateException("five");
+            }
+        }
+        catch (java.lang.NumberFormatException ex)
+        {
+            e = ex;
+            r = -1;
+        }
+        catch (java.lang.IllegalStateException ex)
+        {
+            e_3 = ex;
+            r = e_3.getMessage().length();
+        }
+        return r;
+    }
+
+    static int hash(java.lang.String s) {
+        int h = 0;
+        int i = 0;
+        h = -2128831035;
+        i = 0;
+        while (true)
+        {
+            if (i >= s.length())
+            {
+                break;
+            }
+            h = h ^ s.charAt(i);
+            h = h * 16777619;
+            h = h << 5 | h >>> 27;
+            i += 1;
+        }
+        return h;
+    }
+
+    static long wide(long x) {
+        long y = 0L;
+        long stack0 = 0L;
+        int stack1 = 0;
+        y = x * 3L - 10L;
+        y = y ^ 366503875925L;
+        stack0 = y >> 3 & -8L;
+        if (y > 5L)
+        {
+            stack1 = 1;
+        }
+        else
+        {
+            stack1 = 0;
+        }
+        return stack0 | (long) stack1;
+    }
+
+    static double real(double x) {
+        if ((x >= 1.5))
+        {
+            return -x;
+        }
+        if (!(x < 0.5))
+        {
+            return x / 3.0;
+        }
+        return java.lang.Math.sqrt(x) + (double) (int) (x * 100.0) + (double) (float) x;
+    }
+
+    static int arr(int n) {
+        int[] a = null;
+        int i = 0;
+        int[][] j = null;
+        byte[] b = null;
+        int stack0 = 0;
+        int stack1 = 0;
+        a = new int[n];
+        i = 0;
+        while (true)
+        {
+            if (i >= a.length)
+            {
+                break;
+            }
+            a[i] = n - i;
+            i += 1;
+        }
+        int[] tmp1 = a;
+        tmp1[1] = tmp1[1] + 5;
+        int[] tmp2 = a;
+        tmp2[2] = tmp2[2] + 1;
+        j = new int[2][3];
+        j[0] = a;
+        byte[] tmp3 = new byte[3];
+        tmp3[0] = 1;
+        tmp3[1] = -2;
+        tmp3[2] = 3;
+        b = tmp3;
+        stack0 = j[0][1] * 100 + a[2];
+        if (j[1] == null)
+        {
+            stack1 = 1;
+        }
+        else
+        {
+            stack1 = 0;
+        }
+        return stack0 + stack1 + b[1];
+    }
+
+    static boolean logic(int a, int b) {
+        String stack0 = null;
+        int stack0_ = 0;
+        int stack1 = 0;
+        stack0 = "a";
+        if (a > 1)
+        {
+            stack1 = 1;
+        }
+        else
+        {
+            stack1 = 0;
+        }
+        IL_004C:
+        {
+            IL_004B:
+            {
+                IL_0047:
+                {
+                    if (JavaRound.T(stack0, stack1 != 0))
+                    {
+                        stack0 = "b";
+                        if (b > 1)
+                        {
+                            stack1 = 1;
+                        }
+                        else
+                        {
+                            stack1 = 0;
+                        }
+                        if (JavaRound.T(stack0, stack1 != 0))
+                        {
+                            break IL_0047;
+                        }
+                    }
+                    stack0 = "c";
+                    if (a == b)
+                    {
+                        stack1 = 1;
+                    }
+                    else
+                    {
+                        stack1 = 0;
+                    }
+                    if (!JavaRound.T(stack0, stack1 != 0))
+                    {
+                        break IL_004B;
+                    }
+                    stack0 = "d";
+                    if (a < 0)
+                    {
+                        stack1 = 1;
+                    }
+                    else
+                    {
+                        stack1 = 0;
+                    }
+                    if (JavaRound.T(stack0, stack1 != 0))
+                    {
+                        break IL_004B;
+                    }
+                }
+                stack0_ = 1;
+                break IL_004C;
+            }
+            stack0_ = 0;
+        }
+        return stack0_ != 0;
+    }
+
+    static java.lang.String chars(java.lang.String s) {
+        char[] c = null;
+        int i = 0;
+        c = s.toCharArray();
+        i = 0;
+        while (true)
+        {
+            if (i >= c.length)
+            {
+                break;
+            }
+            if (!(c[i] < 'a' || c[i] > 'z'))
+            {
+                c[i] = (char) (c[i] - 97 + 65);
+            }
+            else
+            {
+                if (c[i] == ' ')
+                {
+                    c[i] = '_';
+                }
+            }
+            i += 1;
+        }
+        return new java.lang.String(c);
+    }
+
+    static java.lang.Object cast(java.lang.Object o) {
+        if ((o instanceof String))
+        {
+            return java.lang.Integer.valueOf(((String) o).length());
+        }
+        if ((o instanceof java.lang.Integer))
+        {
+            return java.lang.Integer.valueOf(((java.lang.Integer) o).intValue() + 1);
+        }
+        return "none";
+    }
+
+    static int lam(int n) {
+        java.util.function.IntUnaryOperator f = null;
+        java.util.function.IntBinaryOperator g = null;
+        f = (p0) -> JavaRound.lambda_lam_0(n, (int) p0);
+        g = java.lang.Math::max;
+        return f.applyAsInt(4) + g.applyAsInt(n, 7);
+    }
+
+    static int endless(int n) {
+        int i = 0;
+        i = 0;
+        while (true)
+        {
+            i += 3;
+            if (i > n)
+            {
+                return i;
+            }
+            if (i != 9)
+            {
+                continue;
+            }
+            i += 1;
+        }
+    }
+
+    public static void main(java.lang.String[] args) {
+        int i = 0;
+        int a = 0;
+        int b = 0;
+        JavaRound r = null;
+        i = -2;
+        while (true)
+        {
+            if (i >= 14)
+            {
+                break;
+            }
+            java.lang.System.out.println(i + " " + JavaRound.gcd(i * 6 + 100, 36) + JavaRound.kind(i) + JavaRound.loops(i) + JavaRound.pick(i) + JavaRound.wide((long) i) + " " + JavaRound.endless(i) + " " + JavaRound.lam(i));
+            i += 1;
+        }
+        java.lang.System.out.println(JavaRound.kind(500) + JavaRound.kind(2000) + JavaRound.loops(40) + JavaRound.pick(1000) + JavaRound.safe("12") + JavaRound.safe("x") + JavaRound.safe("5") + " " + JavaRound.hash("ForensicsRE ا") + " " + JavaRound.arr(5));
+        java.lang.System.out.println(JavaRound.real(2.0) + " " + JavaRound.real(1.0) + " " + JavaRound.real(0.25) + " " + JavaRound.real(Double.NaN));
+        a = 0;
+        while (true)
+        {
+            if (a >= 4)
+            {
+                break;
+            }
+            b = 0;
+            while (true)
+            {
+                if (b >= 4)
+                {
+                    break;
+                }
+                java.lang.System.out.println(JavaRound.logic(a, b) + " " + log);
+                b += 1;
+            }
+            a += 1;
+        }
+        r = new JavaRound("n", 3);
+        java.lang.System.out.println(r.add(4) + " " + r.add(5) + r.name + r.part + JavaRound.chars("hello World {x}") + java.lang.String.valueOf(JavaRound.cast("abc")) + java.lang.String.valueOf(JavaRound.cast(java.lang.Integer.valueOf(4))) + java.lang.String.valueOf(JavaRound.cast(java.lang.Double.valueOf(2.5))));
+    }
+
+    private static int lambda_lam_0(int n, int v) {
+        return v * n;
+    }
+}

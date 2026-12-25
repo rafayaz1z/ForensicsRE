@@ -1,0 +1,12 @@
+{
+  "id": "text_from_images",
+  "name": "Text from Images",
+  "description": "OCR for pictures and scans",
+  "level": "3",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": [
+    "picture"
+  ]
+}

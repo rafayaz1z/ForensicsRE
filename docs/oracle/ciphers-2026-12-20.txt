@@ -1,0 +1,19 @@
+rx-01: our own ciphers (forensicsre/engines/ciphers.py), 2026-12-20. Used only for reading, never for protecting.
+
+1. Files of NIST's Cryptographic Algorithm Validation Program (csrc.nist.gov, downloaded 2026-12-20; works of the US government, no
+   copyright in the USA), every case encrypted and decrypted by us (lab/oracle_ciphers.py nist):
+   KAT_AES.zip         a203b16c9246b2ebae31dee5de21a606be80cf78ceabaca37150236fa098eb60
+   aesmmt.zip          12d1616f7a713e807714055973f04efc402f46a14e3d81869717c7ace4ecbaf0
+                       AES ECB, CBC, CFB128, OFB with 128, 192 and 256 bits: 60 files, 8,552 cases equal, 0 different
+   gcmtestvectors.zip  f9fc479e134cde2980b3bb7cddbcb567b2cd96fd753835243ed067699f26a023
+                       AES-GCM: 6 files, 47,250 cases equal, 0 different (cases with a wrong tag are refused)
+   KAT_TDES.zip        19d8841f84ae3415350b069a4768bd416c05a0533ee43e905ab099adb8ccb374
+   tdesmmt.zip         04db93728ebf994330b0ba4555d397f8f03c29fd8547d9d586219fabe00e8c78
+                       DES and 3DES, ECB, CBC, OFB: 21 files, 1,500 cases equal, 0 different
+   Not run: CFB1 and CFB8, the interleaved forms of 3DES, the Monte Carlo files (not in these downloads).
+2. RFCs (rfc-editor.org, IETF Trust licence): RFC 2268 (RC2) all 8 vectors, RFC 8439 (ChaCha20, Poly1305) 2, RFC 3686 (AES-CTR) 2.
+   These and some NIST cases stand in tests/test_ciphers.py.
+3. Random data against cryptography 46.0.5 and OpenSSL 3.5.5 in the Ubuntu VM (lab/oracle_ciphers.py openssl): AES ECB, CBC, CTR, GCM,
+   ChaCha20, ChaCha20-Poly1305 and 3DES-CBC 400 each, RC2 (128, 40, 64 bits) and DES 60 each: all equal.
+Speed on the owner's PC, one process: AES-256-CBC 6 MB/s, ChaCha20 0.4, RC2 0.25, 3DES 0.12 MB/s.
+Not protected against a watcher who measures time; not meant for secrets.

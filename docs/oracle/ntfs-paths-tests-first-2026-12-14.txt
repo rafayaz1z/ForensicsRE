@@ -1,0 +1,251 @@
+Tests first for demo build item 2 (branch ntfs-paths): new tests/test_ntfs_paths.py and the extended tests/ntfs_builders.py (defaults give byte-identical samples: sample() SHA-256 c91ab256...6101 old and new) run on the OLD product code (main 87ee76e), Windows 11.
+Made with: py -3.14 -m unittest -v tests.test_ntfs_paths
+
+Python 3.14.6
+
+test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) ... 
+  test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=0) ... ERROR
+  test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=-1) ... ERROR
+  test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=1000000000) ... ERROR
+  test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=True) ... ERROR
+  test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=2.5) ... ERROR
+test_cli (tests.test_ntfs_paths.OptionTests.test_cli) ... FAIL
+test_default_record_limit_recorded (tests.test_ntfs_paths.OptionTests.test_default_record_limit_recorded) ... ERROR
+test_deleted_finding_shows_paths (tests.test_ntfs_paths.OptionTests.test_deleted_finding_shows_paths) ... FAIL
+test_manifest (tests.test_ntfs_paths.OptionTests.test_manifest) ... FAIL
+test_option_changes_limit_and_is_stated (tests.test_ntfs_paths.OptionTests.test_option_changes_limit_and_is_stated) ... ERROR
+test_defaults_unchanged (tests.test_ntfs_paths.PathTests.test_defaults_unchanged) ... ok
+test_deleted_file_in_existing_folder (tests.test_ntfs_paths.PathTests.test_deleted_file_in_existing_folder) ... ERROR
+test_deleted_parent_folder_used_with_note (tests.test_ntfs_paths.PathTests.test_deleted_parent_folder_used_with_note) ... ERROR
+test_long_name_not_dos_name (tests.test_ntfs_paths.PathTests.test_long_name_not_dos_name) ... ERROR
+test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) ... 
+  test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=30) ... ERROR
+  test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=31) ... ERROR
+  test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=32) ... ERROR
+  test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=34) ... ERROR
+test_no_root_record (tests.test_ntfs_paths.PathTests.test_no_root_record) ... ERROR
+test_old_samples_still_read (tests.test_ntfs_paths.PathTests.test_old_samples_still_read) ... FAIL
+test_parent_beyond_records_read (tests.test_ntfs_paths.PathTests.test_parent_beyond_records_read) ... ERROR
+test_reused_parent_gives_no_path (tests.test_ntfs_paths.PathTests.test_reused_parent_gives_no_path) ... ERROR
+test_root_and_nested_paths (tests.test_ntfs_paths.PathTests.test_root_and_nested_paths) ... ERROR
+test_summary_counts_and_listing (tests.test_ntfs_paths.PathTests.test_summary_counts_and_listing) ... ERROR
+
+======================================================================
+ERROR: test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 197, in test_bad_values_refused
+    module.run(self.case, "E001", root=self.base, manifest=manifest, ntfs_records=v)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'ntfs_records'
+
+======================================================================
+ERROR: test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 197, in test_bad_values_refused
+    module.run(self.case, "E001", root=self.base, manifest=manifest, ntfs_records=v)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'ntfs_records'
+
+======================================================================
+ERROR: test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=1000000000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 197, in test_bad_values_refused
+    module.run(self.case, "E001", root=self.base, manifest=manifest, ntfs_records=v)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'ntfs_records'
+
+======================================================================
+ERROR: test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 197, in test_bad_values_refused
+    module.run(self.case, "E001", root=self.base, manifest=manifest, ntfs_records=v)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'ntfs_records'
+
+======================================================================
+ERROR: test_bad_values_refused (tests.test_ntfs_paths.OptionTests.test_bad_values_refused) (v=2.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 197, in test_bad_values_refused
+    module.run(self.case, "E001", root=self.base, manifest=manifest, ntfs_records=v)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'ntfs_records'
+
+======================================================================
+ERROR: test_default_record_limit_recorded (tests.test_ntfs_paths.OptionTests.test_default_record_limit_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 173, in test_default_record_limit_recorded
+    self.assertEqual(self.started()["ntfs_records"], {"value": 200, "default": 200, "changed": False})
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'ntfs_records'
+
+======================================================================
+ERROR: test_option_changes_limit_and_is_stated (tests.test_ntfs_paths.OptionTests.test_option_changes_limit_and_is_stated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 180, in test_option_changes_limit_and_is_stated
+    r = self.run_disk(ntfs_records=40)
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 157, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'ntfs_records'
+
+======================================================================
+ERROR: test_deleted_file_in_existing_folder (tests.test_ntfs_paths.PathTests.test_deleted_file_in_existing_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 87, in test_deleted_file_in_existing_folder
+    self.assertEqual(r["path"], "/Docs/gone.txt")
+                     ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_deleted_parent_folder_used_with_note (tests.test_ntfs_paths.PathTests.test_deleted_parent_folder_used_with_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 99, in test_deleted_parent_folder_used_with_note
+    self.assertEqual(r["path"], "/Old/left.txt")
+                     ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_long_name_not_dos_name (tests.test_ntfs_paths.PathTests.test_long_name_not_dos_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 83, in test_long_name_not_dos_name
+    self.assertEqual(rec(self.res, 33)["path"], "/Docs/Long Report Name.docx")
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=30)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 107, in test_loop_parent_not_folder_and_slash_name
+    self.assertIsNone(r["path"])
+                      ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=31)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 107, in test_loop_parent_not_folder_and_slash_name
+    self.assertIsNone(r["path"])
+                      ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 107, in test_loop_parent_not_folder_and_slash_name
+    self.assertIsNone(r["path"])
+                      ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_loop_parent_not_folder_and_slash_name (tests.test_ntfs_paths.PathTests.test_loop_parent_not_folder_and_slash_name) (record=34)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 107, in test_loop_parent_not_folder_and_slash_name
+    self.assertIsNone(r["path"])
+                      ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_no_root_record (tests.test_ntfs_paths.PathTests.test_no_root_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 133, in test_no_root_record
+    self.assertIsNone(r["path"])
+                      ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_parent_beyond_records_read (tests.test_ntfs_paths.PathTests.test_parent_beyond_records_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 113, in test_parent_beyond_records_read
+    self.assertIsNone(r["path"])
+                      ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_reused_parent_gives_no_path (tests.test_ntfs_paths.PathTests.test_reused_parent_gives_no_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 93, in test_reused_parent_gives_no_path
+    self.assertIsNone(r["path"])
+                      ~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_root_and_nested_paths (tests.test_ntfs_paths.PathTests.test_root_and_nested_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 73, in test_root_and_nested_paths
+    self.assertEqual(rec(self.res, 5)["path"], "/")
+                     ~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'path'
+
+======================================================================
+ERROR: test_summary_counts_and_listing (tests.test_ntfs_paths.PathTests.test_summary_counts_and_listing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 120, in test_summary_counts_and_listing
+    p = self.res["paths"]
+        ~~~~~~~~^^^^^^^^^
+KeyError: 'paths'
+
+======================================================================
+FAIL: test_cli (tests.test_ntfs_paths.OptionTests.test_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 203, in test_cli
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: run.py [-h] [--root ROOT]
+              {init,cases,evidence,finding,analyze,custody,report,ask,serve,board,addons,packs} ...
+run.py: error: unrecognized arguments: --ntfs-records 64
+
+
+======================================================================
+FAIL: test_deleted_finding_shows_paths (tests.test_ntfs_paths.OptionTests.test_deleted_finding_shows_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 190, in test_deleted_finding_shows_paths
+    self.assertIn("/Docs/gone.txt", f.detail)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/Docs/gone.txt' not found in 'The in-use flag of these records is off; their names and sizes are still in the record. Their data was not recovered and may be overwritten:\n  record 23 "gone.txt": size 1 byte\n  record 25 "Old": folder\n  record 26 "left.txt": size 1 byte'
+
+======================================================================
+FAIL: test_manifest (tests.test_ntfs_paths.OptionTests.test_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 215, in test_manifest
+    self.assertEqual(m["version"], "0.5.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.4.1' != '0.5.0'
+- 0.4.1
++ 0.5.0
+
+
+======================================================================
+FAIL: test_old_samples_still_read (tests.test_ntfs_paths.PathTests.test_old_samples_still_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 141, in test_old_samples_still_read
+    self.assertIn("path", r)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'path' not found in {'number': 0, 'state': 'in use', 'problems': [], 'sequence': 1, 'hard_links': 1, 'in_use': True, 'is_dir': False, 'base_record': 0, 'used_size': 344, 'attributes': [{'type': '0x10', 'name': '$STANDARD_INFORMATION', 'resident': True, 'size': 80}, {'type': '0x30', 'name': '$FILE_NAME', 'resident': True, 'size': 74}, {'type': '0x80', 'name': '$DATA', 'resident': False, 'start_vcn': 0, 'end_vcn': 15, 'allocated': 65536, 'size': 65536, 'runs': [(4, 16)]}], 'names': ['$MFT'], 'si': {'created': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}, 'modified': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}, 'mft_modified': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}, 'accessed': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}}, 'fn': [{'parent': 5, 'name': '$MFT', 'namespace': 1, 'size': 0, 'times': {'created': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}, 'modified': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}, 'mft_modified': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}, 'accessed': {'text': '2020-01-01 00:00:00.1234567 UTC', 'value': datetime.datetime(2020, 1, 1, 0, 0, 0, 123456, tzinfo=datetime.timezone.utc), 'raw': 132223104001234567}}}]}
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.932s
+
+FAILED (failures=4, errors=19)

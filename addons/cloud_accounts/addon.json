@@ -1,0 +1,12 @@
+{
+  "id": "cloud_accounts",
+  "name": "Cloud and Online Accounts",
+  "description": "Archive import, then authorized collection",
+  "level": "3",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": [
+    "cloud_export"
+  ]
+}

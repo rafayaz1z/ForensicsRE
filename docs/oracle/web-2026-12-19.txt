@@ -1,0 +1,7 @@
+va-19 (2026-12-19), lab/oracle_web.py against lab/web_servers.sh (nginx 1.28.3 and Apache 2.4.66, unpacked from Ubuntu packages, 127.0.0.1:47080 to 47084), nmap http-title, http-headers, http-methods, http-git, http-ls
+equal: server name 5/5, headers 4/5, title 4/5, Git folder 5/5, methods 1/5, folder list of / 4/5: 23 of 30
+different:
+  methods, 4 nginx servers: nginx names no methods (no Allow header), we then say "not checked"; nmap tries GET, HEAD and POST itself
+  title of the redirecting server: nmap does not show it
+  headers of Apache: content-length is sent for our GET, not for nmap's request
+  folder list of Apache: we saw "Index of /" (right, switched on in the settings); nmap's http-ls said nothing

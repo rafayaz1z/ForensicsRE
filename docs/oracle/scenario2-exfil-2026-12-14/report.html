@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForensicsRE case report</title>
+<style>
+body { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;
+       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }
+h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }
+h2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }
+h3 { font-size: 1.05em; margin-bottom: .2em; }
+h1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }
+p { margin: .25em 0; white-space: pre-wrap; }
+section.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }
+section.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }
+@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<section class="header">
+<h1>ForensicsRE case report</h1>
+<p>Tool: ForensicsRE 0.1.0</p>
+<p>Packs: capabilities-core 0.5.0, starter-guides 0.3.1</p>
+<p>Report time: 2026-12-14T18:21:49+00:00</p>
+<p>Report R0001</p>
+</section>
+</header>
+<main>
+<section class="case">
+<h2>Case</h2>
+<p>Case name: Demo scenario 2: ransomware with double extortion</p>
+<p>Case ID: DEMO-B</p>
+<p>Examiner: Lab run (Claude Code)</p>
+<p>Case created: 2026-12-14T18:21:30+00:00</p>
+<p>Case folder: local path left out for sharing</p>
+<p>Authorization: confirmed by the examiner at 2026-12-14T18:21:30+00:00.</p>
+<p>Statement: I confirm that I am authorized to examine this evidence, and that I will use this tool only on systems and data I own or have written permission to examine.</p>
+</section>
+<section class="summary">
+<h2>Summary</h2>
+<p>1 evidence item, 10 findings (critical 0, high 0, medium 2, low 1, info 7), 0 warnings.</p>
+<p>Custody log: chain intact.</p>
+<p>Evidence E001: fingerprint unchanged since it was registered; 9 findings.</p>
+<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>
+</section>
+<section class="evidence">
+<h2>Evidence</h2>
+</section>
+<section class="evidence">
+<h3>Evidence E001</h3>
+<p>File name: scenario2.img</p>
+<p>Note: scenario 2 image built by lab/demo, synthetic</p>
+<p>Size: 2147483648 bytes. Registered: 2026-12-14T18:21:35+00:00.</p>
+<p>SHA-256: 5a898ec90439cb970f60054b6135337297fbb82d0c6c585b03113a46115592b3</p>
+<p>MD5: 0f857cd557a1e262b220834d07702a0f</p>
+<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>
+<p>Attention (finding F0001): medium. These are warning signs to review, not proof.</p>
+</section>
+<section class="findings">
+<h2>Findings in detail</h2>
+</section>
+<section class="finding">
+<h3>Possible exfiltration traces: 2 archives in a staging place, deleted or carved; 1 log or script line naming an upload tool</h3>
+<p>F0006 · Severity: medium · Source: disk</p>
+<p>Possible signs that data was gathered and sent away. This is not proof: archives, temporary folders and upload commands have many ordinary uses, and nothing here shows that data left the computer.
+Archives:
+  /x.zip (V2): zip, 21,346 bytes, deleted, by name
+  carved at byte 1,470,308,352: zip, 21,346 bytes, carved
+Lines naming an upload tool (file, line number: text):
+  /logs/transfer.log (V1), line 1: 2026-12-14T18:21:23Z transfer: upload x.zip (21346 bytes) to http://203.0.113.50/upload with curl -T, status 200</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>only files whose content was extracted were read for lines, and only their first 64 KiB</p>
+<p>deleted archives are judged by their name only; their content was not read</p>
+<p>the tool list is fixed (curl, rclone, scp, sftp, ftp, the word upload); other tools, cloud sync clients, browsers and e-mail are not checked</p>
+<p>whether anything actually left the computer (no network recording, no logs of the receiving side)</p>
+<p>archives in ordinary folders are not listed, even if they were copied away</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>Tags: disk, exfiltration, possible_exfiltration</p>
+</section>
+<section class="finding">
+<h3>Possible encrypted files: 60 high-entropy files without a known header, 60 ending in .locked, 3 possible ransom notes</h3>
+<p>F0007 · Severity: medium · Source: disk</p>
+<p>Signs found: 60 files with high entropy (random-looking content) and no known file header; 60 of them end in &#x27;.locked&#x27;, 60 with the extension added after another one; 3 possible ransom notes.
+Together these signs match files encrypted by ransomware. This is an indicator, not proof: encrypted containers, password-protected archives or backups made on purpose look the same, and the check says nothing about who encrypted the files or when.
+Files (entropy of the first 64 KiB, bits per byte):
+  /docs/hr/scan_10.jpg.locked (V1): 704 bytes, entropy 7.72
+  /docs/hr/scan_16.jpg.locked (V1): 704 bytes, entropy 7.73
+  /docs/hr/scan_22.jpg.locked (V1): 704 bytes, entropy 7.67
+  /docs/hr/scan_28.jpg.locked (V1): 704 bytes, entropy 7.70
+  /docs/hr/scan_34.jpg.locked (V1): 704 bytes, entropy 7.71
+  /docs/hr/scan_40.jpg.locked (V1): 704 bytes, entropy 7.71
+  /docs/hr/scan_46.jpg.locked (V1): 704 bytes, entropy 7.67
+  /docs/hr/scan_52.jpg.locked (V1): 704 bytes, entropy 7.71
+  /docs/hr/scan_58.jpg.locked (V1): 704 bytes, entropy 7.72
+  /docs/hr/ledger_01.csv.locked (V1): 1,568 bytes, entropy 7.88
+  /docs/hr/ledger_07.csv.locked (V1): 1,568 bytes, entropy 7.88
+  /docs/hr/ledger_13.csv.locked (V1): 1,584 bytes, entropy 7.88
+  /docs/hr/ledger_19.csv.locked (V1): 1,584 bytes, entropy 7.89
+  /docs/hr/ledger_25.csv.locked (V1): 1,584 bytes, entropy 7.88
+  /docs/hr/ledger_31.csv.locked (V1): 1,584 bytes, entropy 7.89
+  /docs/hr/ledger_37.csv.locked (V1): 1,584 bytes, entropy 7.88
+  /docs/hr/ledger_43.csv.locked (V1): 1,584 bytes, entropy 7.88
+  /docs/hr/ledger_49.csv.locked (V1): 1,584 bytes, entropy 7.90
+  /docs/hr/ledger_55.csv.locked (V1): 1,584 bytes, entropy 7.88
+  /docs/hr/scan_04.jpg.locked (V1): 640 bytes, entropy 7.64
+  /docs/projects/contract_08.pdf.locked (V1): 1,376 bytes, entropy 7.86
+  /docs/projects/contract_14.pdf.locked (V1): 1,392 bytes, entropy 7.87
+  /docs/projects/contract_20.pdf.locked (V1): 1,392 bytes, entropy 7.85
+  /docs/projects/contract_26.pdf.locked (V1): 1,392 bytes, entropy 7.84
+  /docs/projects/contract_32.pdf.locked (V1): 1,392 bytes, entropy 7.84
+  /docs/projects/contract_38.pdf.locked (V1): 1,392 bytes, entropy 7.85
+  /docs/projects/contract_44.pdf.locked (V1): 1,392 bytes, entropy 7.84
+  /docs/projects/contract_50.pdf.locked (V1): 1,392 bytes, entropy 7.86
+  /docs/projects/contract_56.pdf.locked (V1): 1,392 bytes, entropy 7.85
+  /docs/projects/chart_05.png.locked (V1): 1,200 bytes, entropy 7.84
+  ... and 30 more (all in the work file)
+Possible ransom notes (note words found):
+  /docs/hr/README_RESTORE.txt (V1): .onion, bitcoin, decrypt, encrypted, tor browser, wallet
+  /docs/projects/README_RESTORE.txt (V1): .onion, bitcoin, decrypt, encrypted, tor browser, wallet
+  /docs/finance/README_RESTORE.txt (V1): .onion, bitcoin, decrypt, encrypted, tor browser, wallet
+Left out as normal: 0 high-entropy files with a known header (archives, pictures, PDFs and the like); 7 files under 512 bytes were not judged.</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>only files the disk analysis extracted were checked: files not extracted (size or count limits, NTFS compressed or encrypted $DATA, deleted files) were not checked</p>
+<p>entropy was measured on the first 64 KiB only; files encrypted only in part, or whose header was kept, may not be seen</p>
+<p>file headers were compared with a fixed list; a format not on the list with high entropy is counted as &quot;no known header&quot;</p>
+<p>encrypted containers, password-protected archives and backups made on purpose by a user look the same; the check does not say who encrypted the files or when</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>Tags: disk, encrypted_files, ransomware_pattern</p>
+</section>
+<section class="finding">
+<h3>Unusual time stamps: 2 entries (partition MBR 2)</h3>
+<p>F0004 · Severity: low · Source: disk</p>
+<p>Each line states what the time fields show. A modification time before the creation time also happens when Windows copies a file (the copy keeps the modification time and gets a new creation time); a time after the analysis can come from a wrong clock. FAT cannot store a date before 1980.
+  &quot;/FORENSICSRE-LAB-TARGET&quot;: modified 2026-12-14 18:21:22 is before created 2026-12-14 18:21:23
+  &quot;/x.zip&quot; (deleted): modified 2026-12-14 18:21:22 is before created 2026-12-14 18:21:23</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>the clock of the computer that wrote them</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_time_anomaly, timestamps</p>
+</section>
+<section class="finding">
+<h3>Disk image summary: MBR, 2 partitions</h3>
+<p>F0001 · Severity: info · Source: disk</p>
+<p>Disk image: MBR, 2 partitions.
+Size: 2,147,483,648 bytes (4,194,304 sectors of 512 bytes).
+MBR boot signature: present; disk signature 19c9a9d3
+Partitions:
+  MBR 1: sectors 2048 to 2869247 (1,400.0 MiB), type 0x83 (Linux)
+  MBR 2: sectors 2869248 to 4098047 (600.0 MiB), type 0x0C (FAT32 (LBA))
+Unpartitioned space of 1 MiB or more:
+  sectors 4098048 to 4194303 (47.0 MiB)
+Carving: 1 possible file in 2 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 2: FAT32, label &quot;STAGE&quot;, serial 3A3C-487A; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (153288 free in the FAT that was read).
+  Files 1, folders 0, deleted entries 1, extracted 1; FAT copies: same.
+ext4 volume in partition MBR 1: block size 4096, 11 groups (11 read), 89760 inodes, label &quot;SHARE&quot;, UUID 837aee5cc00142f4a25b514c5f9885eb, state cleanly unmounted.
+  Features: has_journal, ext_attr, resize_inode, dir_index, orphan_file, filetype, extent, 64bit, flex_bg, metadata_csum_seed, sparse_super, large_file, huge_file, dir_nlink, extra_isize, metadata_csum.
+  Entries read: 73 (files 66, folders 7, symbolic links 0); extracted 66; files with holes or unwritten parts read as zeros 0; leftover folder entries 0.
+  Checksums: superblock matches; group descriptors 11 match, 0 do not; inodes 73 match, 0 do not.
+Exfiltration-traces check (extracted files, deleted names, carved files): 1 log or script files read; 2 archives and 1 lines; see the finding &quot;Possible exfiltration traces&quot;.
+Encrypted-file check (extracted files only): 60 checked, 7 under 512 bytes, 0 not extracted; high entropy without a known file header 60 (most common extension &#x27;.locked&#x27;: 60); known formats with high entropy 0; possible ransom notes 3; see the encrypted-files finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: medium</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)</p>
+<p>only 512-byte sectors are read; 4,096-byte-sector tables are only noticed</p>
+<p>the image was not compared with the original disk (only the image file was read)</p>
+<p>filesystems other than FAT, NTFS and ext2/3/4 were not read (exFAT and others later)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)</p>
+<p>times are FAT local times without a time zone; they were not compared with any other source</p>
+<p>the journal was not replayed: changes still waiting in the journal are not in what was read</p>
+<p>extended attributes (other than inline data), ACLs and encrypted names or contents were not read</p>
+<p>block and inode bitmaps were not read or compared with the files found</p>
+<p>extent tree and folder block checksums were not checked (only the superblock, group descriptor and inode checksums)</p>
+<p>unallocated blocks were not searched (carving comes later); ext4 clears the block map of a deleted file, so the content of deleted files was not read</p>
+<p>times are UTC as stored; they were not compared with any other source</p>
+<p>Tags: summary, disk_image, disk, attention:medium, limits-changed</p>
+</section>
+<section class="finding">
+<h3>Unpartitioned space: 47.0 MiB at sectors 4098048 to 4194303</h3>
+<p>F0002 · Severity: info · Source: disk</p>
+<p>No partition in the table covers this space. It can be empty, left over from a deleted or resized partition, or used outside any partition. It was not searched.</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the contents of this space</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>Tags: disk, unallocated_gap</p>
+</section>
+<section class="finding">
+<h3>Deleted directory entries: 1 (1 with a recovery guess) (partition MBR 2)</h3>
+<p>F0003 · Severity: info · Source: disk</p>
+<p>Entries whose first byte is 0xE5 (marked deleted). The first character of a deleted short name is lost and shown as &#x27;?&#x27;. A recovery guess assumes the file&#x27;s clusters were one after another from its first cluster and are still unallocated; its confidence is low: the data may be overwritten or the file may have been fragmented. Recovery guesses were not extracted.
+  &quot;/x.zip&quot;: 21346 bytes, first cluster 4, modified 2026-12-14 18:21:22, recovery possible (confidence low)</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the content of deleted files (only the entries and the guess were read)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_deleted, deleted_files</p>
+</section>
+<section class="finding">
+<h3>Files extracted to the case work folder: 1 (partition MBR 2)</h3>
+<p>F0005 · Severity: info · Source: disk</p>
+<p>Each file was copied from the image (read only) into the case&#x27;s work folder under a generated name, with its SHA-256. Files whose cluster chain does not fit their size were not extracted:
+  &quot;/FORENSICSRE-LAB-TARGET&quot; -&gt; E001-disk-001-files/V2-0001.bin (85 bytes, SHA-256 d0cf2dd8d8595cc0951661c8e911b65adfbb15e8f18878e5fa06f01424d5d611)</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the extracted files were not analyzed</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_extracted</p>
+</section>
+<section class="finding">
+<h3>Possible files found by carving: 1</h3>
+<p>F0008 · Severity: info · Source: disk</p>
+<p>Searched: 2 regions: free clusters of the FAT volume in partition MBR 2; unpartitioned space, sectors 4098048 to 4194303.
+Carving looks for files by their own structure in space that no listed file uses. Each line is a possible file, found where it starts and ends; the volume does not list it, and its name and times are not known:
+  zip at byte 1470308352, 21346 bytes, confidence high (central directory consistent and the CRC32 of all 60 members matches), SHA-256 4f5982c73c16efc8bb028bba48a3c1dfe5793090f0e52b0e252a9329037cc40b, stored as E001-disk-001-carved/C0001.zip, in free clusters of the FAT volume in partition MBR 2
+Confidence high means the format&#x27;s own checksums match end to end (PNG chunk CRCs, ZIP member CRCs); medium means the structure reaches its end marker but has no checksum; low means only a start and an end marker were found.
+Start markers inside a file already carved (not counted again): 59.
+NTFS and ext volumes were read, but their free space was not carved (their bitmaps are not read).</p>
+<p>Evidence: E001</p>
+<p>Location: scenario2.img</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>fragmented files are not handled: a file stored in pieces that are not next to each other is not joined</p>
+<p>only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched</p>
+<p>the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved</p>
+<p>carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)</p>
+<p>Tags: disk, carving, carved_files</p>
+</section>
+<section class="finding">
+<h3>Accuracy against planted truth: ForensicsRE found 66 of 126 planted items</h3>
+<p>F0010 · Severity: info · Source: accuracy_scoring</p>
+<p>ForensicsRE found 66 of 126 planted items. files: 64 of 64 found; 64 of 64 hashes equal; deleted files: 1 of 61 found; no hashes compared; carved files: 1 of 1 found; 1 of 1 hashes equal.
+Against Sleuth Kit: 67 of 67 files with the same path, 67 of 67 compared hashes equal; folders 6 of 6; deleted 1 of 1.
+Planted actions (indicators): 3 found, 0 missed, 0 wrong, of 3.
+Comparison sheet: work/E001-accuracy-001.md.</p>
+<p>Evidence: E001</p>
+<p>Location: E001-accuracy-001.md</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>only items listed in the ground truth were scored; other items a tool found were counted, not judged</p>
+<p>the other tools&#x27; results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name</p>
+<p>NTFS compressed or encrypted files are not read by ForensicsRE (gap G41), so their hashes are not compared</p>
+<p>deleted files on FAT and ext are not recovered by ForensicsRE (gaps G40, G47) and are matched by path only; deleted NTFS files are hashed from the clusters their record still names, which may have been reused</p>
+<p>Tags: accuracy_scoring, lab_comparison</p>
+</section>
+<section class="finding">
+<h3>Timeline: 298 times from 3 work files</h3>
+<p>F0009 · Severity: info · Source: timeline</p>
+<p>298 times from 3 work files, sorted; full list in work/timeline-001.csv.
+Sources: FAT folder entry 6; ext inode 292.
+Zones: UTC 292; local, no zone stored 6.
+Times marked &quot;local, no zone stored&quot; are sorted by their stored value; they may be hours away from the UTC times around them.
+First 40 lines:
+  2026-12-14 00:00:00  accessed      /FORENSICSRE-LAB-TARGET  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /x.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:22  modified      /FORENSICSRE-LAB-TARGET  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:22  modified      /x.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:23  created       /  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  created       /FORENSICSRE-LAB-TARGET  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:23  accessed      /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  changed       /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  created       /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  modified      /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  created       /x.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:23.872822  created       /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  changed       /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  modified      /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  created       /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  created       /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874679  changed       /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874679  modified      /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874679  created       /docs/hr  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874836  created       /docs/projects  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874891  changed       /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874891  modified      /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874891  created       /docs/finance  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs/hr  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs/projects  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  changed       /  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  modified      /  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  changed       /logs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  created       /logs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  modified      /logs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  accessed      /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  created       /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.916345  changed       /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.916345  modified      /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.920824  created       /docs/finance/bundle_03.zip.locked  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.924824  changed       /docs/finance/bundle_03.zip.locked  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.924824  modified      /docs/finance/bundle_03.zip.locked  [ext inode, UTC, E001]</p>
+<p>Evidence: none (case-wide finding)</p>
+<p>Location: timeline-001.csv</p>
+<p>Recorded: 2026-12-14T18:21:43+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>times were copied from the work files of the analyses named in custody; the evidence was not read again</p>
+<p>local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount</p>
+<p>the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times</p>
+<p>only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl</p>
+<p>NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)</p>
+<p>Tags: timeline, timestamps</p>
+</section>
+<section class="not_checked">
+<h2>Not checked</h2>
+<p>What the modules and the examiner recorded as not checked, for the whole case:</p>
+<p>only files whose content was extracted were read for lines, and only their first 64 KiB</p>
+<p>(from F0006)</p>
+<p>deleted archives are judged by their name only; their content was not read</p>
+<p>(from F0006)</p>
+<p>the tool list is fixed (curl, rclone, scp, sftp, ftp, the word upload); other tools, cloud sync clients, browsers and e-mail are not checked</p>
+<p>(from F0006)</p>
+<p>whether anything actually left the computer (no network recording, no logs of the receiving side)</p>
+<p>(from F0006)</p>
+<p>archives in ordinary folders are not listed, even if they were copied away</p>
+<p>(from F0006)</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>(from F0006, F0007, F0002)</p>
+<p>only files the disk analysis extracted were checked: files not extracted (size or count limits, NTFS compressed or encrypted $DATA, deleted files) were not checked</p>
+<p>(from F0007)</p>
+<p>entropy was measured on the first 64 KiB only; files encrypted only in part, or whose header was kept, may not be seen</p>
+<p>(from F0007)</p>
+<p>file headers were compared with a fixed list; a format not on the list with high entropy is counted as &quot;no known header&quot;</p>
+<p>(from F0007)</p>
+<p>encrypted containers, password-protected archives and backups made on purpose by a user look the same; the check does not say who encrypted the files or when</p>
+<p>(from F0007)</p>
+<p>the clock of the computer that wrote them</p>
+<p>(from F0004)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>(from F0004, F0001, F0003, F0005)</p>
+<p>gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)</p>
+<p>(from F0001)</p>
+<p>only 512-byte sectors are read; 4,096-byte-sector tables are only noticed</p>
+<p>(from F0001)</p>
+<p>the image was not compared with the original disk (only the image file was read)</p>
+<p>(from F0001)</p>
+<p>filesystems other than FAT, NTFS and ext2/3/4 were not read (exFAT and others later)</p>
+<p>(from F0001)</p>
+<p>unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)</p>
+<p>(from F0001)</p>
+<p>times are FAT local times without a time zone; they were not compared with any other source</p>
+<p>(from F0001)</p>
+<p>the journal was not replayed: changes still waiting in the journal are not in what was read</p>
+<p>(from F0001)</p>
+<p>extended attributes (other than inline data), ACLs and encrypted names or contents were not read</p>
+<p>(from F0001)</p>
+<p>block and inode bitmaps were not read or compared with the files found</p>
+<p>(from F0001)</p>
+<p>extent tree and folder block checksums were not checked (only the superblock, group descriptor and inode checksums)</p>
+<p>(from F0001)</p>
+<p>unallocated blocks were not searched (carving comes later); ext4 clears the block map of a deleted file, so the content of deleted files was not read</p>
+<p>(from F0001)</p>
+<p>times are UTC as stored; they were not compared with any other source</p>
+<p>(from F0001)</p>
+<p>the contents of this space</p>
+<p>(from F0002)</p>
+<p>the content of deleted files (only the entries and the guess were read)</p>
+<p>(from F0003)</p>
+<p>the extracted files were not analyzed</p>
+<p>(from F0005)</p>
+<p>fragmented files are not handled: a file stored in pieces that are not next to each other is not joined</p>
+<p>(from F0008)</p>
+<p>only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched</p>
+<p>(from F0008)</p>
+<p>the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved</p>
+<p>(from F0008)</p>
+<p>carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)</p>
+<p>(from F0008)</p>
+<p>only items listed in the ground truth were scored; other items a tool found were counted, not judged</p>
+<p>(from F0010)</p>
+<p>the other tools&#x27; results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name</p>
+<p>(from F0010)</p>
+<p>NTFS compressed or encrypted files are not read by ForensicsRE (gap G41), so their hashes are not compared</p>
+<p>(from F0010)</p>
+<p>deleted files on FAT and ext are not recovered by ForensicsRE (gaps G40, G47) and are matched by path only; deleted NTFS files are hashed from the clusters their record still names, which may have been reused</p>
+<p>(from F0010)</p>
+<p>times were copied from the work files of the analyses named in custody; the evidence was not read again</p>
+<p>(from F0009)</p>
+<p>local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount</p>
+<p>(from F0009)</p>
+<p>the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times</p>
+<p>(from F0009)</p>
+<p>only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl</p>
+<p>(from F0009)</p>
+<p>NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)</p>
+<p>(from F0009)</p>
+</section>
+<section class="limits">
+<h2>Limits of this report</h2>
+<p>This report only repeats what is recorded in this case (evidence register, findings, custody log and work files). The report maker does not analyze anything itself.</p>
+<p>Findings are indicators with a confidence level, not proof.</p>
+<p>&quot;Not checked&quot; lists come from the modules that wrote the findings. Where a finding has none, the report says &quot;not recorded&quot;; that does not mean everything was checked.</p>
+<p>No threat-intelligence lookup was made (that add-on is planned for Stage 3b of the build plan).</p>
+<p>The custody log is tamper-evident, not tamper-proof: it shows changes, it cannot prevent them.</p>
+<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;. A double quote inside a name from a disk image is shown as &#x27; in findings; the work-file listing keeps the exact name.</p>
+<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>
+<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>
+<p>The examiner name, case title and authorization statement are kept in this shared report.</p>
+</section>
+<section class="warnings">
+<h2>Warnings</h2>
+<p>Warnings: none</p>
+</section>
+<section class="custody">
+<h2>Chain of custody</h2>
+<p>Custody check: chain intact (9 lines, first entry 2026-12-14T18:21:30+00:00, last entry 2026-12-14T18:21:48+00:00).</p>
+<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: 08df5631670d8ef4e1c324e1261709c48cc16a3b494f8c2bccebf67f9210bea8. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>
+<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.3.1</p>
+<p>The custody log is tamper-evident, not tamper-proof.</p>
+</section>
+<section class="work_files">
+<h2>Work files</h2>
+<p>&quot;E001-disk-001-ext4-V1.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E001-disk-001-fat-V2.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E001-disk-001.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+</section>
+</main>
+</body>
+</html>

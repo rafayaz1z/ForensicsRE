@@ -1,0 +1,25 @@
+suspect-ext4.img: needs_recovery is set (Journal start: 1)
+WARNING: Number of clusters for 32 bit FAT is less then suggested minimum.
+~/forensicsre-6e3/bt066-tty1/suspect-ntfs.img is not a block device.
+mkntfs forced anyway.
+The sector size was not specified for ~/forensicsre-6e3/bt066-tty1/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 512 bytes.
+The partition start sector was not specified for ~/forensicsre-6e3/bt066-tty1/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of sectors per track was not specified for ~/forensicsre-6e3/bt066-tty1/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of heads was not specified for ~/forensicsre-6e3/bt066-tty1/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+To boot from a device, Windows needs the 'partition start sector', the 'sectors per track' and the 'number of heads' to be set.
+Windows will not be able to boot from this device.
+00eb2999f18f0a94fb921c1b35b1012fe60c9a35b29ef3b48fadb19a4350d8e1  disk1.img
+39dc4a45c2189e8ca4fabe2abafdd7da0f81be809f908b0e8763e1603a185e66  disk2.img
+83bc1682ea3bdb1abfc8f2006bf54de1769984d56f691bea319b73566cc0ea1b  suspect-ext4.img
+9b808ea092a3bf1977924ef33e2cc3196b778dfb48721df254478b5f9bec57eb  suspect-fat.img
+f884e3621d5a8f5ab4df74a42d487713040f8faac349e4be0efaa04ba1a8f165  suspect-ntfs.img
+== boot options: boot=live components live-media=/dev/disk/by-label/FRE-066132B nopersistence username=examiner hostname=forensicsre locales=en_US.UTF-8 printk.devkmsg=on console=tty0 console=ttyS0,115200n8
+HOST-CHECK menu-poweroff ok
+HOST-CHECK disks-unchanged ok
+HOST-CHECK suspects-unchanged ok suspect-ext4 before=83bc1682ea3bdb1abfc8f2006bf54de1769984d56f691bea319b73566cc0ea1b after=83bc1682ea3bdb1abfc8f2006bf54de1769984d56f691bea319b73566cc0ea1b
+HOST-CHECK suspects-unchanged ok suspect-fat before=9b808ea092a3bf1977924ef33e2cc3196b778dfb48721df254478b5f9bec57eb after=9b808ea092a3bf1977924ef33e2cc3196b778dfb48721df254478b5f9bec57eb
+HOST-CHECK suspects-unchanged ok suspect-ntfs before=f884e3621d5a8f5ab4df74a42d487713040f8faac349e4be0efaa04ba1a8f165 after=f884e3621d5a8f5ab4df74a42d487713040f8faac349e4be0efaa04ba1a8f165
+guard: first FRE-GUARD line at 8.465567 s, first mount of an sd/vd disk at None s; disks mounted: none; mounted before the guard: none
+GUARD ORDER RESULT: PASS
+tty1: missing: none; login errors: none
+TTY1 MENU RESULT: PASS

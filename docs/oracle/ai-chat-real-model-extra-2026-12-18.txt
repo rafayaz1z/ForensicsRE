@@ -1,0 +1,48 @@
+Model meta-llama-3-8b-instruct, copies in ai-try-20261218-000804, 2026-12-18 00:08
+
+===== DEMO-P4: were files copied to the stick?
+RESULT: PASSED the checks; 99.3 s
+RAW ANSWER: "The findings do not show whether any file was copied to or from the USB storage device [F0001]."
+SHOWN:
+  Written by AI, must be checked. The checks below compare ids, numbers and words, not the meaning:
+    "The findings do not show whether any file was copied to or from the USB storage device [F0001]."
+  Answer time: 99 s, model "meta-llama-3-8b-instruct".
+  The AI got 8 of 8 findings (title, severity, confidence, not checked), never the evidence files.
+  Details sent in full: F0007, F0002, F0004, F0003, F0001, F0005; shortened: F0006; left out: F0008.
+  Findings the AI cited (from the case, unchanged):
+  F0001 (low, confidence high): "USB storage device was connected: HP USB Flash Drive USB Device, serial 0000111122228333, last connected 2026-12-18 01:13:33 UTC"
+      not checked: "whether any file was copied to or from the device: the registry does not record that"
+      not checked: "who used the device: this hive does not name a person"
+      not checked: "whether the computer's clock was right; all dates come from that clock"
+      not checked: "deleted registry keys, older copies of the hive and the setupapi log"
+      not checked: "devices that Windows lists elsewhere: phones (MTP) and fast USB drives listed under SCSI"
+  The rule-made answer (no AI):
+
+===== DEMO-P4: which file was downloaded in the browser?
+RESULT: PASSED the checks; 117.2 s
+RAW ANSWER: "A file named \"Paro_Taktsang,_Bhutan_(edited).jpg\" was downloaded in the browser at 2026-12-18 02:43:56 UTC [F0007]. The file was saved as C:\\Users\\labuser\\Downloads\\Paro_Taktsang,_Bhutan_(edited).jpg [F0007]."
+SHOWN:
+  Written by AI, must be checked. The checks below compare ids, numbers and words, not the meaning:
+    "A file named [U+0022]Paro_Taktsang,_Bhutan_(edited).jpg[U+0022] was downloaded in the browser at 2026-12-18 02:43:56 UTC [F0007]. The file was saved as C:\Users\labuser\Downloads\Paro_Taktsang,_Bhutan_(edited).jpg [F0007]."
+  Answer time: 117 s, model "meta-llama-3-8b-instruct".
+  The AI got 8 of 8 findings (title, severity, confidence, not checked), never the evidence files.
+  Details sent in full: F0007, F0006, F0008; shortened: F0001; left out: F0002, F0004, F0003, F0005.
+  Findings the AI cited (from the case, unchanged):
+  F0007 (low, confidence high): "File was downloaded in the browser: Paro_Taktsang,_Bhutan_(edited).jpg, 84259 bytes, 2026-12-18 02:43:56 UTC"
+      not checked: "who used the browser: the file belongs to a browser profile, not to a person"
+      not checked: "whether the computer's clock was right; all times come from that clock"
+      not checked: "private (InPrivate, Incognito) windows: they are not written to this file"
+      not checked: "deleted entries in unused space of the file; the browser itself removes visits after about 90 days"
+      not checked: "whether the newest visits or all visits were deleted: this leaves no missing number"
+      not checked: "cookies, bookmarks, cache and other profiles or browsers"
+  The rule-made answer (no AI):
+
+===== DEMO-P5: who changed the second program?
+RESULT: NOT USED: the answer speaks of a signature without saying what was 'not checked'; 80.3 s
+RAW ANSWER: "The digital signature of the second program does not match its signed hash (F0006). This suggests that the file was changed after signing, or the signature came from another file. The findings do not say who changed it or why (F0005)."
+SHOWN:
+  AI answer not used (after 80 s): the answer speaks of a signature without saying what was 'not checked'. The rule-made answer follows.
+
+DEMO-P4: original unchanged: True; custody of the copy: (True, 'chain intact', 29)
+
+DEMO-P5: original unchanged: True; custody of the copy: (True, 'chain intact', 22)

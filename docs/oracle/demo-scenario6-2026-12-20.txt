@@ -1,0 +1,286 @@
+$ run.py init --case-id DEMO6-20261220-020034 --examiner Your name --title Reverse engineering --authorized
+Case DEMO6-20261220-020034 created at D:\ForensicsRE\cases\DEMO6-20261220-020034
+Authorization recorded in the custody log.
+
+$ run.py evidence add lab/demo_files/hello_puzzle.bin --case DEMO6-20261220-020034
+E001 added: D:\ForensicsRE\lab\demo_files\hello_puzzle.bin
+  size   30000 bytes
+  sha256 d0bc04f129e987225c03a9026c4fbbdf563b0401401caf7c95c876e8b75e5855
+  md5    28f393270bf25776e3ce62bed41fbbf0
+
+$ run.py analyze --case DEMO6-20261220-020034 --evidence E001 --extract-unpacked
+Add-on chosen by content (first bytes, not the file name): programs_malware (no picture or disk image found, the default).
+Analyzing E001 with Programs and Malware v0.33.0 (static: the file is read, never run)...
+
+A 64-bit Linux/Unix shared library for x86-64, little-endian. Attention: medium.
+
+What it is: a 64-bit Linux/Unix shared library for x86-64, little-endian.
+Built-in protections: NX yes, PIE dso, RELRO none, stack canary unknown, fortify unknown.
+It is statically linked: library code is built in, so the import list is empty.
+Symbol names were removed (stripped). This is normal for released programs.
+It looks packed or compressed: the real code may stay hidden until it runs.
+Text inside mentions 1 web address, 1 domain name (kept as indicators for later threat-intelligence lookups).
+
+Abilities found:
+  - Looks packed or compressed (real code hidden until it runs) [medium, ATT&CK T1027.002]
+  - Contains web addresses or IP addresses [info]
+
+Warning signs in the file structure:
+  - The section table is missing (removed with tools such as sstrip; common in malware and in some embedded builds).
+  - Loaded segment at 0x10000 has high entropy (7.65/8): packed?
+  - UPX packer marker 'UPX!' found: the real code is compressed.
+
+Attention level: MEDIUM: some warning signs were found. They have innocent explanations too.
+Why this level: at least one medium-severity ability.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+UPX: unpacked in memory (59560 bytes, both UPX checksums fit); saved as work/E001-programs_malware-001-unpacked.bin. Inside: A 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian. Attention: none found.
+The lines above describe the packed file; the unpacked program has its own finding.
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008, F0009, F0010, F0011, F0012
+Full report:    D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E001-programs_malware-001.json
+
+$ run.py evidence add cases/DEMO6-20261220-020034/work/E001-programs_malware-001-unpacked.bin --case DEMO6-20261220-020034
+E002 added: D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E001-programs_malware-001-unpacked.bin
+  size   59560 bytes
+  sha256 09c0e7a400bf828b61a5673ea6632d365435b95fffe14ce1e0598bf8d78826b3
+  md5    09b8d8ac3fd7b0a80d7474bb289cca97
+
+$ run.py analyze --case DEMO6-20261220-020034 --evidence E002
+Add-on chosen by content (first bytes, not the file name): programs_malware (no picture or disk image found, the default).
+Analyzing E002 with Programs and Malware v0.33.0 (static: the file is read, never run)...
+
+A 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian. Attention: none found.
+
+What it is: a 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian.
+Built-in protections: NX yes, PIE yes, RELRO full, stack canary no, fortify yes.
+It needs 1 libraries (libc.so.6) and uses 9 functions from them.
+Symbol names were removed (stripped). This is normal for released programs.
+Loader: /lib64/ld-linux-x86-64.so.2.
+No signs of packing were found.
+
+Abilities found: none matched the rules.
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0013, F0014, F0015, F0016, F0017
+Full report:    D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E002-programs_malware-001.json
+
+$ run.py finding show --case DEMO6-20261220-020034 F0014
+Id:           F0014
+Title:        Hidden text decoded: 1 in base64, 1 with a one-byte XOR key, 1 in other ways of writing
+Severity:     low
+Confidence:   medium
+Source:       programs_malware
+Evidence:     E002
+Location:     D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E001-programs_malware-001-unpacked.bin
+Event time:   not known
+Recorded:     2026-12-19T21:00:37+00:00
+Tags:         hidden-text
+
+Detail:
+base64 at offset 56256 (ascii): Hello from the demo program: nothing here is harmful
+XOR key 0x5A at offset 57376: http://demo.invalid/library-at-14-00 (demo text, an address that does not exist)
+base64 without ending or with - and _ at offset 56256: Hello from the demo program: nothing here is harmful
+Encoding text is common in ordinary programs too (licences, pictures, settings).
+
+Not checked:
+  - XOR keys several bytes long, rolling keys and RC4: searched apart, with their own finding; AES and other ciphers
+  - XOR text without one of the marker words (http://, cmd.exe, kernel32 ...), and XOR text in UTF-16
+  - text decoded while the program runs (text built on the stack has its own finding)
+  - whether the program uses the decoded text; the decoded text was not given to the rules
+
+$ run.py finding show --case DEMO6-20261220-020034 F0015
+Id:           F0015
+Title:        Functions looked up while running (possible): 1
+Severity:     low
+Confidence:   medium
+Source:       programs_malware
+Evidence:     E002
+Location:     D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E001-programs_malware-001-unpacked.bin
+Event time:   not known
+Recorded:     2026-12-19T21:00:37+00:00
+Tags:         runtime-imports
+
+Detail:
+Functions that can also be misused, not in the import list: ptrace.
+Name stands right before the call of dlsym (1): ptrace
+Ordinary programs do this to work on older Windows or Linux versions too.
+
+Not checked:
+  - whether the lookup happens: the program was not run
+  - names that are built, decoded or received while the program runs
+  - names given through the program's own helper function (they are only in the second list, if the name is a known Windows function)
+
+$ run.py finding show --case DEMO6-20261220-020034 F0016
+Id:           F0016
+Title:        Signs of obfuscation: 2 kinds
+Severity:     low
+Confidence:   medium
+Source:       programs_malware
+Evidence:     E002
+Location:     D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E001-programs_malware-001-unpacked.bin
+Event time:   not known
+Recorded:     2026-12-19T21:00:37+00:00
+Tags:         obfuscation, decryption_loop, opaque_jumps
+
+Detail:
+- Short loops that change bytes in place with XOR: used to decode hidden text or data, also in ordinary checksum and cipher code (confidence low; 1 found, at file offset 0x11a0)
+- Pairs of opposite conditional jumps to the same place: together they always jump, which confuses disassemblers (confidence medium; 4 found, at file offset 0x1210, 0x1217, 0x121e, 0x1225)
+
+Obfuscation makes code hard to read. Copy protection, licence checks and games use it too. Indicators, not proof.
+
+Not checked:
+  - did not run the file; the patterns are places to look at, not a reading of the whole code
+  - signs in code that is packed, encrypted or made while running are not seen
+  - other tricks (virtual machines, changed compiler output, junk instructions without jumps) are not looked for
+  - why the code was written this way: ordinary programs also protect their code
+
+$ run.py analyze --case DEMO6-20261220-020034 --evidence E002 --addon code_viewer
+Analyzing E002 with Code Viewer v0.11.0 (static: the file is read, never run)...
+
+Machine code listing: 7 functions, 119 x86-64 instructions (not source code)
+Listing: D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E002-code_viewer-001.txt
+Simple pseudo-C (not the source): D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E002-code_viewer-001-pseudo.txt
+
+sub_1020:    // at 0x1020, 1 blocks, 0 loops
+    1020  push QWORD PTR [rip+0xdf82]
+    1026  jmp QWORD PTR [rip+0xdf84]
+
+sub_1070:    // at 0x1070, 1 blocks, 0 loops
+    1070  jmp QWORD PTR [rip+0xdf82]    // __cxa_finalize
+
+_start:    // at 0x1080, 1 blocks, 0 loops
+    1080  endbr64
+    1084  xor ebp,ebp
+    1086  mov r9,rdx
+    1089  pop rsi
+    108a  mov rdx,rsp
+    108d  and rsp,0xfffffffffffffff0
+    1091  push rax
+    1092  push rsp
+    1093  xor r8d,r8d
+    1096  xor ecx,ecx
+    1098  lea rdi,[rip+0x18f]    // main
+    109f  call QWORD PTR [rip+0xdf33]    // __libc_start_main
+
+show_secret:    // at 0x1180, 4 blocks, 1 loops
+    1180  sub rsp,0x8
+    1184  test esi,esi
+    1186  jle loc_11ac
+    1188  mov rax,rdi
+    118b  movsxd rsi,esi
+    118e  lea rdx,[rsi+rdi*1]
+    1192  nop DWORD PTR [rax]
+    1195  data16 cs nop WORD PTR [rax+rax*1+0x0]
+  loc_11a0:    // a loop starts here
+    11a0  xor BYTE PTR [rax],0x5a
+    11a3  add rax,0x1
+    11a7  cmp rax,rdx
+    11aa  jne loc_11a0
+  loc_11ac:
+    11ac  call 0x1030    // puts
+    11b1  add rsp,0x8
+    11b5  ret
+
+check_key:    // at 0x11b6, 5 blocks, 1 loops
+    11b6  movzx eax,BYTE PTR [rdi]
+    11b9  test al,al
+    11bb  je loc_1205
+    11bd  add rdi,0x1
+    11c1  mov edx,0x7
+    11c6  nop DWORD PTR [rax+0x0]
+    11ca  data16 cs nop WORD PTR [rax+rax*1+0x0]
+    11d5  data16 cs nop WORD PTR [rax+rax*1+0x0]
+  loc_11e0:    // a loop starts here
+    11e0  mov ecx,edx
+    11e2  shl ecx,0x5
+    11e5  add edx,ecx
+    11e7  movsx eax,al
+    11ea  add edx,eax
+    11ec  add rdi,0x1
+    11f0  movzx eax,BYTE PTR [rdi-0x1]
+    11f4  test al,al
+    11f6  jne loc_11e0
+  loc_11f8:
+    11f8  cmp edx,0x7c9e704f
+    11fe  sete al
+    1201  movzx eax,al
+    1204  ret
+  loc_1205:
+    1205  mov edx,0x7
+    120a  jmp loc_11f8
+
+odd_jumps:    // at 0x120c, 13 blocks, 0 loops
+    120c  mov eax,edi
+... 77 more lines in the listing file
+
+Findings saved: F0018
+Full report:    D:\ForensicsRE\cases\DEMO6-20261220-020034\work\E002-code_viewer-001.json
+
+$ run.py powershell (Get-Content cases\DEMO6-20261220-020034\work\E002-code_viewer-001-pseudo.txt)[50..71]
+u64 check_key(u64 rdi)
+{
+    u64 rax, rdx;
+    u8 t1 = *(u8 *)rdi;
+    rax = (u64)t1;
+    if (t1 == 0) {
+        rdx = 7;
+    } else {
+        rdi = rdi + 1;
+        rdx = 7;
+        while (1) {
+            u8 t3 = *(u8 *)rdi;
+            rdx = (u64)(((u32)rdx + ((u32)rdx << 5)) + (u32)(i32)(i8)(u8)rax);
+            rax = (u64)t3;
+            rdi = rdi + 1;
+            if (t3 == 0) {
+                break;
+            }
+        }
+    }
+    return (u64)(u8)((u32)rdx == 0x7c9e704f);
+}
+
+$ run.py finding list --case DEMO6-20261220-020034 --min-severity low
+F0002  medium   programs_malware The section table is missing (removed with tools such as sstrip; common in malware and in some embedded builds).
+F0003  medium   programs_malware Loaded segment at 0x10000 has high entropy (7.65/8): packed?
+F0004  medium   programs_malware UPX packer marker 'UPX!' found: the real code is compressed.
+F0005  medium   programs_malware Looks packed or compressed (real code hidden until it runs)
+F0007  low      programs_malware Hidden text decoded: 1 with a one-byte XOR key
+F0009  low      programs_malware Signs of obfuscation: 2 kinds
+F0014  low      programs_malware Hidden text decoded: 1 in base64, 1 with a one-byte XOR key, 1 in other ways of writing
+F0015  low      programs_malware Functions looked up while running (possible): 1
+F0016  low      programs_malware Signs of obfuscation: 2 kinds
+
+$ run.py evidence verify --case DEMO6-20261220-020034
+E001  OK        fingerprints match
+E002  OK        fingerprints match
+
+$ run.py custody verify --case DEMO6-20261220-020034
+OK: chain intact (12 entries)
+Final fingerprint of the log: 438d1e3db19bc95edf9e9768c56d0fd618072148c82013a5bf98eae3b3bd5145
+
+$ run.py report --case DEMO6-20261220-020034 --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO6-20261220-020034\reports\R0001
+  report.html  32404 bytes  sha256 65a44960b04a6fe8d0f60d17a25833ed2e65b3bb2107d7f468c00aa2ee679935
+  report.pdf  79641 bytes  sha256 0da1e94cbb1ff4cdfe79e604a038adf97c8dc790c8a1761397332397ef7b2cc4
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 13).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+

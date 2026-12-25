@@ -1,0 +1,15 @@
+rx-02: hidden texts behind a cipher, several layers, without marker words (forensicsre/engines/binary/hidden_deep.py), 2026-12-20
+
+1. Planted texts in compiled C programs (lab/oracle_hidden_deep.py in the Ubuntu VM, gcc -O0 and -O2, stripped). The texts were encrypted by the
+   cryptography package 46.0.5 (OpenSSL), not by our own ciphers. 20 programs of each kind, every answer known:
+   as text in the program, base64 or hex (key, start value or password next to it):
+     AES-128-CBC, AES-256-CBC, AES-256-ECB, key = SHA-256 of a password, AES-GCM, AES-CTR, ChaCha20-Poly1305, 3DES-CBC, RC4: 180 of 180 found
+   as raw bytes: AES-128-CBC 20 of 20, AES-256-CBC 20 of 20, AES-128-ECB 20 of 20; written onto the stack by code 10 of 20 (the compiler takes the
+     other arrays apart)
+   layers: base64+XOR 20 of 20, base64+XOR with 5 bytes 19 of 20, base64 twice 20 of 20, base64+XOR+base64+AES 20 of 20, base64+gzip+base64 20 of 20
+   without a marker word, raw bytes: XOR with one byte 16 of 20 (one more by the older search), with 4 bytes 15 of 20, UTF-16 19 of 20
+   texts that were not planted: 0
+2. Ordinary files (lab/falsealarm_deep.py): 188 programs of Windows and Program Files: no hit; 507 files of /usr/bin and /usr/lib: one hit of low
+   confidence (a table of protocol names in libcurl-gnutls). No hit with a cipher in any of them.
+3. Time for one file: 0.02 to 0.25 s in the middle, up to 20 s for a program with AES and much random data (limit 25 s, then a note says what was left out).
+The table of letter pairs (data/letter_pairs.json) was made from this project's own documents, 993,085 letters (lab/make_letter_pairs.py).

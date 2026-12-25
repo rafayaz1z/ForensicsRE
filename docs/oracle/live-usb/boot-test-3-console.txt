@@ -1,0 +1,18 @@
+a5345e64c3497f0da52fe7fc4770bbe6de6f4d475180abf76864652f9a8816bd  disk1.img
+b1dfa16840f0721d4645d30f50d321f70fa8e82568d5b80b1a0574e88b4a853b  disk2.img
+== boot options: boot=live components live-media=removable nopersistence username=examiner hostname=forensicsre locales=en_US.UTF-8 console=tty0 console=ttyS0,115200n8 forensicsre.selftest=1
+HOST-CHECK disks-unchanged ok
+  release: ok commit=65d7e4c sha256=bc201f9be9eef5994399df553c1e7ef825e436c3e200e24e7382cd22447b4671 built=20261214-103421
+  ro: ok vda ro=1
+  ro: ok vdb ro=1
+  write-refused: ok vda (dd: error writing '/dev/vda': Operation not permitted )
+  mount-ro: ok vda options=ro,relatime,norecovery
+  touch-refused: ok vda
+  no-swap: ok
+  start: ok ForensicsRE 0.1.0; python 3.13.5
+  image-copy: ok vda sha256=a5345e64c3497f0da52fe7fc4770bbe6de6f4d475180abf76864652f9a8816bd
+  analyze: ok findings=1
+  report: ok R0001
+  custody: ok Final fingerprint of the log: 41b0baab9e9cb4fed30adcfd20abf58ddac3c1db63f6a660a00c508a48313426
+begin seen: True; script says: PASS; missing: none; failed: none; read-only disks: ['vda', 'vdb']
+BOOT TEST RESULT: PASS

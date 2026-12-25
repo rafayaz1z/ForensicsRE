@@ -1,0 +1,431 @@
+Tests first for session 2026-12-13 task 1 (a: AI estimate counts only positive indicators, b: malware-triage needs a program tag, guide pack 0.3.1, c: one-line headings for every origin), run on Windows 11 on the OLD code (git archive of 9342ccb plus the new tests/test_stage2c_fixes.py and the edited tests/test_stage2b_pictures.py, tests/test_stage0.py, tests/test_stage3g_guides.py; no other file changed).
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+.....................................................................................................................................................................................F............................................................................................................................................................................F...F................FFFF.FFFFFFFFFFFFFFF.FFF.FFFFFF..FFFF.F.......................................................................................................................................................................................................................................................................................................s.....s.......................................................FF................................................................
+======================================================================
+FAIL: test_custody_records_pack_versions (test_stage0.LoaderTests.test_custody_records_pack_versions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage0.py", line 186, in test_custody_records_pack_versions
+    self.assertEqual(case.custody.entries()[0]["packs"],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"starter-guides": "0.3.1", "capabilities-core": "0.5.0"})  # 0.5.0 since G6 6e-5; guides 0.3.1 since 2026-12-13 (0.3.0 since 2b, 0.2.0 since 3g)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'capabilities-core': '0.5.0', 'starter-guides': '0.3.0'} != {'starter-guides': '0.3.1', 'capabilities-core': '0.5.0'}
+- {'capabilities-core': '0.5.0', 'starter-guides': '0.3.0'}
+?                                                       ^
+
++ {'capabilities-core': '0.5.0', 'starter-guides': '0.3.1'}
+?                                                       ^
+
+
+======================================================================
+FAIL: test_levels (test_stage2b_pictures.AIEstimateTests.test_levels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2b_pictures.py", line 236, in test_levels
+    self.assertIn("no indicators found", self.estimate(B.png(), "w.png").title)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'no indicators found' not found in 'AI-image likelihood estimate: weak (from metadata, not proof)'
+
+======================================================================
+FAIL: test_guides_are_valid_and_have_a_picture_guide (test_stage2b_pictures.GuideAndChatTests.test_guides_are_valid_and_have_a_picture_guide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2b_pictures.py", line 295, in test_guides_are_valid_and_have_a_picture_guide
+    self.assertEqual(loaded["version"], "0.3.1")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.3.0' != '0.3.1'
+- 0.3.0
+?     ^
++ 0.3.1
+?     ^
+
+
+======================================================================
+FAIL: test_moderate_keeps_the_image_generated_tag (test_stage2c_fixes.AIFindingTests.test_moderate_keeps_the_image_generated_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 136, in test_moderate_keeps_the_image_generated_tag
+    self.assertIn("  - strong: ", f.detail)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '  - strong: ' not found in 'Indicators looked for: C2PA / JUMBF provenance blocks, the XMP DigitalSourceType trainedAlgorithmicMedia, PNG text keys that generators write (parameters, prompt, workflow), generator names in the metadata, and missing camera metadata (very weak).\nFound:\n  - moderate: the XMP metadata names DigitalSourceType trainedAlgorithmicMedia (the IPTC term for pictures made by a trained algorithm)\n  - very weak: no camera make or model is recorded (many shared, edited or screen pictures have none, so this alone means very little)\n\nThis is an estimate from metadata only, not proof. A missing indicator does not mean the picture was not made with AI, and an indicator that is present can come from a program that only edited or converted the picture. Metadata can be copied, edited or removed. The pixels were not analyzed (gap G38).'
+
+======================================================================
+FAIL: test_no_camera_is_named_as_a_note_and_sentences_stay (test_stage2c_fixes.AIFindingTests.test_no_camera_is_named_as_a_note_and_sentences_stay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 123, in test_no_camera_is_named_as_a_note_and_sentences_stay
+    self.assertIn("estimate: no indicators found", f.title)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'estimate: no indicators found' not found in 'AI-image likelihood estimate: weak (from metadata, not proof)'
+
+======================================================================
+FAIL: test_c2pa_without_a_generator_name_is_a_note (test_stage2c_fixes.AILevelTests.test_c2pa_without_a_generator_name_is_a_note) (data=b'\xff\xd8\xff\xe0\x00\x10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 95, in test_c2pa_without_a_generator_name_is_a_note
+    self.assertEqual(ai["level"], "no indicators found", ai)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+ : {'level': 'weak', 'indicators': [{'strength': 'weak', 'text': 'a C2PA / JUMBF provenance block is present (c2pa, c2pa.edited); it can describe how the picture was made, but it was not read in full or verified'}, {'strength': 'very weak', 'text': 'no camera make or model is recorded (many shared, edited or screen pictures have none, so this alone means very little)'}]}
+
+======================================================================
+FAIL: test_c2pa_without_a_generator_name_is_a_note (test_stage2c_fixes.AILevelTests.test_c2pa_without_a_generator_name_is_a_note) (data=b'\x89PNG\r\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 95, in test_c2pa_without_a_generator_name_is_a_note
+    self.assertEqual(ai["level"], "no indicators found", ai)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+ : {'level': 'weak', 'indicators': [{'strength': 'weak', 'text': 'a C2PA / JUMBF provenance block is present (no readable labels); it can describe how the picture was made, but it was not read in full or verified'}, {'strength': 'very weak', 'text': 'no camera make or model is recorded (many shared, edited or screen pictures have none, so this alone means very little)'}]}
+
+======================================================================
+FAIL: test_missing_camera_data_alone_is_no_indicators_found (test_stage2c_fixes.AILevelTests.test_missing_camera_data_alone_is_no_indicators_found) (data=b'\x89PNG\r\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 51, in test_missing_camera_data_alone_is_no_indicators_found
+    self.assertEqual(ai["level"], "no indicators found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+
+
+======================================================================
+FAIL: test_missing_camera_data_alone_is_no_indicators_found (test_stage2c_fixes.AILevelTests.test_missing_camera_data_alone_is_no_indicators_found) (data=b'\xff\xd8\xff\xe0\x00\x10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 51, in test_missing_camera_data_alone_is_no_indicators_found
+    self.assertEqual(ai["level"], "no indicators found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+
+
+======================================================================
+FAIL: test_missing_camera_data_alone_is_no_indicators_found (test_stage2c_fixes.AILevelTests.test_missing_camera_data_alone_is_no_indicators_found) (data=b'GIF89a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 51, in test_missing_camera_data_alone_is_no_indicators_found
+    self.assertEqual(ai["level"], "no indicators found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+
+
+======================================================================
+FAIL: test_missing_camera_data_alone_is_no_indicators_found (test_stage2c_fixes.AILevelTests.test_missing_camera_data_alone_is_no_indicators_found) (data=b'RIFF$\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 51, in test_missing_camera_data_alone_is_no_indicators_found
+    self.assertEqual(ai["level"], "no indicators found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+
+
+======================================================================
+FAIL: test_missing_camera_data_alone_is_no_indicators_found (test_stage2c_fixes.AILevelTests.test_missing_camera_data_alone_is_no_indicators_found) (data=b'BMN\x00\x00\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 51, in test_missing_camera_data_alone_is_no_indicators_found
+    self.assertEqual(ai["level"], "no indicators found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+
+
+======================================================================
+FAIL: test_missing_camera_data_alone_is_no_indicators_found (test_stage2c_fixes.AILevelTests.test_missing_camera_data_alone_is_no_indicators_found) (data=b'\xff\xd8\xff\xe0\x00\x10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 51, in test_missing_camera_data_alone_is_no_indicators_found
+    self.assertEqual(ai["level"], "no indicators found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+
+
+======================================================================
+FAIL: test_one_strong_indicator_is_moderate (test_stage2c_fixes.AILevelTests.test_one_strong_indicator_is_moderate) (data=b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00H\x00H\x00\x00\xff\xe1\x00\xafhttp://ns.adobe.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 88, in test_one_strong_indicator_is_moderate
+    self.assertTrue(any(i["strength"] == "strong" for i in ai["indicators"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_one_strong_indicator_is_moderate (test_stage2c_fixes.AILevelTests.test_one_strong_indicator_is_moderate) (data=b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00H\x00H\x00\x00\xff\xeb\x00WJP\x00\x01\x00\x00\x00\x01\x00\x00\x00@jumb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 87, in test_one_strong_indicator_is_moderate
+    self.assertEqual(ai["level"], "moderate", ai)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'moderate'
+- weak
++ moderate
+ : {'level': 'weak', 'indicators': [{'strength': 'weak', 'text': 'a C2PA / JUMBF provenance block is present (c2pa, c2pa.created); it can describe how the picture was made, but it was not read in full or verified'}, {'strength': 'very weak', 'text': 'no camera make or model is recorded (many shared, edited or screen pictures have none, so this alone means very little)'}]}
+
+======================================================================
+FAIL: test_one_strong_indicator_is_moderate (test_stage2c_fixes.AILevelTests.test_one_strong_indicator_is_moderate) (data=b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00H\x00H\x00\x00\xff\xeb\x00|JP\x00\x01\x00\x00\x00\x01\x00\x00\x00@jumb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 87, in test_one_strong_indicator_is_moderate
+    self.assertEqual(ai["level"], "moderate", ai)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'moderate'
+- weak
++ moderate
+ : {'level': 'weak', 'indicators': [{'strength': 'weak', 'text': 'a C2PA / JUMBF provenance block is present (c2pa); it can describe how the picture was made, but it was not read in full or verified'}, {'strength': 'very weak', 'text': 'no camera make or model is recorded (many shared, edited or screen pictures have none, so this alone means very little)'}]}
+
+======================================================================
+FAIL: test_one_strong_indicator_is_moderate (test_stage2c_fixes.AILevelTests.test_one_strong_indicator_is_moderate) (data=b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00 \x00\x00\x00\x10\x08\x02\x00\x00\x00\xf8b\xea\x0e\x00\x00\x006caB')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 87, in test_one_strong_indicator_is_moderate
+    self.assertEqual(ai["level"], "moderate", ai)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'moderate'
+- weak
++ moderate
+ : {'level': 'weak', 'indicators': [{'strength': 'weak', 'text': 'a C2PA / JUMBF provenance block is present (no readable labels); it can describe how the picture was made, but it was not read in full or verified'}, {'strength': 'very weak', 'text': 'no camera make or model is recorded (many shared, edited or screen pictures have none, so this alone means very little)'}]}
+
+======================================================================
+FAIL: test_one_weak_indicator_is_weak (test_stage2c_fixes.AILevelTests.test_one_weak_indicator_is_weak) (data=b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00 \x00\x00\x00\x10\x08\x02\x00\x00\x00\xf8b\xea\x0e\x00\x00\x00\x1btEX')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 66, in test_one_weak_indicator_is_weak
+    self.assertEqual(self.level(data), "weak")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'moderate' != 'weak'
+- moderate
++ weak
+
+
+======================================================================
+FAIL: test_one_weak_indicator_is_weak (test_stage2c_fixes.AILevelTests.test_one_weak_indicator_is_weak) (data=b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00 \x00\x00\x00\x10\x08\x02\x00\x00\x00\xf8b\xea\x0e\x00\x00\x00\x10tEX')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 66, in test_one_weak_indicator_is_weak
+    self.assertEqual(self.level(data), "weak")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'moderate' != 'weak'
+- moderate
++ weak
+
+
+======================================================================
+FAIL: test_one_weak_indicator_is_weak (test_stage2c_fixes.AILevelTests.test_one_weak_indicator_is_weak) (data=b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00H\x00H\x00\x00\xff\xe1\x000Exif\x00\x00II*\x00\x08\x00\x00\x00\x01\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 66, in test_one_weak_indicator_is_weak
+    self.assertEqual(self.level(data), "weak")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'moderate' != 'weak'
+- moderate
++ weak
+
+
+======================================================================
+FAIL: test_one_weak_indicator_is_weak (test_stage2c_fixes.AILevelTests.test_one_weak_indicator_is_weak) (data=b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00H\x00H\x00\x00\xff\xe1\x00\xbchttp://ns.adobe.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 66, in test_one_weak_indicator_is_weak
+    self.assertEqual(self.level(data), "weak")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'moderate' != 'weak'
+- moderate
++ weak
+
+
+======================================================================
+FAIL: test_other_digital_source_type_is_a_note (test_stage2c_fixes.AILevelTests.test_other_digital_source_type_is_a_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 100, in test_other_digital_source_type_is_a_note
+    self.assertEqual(ai["level"], "no indicators found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'weak' != 'no indicators found'
+- weak
++ no indicators found
+
+
+======================================================================
+FAIL: test_two_weak_of_the_same_kind_stay_weak (test_stage2c_fixes.AILevelTests.test_two_weak_of_the_same_kind_stay_weak)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 70, in test_two_weak_of_the_same_kind_stay_weak
+    self.assertEqual(self.level(data), "weak")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'moderate' != 'weak'
+- moderate
++ weak
+
+
+======================================================================
+FAIL: test_checker_refuses_an_example_without_the_required_tag (test_stage2c_fixes.MalwareTriageTriggerTests.test_checker_refuses_an_example_without_the_required_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 182, in test_checker_refuses_an_example_without_the_required_tag
+    self.assertTrue(any("malware-triage" in p and "does not match" in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_checker_refuses_requires_tags_alone (test_stage2c_fixes.MalwareTriageTriggerTests.test_checker_refuses_requires_tags_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 189, in test_checker_refuses_requires_tags_alone
+    self.assertTrue(any("besides requires_tags" in p for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ["guide 1 (malware-triage): trigger has unknown conditions ['requires_tags']"]
+
+======================================================================
+FAIL: test_pack_version_and_trigger (test_stage2c_fixes.MalwareTriageTriggerTests.test_pack_version_and_trigger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 149, in test_pack_version_and_trigger
+    self.assertEqual(self.pack["version"], "0.3.1")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.3.0' != '0.3.1'
+- 0.3.0
+?     ^
++ 0.3.1
+?     ^
+
+
+======================================================================
+FAIL: test_picture_case_does_not_suggest_malware_triage (test_stage2c_fixes.MalwareTriageTriggerTests.test_picture_case_does_not_suggest_malware_triage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 206, in test_picture_case_does_not_suggest_malware_triage
+    self.assertNotIn("malware-triage", text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'malware-triage' unexpectedly found in 'Case T3B: answer from the rule table and the guides (no AI).\nGuide malware-triage (pack starter-guides 0.3.0): First look at a program with warning signs\n  Why this guide: finding tag attention:high in finding F0001.\n  Meaning: The static reading of this program matched rules or structure checks that are often seen in harmful programs. These are indicators to look into, not a finding of harm.\n  Step 1: Read each capability finding and the reason it gives (the imports, strings or sections that matched).\n  Step 2: Check what was not checked: the program was not run and packed code was not unpacked.\n  Step 3: Look up the file hash with threat intelligence sources once that add-on exists, and treat "not found" as no answer.\n  Step 4: If behaviour must be seen, run it only in an isolated VM (Safe Run Box, planned), never on this computer.\n  Limit: Many ordinary programs use the same functions as harmful ones; a match is a reason to look, not a conclusion.\n  Limit: Signs that are hidden (packing, encryption, functions looked up while running) are not seen.\nGuide image-tampering (pack starter-guides 0.3.0): A picture may have been edited or generated\n  Why this guide: evidence type picture in evidence E001.\n  Meaning: A picture in the case is part of the question. Edits and generated pictures can only be estimated from indicators; no tool can show for sure that a picture is fake.\n  Step 1: Keep the original file untouched and work on a copy.\n  Step 2: Check the embedded data (camera, software, dates) and whether it fits the story.\n  Step 3: Look for signs of recompression or resizing, which make every check less reliable.\n  Step 4: Record what could not be checked.\n  Limit: The Pictures add-on reads only the structure and the metadata; the pixels are not analyzed yet (gap G38).\n  Limit: No indicators found does not mean the picture is unchanged or was made by a camera.\nGuide picture-hidden-data (pack starter-guides 0.3.0): A picture carries extra data or has the wrong name\n  Why this guide: finding tag appended:archive in finding F0005.\n  Meaning: Bytes after the end of a picture are ignored by picture programs, so they can carry another file. A file whose name does not match its content may be hiding what it is. Both are signs to look into, not a finding of what happened.\n  Step 1: Keep the original file untouched and work on a copy.\n  Step 2: Note the offset and size from the finding, cut the extra bytes out of a copy and register the copy as new evidence.\n  Step 3: Analyze that copy with the Programs and Malware add-on if it looks like a program or a script; never open or run it.\n  Step 4: Check whether a phone or camera normally stores extra pictures this way (many store a second picture at the end).\n  Step 5: Record what could not be checked.\n  Limit: The extra bytes are not extracted or analyzed automatically.\n  Limit: Phones and some programs add extra data for normal reasons.\nSuggestion: Programs and Malware (add-on programs_malware)\n  Reason: finding tag attention:high in finding F0001 (guide malware-triage).\n  What it would do: Windows (PE) and Linux (ELF) program analysis, strings, rules, capabilities, plain summary\n  Risk: Reads copies of the evidence only; it does not change the evidence.\n  Status: partial (built, with the limits listed in docs/GAPS.md)\n  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now\nSuggestion: Safe Run Box (add-on safe_run_box)\n  Reason: finding tag attention:high in finding F0001 (guide malware-triage).\n  What it would do: Runs a suspicious file in a VM and watches what it does\n  Risk: Runs the sample inside an isolated virtual machine; it must never run on this computer or on the computer that holds the evidence, and some samples hide what they do in a sandbox.\n  Status: planned (not built yet, so Run it and Install it first are not possible yet)\n  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now\nSuggestion: Text from Images (add-on text_from_images)\n  Reason: finding tag picture in finding F0001 (suggests_for picture).\n  What it would do: OCR for pictures and scans\n  Risk: Reads copies of the evidence only; it does not change the evidence.\n  Status: planned (not built yet, so Run it and Install it first are not possible yet)\n  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now\nAlready run in this case, so not suggested again: add-on pictures (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008, F0009).\nFindings used:\nF0001 (info, confidence medium): Picture summary: JPEG picture, 64x48\n    not checked: pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)\n    not checked: metadata can be copied, edited or removed; it was not compared with any outside source\n    not checked: the file was not opened or displayed by a picture program\nF0005 (high, confidence medium): 44 bytes after the end of the picture look like an archive (zip)\n    not checked: the appended bytes were not extracted or analyzed\n    not checked: pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)\n    not checked: metadata can be copied, edited or removed; it was not compared with any outside source\n    not checked: the file was not opened or displayed by a picture program\nFinding ids used: F0001, F0005'
+
+======================================================================
+FAIL: test_pictures_never_open_it (test_stage2c_fixes.MalwareTriageTriggerTests.test_pictures_never_open_it) (tags=['summary', 'picture', 'jpeg', 'attention:high'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 157, in test_pictures_never_open_it
+    self.assertIsNone(self.guides.finding_matches(trig, {"tags": tags, "title": "Picture summary"}))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('finding tag', 'attention:high') is not None
+
+======================================================================
+FAIL: test_pictures_never_open_it (test_stage2c_fixes.MalwareTriageTriggerTests.test_pictures_never_open_it) (tags=['summary', 'picture', 'png', 'attention:medium'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 157, in test_pictures_never_open_it
+    self.assertIsNone(self.guides.finding_matches(trig, {"tags": tags, "title": "Picture summary"}))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('finding tag', 'attention:medium') is not None
+
+======================================================================
+FAIL: test_pictures_never_open_it (test_stage2c_fixes.MalwareTriageTriggerTests.test_pictures_never_open_it) (tags=['appended:executable', 'attention:high'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 157, in test_pictures_never_open_it
+    self.assertIsNone(self.guides.finding_matches(trig, {"tags": tags, "title": "Picture summary"}))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('finding tag', 'attention:high') is not None
+
+======================================================================
+FAIL: test_pictures_never_open_it (test_stage2c_fixes.MalwareTriageTriggerTests.test_pictures_never_open_it) (tags=['attention:high'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 157, in test_pictures_never_open_it
+    self.assertIsNone(self.guides.finding_matches(trig, {"tags": tags, "title": "Picture summary"}))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('finding tag', 'attention:high') is not None
+
+======================================================================
+FAIL: test_html_report_headings_are_one_line (test_stage2c_fixes.OneLineHeadingTests.test_html_report_headings_are_one_line) (h='Examiner\nnote')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 242, in test_html_report_headings_are_one_line
+    self.assertNotIn("\n", h)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Examiner\nnote'
+
+======================================================================
+FAIL: test_html_report_headings_are_one_line (test_stage2c_fixes.OneLineHeadingTests.test_html_report_headings_are_one_line) (h='Program summary\nAttention: none found\nsecond')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 242, in test_html_report_headings_are_one_line
+    self.assertNotIn("\n", h)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Program summary\nAttention: none found\nsecond'
+
+======================================================================
+FAIL: test_html_report_headings_are_one_line (test_stage2c_fixes.OneLineHeadingTests.test_html_report_headings_are_one_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 245, in test_html_report_headings_are_one_line
+    self.assertIn("Program summary[U+000A]Attention: none found[U+000D][U+000A]second", joined)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Program summary[U+000A]Attention: none found[U+000D][U+000A]second' not found in 'ForensicsRE case report\nCase\nSummary\nEvidence\nEvidence E001\nFindings in detail\nManual note\nExaminer\nnote\nProgram summary\nAttention: none found\nsecond\nNot checked\nLimits of this report\nWarnings\nChain of custody\nWork files'
+
+======================================================================
+FAIL: test_pdf_report_headings_are_one_line (test_stage2c_fixes.OneLineHeadingTests.test_pdf_report_headings_are_one_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 254, in test_pdf_report_headings_are_one_line
+    self.assertFalse([ln for ln in lines if ln.startswith("Attention: none found")], lines)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['Attention: none found'] is not false : ['ForensicsRE case report', 'Tool: ForensicsRE 0.1.0', 'Packs: capabilities-core 0.5.0, starter-guides 0.1.0', 'Report time: 2026-12-12T12:00:00+00:00', 'Report number: none (preview, not saved)', 'Case', 'Case name: Case', 'title', 'Case ID: SYN3D', 'Examiner: Test Examiner', 'Case created: 2026-12-12T08:00:00+00:00', 'Case folder: D:\\cases\\SYN3D', 'Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.', 'Statement: I confirm that I am authorized to examine this evidence.', 'Summary', '1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.', 'Custody log: chain intact.', 'Evidence E001: fingerprint unchanged since it was registered; 3 findings.', 'Findings are indicators with a confidence level, not proof. The technical part below lists', 'every finding with what was not checked.', 'Evidence', 'Evidence E001', 'Path: D:\\case\\tool.exe', 'Note: test file', 'Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.', 'SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd', 'MD5: efefefefefefefefefefefefefefefef', 'Re-check for this report: the SHA-256 and MD5 computed now match the register.', 'Attention (finding F0001): none found. No warning signs matched. This does not mean the', 'file is safe.', 'Findings in detail', 'Manual note', 'F0002 · Severity: low · Source: manual', 'Evidence: E001', 'Event time: 2026-12-01T10:00:00+00:00', 'Recorded: 2026-12-12T09:05:00+00:00', 'Confidence: not recorded', 'Not checked: not recorded (this does not mean everything was checked)', 'Corrected by: F0003 (read the correction too)', 'Examiner', 'note', 'F0003 · Severity: low · Source: manual', 'Seen in Downloads.', 'Evidence: E001', 'Recorded: 2026-12-12T09:06:00+00:00', 'Confidence: high', 'Not checked:', 'who copied it there', 'Tags: manual', 'Corrects: F0002 (this finding corrects an earlier one, which stays listed)', 'Program summary', 'Attention: none found', 'second', 'F0001 · Severity: info · Source: programs_malware', 'Page 1 of 2 - ForensicsRE case report', 'Line one.', 'Line two.', 'Evidence: E001', 'Location: D:\\case\\tool.exe', 'Recorded: 2026-12-12T09:00:00+00:00', 'Confidence: medium', 'Not checked:', 'did not run the file', 'Tags: summary, attention:none found', 'Not checked', 'What the modules and the examiner recorded as not checked, for the whole case:', 'who copied it there', '(from F0003)', 'did not run the file', '(from F0001)', 'Limits of this report', 'This report only repeats what is recorded in this case.', 'Findings are indicators with a confidence level, not proof.', 'Codes such as [U+202E] stand for a character shown as its code: one that is hidden or', 'controls the text, one this report cannot show, or one coded on purpose (a double quote or', 'a line break inside a quoted value). Text that itself contains "[U+" is shown as', '"[U+005B]U+".', 'Warnings', 'Warnings: none', 'Chain of custody', 'Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry', '2026-12-12T09:06:00+00:00).', 'Final fingerprint of the custody log (SHA-256 of its last entry) before this report was', 'logged: abababababababababababababababababababababababababababababababab. Saving this', 'report adds a "report_created" entry after it, so the log\'s current final fingerprint is', 'different; that entry records this value.', 'Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0', 'The custody log is tamper-evident, not tamper-proof.', 'Work files', '"E001-programs_malware-001.json" (evidence E001, custody line 5): fingerprint matches the', 'custody log', 'Page 2 of 2 - ForensicsRE case report']
+
+======================================================================
+FAIL: test_web_pages_and_served_report_headings_are_one_line (test_stage2c_fixes.OneLineHeadingTests.test_web_pages_and_served_report_headings_are_one_line) (page='reports/R0001/report.html')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage2c_fixes.py", line 281, in test_web_pages_and_served_report_headings_are_one_line
+    self.assertNotIn("\n", h)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Program summary\nAttention: none found\nsecond'
+
+======================================================================
+FAIL: test_pack_loads_with_the_seven_guides (test_stage3g_guides.PackTests.test_pack_loads_with_the_seven_guides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage3g_guides.py", line 60, in test_pack_loads_with_the_seven_guides
+    self.assertEqual(pack["version"], "0.3.1")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.3.0' != '0.3.1'
+- 0.3.0
+?     ^
++ 0.3.1
+?     ^
+
+
+======================================================================
+FAIL: test_pack_version_is_recorded_by_the_pack_manager (test_stage3g_guides.PackTests.test_pack_version_is_recorded_by_the_pack_manager)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2c\tests\test_stage3g_guides.py", line 65, in test_pack_version_is_recorded_by_the_pack_manager
+    self.assertEqual(packs.snapshot(ROOT)["starter-guides"], "0.3.1")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.3.0' != '0.3.1'
+- 0.3.0
+?     ^
++ 0.3.1
+?     ^
+
+
+----------------------------------------------------------------------
+Ran 820 tests in 131.713s
+
+FAILED (failures=38, skipped=2)

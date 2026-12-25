@@ -1,0 +1,7 @@
+{
+  "id": "validators",
+  "name": "Validators",
+  "description": "Optional second opinions from other tools. The product never depends on them.",
+  "status": "reserved",
+  "stage": 10
+}

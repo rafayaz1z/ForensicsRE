@@ -1,0 +1,147 @@
+Tests first for demo build item 3 (branch tool-compare): new tests/test_accuracy_scoring.py run on the OLD code (main 4c82134; only docs/GROUND_TRUTH_FORMAT.md added), Windows 11.
+Made with: py -3.14 -m unittest -v tests.test_accuracy_scoring
+
+test_bad_compare_argument (tests.test_accuracy_scoring.CaseTests.test_bad_compare_argument) ... ok
+test_changed_work_file_refused (tests.test_accuracy_scoring.CaseTests.test_changed_work_file_refused) ... FAIL
+test_end_to_end (tests.test_accuracy_scoring.CaseTests.test_end_to_end) ... FAIL
+test_manifest_and_board (tests.test_accuracy_scoring.CaseTests.test_manifest_and_board) ... ERROR
+test_no_outside_tool_in_the_product (tests.test_accuracy_scoring.CaseTests.test_no_outside_tool_in_the_product) ... ERROR
+test_refused_without_disk_analysis (tests.test_accuracy_scoring.CaseTests.test_refused_without_disk_analysis) ... FAIL
+test_truth_for_another_image_refused (tests.test_accuracy_scoring.CaseTests.test_truth_for_another_image_refused) ... FAIL
+test_bad_found_refused_whole (tests.test_accuracy_scoring.FormatTests.test_bad_found_refused_whole) ... ERROR
+test_bad_truth_refused_whole (tests.test_accuracy_scoring.FormatTests.test_bad_truth_refused_whole) ... ERROR
+test_good_truth_and_found_load (tests.test_accuracy_scoring.FormatTests.test_good_truth_and_found_load) ... ERROR
+test_fat_deleted_first_character_lost (tests.test_accuracy_scoring.ScoreTests.test_fat_deleted_first_character_lost) ... ERROR
+test_score_and_agreement_logic (tests.test_accuracy_scoring.ScoreTests.test_score_and_agreement_logic) ... ERROR
+
+======================================================================
+ERROR: test_manifest_and_board (tests.test_accuracy_scoring.CaseTests.test_manifest_and_board)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 286, in test_manifest_and_board
+    self.assertEqual((m["status"], m["version"], m["entry"]), ("partial", "0.1.0", "analyze.py"))
+                                                 ~^^^^^^^^^
+KeyError: 'entry'
+
+======================================================================
+ERROR: test_no_outside_tool_in_the_product (tests.test_accuracy_scoring.CaseTests.test_no_outside_tool_in_the_product)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 292, in test_no_outside_tool_in_the_product
+    code = (ROOT / "addons" / "accuracy_scoring" / "analyze.py").read_text(encoding="utf-8")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\addons\\accuracy_scoring\\analyze.py'
+
+======================================================================
+ERROR: test_bad_found_refused_whole (tests.test_accuracy_scoring.FormatTests.test_bad_found_refused_whole)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 134, in test_bad_found_refused_whole
+    m = module()
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 86, in module
+    return addons.load_entry(ROOT, "accuracy_scoring")[0]
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'accuracy_scoring' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_bad_truth_refused_whole (tests.test_accuracy_scoring.FormatTests.test_bad_truth_refused_whole)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 110, in test_bad_truth_refused_whole
+    m = module()
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 86, in module
+    return addons.load_entry(ROOT, "accuracy_scoring")[0]
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'accuracy_scoring' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_good_truth_and_found_load (tests.test_accuracy_scoring.FormatTests.test_good_truth_and_found_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 103, in test_good_truth_and_found_load
+    m = module()
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 86, in module
+    return addons.load_entry(ROOT, "accuracy_scoring")[0]
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'accuracy_scoring' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_fat_deleted_first_character_lost (tests.test_accuracy_scoring.ScoreTests.test_fat_deleted_first_character_lost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 171, in test_fat_deleted_first_character_lost
+    m = module()
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 86, in module
+    return addons.load_entry(ROOT, "accuracy_scoring")[0]
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'accuracy_scoring' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_score_and_agreement_logic (tests.test_accuracy_scoring.ScoreTests.test_score_and_agreement_logic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 147, in test_score_and_agreement_logic
+    m = module()
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 86, in module
+    return addons.load_entry(ROOT, "accuracy_scoring")[0]
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'accuracy_scoring' has no working code yet (status: planned)
+
+======================================================================
+FAIL: test_changed_work_file_refused (tests.test_accuracy_scoring.CaseTests.test_changed_work_file_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 264, in test_changed_work_file_refused
+    self.assertIn("changed since", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'changed since' not found in "usage: run.py [-h] [--root ROOT]\n              {init,cases,evidence,finding,analyze,custody,report,ask,serve,board,addons,packs} ...\nrun.py: error: argument command: invalid choice: 'score' (choose from 'init', 'cases', 'evidence', 'finding', 'analyze', 'custody', 'report', 'ask', 'serve', 'board', 'addons', 'packs')\n"
+
+======================================================================
+FAIL: test_end_to_end (tests.test_accuracy_scoring.CaseTests.test_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 222, in test_end_to_end
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: run.py [-h] [--root ROOT]
+              {init,cases,evidence,finding,analyze,custody,report,ask,serve,board,addons,packs} ...
+run.py: error: argument command: invalid choice: 'score' (choose from 'init', 'cases', 'evidence', 'finding', 'analyze', 'custody', 'report', 'ask', 'serve', 'board', 'addons', 'packs')
+
+
+======================================================================
+FAIL: test_refused_without_disk_analysis (tests.test_accuracy_scoring.CaseTests.test_refused_without_disk_analysis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 217, in test_refused_without_disk_analysis
+    self.assertIn("analyze --addon disk", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'analyze --addon disk' not found in "usage: run.py [-h] [--root ROOT]\n              {init,cases,evidence,finding,analyze,custody,report,ask,serve,board,addons,packs} ...\nrun.py: error: argument command: invalid choice: 'score' (choose from 'init', 'cases', 'evidence', 'finding', 'analyze', 'custody', 'report', 'ask', 'serve', 'board', 'addons', 'packs')\n"
+
+======================================================================
+FAIL: test_truth_for_another_image_refused (tests.test_accuracy_scoring.CaseTests.test_truth_for_another_image_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_accuracy_scoring.py", line 274, in test_truth_for_another_image_refused
+    self.assertIn("another image", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'another image' not found in "usage: run.py [-h] [--root ROOT]\n              {init,cases,evidence,finding,analyze,custody,report,ask,serve,board,addons,packs} ...\nrun.py: error: argument command: invalid choice: 'score' (choose from 'init', 'cases', 'evidence', 'finding', 'analyze', 'custody', 'report', 'ask', 'serve', 'board', 'addons', 'packs')\n"
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.461s
+
+FAILED (failures=4, errors=7)

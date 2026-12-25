@@ -1,0 +1,46 @@
+va-05 (2026-12-19): settings check on the lab VM (Ubuntu 26.04.1, OpenSSH 10.2p1), run as root, nothing changed (lab/oracle_settings.py).
+Sources: sshd -T, ss, and OpenSCAP 1.4.3 with the SCAP Security Guide 0.1.79 (package ssg-debderived), profile "CIS Ubuntu Linux 24.04 LTS Benchmark for Level 1 - Server".
+The guide is for 24.04. For this comparison a lab copy without its "only for 24.04" conditions was used, so the OpenSCAP answers on 26.04 are not official results.
+First run: stopped with ValueError, because "/" as the top folder gave a double slash; repaired, with a test.
+
+notes: []
+sshd -T: 17 of 17 values equal; different: []
+ss: 19 waiting sockets, ours 19; different: []
+equal     5.1.1    ours differs         OpenSCAP differs         
+equal     5.1.2    ours as recommended  OpenSCAP as recommended  
+equal     5.1.3    ours as recommended  OpenSCAP as recommended  
+equal     5.1.4    ours differs         OpenSCAP differs         
+equal     5.1.5    ours differs         OpenSCAP differs         
+DIFFERENT 5.1.6    ours not known       OpenSCAP differs         [('no weak ciphers', "ciphers: the program's own list is used; it is not in the file")]
+equal     5.1.7    ours differs         OpenSCAP differs         
+DIFFERENT 5.1.10   ours as recommended  OpenSCAP differs         [('HostbasedAuthentication no', 'hostbasedauthentication no (not written, default of OpenSSH)')]
+DIFFERENT 5.1.11   ours as recommended  OpenSCAP differs         [('IgnoreRhosts yes', 'ignorerhosts yes (not written, default of OpenSSH)')]
+DIFFERENT 5.1.12   ours not known       OpenSCAP differs         [('no weak kexalgorithms', "kexalgorithms: the program's own list is used; it is not in the file")]
+equal     5.1.13   ours differs         OpenSCAP differs         
+DIFFERENT 5.1.14   ours as recommended  OpenSCAP differs         [('LogLevel INFO or VERBOSE', 'loglevel INFO (not written, default of OpenSSH)')]
+DIFFERENT 5.1.15   ours not known       OpenSCAP differs         [('no weak macs', "macs: the program's own list is used; it is not in the file")]
+equal     5.1.16   ours differs         OpenSCAP differs         
+DIFFERENT 5.1.17   ours as recommended  OpenSCAP differs         [('MaxSessions 10 or less', 'maxsessions 10 (not written, default of OpenSSH)')]
+equal     5.1.18   ours differs         OpenSCAP differs         
+DIFFERENT 5.1.19   ours as recommended  OpenSCAP differs         [('PermitEmptyPasswords no', 'permitemptypasswords no (not written, default of OpenSSH)')]
+equal     5.1.20   ours differs         OpenSCAP differs         
+DIFFERENT 5.1.21   ours as recommended  OpenSCAP differs         [('PermitUserEnvironment no', 'permituserenvironment no (not written, default of OpenSSH)')]
+equal     5.1.22   ours as recommended  OpenSCAP as recommended  
+equal     5.4.2.1  ours as recommended  OpenSCAP as recommended  
+equal     7.1.1    ours as recommended  OpenSCAP as recommended  
+equal     7.1.2    ours as recommended  OpenSCAP as recommended  
+equal     7.1.3    ours as recommended  OpenSCAP as recommended  
+equal     7.1.4    ours as recommended  OpenSCAP as recommended  
+equal     7.1.5    ours as recommended  OpenSCAP as recommended  
+equal     7.1.6    ours as recommended  OpenSCAP as recommended  
+equal     7.1.7    ours as recommended  OpenSCAP as recommended  
+equal     7.1.8    ours as recommended  OpenSCAP as recommended  
+equal     7.1.10   ours as recommended  OpenSCAP as recommended  
+equal     7.2.2    ours as recommended  OpenSCAP as recommended  
+22 of 31 benchmark numbers equal to OpenSCAP
+
+The 9 differences, left as they are:
+- 5.1.10, 5.1.11, 5.1.14, 5.1.17, 5.1.19, 5.1.21: the option is not written in the file. OpenSCAP wants it written; this tool counts the default of OpenSSH, which sshd -T confirms,
+  and says "not written, default of OpenSSH".
+- 5.1.6, 5.1.12, 5.1.15: the lists of ciphers, key exchanges and MACs are not written. This tool does not know the program's own list and says "not known".
+  (sshd -T on this VM shows hmac-sha1 and umac-64 among the MACs, which the benchmark does not want: so 5.1.15 is a point this tool does not find here.)

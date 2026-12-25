@@ -1,0 +1,27 @@
+Stage 3f3 real race on Windows 11 (Python 3.14.6), 2026-12-12: lab/stage3f3_race.py (two appender processes of 25 custody entries each and two real 'run.py report' processes started at the same moment on a throw-away case in the git-ignored lab/out/race-3f3/). --no-lock is a demonstration only: the two appender processes replace the lock with no lock inside their own process (lab monkeypatch; reports still lock).
+
+== commit c9babe5
+$ py -3.14 lab/stage3f3_race.py
+3f3 race: 3 round(s), mode lock, Python 3.14.6, win32, folder lab\out\race-3f3\20261212T120502Z
+round 1: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (56 lines); race_append 50 {'A1': 25, 'B1': 25}; report folders ['R0001', 'R0002']; report_created ['R0002', 'R0001']; fingerprint_mismatch true in ['R0002', 'R0001']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: True -> PASS
+round 2: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (56 lines); race_append 50 {'A2': 25, 'B2': 25}; report folders ['R0001', 'R0002']; report_created ['R0002', 'R0001']; fingerprint_mismatch true in ['R0002', 'R0001']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: True -> PASS
+round 3: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (56 lines); race_append 50 {'A3': 25, 'B3': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: True -> PASS
+RESULT: 3 of 3 rounds passed
+(exit 0)
+
+$ py -3.14 lab/stage3f3_race.py --no-lock
+3f3 race: 3 round(s), mode NO LOCK in the appenders (demonstration), Python 3.14.6, win32, folder lab\out\race-3f3\20261212T120505Z-nolock
+round 1: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 6: sequence number is 5, expected 6 (missing, added or reordered entry) (55 lines); race_append 49 {'A1': 25, 'B1': 24}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..55 without gaps or doubles: False -> FAIL
+round 2: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 6: sequence number is 5, expected 6 (missing, added or reordered entry) (56 lines); race_append 49 {'A2': 25, 'B2': 24}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 2; .partial files none; seq 1..56 without gaps or doubles: False -> FAIL
+round 3: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 5: sequence number is 4, expected 5 (missing, added or reordered entry) (53 lines); race_append 48 {'A3': 24, 'B3': 24}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..53 without gaps or doubles: False -> FAIL
+RESULT: 0 of 3 rounds passed
+(exit 0)
+
+== commit 93e598b (after the POSIX fsync fix)
+$ py -3.14 lab/stage3f3_race.py
+3f3 race: 3 round(s), mode lock, Python 3.14.6, win32, folder lab\out\race-3f3\20261212T120920Z
+round 1: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (57 lines); race_append 50 {'A1': 25, 'B1': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 2; .partial files none; seq 1..57 without gaps or doubles: True -> PASS
+round 2: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (56 lines); race_append 50 {'A2': 25, 'B2': 25}; report folders ['R0001', 'R0002']; report_created ['R0002', 'R0001']; fingerprint_mismatch true in ['R0002', 'R0001']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: True -> PASS
+round 3: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (56 lines); race_append 50 {'A3': 25, 'B3': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: True -> PASS
+RESULT: 3 of 3 rounds passed
+(exit 0)

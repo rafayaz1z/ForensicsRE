@@ -1,0 +1,14 @@
+va-02 (2026-12-19): run.py vuln services against nmap 7.98 -sV, lab VM by itself (127.0.0.1), lab/oracle_services.py.
+Test servers from Ubuntu packages, unpacked only, started on 127.0.0.1: nginx, lighttpd, dropbear, redis, vsftpd; python3 -m http.server.
+
+port  ours                                         nmap
+22    ssh OpenSSH 10.2p1 Ubuntu-2ubuntu3.8         ssh OpenSSH 10.2p1 Ubuntu 2ubuntu3.8
+631   http CUPS 2.4                                ipp CUPS 2.4
+8021  not recognised ("500 OOPS" error text)       ftp vsftpd, broken
+8022  not recognised (closed at once)              tcpwrapped (not named either)
+8081  http nginx 1.28.3                            http nginx 1.28.3
+8082  http lighttpd 1.4.82                         http lighttpd 1.4.82
+8083  http SimpleHTTPServer 0.6                    http SimpleHTTPServer 0.6
+8379  redis, no version                            redis, no version
+8443  http nginx 1.28.3 inside TLS 1.3             http nginx 1.28.3
+53, 80 closed                                      closed

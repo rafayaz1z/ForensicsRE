@@ -1,0 +1,28 @@
+﻿pefile 2024.8.26; debug directory entries (read-only), 2026-12-12
+
+Microsoft.MashupEngine.dll
+  SHA-256 f728e39b8d55b3c0d6270c41fda37a623192713b24fa092d2dca4674a77f1be2
+  COFF TimeDateStamp 0xc9e1c655 = 2077-04-30 13:59:49 UTC
+  entry: Type 2 (IMAGE_DEBUG_TYPE_CODEVIEW), TimeDateStamp 0xd959f330, MajorVersion 0x0100, MinorVersion 0x504d, SizeOfData 122, PointerToRawData 0xf12764
+     CodeView b'RSDS', PDB C:\__w\1\s\bin\x64\Release-NetFx\Product\Binaries\ILRepack-8440-957292\Microsoft.MashupEngine.pdb
+  entry: Type 19 (type 19), TimeDateStamp 0x00000000, MajorVersion 0x0001, MinorVersion 0x0000, SizeOfData 39, PointerToRawData 0xf127de
+     PDB checksum algorithm SHA256, checksum 2c684e7514f4eb83b0a684c9354a115a30f359d91d2f29fbc31662b8834e636e
+  REPRO (type 16) present: False
+
+Microsoft.MashupEngine.Library45.dll
+  SHA-256 33f80cfcc913a7a48eb67d7be3161e0540b251e0142983db7212bd3a730dc465
+  COFF TimeDateStamp 0xc7ad5693 = 2076-02-27 10:44:35 UTC
+  entry: Type 2 (IMAGE_DEBUG_TYPE_CODEVIEW), TimeDateStamp 0xe41b8ab9, MajorVersion 0x0100, MinorVersion 0x504d, SizeOfData 144, PointerToRawData 0x6c6a7c
+     CodeView b'RSDS', PDB C:\__w\1\s\bin\x64\Release-NetFx\Product\Binaries\Client\bin\ILRepack-14768-546338\Microsoft.MashupEngine.Library45.pdb
+  entry: Type 19 (type 19), TimeDateStamp 0x00000000, MajorVersion 0x0001, MinorVersion 0x0000, SizeOfData 39, PointerToRawData 0x6c6b0c
+     PDB checksum algorithm SHA256, checksum 7cb04a497f9af30e69172c548ddfde21b98a1be4d01165721cb04aa0ea31dbc9
+  REPRO (type 16) present: False
+
+Microsoft.ProgramSynthesis.dll
+  SHA-256 5eaa08e281a04b37dd3ef2d076bc346e4ac6661ac64021003045b0c4b4443348
+  COFF TimeDateStamp 0xaa9cde2e = 2060-09-14 17:06:54 UTC
+  entry: Type 2 (IMAGE_DEBUG_TYPE_CODEVIEW), TimeDateStamp 0x79502a7c, MajorVersion 0x0100, MinorVersion 0x504d, SizeOfData 138, PointerToRawData 0x60def4
+     CodeView b'RSDS', PDB C:\__w\1\s\bin\x64\Release-NetFx\Product\Binaries\client\bin\ILRepack-13340-656795\Microsoft.ProgramSynthesis.pdb
+  entry: Type 19 (type 19), TimeDateStamp 0x00000000, MajorVersion 0x0001, MinorVersion 0x0000, SizeOfData 39, PointerToRawData 0x60df7e
+     PDB checksum algorithm SHA256, checksum 80c65c09f8a02644b2d9a1ef9f7c319f7c2a507923972884fb1477c4b07fcd8e
+  REPRO (type 16) present: False

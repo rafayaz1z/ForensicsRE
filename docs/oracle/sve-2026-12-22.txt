@@ -1,0 +1,32 @@
+rx-17 (2026-12-22): ARM64 SVE words read by our own reader (forensicsre/engines/binary/sve.py), compared with GNU objdump.
+
+Oracle:   GNU objdump (GNU Binutils for Ubuntu) 2.46, Ubuntu 26.04.1 VM; programs built with Ubuntu clang 21.1.8.
+Data:     lab/sve_run.sh in the VM:
+          - sve.bin: 200,000 random 32-bit words with bits 28:25 = 0010 (the SVE group), objdump -D -b binary -m aarch64.
+            64,385 of them objdump shows as unallocated (.inst / udf); 135,615 it reads.
+          - loops-armv8.2-a+sve.o and loops-armv9-a+sve2.o: small C loops auto-vectorised by clang -O3 (objdump -d).
+Compare:  py -3.14 lab/oracle_sve.py sve.txt loops-armv8.2-a+sve.txt loops-armv9-a+sve2.txt
+          Only SVE words are judged; the text of each word must be equal to objdump's, character for character.
+
+Result:
+  loops-armv8.2-a+sve: equal 83, different 0, only ours 0, objdump only 0   (100 % of the SVE words in the program)
+  loops-armv9-a+sve2:  equal 91, different 0, only ours 0, objdump only 0   (100 %)
+  random words:        equal 93,867, different 0, only ours 0, objdump only 41,748 (69.2 % of the words objdump reads)
+  Words objdump calls unallocated: none of them gets a name from us ("only ours" 0).
+
+Before rx-17: 0 SVE words were read (all "(bad)").
+
+Read: integer arithmetic (predicated and not), with numbers, reductions, mla/mls/mad/msb, logic with masks, shifts, unary
+operations, movprfx, sel, cpy/dup (mov), ext, index, adr, rdvl/addvl/addpl, element counts (cnt, inc, dec), ptrue, pfalse,
+while (in part), compares with vectors and numbers, floating point arithmetic, compares, multiply-add and reductions,
+contiguous loads and stores (1 to 4 registers, register and number offsets), ldnt1/stnt1 (contiguous), ldff1, ldnf1, ld1r,
+gather loads and scatter stores (vector plus number, register plus vector), ldr/str of z and p registers.
+
+Most common words NOT read (objdump reads them, we show "(bad)"): fcmla 2549, prfh 1018, prfd 1016, prfb 972, prfw 944,
+cmla 600, sqrdcmlah 569, stnt1b/ldnt1 gather forms, cdot 372, psel, histcnt, fmov, ld1ro*, ld1rq*, ld2q..st4q, luti2/4,
+bfmla, sdot/udot, most SVE2 widening and narrowing forms, conversions (fcvt*, scvtf ...), predicate logic (and/orr/brk*),
+SME words. The pseudo-C does not rebuild SVE: every SVE step is an ASM(...) line (test_sve).
+
+Repairs during the run (all found by the oracle, none left): predicate qualifier "/m" "/z"; mla vs mad bit; fmad operand
+order; "#v, lsl #8" written as the value except for #0; shift size from the highest tsz bit; vector compares with .d second
+operand; xzr kept in ldff1; signed gather slot; ld1r size bits.

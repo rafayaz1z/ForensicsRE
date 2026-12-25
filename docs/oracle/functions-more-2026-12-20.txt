@@ -1,0 +1,194 @@
+rx-06 (G23): more C libraries, better function finding, and the index inside Go programs, 2026-12-20
+
+1. Function starts and names in stripped static programs. Answer key: the same programs with their symbol names (two sources of our own for each library,
+   lab/functions_samples_more.sh and lab/functions_samples_arm.sh; nothing was run). python3 lab/oracle_functions.py FOLDER
+   Before this branch: 32-bit ARM with glibc 60 to 64 %, musl x86-64 about 51 to 58 %, musl ARM64 about 75 %. Now:
+  armhf-deb2.31  files 6 | function starts found 4580 of 4834 (94.7%), not in the answer key 256 | named right 3291, wrong 0, at no function 0
+  armhf-deb2.36  files 6 | function starts found 5187 of 5340 (97.1%), not in the answer key 290 | named right 3900, wrong 0, at no function 0
+  armhf-deb2.41  files 6 | function starts found 5463 of 5555 (98.3%), not in the answer key 279 | named right 4030, wrong 0, at no function 0
+  armhf-deb2.43  files 6 | function starts found 5479 of 5620 (97.5%), not in the answer key 281 | named right 4245, wrong 0, at no function 0
+  armhf-marm     files 6 | function starts found 5477 of 5623 (97.4%), not in the answer key 392 | named right 4054, wrong 0, at no function 0
+  armhf-ubuntu   files 6 | function starts found 5489 of 5621 (97.7%), not in the answer key 349 | named right 4054, wrong 0, at no function 0
+  musl-1.1.22-r4-v3.10-32 files 2 | function starts found 532 of 555 (95.9%), not in the answer key 12 | named right 378, wrong 0, at no function 0
+  musl-1.1.22-r4-v3.10-64 files 2 | function starts found 500 of 511 (97.8%), not in the answer key 3 | named right 338, wrong 0, at no function 0
+  musl-1.1.22-r4-v3.10-arm files 2 | function starts found 530 of 546 (97.1%), not in the answer key 33 | named right 337, wrong 0, at no function 0
+  musl-1.1.22-r4-v3.10-arm6 files 2 | function starts found 544 of 569 (95.6%), not in the answer key 84 | named right 375, wrong 0, at no function 0
+  musl-1.1.22-r4-v3.10-arm64 files 2 | function starts found 540 of 552 (97.8%), not in the answer key 0 | named right 348, wrong 0, at no function 0
+  musl-1.1.24-r10-v3.12-32 files 2 | function starts found 529 of 553 (95.7%), not in the answer key 12 | named right 390, wrong 0, at no function 0
+  musl-1.1.24-r10-v3.12-64 files 2 | function starts found 498 of 515 (96.7%), not in the answer key 2 | named right 337, wrong 0, at no function 0
+  musl-1.1.24-r10-v3.12-arm files 2 | function starts found 532 of 550 (96.7%), not in the answer key 27 | named right 339, wrong 0, at no function 0
+  musl-1.1.24-r10-v3.12-arm6 files 2 | function starts found 544 of 573 (94.9%), not in the answer key 90 | named right 377, wrong 0, at no function 0
+  musl-1.1.24-r10-v3.12-arm64 files 2 | function starts found 536 of 556 (96.4%), not in the answer key 0 | named right 348, wrong 0, at no function 0
+  musl-1.2.2-r5-v3.14-32 files 2 | function starts found 558 of 583 (95.7%), not in the answer key 12 | named right 403, wrong 0, at no function 0
+  musl-1.2.2-r5-v3.14-64 files 2 | function starts found 520 of 539 (96.5%), not in the answer key 2 | named right 345, wrong 0, at no function 0
+  musl-1.2.2-r5-v3.14-arm files 2 | function starts found 555 of 572 (97.0%), not in the answer key 27 | named right 346, wrong 0, at no function 0
+  musl-1.2.2-r5-v3.14-arm6 files 2 | function starts found 569 of 596 (95.5%), not in the answer key 120 | named right 387, wrong 0, at no function 0
+  musl-1.2.2-r5-v3.14-arm64 files 2 | function starts found 557 of 580 (96.0%), not in the answer key 0 | named right 356, wrong 0, at no function 0
+  musl-1.2.3-r4-v3.16-32 files 2 | function starts found 559 of 586 (95.4%), not in the answer key 12 | named right 405, wrong 0, at no function 0
+  musl-1.2.3-r4-v3.16-64 files 2 | function starts found 522 of 543 (96.1%), not in the answer key 2 | named right 345, wrong 0, at no function 0
+  musl-1.2.3-r4-v3.16-arm files 2 | function starts found 557 of 575 (96.9%), not in the answer key 26 | named right 346, wrong 0, at no function 0
+  musl-1.2.3-r4-v3.16-arm6 files 2 | function starts found 573 of 599 (95.7%), not in the answer key 129 | named right 390, wrong 0, at no function 0
+  musl-1.2.3-r4-v3.16-arm64 files 2 | function starts found 560 of 584 (95.9%), not in the answer key 0 | named right 359, wrong 0, at no function 0
+  musl-1.2.4-r3-v3.18-32 files 2 | function starts found 561 of 586 (95.7%), not in the answer key 12 | named right 410, wrong 0, at no function 0
+  musl-1.2.4-r3-v3.18-64 files 2 | function starts found 523 of 545 (96.0%), not in the answer key 2 | named right 351, wrong 0, at no function 0
+  musl-1.2.4-r3-v3.18-arm files 2 | function starts found 569 of 587 (96.9%), not in the answer key 29 | named right 362, wrong 0, at no function 0
+  musl-1.2.4-r3-v3.18-arm6 files 2 | function starts found 586 of 611 (95.9%), not in the answer key 73 | named right 404, wrong 0, at no function 0
+  musl-1.2.4-r3-v3.18-arm64 files 2 | function starts found 561 of 584 (96.1%), not in the answer key 0 | named right 360, wrong 0, at no function 0
+  musl-1.2.5-r13-v3.22-32 files 2 | function starts found 518 of 545 (95.0%), not in the answer key 12 | named right 376, wrong 0, at no function 0
+  musl-1.2.5-r13-v3.22-64 files 2 | function starts found 482 of 503 (95.8%), not in the answer key 2 | named right 333, wrong 0, at no function 0
+  musl-1.2.5-r13-v3.22-arm files 2 | function starts found 514 of 536 (95.9%), not in the answer key 28 | named right 333, wrong 0, at no function 0
+  musl-1.2.5-r13-v3.22-arm6 files 2 | function starts found 527 of 552 (95.5%), not in the answer key 66 | named right 362, wrong 0, at no function 0
+  musl-1.2.5-r13-v3.22-arm64 files 2 | function starts found 519 of 542 (95.8%), not in the answer key 0 | named right 336, wrong 0, at no function 0
+  musl-1.2.5-r4-v3.20-32 files 2 | function starts found 521 of 549 (94.9%), not in the answer key 12 | named right 377, wrong 0, at no function 0
+  musl-1.2.5-r4-v3.20-64 files 2 | function starts found 483 of 505 (95.6%), not in the answer key 2 | named right 334, wrong 0, at no function 0
+  musl-1.2.5-r4-v3.20-arm files 2 | function starts found 515 of 537 (95.9%), not in the answer key 27 | named right 334, wrong 0, at no function 0
+  musl-1.2.5-r4-v3.20-arm6 files 2 | function starts found 528 of 553 (95.5%), not in the answer key 71 | named right 363, wrong 0, at no function 0
+  musl-1.2.5-r4-v3.20-arm64 files 2 | function starts found 520 of 543 (95.8%), not in the answer key 0 | named right 337, wrong 0, at no function 0
+  android-r21e-arm files 2 | function starts found 4037 of 4087 (98.8%), not in the answer key 484 | named right 2934, wrong 0, at no function 0
+  android-r21e-arm64 files 2 | function starts found 3834 of 3840 (99.8%), not in the answer key 0 | named right 2424, wrong 0, at no function 0
+  android-r23c-arm files 2 | function starts found 4224 of 4278 (98.7%), not in the answer key 490 | named right 3068, wrong 0, at no function 0
+  android-r23c-arm64 files 2 | function starts found 4100 of 4124 (99.4%), not in the answer key 0 | named right 2653, wrong 0, at no function 0
+  android-r25c-arm files 2 | function starts found 4229 of 4276 (98.9%), not in the answer key 518 | named right 3073, wrong 0, at no function 0
+  android-r25c-arm64 files 2 | function starts found 4120 of 4144 (99.4%), not in the answer key 0 | named right 2650, wrong 0, at no function 0
+  android-r27c-arm files 2 | function starts found 3359 of 3410 (98.5%), not in the answer key 652 | named right 2472, wrong 0, at no function 0
+  android-r27c-arm64 files 2 | function starts found 3316 of 3318 (99.9%), not in the answer key 0 | named right 2139, wrong 0, at no function 0
+  android-r29-arm files 2 | function starts found 3149 of 3265 (96.4%), not in the answer key 622 | named right 2417, wrong 0, at no function 0
+  android-r29-arm64 files 2 | function starts found 3171 of 3173 (99.9%), not in the answer key 0 | named right 2097, wrong 0, at no function 0
+  android-r21e-32 files 2 | function starts found 4043 of 4050 (99.8%), not in the answer key 4 | named right 3602, wrong 0, at no function 0
+  android-r21e-64 files 2 | function starts found 3837 of 3839 (99.9%), not in the answer key 2 | named right 2571, wrong 0, at no function 0
+  android-r23c-32 files 2 | function starts found 4231 of 4240 (99.8%), not in the answer key 4 | named right 3757, wrong 0, at no function 0
+  android-r23c-64 files 2 | function starts found 4028 of 4032 (99.9%), not in the answer key 2 | named right 2707, wrong 0, at no function 0
+  android-r25c-32 files 2 | function starts found 4225 of 4232 (99.8%), not in the answer key 4 | named right 3746, wrong 0, at no function 0
+  android-r25c-64 files 2 | function starts found 4037 of 4041 (99.9%), not in the answer key 2 | named right 2722, wrong 0, at no function 0
+  android-r27c-32 files 2 | function starts found 3302 of 3304 (99.9%), not in the answer key 0 | named right 3041, wrong 0, at no function 0
+  android-r27c-64 files 2 | function starts found 3218 of 3222 (99.9%), not in the answer key 2 | named right 2153, wrong 0, at no function 0
+  android-r29-32 files 2 | function starts found 3057 of 3059 (99.9%), not in the answer key 0 | named right 2853, wrong 0, at no function 0
+  android-r29-64 files 2 | function starts found 3013 of 3017 (99.9%), not in the answer key 2 | named right 2095, wrong 0, at no function 0
+   No wrong name. The samples of earlier runs again: the numbers of docs/oracle/functions-arm-2026-12-20.txt stay (one old wrong variant name,
+   __wcsnlen_sse2). On ARM64 names that rest on less than 24 fixed bytes (40 with a call inside) are no longer given: in the lab they
+   gave 62 wrong names between different C libraries; about 6 % fewer names for it.
+   "Not in the answer key" on 32-bit ARM: mostly numbers between the code and parts that only an exception reaches.
+2. Go programs: one small program of our own (lab/go_samples.py), built by Go 1.15.15, 1.17.13, 1.19.13, 1.22.12 and 1.26.8 for Linux on x86, x86-64, ARM,
+   ARM64, mips, mipsle, mips64le and Windows on x86 and x86-64: 45 stripped programs. Answer key: "go tool nm" on the unstripped twin, "go version -m".
+   lab/oracle_go.py: 72,543 of 72,543 functions found, 0 extra, all 72,543 names right; compiler version right 45 of 45.
+   1,255 ordinary programs without Go (Windows System32, Ubuntu /usr/bin): 0 called a Go program. Go 1.11.13 was downloaded but not used (it does not know
+   the build option -mod=mod); the form Go 1.2 to 1.15 was tested with 1.15.15 only.
+
+Downloads, 2026-12-20, lab only (no library code is stored in the product, only fingerprints):
+ Go toolchains from https://go.dev/dl/ (BSD licence), SHA-256 equal to the list of that page:
+  go1.11.13.linux-amd64.tar.gz 50fe8e13592f8cf22304b9c4adfc11849a2c3d281b1d7e09c924ae24874c6daa
+  go1.15.15.linux-amd64.tar.gz 0885cf046a9f099e260d98d9ec5d19ea9328f34c8dc4956e1d3cd87daaddb345
+  go1.17.13.linux-amd64.tar.gz 4cdd2bc664724dc7db94ad51b503512c5ae7220951cac568120f64f8e94399fc
+  go1.19.13.linux-amd64.tar.gz 4643d4c29c55f53fa0349367d7f1bb5ca554ea6ef528c146825b0f8464e2e668
+  go1.22.12.linux-amd64.tar.gz 4fa4f869b0f7fc6bb1eb2660e74657fbf04cdd290b5aef905585c86051b34d43
+ Package golang-go 1.26 of Ubuntu.
+ C libraries: Android from the official NDK files at https://dl.google.com/android/repository/ (bionic: BSD and Apache-2.0; only the needed members were
+ asked for, so there is no SHA-256 of the whole file; the CRC inside the zip was checked), musl (MIT) from packages at
+ https://dl-cdn.alpinelinux.org/alpine/. File, size, SHA-256, source:
+  android-r21e-arm64/libc.a 15162250 9ced59c069d8dcc9ea9e5edb05aeaab2b56b5f58bc5b95c0ec7c5569e6b82771 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm64/libm.a 2178582 2091ccaa0cf6aaccce9ed5fa5c42e861d35633fd333e07b14112e8390fdd8d61 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm64/libc.a 15162250 9ced59c069d8dcc9ea9e5edb05aeaab2b56b5f58bc5b95c0ec7c5569e6b82771 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm64/libm.a 2178582 2091ccaa0cf6aaccce9ed5fa5c42e861d35633fd333e07b14112e8390fdd8d61 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm64/libc.a 15162250 9ced59c069d8dcc9ea9e5edb05aeaab2b56b5f58bc5b95c0ec7c5569e6b82771 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm64/libm.a 2178582 2091ccaa0cf6aaccce9ed5fa5c42e861d35633fd333e07b14112e8390fdd8d61 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm/libc.a 9602254 128c8b8bc21180d317da042585b4dac0ffc09ff0cf61516ec309f03deb479100 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm/libm.a 1114920 f60b361f0980dedcc2bb926f40054e6a19dd48011e3ce9993db53b74a98eb923 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm/libc.a 9602254 128c8b8bc21180d317da042585b4dac0ffc09ff0cf61516ec309f03deb479100 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm/libm.a 1114920 f60b361f0980dedcc2bb926f40054e6a19dd48011e3ce9993db53b74a98eb923 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm/libc.a 9602254 128c8b8bc21180d317da042585b4dac0ffc09ff0cf61516ec309f03deb479100 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-arm/libm.a 1114920 f60b361f0980dedcc2bb926f40054e6a19dd48011e3ce9993db53b74a98eb923 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-32/libc.a 8626704 ce989ef3487872fe8acda4d43dbb5b53f116b0b9676e6d7275290107b8260d3b android-ndk-r21e-linux-x86_64.zip
+  android-r21e-32/libm.a 1137694 f3370e725dc618a476b4d316dcdd61bba62dbf941b7d4d6dfb7cd6ddd3fb6ae8 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-32/libc.a 8626704 ce989ef3487872fe8acda4d43dbb5b53f116b0b9676e6d7275290107b8260d3b android-ndk-r21e-linux-x86_64.zip
+  android-r21e-32/libm.a 1137694 f3370e725dc618a476b4d316dcdd61bba62dbf941b7d4d6dfb7cd6ddd3fb6ae8 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-32/libc.a 8626704 ce989ef3487872fe8acda4d43dbb5b53f116b0b9676e6d7275290107b8260d3b android-ndk-r21e-linux-x86_64.zip
+  android-r21e-32/libm.a 1137694 f3370e725dc618a476b4d316dcdd61bba62dbf941b7d4d6dfb7cd6ddd3fb6ae8 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-64/libc.a 14802160 c2503e896ec282d87a0b91e17ae6cbfee71a1ef365f89e8d148fca0ee87fbab4 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-64/libm.a 2253774 59c9a0ee1a6213ffe925b96ff9d27f4f42ef36624a7d5e181965424ba4c82b6f android-ndk-r21e-linux-x86_64.zip
+  android-r21e-64/libc.a 14802160 c2503e896ec282d87a0b91e17ae6cbfee71a1ef365f89e8d148fca0ee87fbab4 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-64/libm.a 2253774 59c9a0ee1a6213ffe925b96ff9d27f4f42ef36624a7d5e181965424ba4c82b6f android-ndk-r21e-linux-x86_64.zip
+  android-r21e-64/libc.a 14802160 c2503e896ec282d87a0b91e17ae6cbfee71a1ef365f89e8d148fca0ee87fbab4 android-ndk-r21e-linux-x86_64.zip
+  android-r21e-64/libm.a 2253774 59c9a0ee1a6213ffe925b96ff9d27f4f42ef36624a7d5e181965424ba4c82b6f android-ndk-r21e-linux-x86_64.zip
+  android-r23c-arm/libm.a 1071404 66d7dac0157255938f904be203b54d19d62d6e41b73d3dc43c8e078bae44ece4 android-ndk-r23c-linux.zip
+  android-r23c-arm/libm.a 1071404 66d7dac0157255938f904be203b54d19d62d6e41b73d3dc43c8e078bae44ece4 android-ndk-r23c-linux.zip
+  android-r23c-arm/libc.a 8426956 678e1209251081cd6164827a9c511413f8a3fa5e3820039f335d4e7aced1a1bd android-ndk-r23c-linux.zip
+  android-r23c-arm/libm.a 1071404 66d7dac0157255938f904be203b54d19d62d6e41b73d3dc43c8e078bae44ece4 android-ndk-r23c-linux.zip
+  android-r23c-arm/libc.a 8426956 678e1209251081cd6164827a9c511413f8a3fa5e3820039f335d4e7aced1a1bd android-ndk-r23c-linux.zip
+  android-r23c-arm/libc.a 8426956 678e1209251081cd6164827a9c511413f8a3fa5e3820039f335d4e7aced1a1bd android-ndk-r23c-linux.zip
+  android-r23c-32/libm.a 1122798 c91c4682b430737f9730dada32f57c6ee879aed5daf581835045bb5a13fdda7a android-ndk-r23c-linux.zip
+  android-r23c-32/libm.a 1122798 c91c4682b430737f9730dada32f57c6ee879aed5daf581835045bb5a13fdda7a android-ndk-r23c-linux.zip
+  android-r23c-32/libc.a 8041004 44841820e027abe88beb4ccc6ffca30583066e0f61d37fd4596689ed8b6a6c29 android-ndk-r23c-linux.zip
+  android-r23c-32/libm.a 1122798 c91c4682b430737f9730dada32f57c6ee879aed5daf581835045bb5a13fdda7a android-ndk-r23c-linux.zip
+  android-r23c-32/libc.a 8041004 44841820e027abe88beb4ccc6ffca30583066e0f61d37fd4596689ed8b6a6c29 android-ndk-r23c-linux.zip
+  android-r23c-32/libc.a 8041004 44841820e027abe88beb4ccc6ffca30583066e0f61d37fd4596689ed8b6a6c29 android-ndk-r23c-linux.zip
+  android-r23c-64/libm.a 2287330 80bd63f29525a616fa9c93935d49f45207f75c08a25d3de7031999e446572dab android-ndk-r23c-linux.zip
+  android-r23c-64/libm.a 2287330 80bd63f29525a616fa9c93935d49f45207f75c08a25d3de7031999e446572dab android-ndk-r23c-linux.zip
+  android-r23c-64/libc.a 12821788 8fa75a8421d33c1d8df96d0d9e2ef6b735e1ba7fe9b575c789cf241de673050c android-ndk-r23c-linux.zip
+  android-r23c-64/libm.a 2287330 80bd63f29525a616fa9c93935d49f45207f75c08a25d3de7031999e446572dab android-ndk-r23c-linux.zip
+  android-r23c-64/libc.a 12821788 8fa75a8421d33c1d8df96d0d9e2ef6b735e1ba7fe9b575c789cf241de673050c android-ndk-r23c-linux.zip
+  android-r23c-64/libc.a 12821788 8fa75a8421d33c1d8df96d0d9e2ef6b735e1ba7fe9b575c789cf241de673050c android-ndk-r23c-linux.zip
+  android-r23c-arm64/libm.a 2205602 7df64a2d1f0c4b7e0c5e1b325bb6191dc8b5f5a1920e3b900907cc3dd4101fce android-ndk-r23c-linux.zip
+  android-r23c-arm64/libm.a 2205602 7df64a2d1f0c4b7e0c5e1b325bb6191dc8b5f5a1920e3b900907cc3dd4101fce android-ndk-r23c-linux.zip
+  android-r23c-arm64/libc.a 13655726 985bdcda4a50996048d0025f3de5c842b828ae5f84daeccf1b3fc6e11c347f69 android-ndk-r23c-linux.zip
+  android-r23c-arm64/libm.a 2205602 7df64a2d1f0c4b7e0c5e1b325bb6191dc8b5f5a1920e3b900907cc3dd4101fce android-ndk-r23c-linux.zip
+  android-r23c-arm64/libc.a 13655726 985bdcda4a50996048d0025f3de5c842b828ae5f84daeccf1b3fc6e11c347f69 android-ndk-r23c-linux.zip
+  android-r23c-arm64/libc.a 13655726 985bdcda4a50996048d0025f3de5c842b828ae5f84daeccf1b3fc6e11c347f69 android-ndk-r23c-linux.zip
+  android-r25c-arm/libm.a 1130326 cf368195a2f671b30ab32278dc26b41b7d35e04bf8300af4c5d2c03557a12bbd android-ndk-r25c-linux.zip
+  android-r25c-arm/libc.a 7210300 8e40ecad597ae093467340d5fe20b7f02677c8b37e3849750f8ece9871e00d10 android-ndk-r25c-linux.zip
+  android-r25c-32/libm.a 1173940 a9145e02bf0f578e17d2cb4f99ab33bb52b4e3f3776a872c5ced3525015dcd15 android-ndk-r25c-linux.zip
+  android-r25c-32/libc.a 7242650 347f2cf511f92da2e020757f031ec8133362087db0956b316b8f4ee2dc03c632 android-ndk-r25c-linux.zip
+  android-r25c-64/libm.a 2206214 c6a7b059f79667ae2f2d0879f7dffe2f46c3b97fc9b6bdecff8ed962be5ea3f3 android-ndk-r25c-linux.zip
+  android-r25c-64/libc.a 9473232 1a6d990595c566fc1f2972a1faa35e939151b92841270c8e2edf39a12017d014 android-ndk-r25c-linux.zip
+  android-r25c-arm64/libm.a 2131126 ea48406c950928d9dfe37400c1a68c218a796f668d46126ae59a8e6e5f4f5b6a android-ndk-r25c-linux.zip
+  android-r25c-arm64/libc.a 9704796 3688d3d8afb44bcc73e7c122935f8e5f4831c7a72201d1ca732f50778aa61d14 android-ndk-r25c-linux.zip
+  android-r27c-arm/libc.a 4691842 0061cbe028e5e1d4102f22500cc390667387af85d31c84dded4fc8e960fd5628 android-ndk-r27c-linux.zip
+  android-r27c-arm/libm.a 997380 f83f6e92ec9c99a86a325579754b02e46fa408eef9476c560373f9025772a281 android-ndk-r27c-linux.zip
+  android-r27c-64/libc.a 6445534 311802d9a69d61d01671c556051a3a7ddbade0ead3a20bf05cb3d3f1d3b61b26 android-ndk-r27c-linux.zip
+  android-r27c-64/libm.a 2011562 4c51f328eb14534b9507925b340dc912a5eb4c3473b97ceea9c53fbd4f21bf45 android-ndk-r27c-linux.zip
+  android-r27c-arm64/libc.a 6781764 6aae08fc80f058d90305d302a98fd6849480644ef25e14c56b906f137eb80d0d android-ndk-r27c-linux.zip
+  android-r27c-arm64/libm.a 1938914 3564c593342928297ed391472c2b576449781c0508ed7ace5861f3c93db141a4 android-ndk-r27c-linux.zip
+  android-r27c-32/libc.a 4812406 e9e906cba7094356e62afb7a87d5bfc1c687d939e36ae34185c4be6753c9e082 android-ndk-r27c-linux.zip
+  android-r27c-32/libm.a 1032248 87bb76ef182bd9a753c1bb7334aa6525bb1b056d89684826ec3fd1e599a7a9db android-ndk-r27c-linux.zip
+  android-r29-arm/libc.a 4707106 cc996d4fcc2561a6eabc685e82120e45e6c4394c62a529e43e4c8da9181866a7 android-ndk-r29-linux.zip
+  android-r29-arm/libm.a 963240 5a6c8f66cb70a7ee4a1fbe881a7a7a2b728cd3c9cce3918e4914588d17945c15 android-ndk-r29-linux.zip
+  android-r29-64/libc.a 6495476 be982fead4075f4bfc5c545696e551d8c19a838a6ed5697f350169362be302aa android-ndk-r29-linux.zip
+  android-r29-64/libm.a 1918628 738000a19883f89e0e6767090625532e89d876487414eeb77f7d454d1dbe5d65 android-ndk-r29-linux.zip
+  android-r29-arm64/libc.a 6791058 de7c0e37b3b16392937ca3bec76a7f4acbe3df65585b0bdbce4d1616b6d085e8 android-ndk-r29-linux.zip
+  android-r29-arm64/libm.a 1863860 dd99450402f54803dd03cef5f4c5243d07154e392c1991c95377f50681ee36cd android-ndk-r29-linux.zip
+  android-r29-32/libc.a 4723432 fb3323866c8ba817a104b5e072320a76a3c8c1a4283818e2e6f46103db97b732 android-ndk-r29-linux.zip
+  android-r29-32/libm.a 974626 50487b580fd93917d3e7dab7ff6a3ab541d82a6b71088de120256c59eb909a16 android-ndk-r29-linux.zip
+  musl-1.1.22-r4-v3.10-32/libc.a 6114616 e867df0f1cc2de79fde2b26fff11e9be81eef752407ab35ea7dbd8bc41ba3287 v3.10/main/x86/musl-dev-1.1.22-r4.apk (package 32e1ed1e5d6180af24e63be0a20d324de591c1f531c6aa9d971ee047faa05ac7)
+  musl-1.1.22-r4-v3.10-64/libc.a 9893464 9c87f5e934453e6389dcbd96f234583f5af0c19c88522c9854ca542172e1b0a2 v3.10/main/x86_64/musl-dev-1.1.22-r4.apk (package 6aa934d6f001261ae717f7c31f38c00b335271c705997fe481e3b244a85a5386)
+  musl-1.1.22-r4-v3.10-arm/libc.a 7901022 ffd723c6df8988df0a5d654ebcd449e3f301f475c5c3477e0d453f4f7a300ef3 v3.10/main/armv7/musl-dev-1.1.22-r4.apk (package 8681a9fc499610ba220fed9fdc286dbd4e0cb456891b0d6c94611fd7bfae163b)
+  musl-1.1.22-r4-v3.10-arm6/libc.a 7915878 10b70896dd80921795b3e00cb9097c10aa11a7b5944425590a5bc9c664a5ca72 v3.10/main/armhf/musl-dev-1.1.22-r4.apk (package 192b84209029ad4b505f2d9aed84bd2bdbdb635a6d4ea1d2ae81d5c5fce4b09c)
+  musl-1.1.22-r4-v3.10-arm64/libc.a 12224342 20a0d2fde08da6002a977b54808126788cb44e5f620c81babae8c2bf2127f23d v3.10/main/aarch64/musl-dev-1.1.22-r4.apk (package 76c46a90d6bb1c007d014fa9a0ad63b271e524b754c175815144f4774abc9df3)
+  musl-1.1.24-r10-v3.12-32/libc.a 6221728 23d61ef1294e5aa2201a1371e4de23d3e2062d4a03b9c24164726b2abece9b47 v3.12/main/x86/musl-dev-1.1.24-r10.apk (package 77e578f0757e0f392c0fca1be4e0002dd6e44b903a68b1de081bd8b6129e56fd)
+  musl-1.1.24-r10-v3.12-64/libc.a 10062210 e49e4d60ef8e7204480f4ebb5d0fbf9f6cfd42a6ade57a89c9fc40289cd7f0d5 v3.12/main/x86_64/musl-dev-1.1.24-r10.apk (package 551cbabac21072d8fe70bf40e69c015158e69f7721074294b29f59701c4e5f51)
+  musl-1.1.24-r10-v3.12-arm/libc.a 8050002 b654f8e01975595a605baef9f5b4b9800b81c04ec9ef86c80a8dcf87fd9c2578 v3.12/main/armv7/musl-dev-1.1.24-r10.apk (package 167b7da15435fcae7cbb7b1e0ce43d68407f0f5562b797b74a283c7fc87abab5)
+  musl-1.1.24-r10-v3.12-arm6/libc.a 8072962 5ac2434d2886ddcf3d23885d19bf5181cc2c1cea84efff58f630ab3a4e447e8b v3.12/main/armhf/musl-dev-1.1.24-r10.apk (package cba243d532cce39e0898c2dacbc828eaff5542dbf760cb671c35de9ec9a67379)
+  musl-1.1.24-r10-v3.12-arm64/libc.a 12423970 451c7d6cf2154aa40d22382b532398507a9a9b666b6f908572af0191efad6541 v3.12/main/aarch64/musl-dev-1.1.24-r10.apk (package e48815722bc0ffdfb055ab8cc5295a27f73adc1f7c938b079f2dafbee9956233)
+  musl-1.2.2-r5-v3.14-32/libc.a 6401710 9f47fd073d8fa8054b7a563983e671316a55146b0d6c92e55c29d759db65af80 v3.14/main/x86/musl-dev-1.2.2-r5.apk (package bb7416d7c7a43d5ddfeef56fc6f89d5a540291b1693838dcb579eb2d225579bf)
+  musl-1.2.2-r5-v3.14-64/libc.a 9832440 a4ae32f66ea761d3b9cd85149f5e82f2666c1915fd89f1751c07ffa5b64da99a v3.14/main/x86_64/musl-dev-1.2.2-r5.apk (package cb5f0b2bbbc4da16d319a04af5355618914319001bc572bfdcde6b81d7001115)
+  musl-1.2.2-r5-v3.14-arm/libc.a 8029368 ccdea914bf5f270ea66a7b13f8ad4f2c046324f0f57cb50f3ad9c52778f1dd55 v3.14/main/armv7/musl-dev-1.2.2-r5.apk (package 41b50dbf2138dbf91df28f61fc0fea1c9a40124a786ac162829a901e5b35322a)
+  musl-1.2.2-r5-v3.14-arm6/libc.a 8062536 f197c546670d045f47c73188624c65d548b4c853f06491d0fb21f456763bf18a v3.14/main/armhf/musl-dev-1.2.2-r5.apk (package 3fb5d4503c46bb30e6262f16c8333bff0920e800aec8539c92887ea2bd1d21b1)
+  musl-1.2.2-r5-v3.14-arm64/libc.a 12081440 b9f8cd74b65c56664a3be9a8d99791d618137b1d8ca1b867d2a7d9a7c72a2058 v3.14/main/aarch64/musl-dev-1.2.2-r5.apk (package 94ce8b8ae813f1a3d90d2391237ac80259d160897818c0a74b4e851691eca322)
+  musl-1.2.3-r4-v3.16-32/libc.a 6391574 320245fa1f68d466fe303f7bae04ac3e651aea82a3a3801fe52f8a61c9de0a0b v3.16/main/x86/musl-dev-1.2.3-r4.apk (package d6053c6026b44c92269841a5826f008a9aad1138274c9647b6dd28da1d7874d3)
+  musl-1.2.3-r4-v3.16-64/libc.a 9084542 836b016ceeb8cab4b8fde01ea7600d3bb14304b73e778430d26c708839534a89 v3.16/main/x86_64/musl-dev-1.2.3-r4.apk (package 6f1dee19437bd62a3d10678ccaacde0efbe74e2ad6f8d607952338145870d318)
+  musl-1.2.3-r4-v3.16-arm/libc.a 7458510 d88dd7a47fab2f148c0f565ed72f49686ffbc7c84462762ef8f598a5d6c823a6 v3.16/main/armv7/musl-dev-1.2.3-r4.apk (package ae1c5d0db45048026472ddf3802a670eeb5e9d2720e2e765907b2b3c26fcddda)
+  musl-1.2.3-r4-v3.16-arm6/libc.a 7539138 0f98d81b2c032626960597ef178599250ec0683c56fd4ae1da2b52729e7e9624 v3.16/main/armhf/musl-dev-1.2.3-r4.apk (package 8d4ac29b16dcd9e621db155ed56ed6454f4fcbbd048c5a4983165316954f6665)
+  musl-1.2.3-r4-v3.16-arm64/libc.a 10634884 803292b045aee62a5c9917012f40d4d4462bdc2753bb61ec1ed3a47dc214ddd1 v3.16/main/aarch64/musl-dev-1.2.3-r4.apk (package 76bc1eb0fbd32bf5b122883cdf62bf64d4e0c1417e0e850b3ae8f9dd0722b768)
+  musl-1.2.4-r3-v3.18-32/libc.a 6549616 70e43dfec422071e8a6d9459e9647d9b7074a370915859bf290262abe3aaa4da v3.18/main/x86/musl-dev-1.2.4-r3.apk (package 34def43603191755728b687bffe2fe05e43de8314842af34f037aef4922d4a55)
+  musl-1.2.4-r3-v3.18-64/libc.a 9137174 85f5eb2316bc6f86be7bd66008488c7d2eca290942b01ad2e86f02f8b5e8c90f v3.18/main/x86_64/musl-dev-1.2.4-r3.apk (package d288f1cae4a503826df1ecff8d4c3818b8c765d3e4c63d397fddd3b52de3c17b)
+  musl-1.2.4-r3-v3.18-arm/libc.a 7534254 3a7a4e9427995ba8d5a32aca1e3c16e546e1fb1c941cf6160e7e88a779b3888f v3.18/main/armv7/musl-dev-1.2.4-r3.apk (package dddd5aed6adb48445bc0f6da6bb469e01089f2c07e208ef139919027bfdfe1f7)
+  musl-1.2.4-r3-v3.18-arm6/libc.a 7625534 783574c1ea27b0943a5cbde002efaae2b4726ee5f949f3b7ba0c9c8c3c6f0e84 v3.18/main/armhf/musl-dev-1.2.4-r3.apk (package 502a9081b44ff0566ddc191bd42134cb85d81e47c8e7dde7701e6095b6727f83)
+  musl-1.2.4-r3-v3.18-arm64/libc.a 10736182 b8c62d5e48f548a499c4eabff2b22eaeefc452d4964d606dbec9fd5008d32959 v3.18/main/aarch64/musl-dev-1.2.4-r3.apk (package 2965901b73567405ce95f396884b8e01558dc0ab4232b6d68e5a87f2c84e046c)
+  musl-1.2.5-r4-v3.20-32/libc.a 6673512 6b28f54314d8b9e8d395ce4e723ff73f6d9c09da32908cd82cfc9f4ff6599596 v3.20/main/x86/musl-dev-1.2.5-r4.apk (package d4e3c43c0c7078776f4a57f36a826211a7ad3f4f91d954c352449a91eb3f6fcf)
+  musl-1.2.5-r4-v3.20-64/libc.a 9439802 9023e51393596727dbe88c0466e96e7cc3ffb367ca0a9ef29835797f542dbf16 v3.20/main/x86_64/musl-dev-1.2.5-r4.apk (package e9cca1709f3a740976f22cc27b825261de062d97e7de2d08c41243017c389338)
+  musl-1.2.5-r4-v3.20-arm/libc.a 7983394 9ab1674fd1e79acac4881f763b5e7c32555e56d3d683ee90af240967d7a90cee v3.20/main/armv7/musl-dev-1.2.5-r4.apk (package 270df32eeab9f324af29caf317208ea69b446993562b2ba2f170859b2c9d1286)
+  musl-1.2.5-r4-v3.20-arm6/libc.a 8100238 6a37ae794b681f5145ef5b9a462a85b83f6b2a5e4f2bf0bae489a23ea3174ccf v3.20/main/armhf/musl-dev-1.2.5-r4.apk (package 9cedc1293408dfec026238f8d6d1e6a134cc6edd4c6577604ec17b713c650cd6)
+  musl-1.2.5-r4-v3.20-arm64/libc.a 11236482 dafea5c171b397f659eefb6fdfe7504333fe027838ceba4c4b78f6a2f8da9a0e v3.20/main/aarch64/musl-dev-1.2.5-r4.apk (package 54c60103a486d0d54263289fd0bf89b490514e04b74d5228c346c78089d587e4)
+  musl-1.2.5-r13-v3.22-32/libc.a 6642856 9039c7afcb81ad3b7faff9fa45b014d351913ba6dbafb449998c79a61bdf71eb v3.22/main/x86/musl-dev-1.2.5-r13.apk (package a9307f9b82f42a5a203f743f0f4bf0828257d7565859406160bbfa3d64832cee)
+  musl-1.2.5-r13-v3.22-64/libc.a 9414258 bd3e62b8b25f81a9ed5829d1ba63dd8715d25acd93fcb2b49f7b1dcce8ab7387 v3.22/main/x86_64/musl-dev-1.2.5-r13.apk (package 2ca496dd68c0b340b50cf9940bc2f3312eac8b56ec2d3284a621be6f0c09ffb1)
+  musl-1.2.5-r13-v3.22-arm/libc.a 7949402 044e32088c2a842665ccfede85b32166b4ee7c270f4d574a26c3b1a86318de15 v3.22/main/armv7/musl-dev-1.2.5-r13.apk (package 64cb621ca0ccf1cff50689a4bdde97a28204433c0c3ae70d590a71b99cb61e60)
+  musl-1.2.5-r13-v3.22-arm6/libc.a 8070198 3e1681573015ce2e074e8f2cc0c654e84f597d5dfa5a4aba1c0af3c669344c37 v3.22/main/armhf/musl-dev-1.2.5-r13.apk (package f4753e9bf526612b87fb333e7aa2d7de1c8825e1c09fc56dbd55fcdf21cee091)
+  musl-1.2.5-r13-v3.22-arm64/libc.a 11204402 dadb03db24c8adacbad7291709b12eeecb768750eb49e9bb07930d3fda4d6df1 v3.22/main/aarch64/musl-dev-1.2.5-r13.apk (package 9d100736f645f15c01da723c9bafd8a843ae847ef4334aa4c0f53405dcfa4dff)

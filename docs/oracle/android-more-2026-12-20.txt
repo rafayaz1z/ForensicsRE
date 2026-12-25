@@ -1,0 +1,29 @@
+rx-10 android-more (G67): machine code inside Android apps, apps in several pieces, v4 signatures
+2026-12-20. Code: forensicsre/engines/binary/android_set.py, apksig.py, addons/code_viewer/analyze.py. Nothing was installed or run.
+
+Samples of our own: lab/make_split_app.sh (Ubuntu VM: aapt2, clang and lld 21.1, dalvik-exchange, apksigner 0.9).
+  One small app, 4 processors; the pointers in the libraries are kept in four forms (REL, ANDROID_REL, RELR, RELA with RELR).
+1. v4 signatures against apksigner verify (lab/oracle_android_set.py): 13 of 13 signed packages the same answer (RSA, EC and DSA keys, a changed key
+   with v3 and v3.1, v4 and v4.1). 600 changed cases (one bit in the package, one bit in the .idsig file, the .idsig of another package):
+   600 of 600 the same answer (all refused by both). In a first run 11 of 60 differed: the tree stored behind the signature was not compared; repaired.
+2. Package name, version code, split name and processors against aapt and aapt2: 116 of 116 the same.
+   The manifest of a bundle (protocol buffers) gives the same rows as the binary form of the same manifest.
+3. Names of JNI: the names javac -h makes are all among ours; exported names as readelf.
+4. Eight open-source apps from f-droid.org (lab/oracle_android_native.py): native methods 2,007 of 2,007 as dexdump; Java names of 69 of 69 libraries as
+   readelf; 2,883 entries of ready lists (RegisterNatives), every address lies in code. Of the 1,933 native methods that are not Android's own stubs, 1,924 were
+   linked to their code (by name or by list); the other 9 have neither a name nor a list entry in any library of the app.
+   App signatures: 8 of 8 as apksigner.
+Not checked against a second tool: which address belongs to which list entry (only that it lies in code, and with our own app that it is the right function).
+
+Downloads (2026-12-20, https://f-droid.org/repo/NAME, git-ignored in lab/out/rx10pub; licences as F-Droid states them for each app, all free software):
+  com.artifex.mupdf.viewer.app_270.apk          18c1f0b47d89870ddbf3b93d4f4d444e479c686377c696ef54dbe0e73a7b0a0e
+  de.danoeh.antennapod_3130095.apk              61ebc5e7fba80c671e227363dd43b62ee0a1b572a5dcb66593877a9131765b95
+  org.connectbot_11103000.apk                   2fd4b78f053844354fc257e8e657c7e5f3f102eed27c451ae319d50b149034e8
+  com.ichi2.anki_225033004.apk                  c7056f611c66fc91a8e290e18268a0d708e813704f51c66e4af1534d468f6790
+  org.sufficientlysecure.keychain_60400.apk     f88374b9113aa9ddba865258bd989eb3ac2ca1577d92e59d6e84228e080674ce
+  de.blinkt.openvpn_225.apk                     6d2d6dc8b84bd3c6628427d8dee5139eb48bd729d4a97442b441187e9899f698
+  ch.blinkenlights.android.vanilla_13200.apk    0150f08387032ed3d5a5952dbe13646bff2878f01c2c9267e6dc32ecb8747003
+  org.schabi.newpipe_1017.apk                   576228432fd261ab3d34b30ea9d5a23b3d53022e18c98f5b5e2e18b885988f05
+
+Speed: the filter for safe text (core/codes.py) has a short way for ordinary lines now; the result is the same (compared in tests/test_android_set.py).
+  One 3.7 MiB app took 9.8 s instead of more than 40 s.

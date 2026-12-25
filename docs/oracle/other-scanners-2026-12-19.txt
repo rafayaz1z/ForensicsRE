@@ -1,0 +1,12 @@
+va-23 importers, checked 2026-12-19
+
+Public sample reports, downloaded for the lab only (not in the repository):
+DefectDojo/django-DefectDojo unittests/scans (BSD-3-Clause): 4 OpenVAS XML files, 4 Nessus files
+tenable/pyTenable tests/test_files/example.nessus (MIT)
+
+lab/oracle_reports.py counts hosts, results, severities, CVE ids and ports with plain regular expressions and compares them
+with our reader: 9 of 9 files equal (583 Nessus results with 921 CVE ids; 46 OpenVAS results with 160 CVE ids).
+A plain count is a weaker answer key than the scanner itself.
+
+NOT DONE: a comparison with OpenVAS on the lab VM. Greenbone's documentation asks for at least 2 processors, 4 GB of memory and
+20 GB of free disk (recommended 4, 8 GB, 60 GB). The VM has 4 processors, 5.3 GB and 16 GB of free disk, so nothing was installed.

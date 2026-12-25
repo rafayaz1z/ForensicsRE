@@ -1,0 +1,15 @@
+Exported 8 of 8 findings to D:\ForensicsRE\cases\DEMO-P4r\exports\findings-001.csv
+  sha256 96143891fb03bbd8dd475a4ba42b7258a019fc3aa4baf59c8455ade376d10e08
+  The case folder stays the original; every row has its "not checked" list.
+rows 8 of 8; fields equal 80, marked on purpose 0, different 0
+OK: chain intact (20 entries)
+Exported 12 of 12 findings to D:\ForensicsRE\cases\DEMO-P5r\exports\findings-001.csv
+  sha256 bfab5a309d1ae6f841f10d096a92b48e16f129eb5b1a7a19d30520b17807a6d1
+  The case folder stays the original; every row has its "not checked" list.
+rows 12 of 12; fields equal 120, marked on purpose 0, different 0
+OK: chain intact (20 entries)
+Exported 9 of 9 findings to D:\ForensicsRE\cases\DRY-P5-1\exports\findings-001.csv
+  sha256 7fbe5bc333d77defa97146beacf806958704f3a540f397effce31be9fb2db495
+  The case folder stays the original; every row has its "not checked" list.
+rows 9 of 9; fields equal 90, marked on purpose 0, different 0
+OK: chain intact (12 entries)

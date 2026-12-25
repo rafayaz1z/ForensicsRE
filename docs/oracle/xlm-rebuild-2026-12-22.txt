@@ -1,0 +1,36 @@
+xlm-03 (2026-12-22): Excel 4 formulas and rebuilt text against three answer keys.
+Samples: our own harmless books made by lab/make_xlm_chain.ps1 with the Excel of the owner's PC (macros forced off):
+lab/demo_files/xlm/xlm-chain.{xls,xlsm,xlsb}; the same books without array constants (xlm-chain-plain.*) for key 2.
+Key 1: Excel's own reading of every formula cell (lab/dump_xlm_formulas.ps1, workbook opened read-only by automation).
+Key 2: XLMMacroDeobfuscator 0.2.7 (emulation, Ubuntu VM): xlmdeobfuscator -f FILE --no-indent --output-formula-format '[[CELL-ADDR]], [[INT-FORMULA]]'
+       (0.2.7 stops with a parser error at array constants and with an error on these .xls and .xlsb when they hold them).
+Key 3: Excel's Evaluate of the plain text expressions where key 2 differs (lab/excel_eval.ps1, no workbook opened).
+Comparison: py -3.14 lab/oracle_xlm_rebuild.py FOLDER
+xlm-chain.xls: formulas equal to Excel's own reading 27/27; ours has 27
+xlm-chain-plain.xls: rebuilt text equal to XLMMacroDeobfuscator 12/13 (4 number results not compared: we keep those formulas as written)
+   A6: it says '=ALERT("secret&=LOWER(""ABC"")")', ours 'ALERT("secretabc")'
+xlm-chain.xlsm: formulas equal to Excel's own reading 27/27; ours has 27
+xlm-chain-plain.xlsm: rebuilt text equal to XLMMacroDeobfuscator 10/12 (4 number results not compared: we keep those formulas as written)
+   A6: it says '=ALERT("secret&=LOWER(""ABC"")")', ours 'ALERT("secretabc")'
+   A14: it says '=ALERT("wxwx=")', ours 'ALERT("wxox225")'
+xlm-chain.xlsb: formulas equal to Excel's own reading 27/27; ours has 27
+xlm-chain-plain.xlsb: rebuilt text equal to XLMMacroDeobfuscator 12/13 (4 number results not compared: we keep those formulas as written)
+   A6: it says '=ALERT("secret&=LOWER(""ABC"")")', ours 'ALERT("secretabc")'
+
+Key 3 (Excel's Evaluate):
+MID("xxsecretxx",3,6)&LOWER("ABC") => secretabc
+CHAR(119)&"x"&CHAR(111)&"x"&(114+111) => wxox225
+So both cells where key 2 differs are as we have them: A6, key 2 does not work out LOWER; A14 of the .xlsm, key 2 takes the
+values Excel saved in the shared formula cells G2 and H3 (Excel did not recalculate them after AutoFill), its .xls and
+.xlsb runs give wxox225 like ours.
+
+The older samples (lab/oracle_xlm.py, xlm-01 and xlm-02 files, whole workbook read since xlm-03):
+xlm-basic.xls: ours equal to the typed formulas 20/20
+xlm-hidden.xls: ours equal to the typed formulas 20/20
+xlm-veryhidden.xls: ours equal to the typed formulas 20/20
+xlm-noauto.xls: ours equal to the typed formulas 6/6
+xlm-basic.xlsm: ours equal to the typed formulas 20/20
+xlm-veryhidden.xlsm: ours equal to the typed formulas 20/20
+xlm-basic.xlsb: ours equal to the typed formulas 20/20
+all: 126/126
+(xlm-02 had 125/126: the .xlsb sheet name inside a formula was shown by number; read with the workbook part now.)

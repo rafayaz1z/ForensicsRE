@@ -1,0 +1,89 @@
+Tests first for session 2026-12-13c task 1 (disk wording: singular counts, cross-link sentence, an NTFS), run on Windows 11 on the OLD code (commit c68b0e4, unchanged) plus the new tests/test_stage5_disk_wording.py.
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.........................................................................................................................................................................................................................EF.FFF
+======================================================================
+ERROR: test_an_ntfs_boot_sector (test_stage5_disk_wording.ArticleTests.test_an_ntfs_boot_sector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_disk_wording.py", line 97, in test_an_ntfs_boot_sector
+    self.assertEqual(checks.article("NTFS"), "an")
+                     ^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.engines.disk.checks' has no attribute 'article'
+
+======================================================================
+FAIL: test_states_what_the_structure_shows (test_stage5_disk_wording.CrossLinkWordingTests.test_states_what_the_structure_shows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_disk_wording.py", line 89, in test_states_what_the_structure_shows
+    self.assertIn("Two chains use the same cluster, so the content read for at least one of these files may not "
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  "be that file's own data", detail)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Two chains use the same cluster, so the content read for at least one of these files may not be that file's own data" not found in 'Two chains use the same cluster, so at least one file\'s content as read here is wrong:\n  cluster 4: "/A.BIN" and "/B.BIN"\n  cluster 5: "/A.BIN" and "/B.BIN"'
+
+======================================================================
+FAIL: test_fat_counts_of_one (test_stage5_disk_wording.PluralTests.test_fat_counts_of_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_disk_wording.py", line 46, in test_fat_counts_of_one
+    self.assertEqual(ONE_PLURAL.findall(text), [], text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['sectors', 'entries', 'bytes', 'entries'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'sectors'
+
+- ['sectors', 'entries', 'bytes', 'entries']
++ [] : FAT volume in the whole image: FAT16, label "TESTVOL", serial 1234-ABCD; 512 bytes per sector, 1 sectors per cluster, 8301 clusters (8300 free in the FAT that was read).
+  Files 1, folders 0, deleted entries 1, extracted 0; FAT copies: differ.
+FAT1 and FAT2 differ in 1 entries (the whole image)
+The two copies of the file allocation table should be the same. Entries that differ (first 20):
+  cluster 300: FAT1 0, FAT2 90
+The structure does not show which copy was written last.
+Deleted directory entries: 1 (1 with a recovery guess) (the whole image)
+Entries whose first byte is 0xE5 (marked deleted). The first character of a deleted short name is lost and shown as '?'. A recovery guess assumes the file's clusters were one after another from its first cluster and are still unallocated; its confidence is low: the data may be overwritten or the file may have been fragmented. Recovery guesses were not extracted.
+  "/?ONE.TXT": 1 bytes, first cluster 3, modified 2021-06-01 12:00:00, recovery possible (confidence low)
+Unusual time stamps: 1 entries (the whole image)
+Each line states what the time fields show. A modification time before the creation time also happens when Windows copies a file (the copy keeps the modification time and gets a new creation time); a time after the analysis can come from a wrong clock. FAT cannot store a date before 1980.
+  "/ONE.TXT": modified 2021-01-01 00:00:00 is before created 2022-01-02 00:00:00
+
+======================================================================
+FAIL: test_fat_extracted_one_byte (test_stage5_disk_wording.PluralTests.test_fat_extracted_one_byte)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_disk_wording.py", line 60, in test_fat_extracted_one_byte
+    self.assertIn("(1 byte, SHA-256", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '(1 byte, SHA-256' not found in 'Each file was copied from the image (read only) into the case\'s work folder under a generated name, with its SHA-256. Files whose cluster chain does not fit their size were not extracted:\n  "/ONE.TXT" -> V1-0001.bin (1 bytes, SHA-256 2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881)'
+
+======================================================================
+FAIL: test_ntfs_counts_of_one (test_stage5_disk_wording.PluralTests.test_ntfs_counts_of_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_disk_wording.py", line 78, in test_ntfs_counts_of_one
+    self.assertEqual(ONE_PLURAL.findall(text), [], text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['records', 'bytes'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'records'
+
+- ['records', 'bytes']
++ [] : NTFS volume in the whole image: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 1122334455667788.
+  MFT records read: 64 (the first 64 only); MFT data runs: 1; not in use with a name 1; fixup errors 0.
+$STANDARD_INFORMATION and $FILE_NAME times disagree: 1 records (the whole image)
+NTFS keeps times in two places. Programs can set the $STANDARD_INFORMATION times directly; the $FILE_NAME times are normally set by the system. Earlier $STANDARD_INFORMATION times, or times with a zero fraction of a second, are an indicator worth a look. They also happen in ordinary use (files copied or unpacked with their original times, file systems that store whole seconds), so they show what the record holds, not what a person did:
+  record 1 "stomped.exe": $STANDARD_INFORMATION created 2015-01-01 00:00:00.0000000 UTC is earlier than $FILE_NAME created 2024-06-01 12:00:00.1234567 UTC; $STANDARD_INFORMATION modified 2015-01-01 00:00:00.0000000 UTC is earlier than $FILE_NAME modified 2024-06-01 12:00:00.1234567 UTC; all four $STANDARD_INFORMATION times have a zero fraction of a second
+MFT records marked not in use that still hold a name: 1 (the whole image)
+The in-use flag of these records is off; their names and sizes are still in the record. Their data was not recovered and may be overwritten:
+  record 2 "gone.txt": size 1 bytes
+
+----------------------------------------------------------------------
+Ran 928 tests in 130.382s
+
+FAILED (failures=4, errors=1, skipped=2)

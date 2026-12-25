@@ -1,0 +1,5 @@
+rx-13 oracle run, 2026-12-21 (Windows 11, py -3.14): our ciphers against NIST's CAVP files (KAT_AES, aesmmt, KAT_TDES, tdesmmt, gcmtestvectors, unpacked in lab/out/vec).
+Command: py -3.14 lab/oracle_ciphers.py nist lab/out/vec
+New in rx-13: CFB1 and CFB8 files. By themselves: AES-CFB1 15 files 2,138 cases, AES-CFB8 15 files 2,138 cases, 3DES-CFB1 7 files 500 cases, 3DES-CFB8 7 files 500 cases, all equal (5,276 new cases; rx-01 had 57,302).
+
+

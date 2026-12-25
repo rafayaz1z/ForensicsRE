@@ -1,0 +1,52 @@
+Tests first for the menu change (output drive; suspects of this session refused), live-usb, 2026-12-14, Windows 11 (bash: Git Bash), py -3.14 -m unittest tests.test_live_usb, before the code.
+
+..FFFF............F....
+======================================================================
+FAIL: test_menu_loop_does_not_start_when_sourced (tests.test_live_usb.MenuSessionTests.test_menu_loop_does_not_start_when_sourced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 320, in test_menu_loop_does_not_start_when_sourced
+    self.assertIn("sourced-ok", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sourced-ok' not found in '\nForensicsRE live system  ()\nAll disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.\nCase folder: not chosen yet (choose an evidence drive first)\n\n1) List disks   2) Choose evidence drive   3) Look at a suspect partition (read-only)\n4) ForensicsRE shell   5) Shell   6) Power off\n'
+
+======================================================================
+FAIL: test_other_disk_can_be_output_drive_after_yes (tests.test_live_usb.MenuSessionTests.test_other_disk_can_be_output_drive_after_yes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 305, in test_other_disk_can_be_output_drive_after_yes
+    self.assertIn("blockdev --setrw /dev/sdc1", log)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'blockdev --setrw /dev/sdc1' not found in ''
+
+======================================================================
+FAIL: test_suspect_disk_is_refused_as_output_drive (tests.test_live_usb.MenuSessionTests.test_suspect_disk_is_refused_as_output_drive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 297, in test_suspect_disk_is_refused_as_output_drive
+    self.assertIn("mount -o ro,noload /dev/sdb1", log)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'mount -o ro,noload /dev/sdb1' not found in ''
+
+======================================================================
+FAIL: test_without_yes_nothing_changes_and_the_list_is_per_session (tests.test_live_usb.MenuSessionTests.test_without_yes_nothing_changes_and_the_list_is_per_session)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 311, in test_without_yes_nothing_changes_and_the_list_is_per_session
+    self.assertIn("Nothing changed", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Nothing changed' not found in '\nForensicsRE live system  ()\nAll disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.\nCase folder: not chosen yet (choose an evidence drive first)\n\n1) List disks   2) Choose evidence drive   3) Look at a suspect partition (read-only)\n4) ForensicsRE shell   5) Shell   6) Power off\n\nForensicsRE live system  ()\nAll disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.\nCase folder: not chosen yet (choose an evidence drive first)\n\n1) List disks   2) Choose evidence drive   3) Look at a suspect partition (read-only)\n4) ForensicsRE shell   5) Shell   6) Power off\n\nForensicsRE live system  ()\nAll disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.\nCase folder: not chosen yet (choose an evidence drive first)\n\n1) List disks   2) Choose evidence drive   3) Look at a suspect partition (read-only)\n4) ForensicsRE shell   5) Shell   6) Power off\n'
+
+======================================================================
+FAIL: test_menu_calls_the_writable_drive_output_drive (tests.test_live_usb.ReadOnlyTests.test_menu_calls_the_writable_drive_output_drive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 156, in test_menu_calls_the_writable_drive_output_drive
+    self.assertNotRegex(menu.lower(), r"evidence[ -]drive")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex matched: 'evidence drive' matches 'evidence[ -]drive' in '#!/bin/bash\n# forensicsre live system menu (plain text, docs/live_usb_plan.md section 4). started on tty1 after automatic login.\n# every disk is read-only from the moment it appears (udev rule). only the evidence drive the examiner picks is made\n# writable, after a typed confirmation; suspect disks are only ever mounted with -o ro,noload.\nset -u\nset -e\nset +e\ntool=/opt/forensicsre\nroot=""\n\nconfirm() {   # confirm "question" -> 0 only when the examiner types yes\n    local answer\n    read -r -p "$1 type yes to confirm: " answer\n    [ "$answer" = "yes" ]\n}\n\nbanner() {\n    echo "forensicsre live system  ($(grep -h \'^commit=\' $tool/release 2>/dev/null))"\n    echo "all disks are read-only. nothing is mounted. this is a software guard, not a hardware write blocker."\n    echo "case folder: ${root:-not chosen yet (choose an evidence drive first)}"\n}\n\nlist_disks() { lsblk -o name,model,serial,size,ro,type,fstype,label,mountpoints; }\n\nchoose_evidence_drive() {\n    list_disks\n    local part\n    read -r -p "partition for the case folder (for example sdb1; never a suspect disk): " part\n    [ -b "/dev/$part" ] || { echo "no such device: /dev/$part"; return; }\n    if confirm "make /dev/$part writable and mount it at /mnt/evidence-drive? never choose a suspect disk."; then\n        sudo blockdev --setrw "/dev/$part"\n        sudo mkdir -p /mnt/evidence-drive\n        sudo mount "/dev/$part" /mnt/evidence-drive && sudo mkdir -p /mnt/evidence-drive/forensicsre &&\n            sudo chown "$(id -u):$(id -g)" /mnt/evidence-drive/forensicsre &&\n            cp -a $tool/. /mnt/evidence-drive/forensicsre/ && root=/mnt/evidence-drive/forensicsre\n        echo "case folder: ${root:-not set (mount failed)}"\n    else\n        echo "nothing changed."\n    fi\n}\n\nmount_suspect_ro() {\n    list_disks\n    local part\n    read -r -p "suspect partition to look at (mounted read-only, journal not replayed): " part\n    [ -b "/dev/$part" ] || { echo "no such device: /dev/$part"; return; }\n    sudo mkdir -p "/mnt/ro-$part"\n    sudo mount -o ro,noload "/dev/$part" "/mnt/ro-$part" 2>/dev/null || sudo mount -o ro "/dev/$part" "/mnt/ro-$part"\n    findmnt "/mnt/ro-$part"\n}\n\nrun_tool() {\n    [ -n "$root" ] || { echo "choose an evidence drive first (the case folder must not live in ram)."; return; }\n    echo "forensicsre commands, for example:"\n    echo "  python3 $root/run.py --root $root init --case-id case1 --examiner name"\n    echo "  python3 $root/run.py --root $root evidence add /mnt/evidence-drive/image.dd --case case1"\n    echo "  python3 $root/run.py --root $root analyze --case case1 --evidence e001 --addon disk"\n    echo "disk imaging is not built into forensicsre yet (stage 4 evidence copier)."\n    bash --login\n}\n\nwhile true; do\n    echo; banner; echo\n    echo "1) list disks   2) choose evidence drive   3) look at a suspect partition (read-only)"\n    echo "4) forensicsre shell   5) shell   6) power off"\n    read -r -p "choice: " c || exit 0\n    case "$c" in\n        1) list_disks ;;\n        2) choose_evidence_drive ;;\n        3) mount_suspect_ro ;;\n        4) run_tool ;;\n        5) bash --login ;;\n        6) sudo systemctl poweroff ;;\n    esac\ndone\n'
+
+----------------------------------------------------------------------
+Ran 23 tests in 1.035s
+
+FAILED (failures=5)

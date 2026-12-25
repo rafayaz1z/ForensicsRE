@@ -1,0 +1,31 @@
+Picture robustness scan (lab/picture_scan.py), 2026-12-13 14:08 local time
+System: Windows 11, Python 3.14.6
+Folders: C:\Windows\Web, C:\Windows\SystemApps, C:\Program Files, C:\Windows\System32; limit 20000; read only, nothing run, links not followed
+Files looked at (first 32 bytes): 50368; unreadable while looking: 276; pictures by content: 4373 (search 385 s, total 491 s)
+
+Status: ok 4269, unparsed 104
+CRASHES (exceptions from our code): 0
+Formats: png 3873, jpeg 304, ico 104, gif 66, webp 23, bmp 3
+Attention: none found 4131, low 220, medium 22
+AI-image estimate: no indicators found 4373
+
+Indicators (id/severity: files):
+  appended_data/medium: 7
+  editing_software/low: 422
+  jpeg_quality/info: 304
+  name_mismatch/medium: 15
+  no_metadata/info: 3487
+  png_crc/low: 2
+  software/info: 368
+
+Incomplete steps (step: reason: files):
+
+Unparsed, by reason (top 15):
+     104  not a picture: the content looks like ico
+
+Slowest 5 files:
+  0.446 s  1860845 bytes  C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\DesktopSpotlight\Assets\Images\image_2.jpg
+  0.42 s  518265 bytes  C:\Windows\Web\4K\Wallpaper\Windows\img19_1920x1200.jpg
+  0.42 s  1033330 bytes  C:\Windows\Web\Screen\img100.jpg
+  0.41 s  542091 bytes  C:\Windows\Web\4K\Wallpaper\Windows\img0_1920x1200.jpg
+  0.408 s  833851 bytes  C:\Windows\Web\Screen\img101.jpg

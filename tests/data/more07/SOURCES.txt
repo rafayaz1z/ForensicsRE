@@ -1,0 +1,8 @@
+Old locked Word and PowerPoint files for tests/test_more07_locked_old.py (reva-more-07, gap G71). Downloaded 2026-12-23; not changed.
+poi_*: test files of Apache POI (Apache License 2.0), https://github.com/apache/poi/tree/trunk/test-data (document/ and slideshow/).
+msoc_*: test files of msoffcrypto-tool (MIT License), https://github.com/nolze/msoffcrypto-tool/tree/master/tests/inputs
+The passwords stand in truth.json; they are the published passwords of these test files.
+truth.json "streams": SHA-256 of the streams as we open them. lab/oracle_locked_doc_ppt.py compared them with msoffcrypto-tool 6.x:
+the same byte for byte beyond the parts the file keeps unlocked (Word: the first 68 bytes and the lock at the start of the table stream;
+PowerPoint: the lock record); in the three Apache POI presentations, the judge's object 2 is not a whole record tree and ours is
+(docs/oracle/locked-old-more07-2026-12-23.txt).

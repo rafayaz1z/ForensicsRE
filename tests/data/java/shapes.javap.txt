@@ -1,0 +1,361 @@
+Compiled from "JavaShapes.java"
+public class lab.shapes.JavaShapes extends java.util.ArrayList<java.lang.String> implements java.lang.Comparable<lab.shapes.JavaShapes> {
+  static final long BIG;
+
+  static final double PI2;
+
+  static final java.lang.String WORD;
+
+  private int count;
+
+  protected volatile boolean on;
+
+  float f;
+
+  public lab.shapes.JavaShapes(int);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/util/ArrayList."<init>":()V
+         4: aload_0
+         5: ldc           #7                  // float 1.5f
+         7: putfield      #8                  // Field f:F
+        10: aload_0
+        11: iload_1
+        12: putfield      #14                 // Field count:I
+        15: return
+
+  public int compareTo(lab.shapes.JavaShapes);
+    Code:
+         0: aload_0
+         1: getfield      #14                 // Field count:I
+         4: aload_1
+         5: getfield      #14                 // Field count:I
+         8: invokestatic  #18                 // Method java/lang/Integer.compare:(II)I
+        11: ireturn
+
+  static int gcd(int, int);
+    Code:
+         0: iload_1
+         1: ifeq          15
+         4: iload_0
+         5: iload_1
+         6: irem
+         7: istore_2
+         8: iload_1
+         9: istore_0
+        10: iload_2
+        11: istore_1
+        12: goto          0
+        15: iload_0
+        16: ireturn
+
+  static java.lang.String pick(int);
+    Code:
+         0: iload_0
+         1: lookupswitch  { // 4
+                       0: 44
+                       1: 47
+                       2: 47
+                    1000: 50
+                 default: 53
+            }
+        44: ldc           #24                 // String zero
+        46: areturn
+        47: ldc           #26                 // String few
+        49: areturn
+        50: ldc           #28                 // String many
+        52: areturn
+        53: iload_0
+        54: invokedynamic #30,  0             // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+        59: areturn
+
+  static int words(java.lang.String);
+    Code:
+         0: aload_0
+         1: astore_1
+         2: iconst_m1
+         3: istore_2
+         4: aload_1
+         5: invokevirtual #34                 // Method java/lang/String.hashCode:()I
+         8: lookupswitch  { // 2
+                  112785: 36
+                 3027034: 50
+                 default: 61
+            }
+        36: aload_1
+        37: ldc           #40                 // String red
+        39: invokevirtual #42                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        42: ifeq          61
+        45: iconst_0
+        46: istore_2
+        47: goto          61
+        50: aload_1
+        51: ldc           #46                 // String blue
+        53: invokevirtual #42                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        56: ifeq          61
+        59: iconst_1
+        60: istore_2
+        61: iload_2
+        62: lookupswitch  { // 2
+                       0: 88
+                       1: 90
+                 default: 92
+            }
+        88: iconst_1
+        89: ireturn
+        90: iconst_2
+        91: ireturn
+        92: iconst_0
+        93: ireturn
+
+  static int safe(java.lang.String);
+    Code:
+         0: aload_0
+         1: invokestatic  #48                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+         4: istore_1
+         5: getstatic     #52                 // Field java/lang/System.out:Ljava/io/PrintStream;
+         8: ldc           #58                 // String done ا
+        10: invokevirtual #60                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        13: iload_1
+        14: ireturn
+        15: astore_1
+        16: iconst_m1
+        17: istore_2
+        18: getstatic     #52                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        21: ldc           #58                 // String done ا
+        23: invokevirtual #60                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        26: iload_2
+        27: ireturn
+        28: astore_3
+        29: getstatic     #52                 // Field java/lang/System.out:Ljava/io/PrintStream;
+        32: ldc           #58                 // String done ا
+        34: invokevirtual #60                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        37: aload_3
+        38: athrow
+      Exception table:
+         from    to  target type
+             0     5    15   Class java/lang/NumberFormatException
+             0     5    28   any
+            15    18    28   any
+
+  static long wide(long, float, double);
+    Code:
+         0: lload_0
+         1: ldc2_w        #68                 // long 3l
+         4: lmul
+         5: ldc2_w        #70                 // long 10l
+         8: lsub
+         9: lstore        5
+        11: lload         5
+        13: ldc2_w        #72                 // long 85l
+        16: lxor
+        17: lstore        5
+        19: lload         5
+        21: iconst_2
+        22: lushr
+        23: lstore        5
+        25: lload         5
+        27: fload_2
+        28: f2l
+        29: ladd
+        30: dload_3
+        31: d2i
+        32: i2l
+        33: ladd
+        34: lload         5
+        36: ldc2_w        #74                 // long 5l
+        39: lcmp
+        40: ifle          47
+        43: iconst_1
+        44: goto          48
+        47: iconst_0
+        48: i2l
+        49: ladd
+        50: lreturn
+
+  static int arr(int);
+    Code:
+         0: iload_0
+         1: newarray       int
+         3: astore_1
+         4: iconst_3
+         5: newarray       byte
+         7: dup
+         8: iconst_0
+         9: iconst_1
+        10: bastore
+        11: dup
+        12: iconst_1
+        13: iconst_2
+        14: bastore
+        15: dup
+        16: iconst_2
+        17: iconst_3
+        18: bastore
+        19: astore_2
+        20: iconst_2
+        21: anewarray     #35                 // class java/lang/String
+        24: astore_3
+        25: iconst_3
+        26: iconst_4
+        27: multianewarray #76,  2            // class "[[I"
+        31: astore        4
+        33: iconst_0
+        34: istore        5
+        36: iload         5
+        38: aload_1
+        39: arraylength
+        40: if_icmpge     65
+        43: aload_1
+        44: iload         5
+        46: dup2
+        47: iaload
+        48: iload         5
+        50: aload_2
+        51: iload         5
+        53: iconst_3
+        54: irem
+        55: baload
+        56: imul
+        57: iadd
+        58: iastore
+        59: iinc          5, 1
+        62: goto          36
+        65: aload_1
+        66: iconst_0
+        67: iaload
+        68: aload         4
+        70: iconst_1
+        71: aaload
+        72: iconst_2
+        73: iaload
+        74: iadd
+        75: aload_3
+        76: arraylength
+        77: iadd
+        78: ireturn
+
+  static java.lang.Object lambda(int);
+    Code:
+         0: iload_0
+         1: invokedynamic #78,  0             // InvokeDynamic #1:apply:(I)Ljava/util/function/Function;
+         6: astore_1
+         7: invokedynamic #82,  0             // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+        12: astore_2
+        13: aload_1
+        14: iconst_3
+        15: invokestatic  #86                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        18: invokeinterface #90,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        23: invokestatic  #95                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        26: aload_2
+        27: invokeinterface #98,  1           // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+        32: invokestatic  #95                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        35: invokedynamic #103,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        40: areturn
+
+  synchronized void lock(java.lang.Object);
+    Code:
+         0: aload_1
+         1: dup
+         2: astore_2
+         3: monitorenter
+         4: aload_0
+         5: dup
+         6: getfield      #14                 // Field count:I
+         9: iconst_1
+        10: iadd
+        11: putfield      #14                 // Field count:I
+        14: aload_2
+        15: monitorexit
+        16: goto          24
+        19: astore_3
+        20: aload_2
+        21: monitorexit
+        22: aload_3
+        23: athrow
+        24: aload_1
+        25: instanceof    #35                 // class java/lang/String
+        28: ifeq          47
+        31: aload_0
+        32: aload_0
+        33: getfield      #106                // Field on:Z
+        36: ifne          43
+        39: iconst_1
+        40: goto          44
+        43: iconst_0
+        44: putfield      #106                // Field on:Z
+        47: return
+      Exception table:
+         from    to  target type
+             4    16    19   any
+            19    22    19   any
+
+  static int big();
+    Code:
+         0: ldc           #110                // int 70000
+         2: istore_0
+         3: iconst_0
+         4: istore_1
+         5: iload_1
+         6: sipush        300
+         9: if_icmpge     25
+        12: iload_0
+        13: iload_1
+        14: iadd
+        15: istore_0
+        16: iinc_w        1, 200
+        22: goto          5
+        25: iload_0
+        26: ireturn
+
+  public static void main(java.lang.String...) throws java.lang.Exception;
+    Code:
+         0: getstatic     #52                 // Field java/lang/System.out:Ljava/io/PrintStream;
+         3: bipush        84
+         5: bipush        36
+         7: invokestatic  #111                // Method gcd:(II)I
+        10: iconst_1
+        11: invokestatic  #114                // Method pick:(I)Ljava/lang/String;
+        14: ldc           #40                 // String red
+        16: invokestatic  #117                // Method words:(Ljava/lang/String;)I
+        19: ldc           #120                // String 7
+        21: invokestatic  #122                // Method safe:(Ljava/lang/String;)I
+        24: ldc2_w        #125                // long 9l
+        27: fconst_2
+        28: ldc2_w        #127                // double 3.5d
+        31: invokestatic  #129                // Method wide:(JFD)J
+        34: iconst_4
+        35: invokestatic  #133                // Method arr:(I)I
+        38: iconst_2
+        39: invokestatic  #137                // Method lambda:(I)Ljava/lang/Object;
+        42: invokestatic  #95                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        45: getstatic     #141                // Field lab/shapes/JavaShapes$Color.GREEN:Llab/shapes/JavaShapes$Color;
+        48: invokestatic  #95                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        51: new           #147                // class lab/shapes/JavaShapes$Point
+        54: dup
+        55: iconst_1
+        56: iconst_2
+        57: invokespecial #149                // Method lab/shapes/JavaShapes$Point."<init>":(II)V
+        60: invokestatic  #95                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        63: invokestatic  #152                // Method big:()I
+        66: invokedynamic #155,  0            // InvokeDynamic #4:makeConcatWithConstants:(ILjava/lang/String;IIJILjava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;
+        71: invokevirtual #60                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+        74: return
+
+  public int compareTo(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #9                  // class lab/shapes/JavaShapes
+         5: invokevirtual #158                // Method compareTo:(Llab/shapes/JavaShapes;)I
+         8: ireturn
+
+  private static java.lang.Integer lambda$lambda$0(int, java.lang.Integer);
+    Code:
+         0: aload_1
+         1: invokevirtual #162                // Method java/lang/Integer.intValue:()I
+         4: iload_0
+         5: iadd
+         6: invokestatic  #86                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+         9: areturn
+}

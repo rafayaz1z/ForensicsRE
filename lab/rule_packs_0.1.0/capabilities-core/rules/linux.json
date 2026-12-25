@@ -1,0 +1,101 @@
+{
+  "format": "forensicsre-rules/1",
+  "rules": [
+    {
+      "id": "elf.exec.reverse_shell",
+      "title": "Can give a remote computer a command shell (reverse shell)",
+      "description": "Connects out, copies the connection onto input and output (dup2) and starts a shell.",
+      "severity": "high", "confidence": "medium", "attack": ["T1059.004"], "scope": ["elf"],
+      "strings": {"$sh": {"regex": "/bin/(ba|z|da)?sh"}},
+      "condition": "import(\"dup2\") and import(\"connect\") and (import(\"exec*\") or import(\"system\") or import(\"posix_spawn*\")) and $sh"
+    },
+    {
+      "id": "elf.exec.bind_shell",
+      "title": "Can open a port that hands out a command shell (bind shell)",
+      "severity": "high", "confidence": "medium", "attack": ["T1059.004"], "scope": ["elf"],
+      "condition": "import(\"bind\") and import(\"listen\") and import(\"accept*\") and import(\"dup2\") and (import(\"exec*\") or import(\"system\"))"
+    },
+    {
+      "id": "elf.persist.cron",
+      "title": "Mentions cron job locations (can schedule itself)",
+      "severity": "medium", "confidence": "medium", "attack": ["T1053.003"], "scope": ["elf"],
+      "strings": {
+        "$c1": {"text": "/etc/crontab"},
+        "$c2": {"text": "/var/spool/cron"},
+        "$c3": {"text": "/etc/cron.d"}
+      },
+      "condition": "any of them"
+    },
+    {
+      "id": "elf.persist.systemd",
+      "title": "Can install itself as a systemd service",
+      "severity": "medium", "confidence": "medium", "attack": ["T1543.002"], "scope": ["elf"],
+      "strings": {
+        "$dir": {"text": "/etc/systemd/system"},
+        "$svc": {"text": "[Service]"},
+        "$exec": {"text": "ExecStart="}
+      },
+      "condition": "$dir and ($svc or $exec)"
+    },
+    {
+      "id": "elf.persist.ld_preload",
+      "title": "Mentions /etc/ld.so.preload (can force its code into every program)",
+      "severity": "high", "confidence": "medium", "attack": ["T1574.006"], "scope": ["elf"],
+      "strings": {"$p": {"text": "/etc/ld.so.preload"}},
+      "condition": "$p"
+    },
+    {
+      "id": "elf.persist.ssh_keys",
+      "title": "Mentions SSH authorized_keys (can add a log-in key)",
+      "description": "Also normal for SSH servers and admin tools.",
+      "severity": "medium", "confidence": "low", "attack": ["T1098.004"], "scope": ["elf"],
+      "strings": {"$k": {"text": "authorized_keys"}},
+      "condition": "$k"
+    },
+    {
+      "id": "elf.anti.debug",
+      "title": "Checks whether it is being debugged",
+      "description": "Uses ptrace or reads TracerPid. Debuggers and sandboxes use ptrace legitimately.",
+      "severity": "low", "confidence": "low", "attack": ["T1622"], "scope": ["elf"],
+      "strings": {"$t": {"text": "TracerPid"}},
+      "condition": "import(\"ptrace\") or $t"
+    },
+    {
+      "id": "elf.evasion.clear_history",
+      "title": "Can clear or disable shell command history",
+      "severity": "medium", "confidence": "medium", "attack": ["T1070.003"], "scope": ["elf"],
+      "strings": {
+        "$h1": {"text": "history -c"},
+        "$h2": {"text": "unset HISTFILE"},
+        "$h3": {"text": "HISTFILE=/dev/null"},
+        "$h4": {"text": "HISTSIZE=0"}
+      },
+      "condition": "any of them"
+    },
+    {
+      "id": "elf.evasion.packed",
+      "title": "Looks packed or compressed (real code hidden until it runs)",
+      "severity": "medium", "confidence": "medium", "attack": ["T1027.002"], "scope": ["elf"],
+      "condition": "anomaly(\"packer_upx\") or (anomaly(\"no_section_table\") and max_section_entropy >= 7.2)"
+    },
+    {
+      "id": "elf.net.download_exec",
+      "title": "Can download a file and make it runnable",
+      "severity": "medium", "confidence": "medium", "attack": ["T1105"], "scope": ["elf"],
+      "strings": {
+        "$wget": {"text": "wget "},
+        "$curl": {"text": "curl "},
+        "$chmod": {"regex": "chmod\\s+(\\+x|[0-7]{3,4})"}
+      },
+      "condition": "($wget or $curl) and $chmod"
+    },
+    {
+      "id": "elf.credentials.shadow",
+      "title": "Mentions /etc/shadow (where Linux keeps password hashes)",
+      "description": "Also normal for log-in and password tools.",
+      "severity": "medium", "confidence": "low", "attack": ["T1003.008"], "scope": ["elf"],
+      "strings": {"$s": {"text": "/etc/shadow"}},
+      "condition": "$s"
+    }
+  ]
+}

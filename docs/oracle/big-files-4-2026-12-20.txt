@@ -1,0 +1,16 @@
+rx-11: files over 16 GiB and split archives over 512 MiB, 2026-12-20 (Windows 11, Python 3.14, programs_malware 0.39.0)
+
+1. One file of 20 GiB (lab/bigfile_huge.py make: our Python program, then a sparse file; an address stands behind byte 16 GiB)
+   registered (two hashes of the whole file): 85 s
+   analyzed: 4,546 s, about 76 minutes; most own memory 379 MiB (the file itself is mapped, not read into memory)
+   found: http://late.example.com/after-16-GiB, and the program at the front as usual
+   stated as not checked: texts and rules between byte 8,589,934,592 and byte 12,884,902,153, hidden texts after the first 8 to 16 MiB,
+   randomness measured on samples
+   The PC did other work at the same time, so the time is an upper figure. The file is mostly empty; a file full of data was not measured.
+
+2. Split archives, parts read in place (lab/bigfile_huge.py split, lab/oracle_split_big.py)
+   ZIP in 3 parts, 939,580,541 bytes: registered 5 s, analyzed 97 s, most own memory 538 MiB, contents listed, 1 program inside analyzed
+     answer key Python zipfile on the uncut file: 3 of 3 files same name, size, CRC and SHA-256
+   7z in 3 parts (7z a -v200m in the VM), 604,017,915 bytes, one file of 603,979,776 bytes inside:
+     answer key 7z t -scrcSHA256: same CRC 7E66680C, same SHA-256 f439a40a27affa2dc226ca494951100ab2c3d8e7272be0576ec564f7b143cc4a
+     (for this check our limit of 256 MiB for one unpacked file was raised; the product says "unpacked it would be larger than the limit of 256 MiB")

@@ -1,0 +1,104 @@
+Library function names in stripped static programs: more glibc and musl versions for MIPS32, MIPS64 (n64), PowerPC and RISC-V (reva-more-05, gap G23), 2026-12-23
+Judge: the same program before 'strip' (lab/oracle_functions.py). Libraries: glibc 2.24, 2.28, 2.31, 2.36, 2.41, 2.42, 2.43 from Debian's cross packages, musl 1.1.19 to 1.2.5 from Alpine Linux (lab/get_libcs_cross.py, package SHA-256 in its output);
+patterns: lab/libc_patterns_cross.py -> forensicsre/data/libc_patterns_cross.json.gz (SHA-256 d3d182f18ec99c083fa305d6911b982d23970be767cfdabb9e2a4bf696b09c99, made by window 2 in the VM).
+Programs: lab/functions_samples_cross.py (sources a.c and b.c, -O2 and -Os). 59 programs could be built; glibc for big-endian MIPS64 could not be linked (no libgcc for it in the lab), so it was not measured.
+
+Summary (59 programs, 56,714 functions in the answer keys)
+- without the new file:  function starts 49,816; named right 4,082, wrong 28 (13 different pairs)
+- with the new file:     function starts 52,014; named right 40,917, wrong 2 (1 pair: __nscd_*_map_freemem names for the code of __nscd_hst_map_freemem, the same code), at no function 37
+CAUTION: these programs use the very library versions the patterns were made from. Version not in the patterns (below): glibc 2.40 (Debian), 3 MIPS forms, 6 programs:
+- without: named right 268, wrong 0;  with: named right 2,109, wrong 7 (3 pairs, each another name of the same code in another glibc version: fini / __libc_getaddrinfo_freemem, freecache / __check_pf_freemem, unlink_chunk.constprop.0 / unlink_chunk.isra.0)
+Tests: tests/test_more05_patterns.py with three of these programs (tests/data/more05, answer keys by lab/functions_truth.py).
+
+== with the new file (59 programs) ==
+glibc-2.24-mips files 1 | function starts found 896 of 1014 (88.4%), not in the answer key 28 | named right 708, wrong 0, at no function 0 | 1.0 s per file
+glibc-2.28-mips files 1 | function starts found 821 of 986 (83.3%), not in the answer key 15 | named right 649, wrong 0, at no function 0 | 0.3 s per file
+glibc-2.31-mips files 1 | function starts found 808 of 983 (82.2%), not in the answer key 14 | named right 635, wrong 0, at no function 0 | 0.3 s per file
+glibc-2.36-mips files 2 | function starts found 2184 of 2521 (86.6%), not in the answer key 42 | named right 1772, wrong 0, at no function 0 | 2.3 s per file
+glibc-2.36-mips64el files 2 | function starts found 2067 of 2409 (85.8%), not in the answer key 42 | named right 1797, wrong 0, at no function 0 | 2.5 s per file
+glibc-2.36-mipsel files 2 | function starts found 2168 of 2507 (86.5%), not in the answer key 42 | named right 1768, wrong 0, at no function 0 | 3.0 s per file
+glibc-2.36-powerpc files 2 | function starts found 2547 of 2568 (99.2%), not in the answer key 0 | named right 2049, wrong 0, at no function 0 | 5.1 s per file
+glibc-2.36-ppc64 files 2 | function starts found 2513 of 2519 (99.8%), not in the answer key 21 | named right 2013, wrong 0, at no function 0 | 1.9 s per file
+glibc-2.36-ppc64el files 2 | function starts found 2722 of 2728 (99.8%), not in the answer key 43 | named right 2052, wrong 0, at no function 0 | 2.4 s per file
+glibc-2.36-riscv64 files 2 | function starts found 2032 of 2464 (82.5%), not in the answer key 3 | named right 1591, wrong 0, at no function 0 | 0.6 s per file
+glibc-2.41-powerpc files 2 | function starts found 2684 of 2705 (99.2%), not in the answer key 0 | named right 2124, wrong 0, at no function 0 | 5.0 s per file
+glibc-2.41-ppc64 files 2 | function starts found 2636 of 2642 (99.8%), not in the answer key 20 | named right 2117, wrong 1, at no function 0 | 1.2 s per file
+glibc-2.41-ppc64el files 2 | function starts found 2840 of 2846 (99.8%), not in the answer key 42 | named right 2140, wrong 0, at no function 0 | 1.7 s per file
+glibc-2.41-riscv64 files 2 | function starts found 2610 of 2610 (100.0%), not in the answer key 22 | named right 1948, wrong 0, at no function 18 | 0.4 s per file
+glibc-2.42-mips files 2 | function starts found 2336 of 2695 (86.7%), not in the answer key 50 | named right 1886, wrong 0, at no function 0 | 2.4 s per file
+glibc-2.42-mips64el files 2 | function starts found 2189 of 2579 (84.9%), not in the answer key 48 | named right 1892, wrong 0, at no function 0 | 2.3 s per file
+glibc-2.42-mipsel files 2 | function starts found 2322 of 2681 (86.6%), not in the answer key 50 | named right 1884, wrong 0, at no function 0 | 2.2 s per file
+glibc-2.43-powerpc files 2 | function starts found 2717 of 2738 (99.2%), not in the answer key 0 | named right 2136, wrong 0, at no function 0 | 5.4 s per file
+glibc-2.43-ppc64 files 2 | function starts found 2668 of 2674 (99.8%), not in the answer key 20 | named right 2131, wrong 1, at no function 0 | 2.0 s per file
+glibc-2.43-ppc64el files 2 | function starts found 2872 of 2878 (99.8%), not in the answer key 42 | named right 2156, wrong 0, at no function 0 | 2.9 s per file
+glibc-2.43-riscv64 files 2 | function starts found 2652 of 2652 (100.0%), not in the answer key 25 | named right 1966, wrong 0, at no function 19 | 1.0 s per file
+musl-1.1.19-r11-v3.8-ppc64le files 2 | function starts found 490 of 681 (72.0%), not in the answer key 6 | named right 363, wrong 0, at no function 0 | 0.3 s per file
+musl-1.1.22-r4-v3.10-ppc64le files 2 | function starts found 493 of 694 (71.0%), not in the answer key 6 | named right 363, wrong 0, at no function 0 | 0.3 s per file
+musl-1.1.24-r10-v3.12-ppc64le files 2 | function starts found 494 of 691 (71.5%), not in the answer key 6 | named right 369, wrong 0, at no function 0 | 0.3 s per file
+musl-1.2.2-r5-v3.14-ppc64le files 2 | function starts found 521 of 718 (72.6%), not in the answer key 6 | named right 381, wrong 0, at no function 0 | 0.3 s per file
+musl-1.2.3-r4-v3.16-ppc64le files 2 | function starts found 527 of 722 (73.0%), not in the answer key 8 | named right 380, wrong 0, at no function 0 | 0.3 s per file
+musl-1.2.4-r3-v3.18-ppc64le files 2 | function starts found 526 of 727 (72.4%), not in the answer key 6 | named right 384, wrong 0, at no function 0 | 0.3 s per file
+musl-1.2.5-r13-v3.22-ppc64le files 2 | function starts found 420 of 510 (82.4%), not in the answer key 21 | named right 334, wrong 0, at no function 0 | 0.5 s per file
+musl-1.2.5-r13-v3.22-riscv64 files 2 | function starts found 419 of 530 (79.1%), not in the answer key 0 | named right 296, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.5-r4-v3.20-ppc64le files 2 | function starts found 421 of 511 (82.4%), not in the answer key 20 | named right 335, wrong 0, at no function 0 | 0.4 s per file
+musl-1.2.5-r4-v3.20-riscv64 files 2 | function starts found 419 of 531 (78.9%), not in the answer key 0 | named right 298, wrong 0, at no function 0 | 0.1 s per file
+WRONG a-O2-glibc-2.41-ppc64 0x10026540 72 ['__nscd_gr_map_freemem', '__nscd_pw_map_freemem', '__nscd_serv_map_freemem', '__nscd_group_map_freemem'] ['__nscd_hst_map_freemem']
+
+== without the new file (same programs) ==
+glibc-2.24-mips files 1 | function starts found 818 of 1014 (80.7%), not in the answer key 28 | named right 8, wrong 0, at no function 0 | 0.4 s per file
+glibc-2.28-mips files 1 | function starts found 769 of 986 (78.0%), not in the answer key 15 | named right 8, wrong 0, at no function 0 | 0.2 s per file
+glibc-2.31-mips files 1 | function starts found 754 of 983 (76.7%), not in the answer key 14 | named right 9, wrong 0, at no function 0 | 0.3 s per file
+glibc-2.36-mips files 2 | function starts found 1932 of 2521 (76.6%), not in the answer key 42 | named right 107, wrong 0, at no function 0 | 1.8 s per file
+glibc-2.36-mips64el files 2 | function starts found 1737 of 2409 (72.1%), not in the answer key 42 | named right 0, wrong 0, at no function 0 | 0.4 s per file
+glibc-2.36-mipsel files 2 | function starts found 1917 of 2507 (76.5%), not in the answer key 42 | named right 103, wrong 0, at no function 0 | 2.1 s per file
+glibc-2.36-powerpc files 2 | function starts found 2547 of 2568 (99.2%), not in the answer key 0 | named right 31, wrong 0, at no function 0 | 2.6 s per file
+glibc-2.36-ppc64 files 2 | function starts found 2513 of 2519 (99.8%), not in the answer key 21 | named right 211, wrong 7, at no function 0 | 0.6 s per file
+glibc-2.36-ppc64el files 2 | function starts found 2722 of 2728 (99.8%), not in the answer key 43 | named right 449, wrong 17, at no function 0 | 0.8 s per file
+glibc-2.36-riscv64 files 2 | function starts found 1877 of 2464 (76.2%), not in the answer key 3 | named right 0, wrong 0, at no function 0 | 0.4 s per file
+glibc-2.41-powerpc files 2 | function starts found 2684 of 2705 (99.2%), not in the answer key 0 | named right 36, wrong 0, at no function 0 | 2.8 s per file
+glibc-2.41-ppc64 files 2 | function starts found 2636 of 2642 (99.8%), not in the answer key 20 | named right 390, wrong 1, at no function 0 | 0.6 s per file
+glibc-2.41-ppc64el files 2 | function starts found 2840 of 2846 (99.8%), not in the answer key 42 | named right 1315, wrong 0, at no function 0 | 0.7 s per file
+glibc-2.41-riscv64 files 2 | function starts found 2610 of 2610 (100.0%), not in the answer key 4 | named right 0, wrong 0, at no function 0 | 0.3 s per file
+glibc-2.42-mips files 2 | function starts found 2045 of 2695 (75.9%), not in the answer key 50 | named right 91, wrong 1, at no function 0 | 2.4 s per file
+glibc-2.42-mips64el files 2 | function starts found 1839 of 2579 (71.3%), not in the answer key 48 | named right 0, wrong 0, at no function 0 | 0.4 s per file
+glibc-2.42-mipsel files 2 | function starts found 2030 of 2681 (75.7%), not in the answer key 50 | named right 89, wrong 1, at no function 0 | 1.9 s per file
+glibc-2.43-powerpc files 2 | function starts found 2717 of 2738 (99.2%), not in the answer key 0 | named right 36, wrong 0, at no function 0 | 3.1 s per file
+glibc-2.43-ppc64 files 2 | function starts found 2668 of 2674 (99.8%), not in the answer key 20 | named right 307, wrong 1, at no function 0 | 0.6 s per file
+glibc-2.43-ppc64el files 2 | function starts found 2872 of 2878 (99.8%), not in the answer key 42 | named right 652, wrong 0, at no function 0 | 0.8 s per file
+glibc-2.43-riscv64 files 2 | function starts found 2652 of 2652 (100.0%), not in the answer key 6 | named right 0, wrong 0, at no function 0 | 0.4 s per file
+musl-1.1.19-r11-v3.8-ppc64le files 2 | function starts found 482 of 681 (70.8%), not in the answer key 6 | named right 20, wrong 0, at no function 0 | 0.1 s per file
+musl-1.1.22-r4-v3.10-ppc64le files 2 | function starts found 485 of 694 (69.9%), not in the answer key 6 | named right 22, wrong 0, at no function 0 | 0.1 s per file
+musl-1.1.24-r10-v3.12-ppc64le files 2 | function starts found 488 of 691 (70.6%), not in the answer key 6 | named right 26, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.2-r5-v3.14-ppc64le files 2 | function starts found 515 of 718 (71.7%), not in the answer key 6 | named right 26, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.3-r4-v3.16-ppc64le files 2 | function starts found 519 of 722 (71.9%), not in the answer key 8 | named right 25, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.4-r3-v3.18-ppc64le files 2 | function starts found 520 of 727 (71.5%), not in the answer key 6 | named right 25, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.5-r13-v3.22-ppc64le files 2 | function starts found 417 of 510 (81.8%), not in the answer key 21 | named right 48, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.5-r13-v3.22-riscv64 files 2 | function starts found 396 of 530 (74.7%), not in the answer key 0 | named right 0, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.5-r4-v3.20-ppc64le files 2 | function starts found 418 of 511 (81.8%), not in the answer key 20 | named right 48, wrong 0, at no function 0 | 0.1 s per file
+musl-1.2.5-r4-v3.20-riscv64 files 2 | function starts found 397 of 531 (74.8%), not in the answer key 0 | named right 0, wrong 0, at no function 0 | 0.0 s per file
+WRONG a-O2-glibc-2.36-ppc64 0x100c61a0 148 ['__libc_getaddrinfo_freemem'] ['fini']
+WRONG a-O2-glibc-2.36-ppc64 0x100c7050 140 ['__gconv_db_freemem'] ['free_mem']
+WRONG a-O2-glibc-2.36-ppc64 0x100c70e0 80 ['__gconv_conf_freemem'] ['free_mem']
+WRONG a-O2-glibc-2.36-ppc64el 0x10023cc0 288 ['unlink_chunk.isra.0'] ['unlink_chunk.constprop.0']
+WRONG a-O2-glibc-2.36-ppc64el 0x100db5c0 84 ['__nscd_hst_map_freemem'] ['hst_map_free']
+WRONG a-O2-glibc-2.36-ppc64el 0x100dc3b0 140 ['__gconv_cache_freemem'] ['free_mem']
+WRONG a-O2-glibc-2.36-ppc64el 0x100dcb40 152 ['__libc_printf_freemem'] ['free_mem']
+WRONG a-O2-glibc-2.36-ppc64el 0x100dcbe0 172 ['__libc_resolv_conf_freemem'] ['freeres']
+WRONG a-O2-glibc-2.41-ppc64 0x10026540 72 ['__nscd_gr_map_freemem', '__nscd_pw_map_freemem', '__nscd_serv_map_freemem', '__nscd_group_map_freemem'] ['__nscd_hst_map_freemem']
+WRONG a-O2-glibc-2.42-mips 0x43fd14 128 ['unlock'] ['_IO_proc_file_chain_unlock']
+WRONG b-Os-glibc-2.36-ppc64 0x100d3820 144 ['__libc_regcomp_freemem'] ['free_mem']
+WRONG b-Os-glibc-2.36-ppc64 0x100500c0 100 ['__clone_internal_fallback'] ['__clone_internal']
+WRONG b-Os-glibc-2.36-ppc64el 0x100eb980 152 ['__libc_tzset_freemem'] ['free_mem']
+
+== glibc 2.40, a version not in the patterns: without ==
+glibc-2.40-mips files 2 | function starts found 2000 of 2588 (77.3%), not in the answer key 41 | named right 136, wrong 0, at no function 0 | 1.4 s per file
+glibc-2.40-mips64el files 2 | function starts found 1780 of 2475 (71.9%), not in the answer key 39 | named right 0, wrong 0, at no function 0 | 0.3 s per file
+glibc-2.40-mipsel files 2 | function starts found 1986 of 2574 (77.2%), not in the answer key 41 | named right 132, wrong 0, at no function 0 | 1.6 s per file
+
+== glibc 2.40: with ==
+glibc-2.40-mips files 2 | function starts found 2107 of 2588 (81.4%), not in the answer key 41 | named right 708, wrong 2, at no function 0 | 2.3 s per file
+glibc-2.40-mips64el files 2 | function starts found 1927 of 2475 (77.9%), not in the answer key 39 | named right 696, wrong 3, at no function 0 | 1.9 s per file
+glibc-2.40-mipsel files 2 | function starts found 2094 of 2574 (81.4%), not in the answer key 41 | named right 705, wrong 2, at no function 0 | 2.2 s per file
+WRONG a-O2-glibc-2.40-mips 0x41b80c 144 ['fini'] ['__libc_getaddrinfo_freemem']
+WRONG a-O2-glibc-2.40-mips 0x44ede0 248 ['freecache'] ['__check_pf_freemem']
+WRONG a-O2-glibc-2.40-mips64el 0x120012c60 276 ['unlink_chunk.constprop.0'] ['unlink_chunk.isra.0']

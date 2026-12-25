@@ -1,0 +1,12 @@
+Android: bundles (.aab), source stamps, Kotlin notes (reva-final-07, gap G67), 2026-12-23
+Code: android_set.py, apksig.py, android.py, kotlin_meta.py, addons/code_viewer/analyze.py. All judges ran in the Ubuntu VM, lab only.
+
+1. Resource table of an .aab (resources.pb), judge: aapt2 (lab/oracle_aab_table.py): 6 apps, 38,812 entries, 38,754 identical.
+   The other 58 differ in the name of the language only: we also show the script (sr-Latn), aapt2 does not.
+2. Source stamp (who first published the app), judge: apksigner (lab/oracle_source_stamp.py): 72 of 75 cases the same.
+   In the other 3 (damaged on purpose) we refuse and apksigner accepts.
+3. Signature of a bundle (.aab), judge: jarsigner: the same result.
+4. Kotlin notes (@Metadata), judge: kotlin-metadata-jvm 2.2.0 (lab/oracle_kotlin_meta.py): 1,164 of 1,166 classes the same.
+
+NOT done: .odex and .vdex files; resource tables of other modules than base; the history inside a stamp (no real file had one);
+the older 7-bit form of Kotlin notes was tried on our own data only; notes can be false: the program does not need them to run.

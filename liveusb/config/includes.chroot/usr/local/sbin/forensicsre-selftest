@@ -1,0 +1,236 @@
+#!/bin/bash
+# ForensicsRE live system self-test (branch live-usb 2026-12-14; real-hardware mode: branch selftest-realhw
+# 2026-12-15). Runs at boot only when the kernel command line has forensicsre.selftest=1, or from the menu
+# (option 7) as "forensicsre-selftest --run". Prints one "FRE-CHECK <name> ok|FAIL|skipped <details>" line per
+# check, a plain PASS/FAIL summary, then "FRE-SELFTEST RESULT PASS|FAIL". liveusb/parse_selftest.py reads these
+# lines on the host.
+#
+# Two modes (line "FRE-SELFTEST MODE qemu|real"):
+#   qemu: DMI vendor or product "QEMU", or virtio disks (vd*). All checks, including the write, mount and analyze
+#         checks on the disk labelled FRE-TESTDISK; at boot the machine powers off at the end (the boot test).
+#   real: anything else (a real PC). Only the checks that apply: every disk read-only, no suspect mounted, swap off,
+#         ForensicsRE starts, release file. The QEMU-only checks print "skipped (QEMU-only check, real hardware)". Never powers off.
+#   The kernel option forensicsre.selftest.mode=real|qemu overrides the detection.
+# The result is saved in RAM (/run/forensicsre/selftest-<time>.log) and, when an output drive is mounted at
+# /mnt/output-drive, copied to <output drive>/forensicsre/selftest/. The menu copies it there later otherwise.
+#
+# Safety: the write test (dd) runs only in qemu mode and only on a disk whose ext4 label starts with FRE-TESTDISK,
+# never on any other disk, and it targets sector 1 (inside the unused first 1,024 bytes of an ext4 volume). Every
+# mount is ro,noload. In real mode nothing is mounted and nothing is written to any disk except the result file on
+# the output drive the examiner chose.
+set -u
+set -e
+set +e   # every check must run even when an earlier one fails
+
+SYS=${FRE_SYS:-/sys}
+CMDLINE=${FRE_CMDLINE:-/proc/cmdline}
+TOOL=${FRE_TOOL:-/opt/forensicsre}
+W=${FRE_WORK:-/tmp/fre}
+RESULT_DIR=${FRE_RESULT_DIR:-/run/forensicsre}
+OUTPUT_MNT=${FRE_OUTPUT_MNT:-/mnt/output-drive}
+QEMU_ONLY="write-refused mount-ro touch-refused image-copy analyze report custody"
+
+FAILS=0
+declare -A STATE=() DETAIL=()
+
+record() {   # record name ok|FAIL|skipped details: one FAIL line makes the whole check FAIL
+    if [ -z "${STATE[$1]+x}" ] || [ "$2" = "FAIL" ]; then STATE[$1]=$2; fi
+    if [ $# -gt 2 ]; then DETAIL[$1]="${DETAIL[$1]:-}${DETAIL[$1]:+; }${*:3}"; fi
+}
+ok()   { echo "FRE-CHECK $1 ok ${*:2}"; record "$1" ok "${@:2}"; }
+fail() { echo "FRE-CHECK $1 FAIL ${*:2}"; FAILS=$((FAILS + 1)); record "$1" FAIL "${@:2}"; }
+skip() { echo "FRE-CHECK $1 skipped (QEMU-only check, real hardware)"; record "$1" skipped; }
+
+dmi() { tr -d '\n' < "$SYS/class/dmi/id/$1" 2>/dev/null; }
+
+platform_mode() {   # prints "qemu (reason)" or "real (vendor product)"
+    local forced
+    forced=$(grep -o 'forensicsre\.selftest\.mode=[a-z]*' "$CMDLINE" 2>/dev/null | head -1 | cut -d= -f2)
+    case "$forced" in
+        real|qemu) echo "$forced (forced by forensicsre.selftest.mode=$forced)"; return ;;
+    esac
+    local vendor product
+    vendor=$(dmi sys_vendor); product=$(dmi product_name)
+    case "$vendor $product" in
+        *QEMU*) echo "qemu (DMI: $vendor $product)"; return ;;
+    esac
+    if compgen -G "$SYS/block/vd*" > /dev/null; then echo "qemu (virtio disks)"; return; fi
+    echo "real (${vendor:-unknown vendor} ${product:-unknown model})"
+}
+
+disk_of() {   # /dev/sdc1 -> sdc
+    local p
+    p=$(lsblk -no PKNAME "$1" 2>/dev/null | head -1)
+    [ -n "$p" ] && echo "$p" || basename "${1:-none}"
+}
+
+summary_line() {   # summary_line name "plain words"
+    local st=${STATE[$1]:-missing}
+    case "$st" in ok) st=PASS ;; FAIL) st=FAIL ;; *) st="FAIL" ;; esac
+    printf '%s  %-28s %s\n' "$st" "$2" "${DETAIL[$1]:-}"
+}
+
+run_checks() {   # run_checks qemu|real
+    local mode=$1
+    echo "FRE-SELFTEST BEGIN"
+    echo "FRE-SELFTEST MODE $MODE_LINE"
+    udevadm settle --timeout=60
+    lsblk -o NAME,SIZE,RO,TYPE,TRAN,MODEL,LABEL,MOUNTPOINTS
+
+    # release
+    if grep -q '^commit=' "$TOOL/RELEASE" 2>/dev/null && grep -q '^sha256=' "$TOOL/RELEASE"; then
+        ok release "$(tr '\n' ' ' < "$TOOL/RELEASE")"
+    else
+        fail release "no $TOOL/RELEASE"
+    fi
+
+    # evidence disks: every disk except the live medium, the chosen output drive, optical, loop and zram devices
+    local medium medium_disk out_src out_disk="" d ro
+    medium=$(findmnt -no SOURCE /run/live/medium 2>/dev/null | head -1)
+    medium_disk=$(disk_of "${medium:-none}")
+    echo "live medium: ${medium:-not found} (disk ${medium_disk})"
+    if out_src=$(findmnt -no SOURCE "$OUTPUT_MNT" 2>/dev/null) && [ -n "$out_src" ]; then
+        out_disk=$(disk_of "$out_src")
+        echo "output drive: $out_disk ($out_src, made writable by the examiner; not an evidence disk)"
+    fi
+    local disks=()
+    for d in $(lsblk -dno NAME,TYPE | awk '$2=="disk"{print $1}'); do
+        case "$d" in loop*|zram*|sr*|"$medium_disk"|"$out_disk") continue ;; esac
+        disks+=("$d")
+    done
+    [ ${#disks[@]} -eq 0 ] && fail ro "no evidence disk found"
+    for d in "${disks[@]}"; do
+        ro=$(cat "$SYS/block/$d/ro" 2>/dev/null)
+        if [ "$ro" = "1" ] && [ "$(blockdev --getro "/dev/$d")" = "1" ]; then ok ro "$d ro=1"; else fail ro "$d ro=$ro"; fi
+    done
+
+    # no suspect mounted (before the qemu-mode checks below mount the test disk read-only on purpose)
+    local mounted=""
+    for d in "${disks[@]}"; do
+        m=$(lsblk -nro MOUNTPOINTS "/dev/$d" 2>/dev/null | grep -v '^$' | tr '\n' ' ')
+        [ -n "$m" ] && mounted+="$d at ${m% } "
+    done
+    if [ -z "$mounted" ]; then ok no-mount "${#disks[@]} evidence disk(s), none mounted"; else fail no-mount "${mounted% }"; fi
+
+    # write and mount checks on the labelled test disk only (qemu mode)
+    local test_disk=""
+    if [ "$mode" = "qemu" ]; then
+        for d in "${disks[@]}"; do
+            case "$(blkid -s LABEL -o value "/dev/$d" 2>/dev/null)" in FRE-TESTDISK*) test_disk=$d; break ;; esac
+        done
+        if [ -z "$test_disk" ]; then
+            fail write-refused "no disk labelled FRE-TESTDISK"; fail mount-ro "no test disk"; fail touch-refused "no test disk"
+        else
+            if dd if=/dev/zero of="/dev/$test_disk" bs=512 count=1 seek=1 oflag=direct conv=notrunc status=none 2>/tmp/fre-dd.err; then
+                fail write-refused "$test_disk dd wrote a sector"
+            else
+                ok write-refused "$test_disk ($(head -c 120 /tmp/fre-dd.err | tr '\n' ' '))"
+            fi
+            mkdir -p /mnt/fre-ev
+            if mount -o ro,noload "/dev/$test_disk" /mnt/fre-ev; then
+                opts=$(findmnt -no OPTIONS /mnt/fre-ev)
+                case ",$opts," in *,ro,*) ok mount-ro "$test_disk options=$opts" ;; *) fail mount-ro "$test_disk options=$opts" ;; esac
+                if touch /mnt/fre-ev/fre-write-test 2>/dev/null; then fail touch-refused "$test_disk file created"
+                else ok touch-refused "$test_disk"; fi
+                ls -la /mnt/fre-ev | head -20
+                umount /mnt/fre-ev
+            else
+                fail mount-ro "$test_disk mount -o ro,noload failed"; fail touch-refused "$test_disk not mounted"
+            fi
+        fi
+    fi
+
+    # swap
+    if [ -z "$(swapon --noheadings --show 2>/dev/null)" ]; then ok no-swap; else fail no-swap "$(swapon --show | tr '\n' ' ')"; fi
+
+    # ForensicsRE starts (a copy in RAM)
+    mkdir -p "$W"
+    [ -d "$W/root" ] || cp -a "$TOOL" "$W/root"
+    local R="python3 $W/root/run.py --root $W/root"
+    if $R --help 2>/dev/null | grep -q 'ForensicsRE'; then
+        ok start "$($R --help | grep -o 'ForensicsRE [0-9.]*' | head -1); python $(python3 -c 'import platform;print(platform.python_version())')"
+    else
+        fail start "run.py --help did not print ForensicsRE"
+    fi
+
+    # qemu mode: copy the test disk to RAM (read only), add it as evidence, analyze, report, verify custody
+    if [ "$mode" = "qemu" ]; then
+        if [ -n "$test_disk" ]; then
+            dd if="/dev/$test_disk" of="$W/ev.img" bs=1M status=none
+            a=$(sha256sum < "/dev/$test_disk" | cut -d' ' -f1); b=$(sha256sum < "$W/ev.img" | cut -d' ' -f1)
+            if [ "$a" = "$b" ]; then ok image-copy "$test_disk sha256=$a"; else fail image-copy "$test_disk $a != $b"; fi
+            $R init --case-id LIVE1 --examiner selftest --title "live USB self-test" --authorized
+            $R evidence add "$W/ev.img" --case LIVE1
+            if $R analyze --case LIVE1 --evidence E001 --addon disk; then
+                ok analyze "findings=$(grep -c . "$W/root/cases/LIVE1/findings.jsonl")"
+            else
+                fail analyze "run.py analyze exit $?"
+            fi
+            if $R report --case LIVE1 --format html && [ -f "$W/root/cases/LIVE1/reports/R0001/report.html" ]; then
+                ok report R0001
+            else
+                fail report "no R0001"
+            fi
+            out=$($R custody verify --case LIVE1); rc=$?
+            echo "$out"
+            if [ $rc -eq 0 ]; then ok custody "$(echo "$out" | tail -1)"; else fail custody "exit $rc"; fi
+            b2=$(sha256sum < "/dev/$test_disk" | cut -d' ' -f1)
+            [ "$a" = "$b2" ] || fail image-copy "$test_disk changed during the test: $a then $b2"
+        else
+            fail image-copy "no test disk"; fail analyze "no test disk"; fail report "no test disk"; fail custody "no test disk"
+        fi
+    else
+        for c in $QEMU_ONLY; do skip "$c"; done
+    fi
+
+    # plain summary of the checks that apply
+    echo "==== ForensicsRE self-test summary ($MODE_LINE) ===="
+    summary_line ro "Every disk read-only"
+    summary_line no-mount "No suspect disk mounted"
+    summary_line no-swap "Swap off"
+    summary_line start "ForensicsRE starts"
+    summary_line release "Release file"
+    local applied=5 skipped=0
+    for c in $QEMU_ONLY; do
+        if [ "${STATE[$c]:-}" = "skipped" ]; then skipped=$((skipped + 1)); else
+            applied=$((applied + 1)); summary_line "$c" "QEMU check $c"; fi
+    done
+    [ $skipped -gt 0 ] && echo "skipped (QEMU-only check, real hardware): $QEMU_ONLY"
+    if [ "$FAILS" -eq 0 ]; then
+        echo "FRE-SELFTEST RESULT PASS ($applied checks passed, $skipped skipped)"
+    else
+        echo "FRE-SELFTEST RESULT FAIL ($FAILS failed of $applied checks, $skipped skipped)"
+    fi
+}
+
+save_to_output() {   # copy the result file to the output drive, when one is mounted
+    local src dest
+    if src=$(findmnt -no SOURCE "$OUTPUT_MNT" 2>/dev/null) && [ -n "$src" ] && [ -d "$OUTPUT_MNT/forensicsre" ]; then
+        dest=$OUTPUT_MNT/forensicsre/selftest
+        mkdir -p "$dest" && cp -n "$1" "$dest/" && echo "Saved to $dest/$(basename "$1")" && return
+        echo "Could not save to the output drive ($dest); the result stays in RAM: $1"
+    else
+        echo "No output drive chosen: the result stays in RAM ($1). Menu 2) Choose output drive saves it there."
+    fi
+}
+
+main() {
+    local by_menu=0
+    if [ "${1:-}" = "--run" ]; then by_menu=1; else grep -qw 'forensicsre.selftest=1' "$CMDLINE" || exit 0; fi
+    MODE_LINE=$(platform_mode)
+    local mode=${MODE_LINE%% *}
+    mkdir -p "$RESULT_DIR"
+    local log
+    log=$RESULT_DIR/selftest-$(date +%Y%m%d-%H%M%S).log
+    run_checks "$mode" 2>&1 | tee "$log"
+    save_to_output "$log"
+    sync
+    if [ "$mode" = "qemu" ] && [ $by_menu -eq 0 ]; then
+        systemctl poweroff --no-block
+    else
+        echo "Not powering off (real hardware or started from the menu). The menu follows; read the summary above."
+    fi
+}
+
+# Sourced (tests): define the functions only. Run: do the test.
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then main "$@"; fi

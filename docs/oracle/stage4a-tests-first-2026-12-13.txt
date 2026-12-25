@@ -1,0 +1,531 @@
+Stage 4a tests first: new tests/test_stage4a_disk.py and tests/disk_builders.py, edited tests/test_stage0.py (26 manifests), run on a copy of 42b7f38 (no disk engine, no disk add-on)
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+...................................................................................................................................................................................F................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.........................................................................................................................EFEEEEFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_changed_evidence_refused (test_stage4a_disk.AddonTests.test_changed_evidence_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 417, in test_changed_evidence_refused
+    module, manifest = addons.load_entry(ROOT, "disk")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\forensicsre\core\addons.py", line 50, in load_entry
+    raise FileNotFoundError(f"add-on '{addon_id}' is not installed")
+FileNotFoundError: add-on 'disk' is not installed
+
+======================================================================
+ERROR: test_full_run (test_stage4a_disk.AddonTests.test_full_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 391, in test_full_run
+    ev, r = self.run_disk(img)
+            ~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 380, in run_disk
+    module, manifest = addons.load_entry(ROOT, "disk")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\forensicsre\core\addons.py", line 50, in load_entry
+    raise FileNotFoundError(f"add-on '{addon_id}' is not installed")
+FileNotFoundError: add-on 'disk' is not installed
+
+======================================================================
+ERROR: test_manifest (test_stage4a_disk.AddonTests.test_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 386, in test_manifest
+    self.assertEqual(items["disk"]["status"], "partial")
+                     ~~~~~^^^^^^^^
+KeyError: 'disk'
+
+======================================================================
+ERROR: test_report_for_hostile_image_passes_honesty (test_stage4a_disk.AddonTests.test_report_for_hostile_image_passes_honesty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 441, in test_report_for_hostile_image_passes_honesty
+    self.run_disk(D.gpt_image([(D.LINUX, 2048, 4095, name)], backup="none"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 380, in run_disk
+    module, manifest = addons.load_entry(ROOT, "disk")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\forensicsre\core\addons.py", line 50, in load_entry
+    raise FileNotFoundError(f"add-on '{addon_id}' is not installed")
+FileNotFoundError: add-on 'disk' is not installed
+
+======================================================================
+ERROR: test_disk_kind (test_stage4a_disk.FilesystemAndKindTests.test_disk_kind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 306, in test_disk_kind
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_table_in_filesystem_boot_sector (test_stage4a_disk.FilesystemAndKindTests.test_table_in_filesystem_boot_sector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 302, in test_table_in_filesystem_boot_sector
+    res, found = indicators(img)
+                 ~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_volume_image (test_stage4a_disk.FilesystemAndKindTests.test_volume_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 293, in test_volume_image
+    res, found = indicators(img)
+                 ~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_backup_differs (test_stage4a_disk.GPTTests.test_backup_differs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 226, in test_backup_differs
+    res, found = indicators(D.gpt_image(self.PARTS, backup="differs",
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        backup_guid="87654321-4321-8765-cba9-876543210fed"))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_backup_entries_differ (test_stage4a_disk.GPTTests.test_backup_entries_differ)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 232, in test_backup_entries_differ
+    res, found = indicators(D.gpt_image(self.PARTS, backup_entries_change=True))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_backup_missing (test_stage4a_disk.GPTTests.test_backup_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 221, in test_backup_missing
+    res, found = indicators(D.gpt_image(self.PARTS, backup="none"))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_bad_header_size (test_stage4a_disk.GPTTests.test_bad_header_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 248, in test_bad_header_size
+    res, _ = indicators(D.gpt_image(self.PARTS, header_size=10))
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_clean_gpt (test_stage4a_disk.GPTTests.test_clean_gpt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 196, in test_clean_gpt
+    res, found = indicators(D.gpt_image(self.PARTS))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_cut_off_image (test_stage4a_disk.GPTTests.test_cut_off_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 276, in test_cut_off_image
+    res, found = indicators(img)
+                 ~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_entries_crc_mismatch (test_stage4a_disk.GPTTests.test_entries_crc_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 216, in test_entries_crc_mismatch
+    res, found = indicators(D.gpt_image(self.PARTS, break_entries_crc=True))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_header_crc_mismatch (test_stage4a_disk.GPTTests.test_header_crc_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 210, in test_header_crc_mismatch
+    res, found = indicators(D.gpt_image(self.PARTS, break_header_crc=True))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_huge_claimed_entry_count (test_stage4a_disk.GPTTests.test_huge_claimed_entry_count) (claim=4294967295)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 241, in test_huge_claimed_entry_count
+    res, found = indicators(D.gpt_image(self.PARTS, claim_count=claim))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_huge_claimed_entry_count (test_stage4a_disk.GPTTests.test_huge_claimed_entry_count) (claim=5000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 241, in test_huge_claimed_entry_count
+    res, found = indicators(D.gpt_image(self.PARTS, claim_count=claim))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_huge_claimed_entry_count (test_stage4a_disk.GPTTests.test_huge_claimed_entry_count) (claim=100000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 241, in test_huge_claimed_entry_count
+    res, found = indicators(D.gpt_image(self.PARTS, claim_count=claim))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_hybrid (test_stage4a_disk.GPTTests.test_hybrid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 256, in test_hybrid
+    res, found = indicators(D.gpt_image(self.PARTS, extra_mbr=[(0x0C, 2048, 2048)]))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_names_in_utf16_kept_exactly (test_stage4a_disk.GPTTests.test_names_in_utf16_kept_exactly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 282, in test_names_in_utf16_kept_exactly
+    res, _ = indicators(D.gpt_image([(D.LINUX, 2048, 4095, name)]))
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_overlap_and_beyond_end_and_outside_usable (test_stage4a_disk.GPTTests.test_overlap_and_beyond_end_and_outside_usable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 269, in test_overlap_and_beyond_end_and_outside_usable
+    res, found = indicators(D.gpt_image(parts))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_protective_without_gpt (test_stage4a_disk.GPTTests.test_protective_without_gpt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 263, in test_protective_without_gpt
+    res, found = indicators(bytes(img))
+                 ~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_unknown_type_guid (test_stage4a_disk.GPTTests.test_unknown_type_guid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 286, in test_unknown_type_guid
+    res, _ = indicators(D.gpt_image([("01234567-89ab-cdef-0123-456789abcdef", 2048, 4095, "x")]))
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_without_protective_mbr (test_stage4a_disk.GPTTests.test_without_protective_mbr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 252, in test_without_protective_mbr
+    res, found = indicators(D.gpt_image(self.PARTS, protective=False))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_empty_and_tiny (test_stage4a_disk.HostileTests.test_empty_and_tiny)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 364, in test_empty_and_tiny
+    res = analyze(data)
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 37, in analyze
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_mutated_gpt (test_stage4a_disk.HostileTests.test_mutated_gpt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 354, in test_mutated_gpt
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_random_bytes (test_stage4a_disk.HostileTests.test_random_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 342, in test_random_bytes
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_truncated_at_every_position (test_stage4a_disk.HostileTests.test_truncated_at_every_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 331, in test_truncated_at_every_position
+    res = analyze(img[:n])
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 37, in analyze
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_truncated_mbr_chain_every_sector (test_stage4a_disk.HostileTests.test_truncated_mbr_chain_every_sector)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 338, in test_truncated_mbr_chain_every_sector
+    analyze(img[:n])
+    ~~~~~~~^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 37, in analyze
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_beyond_end_and_overlap (test_stage4a_disk.MBRTests.test_beyond_end_and_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 178, in test_beyond_end_and_overlap
+    res, found = indicators(D.mbr_image([(0x83, 2048, 4096), (0x07, 4000, 1000), (0x83, 6000, 99999)],
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        size_sectors=8192))
+                                        ^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_depth_limit (test_stage4a_disk.MBRTests.test_depth_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 167, in test_depth_limit
+    res, found = indicators(D.mbr_image([(0x05, 1000, 500)], size_sectors=2048, ebrs=ebrs))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_ebr_outside_image (test_stage4a_disk.MBRTests.test_ebr_outside_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 174, in test_ebr_outside_image
+    res, found = indicators(D.mbr_image([(0x05, 900000, 10)], size_sectors=100))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_extended_chain (test_stage4a_disk.MBRTests.test_extended_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 145, in test_extended_chain
+    res, found = indicators(D.mbr_image([(0x83, 2048, 1000), (0x0F, 4096, 2000)], size_sectors=8192, ebrs=ebrs))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_extended_chain_loop (test_stage4a_disk.MBRTests.test_extended_chain_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 154, in test_extended_chain_loop
+    res, found = indicators(D.mbr_image([(0x05, 4096, 2000)], size_sectors=8192, ebrs=ebrs))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_invalid_status (test_stage4a_disk.MBRTests.test_invalid_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 188, in test_invalid_status
+    res, found = indicators(D.mbr_image([(0x83, 2048, 100, 0x12)]))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_no_signature (test_stage4a_disk.MBRTests.test_no_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 138, in test_no_signature
+    res, found = indicators(D.mbr_image([(0x83, 2048, 100)], signature=b"\0\0"))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_self_loop (test_stage4a_disk.MBRTests.test_self_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 162, in test_self_loop
+    res, found = indicators(D.mbr_image([(0x05, 4096, 2000)], size_sectors=8192, ebrs=ebrs))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_two_partitions_and_gaps (test_stage4a_disk.MBRTests.test_two_partitions_and_gaps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 126, in test_two_partitions_and_gaps
+    res, found = indicators(D.mbr_image([(0x0C, 2048, 4096, 0x80), (0x83, 8192, 4096)], size_sectors=20480))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 43, in indicators
+    from forensicsre.engines.disk import checks
+ModuleNotFoundError: No module named 'forensicsre.engines.disk'
+
+======================================================================
+ERROR: test_bounds_and_budgets (test_stage4a_disk.ReaderTests.test_bounds_and_budgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 98, in test_bounds_and_budgets
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_device_paths_refused (test_stage4a_disk.ReaderTests.test_device_paths_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 61, in test_device_paths_refused
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_read_budget_is_an_incomplete_step (test_stage4a_disk.ReaderTests.test_read_budget_is_an_incomplete_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 119, in test_read_budget_is_an_incomplete_step
+    res = analyze(D.gpt_image([(D.LINUX, 100, 200, "a")]), read_budget=2048)
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 37, in analyze
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_reader_source_never_writes (test_stage4a_disk.ReaderTests.test_reader_source_never_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 90, in test_reader_source_never_writes
+    src = (ROOT / "forensicsre" / "engines" / "disk" / "reader.py").read_text(encoding="utf-8")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\lab\\out\\old-4a\\forensicsre\\engines\\disk\\reader.py'
+
+======================================================================
+ERROR: test_regular_file_accepted_and_opened_read_only (test_stage4a_disk.ReaderTests.test_regular_file_accepted_and_opened_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 73, in test_regular_file_accepted_and_opened_read_only
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+ERROR: test_time_budget_is_an_incomplete_step (test_stage4a_disk.ReaderTests.test_time_budget_is_an_incomplete_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 112, in test_time_budget_is_an_incomplete_step
+    res = analyze(D.gpt_image([(D.LINUX, 100, 200, "a")]), seconds=-1)
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 37, in analyze
+    d = disk()
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 32, in disk
+    from forensicsre.engines import disk as d
+ImportError: cannot import name 'disk' from 'forensicsre.engines' (D:\ForensicsRE\lab\out\old-4a\forensicsre\engines\__init__.py)
+
+======================================================================
+FAIL: test_all_addon_manifests_valid (test_stage0.LoaderTests.test_all_addon_manifests_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage0.py", line 141, in test_all_addon_manifests_valid
+    self.assertEqual(len(items), 26)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 25 != 26
+
+======================================================================
+FAIL: test_cli_hostile_name_coded (test_stage4a_disk.AddonTests.test_cli_hostile_name_coded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 431, in test_cli_hostile_name_coded
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_rule_table_types_disk_image (test_stage4a_disk.FilesystemAndKindTests.test_rule_table_types_disk_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4a\tests\test_stage4a_disk.py", line 319, in test_rule_table_types_disk_image
+    self.assertEqual(rules.content_type({"type": "unidentified", "path": str(p)}), "disk_image")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unidentified' != 'disk_image'
+- unidentified
++ disk_image
+
+
+----------------------------------------------------------------------
+Ran 864 tests in 118.415s
+
+FAILED (failures=3, errors=44, skipped=2)

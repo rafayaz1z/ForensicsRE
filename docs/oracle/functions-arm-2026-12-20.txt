@@ -1,0 +1,45 @@
+re-40, 2026-12-20, Ubuntu VM: functions and C library names in stripped static programs for ARM and 32-bit x86.
+Answer key: the same programs with their symbol names (lab/functions_samples_arm.sh: 2 sources, -O0 -O2 -Os; nothing was run). python3 lab/oracle_functions.py FOLDER
+arm64-deb2.31  files 6 | function starts found 5263 of 5275 (99.8%), not in the answer key 42 | named right 3948, wrong 0, at no function 6 | 0.6 s per file
+arm64-deb2.36  files 6 | function starts found 5620 of 5626 (99.9%), not in the answer key 36 | named right 4370, wrong 0, at no function 0 | 0.6 s per file
+arm64-deb2.41  files 6 | function starts found 5896 of 5902 (99.9%), not in the answer key 30 | named right 4655, wrong 0, at no function 0 | 1.0 s per file
+arm64-deb2.43  files 6 | function starts found 5962 of 5968 (99.9%), not in the answer key 30 | named right 4715, wrong 0, at no function 0 | 1.0 s per file
+arm64-ubuntu   files 6 | function starts found 5962 of 5968 (99.9%), not in the answer key 30 | named right 4814, wrong 0, at no function 0 | 1.0 s per file
+armhf-deb2.31  files 6 | function starts found 3107 of 4864 (63.9%), not in the answer key 30 | named right 2438, wrong 0, at no function 0 | 0.2 s per file
+armhf-deb2.36  files 6 | function starts found 3355 of 5340 (62.8%), not in the answer key 30 | named right 2660, wrong 0, at no function 0 | 0.2 s per file
+armhf-deb2.41  files 6 | function starts found 3379 of 5555 (60.8%), not in the answer key 43 | named right 2682, wrong 0, at no function 0 | 0.2 s per file
+armhf-deb2.43  files 6 | function starts found 3545 of 5620 (63.1%), not in the answer key 39 | named right 2959, wrong 0, at no function 0 | 0.5 s per file
+armhf-marm     files 6 | function starts found 3388 of 5623 (60.3%), not in the answer key 45 | named right 2695, wrong 0, at no function 0 | 0.1 s per file
+armhf-ubuntu   files 6 | function starts found 3389 of 5621 (60.3%), not in the answer key 45 | named right 2697, wrong 0, at no function 0 | 0.1 s per file
+i386-ubu2.27   files 6 | function starts found 5626 of 5707 (98.6%), not in the answer key 126 | named right 4328, wrong 0, at no function 12 | 3.3 s per file
+i386-ubu2.31   files 6 | function starts found 5801 of 5891 (98.5%), not in the answer key 132 | named right 4543, wrong 0, at no function 6 | 1.4 s per file
+i386-ubu2.35   files 6 | function starts found 6130 of 6184 (99.1%), not in the answer key 102 | named right 4854, wrong 0, at no function 0 | 1.5 s per file
+i386-ubu2.39   files 6 | function starts found 6079 of 6115 (99.4%), not in the answer key 72 | named right 4691, wrong 0, at no function 0 | 3.2 s per file
+
+The older x86 samples of re-05 again with the enlarged file: see the end of this file.
+deb2.36-32     files 6 | function starts found 6091 of 6145 (99.1%), not in the answer key 102 | named right 4709, wrong 0, at no function 0 | 5.4 s per file
+deb2.36-64     files 6 | function starts found 6478 of 6520 (99.4%), not in the answer key 138 | named right 4835, wrong 0, at no function 0 | 1.3 s per file
+deb2.41-32     files 6 | function starts found 6295 of 6331 (99.4%), not in the answer key 78 | named right 4877, wrong 0, at no function 0 | 5.0 s per file
+deb2.41-64     files 6 | function starts found 6697 of 6739 (99.4%), not in the answer key 126 | named right 4970, wrong 0, at no function 0 | 1.2 s per file
+deb2.43-32     files 6 | function starts found 6325 of 6361 (99.4%), not in the answer key 78 | named right 4271, wrong 0, at no function 0 | 4.2 s per file
+deb2.43-64     files 6 | function starts found 6727 of 6769 (99.4%), not in the answer key 126 | named right 1344, wrong 6, at no function 0 | 1.1 s per file
+WRONG a-O0-deb2.43-64 0x463920 46 ['__wcsnlen_sse2'] ['__wcsnlen_generic']
+musl64         files 6 | function starts found 306 of 438 (69.9%), not in the answer key 0 | named right 216, wrong 0, at no function 0 | 0.3 s per file
+pie64          files 6 | function starts found 6643 of 6685 (99.4%), not in the answer key 42 | named right 5057, wrong 0, at no function 0 | 5.3 s per file
+notable64      files 6 | function starts found 6634 of 6685 (99.2%), not in the answer key 156 | named right 5051, wrong 0, at no function 0 | 4.5 s per file
+ubuntu32       files 6 | function starts found 6319 of 6355 (99.4%), not in the answer key 78 | named right 4889, wrong 0, at no function 0 | 4.0 s per file
+ubuntu64       files 6 | function starts found 6643 of 6685 (99.4%), not in the answer key 156 | named right 5051, wrong 0, at no function 0 | 4.2 s per file
+
+C library packages used in the lab (2026-12-20; pool/main/c/cross-toolchain-base of deb.debian.org for ARM, glibc of archive.ubuntu.com for i386), SHA-256:
+arm64 2.31-9cross4 4b88456f6913474587be547a865c6b42756b2031ca11ddf6285ea6ff4275a48d
+arm64 2.36-8cross1 5e4cf6abf0e89e89c4b3006bb8b7dc47aa831df25d94df9134929b8b968cacb4
+arm64 2.41-11cross1 61e0b87dec4929abc9fb345ef324139498bf23ddbf0b10ca3a743b59c8ddf8bb
+arm64 2.43-3cross8 f0bb4dc323b0d493cf992df554acfbd47046681a328e105c9bb4707a637c9640
+armhf 2.31-9cross4 d4131c12320cea918d4c16860cfb5d227182189bfed0faf8ff1bf07f3dda17fe
+armhf 2.36-8cross1 e15fbc0c42bc12ef4fc809aac3780cf5fb455c40691a0ad1fbb591d49898d8dc
+armhf 2.41-11cross1 9f0c3d473edb51883949fb4fd61929110aa3e5d6f4a88782aaa95c9ae65031e0
+armhf 2.43-3cross8 74f89d7ce010f6889df318d178ac9ffd81b227af3013554ba8810f6ff312de26
+i386 2.27-3ubuntu1 f7d7651b156ee86ac0c3d37a8ce3630efe890e8b54a97556a2787566e970d59a
+i386 2.31-0ubuntu9 3414f29e4ccb4f8a6c4709dee48b130c1f43b5b5fc4d46091f98330360f960ea
+i386 2.35-0ubuntu3 0f067c4eab1e2d774373df0da8c4f3000a8a3174757d67b1b432bab3a2d8b28b
+i386 2.39-0ubuntu8 1abcd2f56bfe54185adb2dc4bf79df2576190fa830c45ab11ebd28f039f2d887

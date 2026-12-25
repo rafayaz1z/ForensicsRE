@@ -1,0 +1,6 @@
+Scanning 4229 files with 2 workers -> /home/labuser/out6e/falsealarm-linux-0.3.0.jsonl
+  1000/4229 files, about 2 min left
+  2000/4229 files, about 3 min left
+  3000/4229 files, about 1 min left
+  4000/4229 files, about 0 min left
+Done in 3.5 min.

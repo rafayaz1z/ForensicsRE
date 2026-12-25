@@ -1,0 +1,36 @@
+Core dumps of MIPS (32 bit, n32, n64, both byte orders), S390 and 32-bit PowerPC (reva-more-06, gap G1), 2026-12-23
+Judges: what the crashing program printed about itself (process number, parent, user), GNU readelf -n (files in memory) and readelf -s (where its function crash() lies), as in lab/oracle_elfcore.py.
+Dumps: our own program (crash.c of lab/elfcore_samples.sh) crashed by a bad memory write ("fault") and by abort(), under qemu-user 10.2.1, run with an empty environment (USER=lab).
+Programs: clang 21 with Debian glibc 2.42 (MIPS32, MIPS64 n64 little-endian; lab/get_libcs_cross.py), Debian glibc 2.44 and libgcc 15 for S390 and big-endian MIPS64 (lab/get_cross_runtime.py), ld.lld for S390; Bootlin uClibc toolchains for MIPS64 n32 and glibc for 32-bit PowerPC (lab/elfcore_samples_more.sh, lab/elfcore_samples.sh).
+Order of the saved registers: the Linux kernel's asm/reg.h (linux-libc-dev-mips64-cross 6.12.8, package SHA-256 4918045f506ebcc2eb520d881e673a52e42bd8632754eb9af564b19ec9496ce9) puts the program counter of n32 and n64 at word 34 and the stack pointer at 29.
+
+Result with the new reader, 14 MIPS and S390 dumps:
+{'process number': 14, 'threads': 14, 'signal': 14, 'words': 14, 'files in memory': 14, 'place in the code': 6} | different: {}
+32-bit PowerPC (with the older kinds of the same run, x86-64, ARM, ARM64 and a gdb gcore dump):
+{'process number': 9, 'threads': 9, 'signal': 8, 'words': 8, 'files in memory': 9, 'place in the code': 4, 'parent': 1, 'user': 1, 'place in the file': 1, 'registers as gdb': 1} | different: {'signal': 1, 'address': 1, 'words': 1}
+  The three differences are the gdb dump of this run: gdb 17.1 handed the shell's "> file" to the program as two more words and the dump says SIGSTOP; the reader before this change gives the same three, so they come from how this sample was made.
+
+What was found and changed:
+- MIPS64 n64: qemu writes the registers in the 32-bit order (six empty words first, program counter at word 40). The reader keeps the kernel's order and uses qemu's only when the first six words are empty and only qemu's place lies in executable memory of the dump; it then says so.
+- MIPS64 n32: a 32-bit file with 64-bit registers in the kernel's 64-bit order; read that way now (little-endian dump: the place lies in crash()).
+- Big-endian n32: qemu saved every register as zero; the reader now says "the registers were not saved" instead of giving address 0.
+- 32-bit MIPS, S390, 32-bit PowerPC: read right before this change already.
+Not tried: RISC-V (qemu 10.2 writes no core file for it, even when asked by hand); dumps written by a real Linux kernel on these processors (none at hand; for MIPS64 the reader follows the kernel's header).
+
+Dumps (bytes, name):
+16965632 mips-abort.core
+16965632 mips-fault.core
+10530816 mips64-n32-abort.core
+10530816 mips64-n32-fault.core
+16990208 mips64-n64-abort.core
+16990208 mips64-n64-fault.core
+10530816 mips64el-n32-abort.core
+10530816 mips64el-n32-fault.core
+16990208 mips64el-n64-abort.core
+16990208 mips64el-n64-fault.core
+16965632 mipsel-abort.core
+16965632 mipsel-fault.core
+17690624 s390x-abort.core
+17690624 s390x-fault.core
+16957440 powerpc-440fp--glibc--stable-2025.08-1-abort.core
+16957440 powerpc-440fp--glibc--stable-2025.08-1-fault.core

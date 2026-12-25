@@ -1,0 +1,227 @@
+10158 exit
+10184 main
+102dc _start
+102f4 _start_c
+1031c deregister_tm_clones
+1033c register_tm_clones
+10370 __do_global_dtors_aux
+103b8 frame_dummy
+103ec _init dummy
+103f0 dummy1
+103f4 __init_libc
+10614 __libc_start_init libc_start_init
+10668 libc_start_main_stage2
+106b0 __libc_start_main
+10710 __init_ssp
+10780 __stack_chk_fail __stack_chk_fail_local
+1078c getenv
+10854 __funcs_on_exit _fini dummy
+10858 __libc_exit_fini libc_exit_fini
+108a8 free
+108ac __simple_malloc
+10bb4 __libc_malloc
+10bb8 default_malloc malloc
+10bbc get_meta
+10cb8 nontrivial_free
+11110 __libc_free
+11234 __malloc_atfork
+11260 __malloc_alloc_meta
+115c0 alloc_slot
+11ffc __libc_malloc_impl
+124dc __malloc_allzerop
+12628 sin
+12750 __vm_wait dummy
+12754 __mmap mmap
+12830 __mprotect mprotect
+12874 dummy
+12878 __munmap munmap
+128c0 connect
+12900 getaddrinfo
+12e18 htons
+12e30 scopeof
+12f14 addrcmp
+12f24 name_from_dns
+13204 policyof
+132a8 is_valid_hostname
+13348 name_from_hosts
+13680 dns_parse_callback
+137e4 __lookup_name
+141c4 __lookup_serv
+1459c __res_mkquery res_mkquery
+147b4 cleanup
+147e4 mtime
+148a4 __res_msend_rc
+1573c __res_msend
+15814 __get_resolv_conf
+15c4c sendmsg
+15dbc sendto
+15e00 setsockopt
+15e34 socket
+15f0c execve
+15f30 __aio_atfork __fork_handler __ldso_atfork __pthread_key_atfork dummy
+15f34 __tl_lock __tl_unlock dummy_0
+15f38 fork
+16148 poll
+161fc __block_all_sigs
+1621c __block_app_sigs
+1623c __restore_sigs
+16258 __fclose_ca
+16260 __fopen_rb_ca
+16350 __aio_close dummy
+16354 __stdio_close
+16380 __stdio_read
+164ac __stdio_seek
+164b4 fgets fgets_unlocked
+16694 locking_getc
+1678c _IO_getc getc
+167d8 printf
+16858 snprintf
+168c4 pop_arg
+16a00 pad.part.0
+16af8 fmt_fp
+1801c printf_core
+18e70 vfprintf
+190a0 sn_write
+19180 vsnprintf
+1924c wrapper_cmp
+19250 qsort
+19260 strtox
+19320 strtof
+19340 strtod
+19360 strtold
+19368 __strtoull_internal strtoull
+19434 __strtoll_internal strtoll
+19500 __strtoul_internal strtoul
+195cc __strtol_internal strtol
+19698 __strtoimax_internal strtoimax
+1969c __strtoumax_internal strtoumax
+196a0 memchr
+19778 memcmp
+197b0 memcpy
+19c2c memset
+19d34 strchr
+19d68 __strchrnul strchrnul
+19e7c strcmp
+19ea8 strcpy
+19ed0 strlen
+19f90 strncmp
+19ffc strnlen
+1a054 twoway_strstr
+1a408 strstr
+1a5cc __lock
+1a6ec __unlock
+1a760 __syscall_cp_c sccp
+1a784 __syscall_cp
+1a788 __inhibit_ptc
+1a790 __acquire_ptc
+1a798 __release_ptc
+1a7a0 __do_cleanup_pop __do_cleanup_push dummy
+1a7a4 _pthread_cleanup_push
+1a7b0 _pthread_cleanup_pop
+1a800 __pthread_rwlock_rdlock pthread_rwlock_rdlock
+1a808 __pthread_rwlock_timedrdlock pthread_rwlock_timedrdlock
+1a938 __pthread_rwlock_tryrdlock pthread_rwlock_tryrdlock
+1a994 __pthread_rwlock_unlock pthread_rwlock_unlock
+1aa54 __pthread_rwlock_wrlock pthread_rwlock_wrlock
+1aa5c __pthread_setcancelstate pthread_setcancelstate
+1aa90 __clock_gettime clock_gettime
+1aaf8 dummy
+1aafc close
+1ab4c dup2
+1abac __lseek lseek
+1abb8 isalnum
+1abdc __isalnum_l isalnum_l
+1abe0 __init_tp
+1ac64 __copy_tls
+1ad3c __init_tls static_init_tls
+1aed8 ___errno_location __errno_location
+1aee4 __strerror_l strerror_l
+1af24 strerror
+1af30 _Exit
+1af4c scanexp
+1b19c decfloat
+1bf1c __floatscan
+1ca0c __intscan
+1d0e8 __shlim
+1d118 __shgetc
+1d1c8 __syscall_ret
+1d204 __lctrans_impl dummy
+1d208 __lctrans
+1d20c __lctrans_cur
+1d21c allzerop
+1d224 calloc
+1d348 __cos
+1d3e8 __fpclassifyl
+1d430 __rem_pio2
+1d7fc __rem_pio2_large
+1e1d0 __signbitl
+1e1d8 __sin
+1e284 copysignl
+1e2b0 fabsl
+1e2cc floor
+1e390 fmodl
+1e6e0 frexpl frexpl.localalias
+1e7dc scalbn
+1e868 scalbnl
+1e9a0 mbstowcs
+1e9c4 wctomb
+1e9f0 bind
+1ea28 __dn_expand dn_expand
+1eb80 __dns_parse
+1ed7c getsockname
+1edac __lookup_ipliteral
+1efa4 __convert_scm_timestamps
+1efa8 recvmsg
+1f098 dummy
+1f09c __post_Fork
+1f124 _Fork
+1f1c0 __lockfile
+1f2a0 __unlockfile
+1f300 __stdout_write
+1f3a4 __towrite
+1f3f8 __towrite_needs_stdio_exit
+1f3fc __uflow
+1f480 __fwritex
+1f594 fwrite fwrite_unlocked
+1f650 cycle
+1f768 sift
+1f8f0 trinkle
+1fbe0 __qsort_r qsort_r
+2004c __stpcpy stpcpy
+2010c __timedwait_cp
+202a4 __timedwait
+20360 __pthread_rwlock_timedwrlock pthread_rwlock_timedwrlock
+20478 __pthread_rwlock_trywrlock pthread_rwlock_trywrlock
+204a4 __set_thread_area
+204b0 mbsrtowcs
+208ac wcrtomb
+209e8 if_nametoindex
+20aac __inet_aton inet_aton
+20c50 inet_pton inet_pton.localalias
+21034 close_file
+210b8 __stdio_exit __stdio_exit_needed
+21108 __stdio_write
+21248 __toread
+212d8 __toread_needs_stdio_exit
+212dc __ofl_lock
+212fc __ofl_unlock
+21304 memmove
+21490 strncpy
+214b8 ioctl
+21534 __stpncpy stpncpy
+21638 __addtf3
+226d4 __divtf3
+235b0 __eqtf2 __netf2
+23684 __getf2 __gttf2
+23788 __letf2 __lttf2
+2388c __multf3
+245c4 __subtf3
+25798 __fixtfsi
+25888 __fixunstfsi
+25948 __floatsitf
+259e0 __floatunsitf
+25a68 __extendsftf2
+25bd0 __extenddftf2
+25d48 __trunctfsf2
+26260 __trunctfdf2
+267d4 __clzdi2

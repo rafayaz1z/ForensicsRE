@@ -1,0 +1,18 @@
+Test first for the 3f3 follow-up fix (reports-folder fsync inside the error handling), run on 2026-12-12 on Windows 11 on the OLD code: a copy of commit c9babe5 (forensicsre, packs, addons, run.py, tests made with git archive into the git-ignored lab/out/old-c9babe5) plus the new test DiskFullTests.test_folder_fsync_error_on_posix_gives_exit_3. The bug was found by the first Ubuntu run of c9babe5 (test_other_oserror_while_writing_gives_exit_3 failed there: on POSIX the first fsync is the reports-folder fsync, which ran outside the error handling).
+Command: py -3.14 -m unittest tests.test_stage3f3.DiskFullTests.test_folder_fsync_error_on_posix_gives_exit_3
+
+F
+======================================================================
+FAIL: test_folder_fsync_error_on_posix_gives_exit_3 (tests.test_stage3f3.DiskFullTests.test_folder_fsync_error_on_posix_gives_exit_3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-c9babe5\tests\test_stage3f3.py", line 245, in test_folder_fsync_error_on_posix_gives_exit_3
+    self.assertEqual(code, 3, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 3 : Error: [Errno 5] Input/output error
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.251s
+
+FAILED (failures=1)

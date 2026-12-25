@@ -1,0 +1,118 @@
+{
+ "from": "lab/demo/truth/scenario1.json (deleted_file items only)",
+ "image": {
+  "name": "scenario1.img",
+  "size": 2147483648,
+  "sha256": "3a3323bcce89948d57c21da08a2e307d712d68cf2cc972374b5b2d4751b8c761"
+ },
+ "volumes": [
+  {
+   "id": "V1",
+   "start": 1048576,
+   "fs": "NTFS"
+  },
+  {
+   "id": "V2",
+   "start": 1469054976,
+   "fs": "FAT32"
+  }
+ ],
+ "items": [
+  {
+   "id": "D38",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/Projects/Falcon/falcon_report_38.pdf",
+   "size": 475,
+   "sha256": "15204ec42d4cde0abced765f0488bc8defeaad0dd6a7955e5a13fae72b4b9dca"
+  },
+  {
+   "id": "D39",
+   "kind": "deleted_file",
+   "volume": "V1",
+   "path": "/Projects/Falcon/falcon_archive_39.zip",
+   "size": 3154,
+   "sha256": "4c74bd23838a80bbb181bd10a45c940095941f3da12e6ad9027b1bcdbbf5cd98"
+  },
+  {
+   "id": "U03",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_archive_03.zip",
+   "size": 3154,
+   "sha256": "e8bc61488f11bf11ca1ee0f12335583d755061cc9f5da4a7eb91ed6262840f19"
+  },
+  {
+   "id": "U06",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_report_06.pdf",
+   "size": 474,
+   "sha256": "ee78e529848608cf41bd1ad9f834bd611af8fd6b16324939155eff06545173bd"
+  },
+  {
+   "id": "U09",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_costs_09.csv",
+   "size": 1817,
+   "sha256": "9115be9cddce80beabc13f9bd415e5531eebf4974291bfcb195557085e27f219"
+  },
+  {
+   "id": "U12",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_design_12.txt",
+   "size": 2752,
+   "sha256": "9b9052c39fb6b1418183eef39f33ca48c62100650a3e3a47386a975efab3ec4c"
+  },
+  {
+   "id": "U15",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_archive_15.zip",
+   "size": 3154,
+   "sha256": "daa9f69644e7c87373d969a7b7e1d5baf8601c6564edae98791651e99f3a509b"
+  },
+  {
+   "id": "U18",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_report_18.pdf",
+   "size": 475,
+   "sha256": "dffe18b5d698bde65694af836e8aee1230dbf1b993f8819b0b499515d2df7fd2"
+  },
+  {
+   "id": "U21",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_costs_21.csv",
+   "size": 1816,
+   "sha256": "659b988bb650d791cafa944f96a9340ae8c7abff50246439ef285734aefc894e"
+  },
+  {
+   "id": "U24",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_design_24.txt",
+   "size": 2752,
+   "sha256": "dd535216a416546c3be3c3db39b65ac5050601dbf9b191cdb82a242ac4113928"
+  },
+  {
+   "id": "U27",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_archive_27.zip",
+   "size": 3154,
+   "sha256": "e77325f66c76bf90aeb7b0f1a59dbe2b4894d8a1b043e72bc1a971e5d4a26f32"
+  },
+  {
+   "id": "U30",
+   "kind": "deleted_file",
+   "volume": "V2",
+   "path": "/Falcon/falcon_report_30.pdf",
+   "size": 475,
+   "sha256": "8c91bce6ea44cf4ae48c94ff43ab591bc4bd4483856b23195a1ad702fc4305ad"
+  }
+ ]
+}

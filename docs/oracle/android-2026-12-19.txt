@@ -1,0 +1,26 @@
+re-28: Android, 2026-12-19. Answer keys in the Ubuntu VM: aapt 1:14~beta1-5, dexdump 14.0.0+r15-6, javac 25 and dalvik-exchange.
+
+Manifest and other binary XML, resource table (lab/oracle_android.py; @null and @0x00000000 count as the same):
+com_simplemobiletools.flashlight_44.apk: XML files equal 400, different 0, 5475 attributes; resources 33538 ours, 33538 aapt, equal 33538; facts {'package': 'com.simplemobiletools.flashlight', 'version': '5.4.0', 'label': 'Flashlight', 'min_sdk': '21', 'target_sdk': '30', 'debuggable': False, 'permissions': ['android.permission.CAMERA', 'android.permission.FLASHLIGHT', 'android.permission.QUERY_ALL_PACKAGES']}
+{'XML equal': 400, 'XML different': 0, 'attributes': 5475, 'resources equal': 33538, 'only ours': 0, 'only aapt': 0}
+com_tananaev.calculator_11.apk: XML files equal 213, different 0, 3535 attributes; resources 4165 ours, 4165 aapt, equal 4165; facts {'package': 'com.tananaev.calculator', 'version': '1.10', 'label': 'Calculator Notification', 'min_sdk': '16', 'target_sdk': '32', 'debuggable': False, 'permissions': []}
+{'XML equal': 213, 'XML different': 0, 'attributes': 3535, 'resources equal': 4165, 'only ours': 0, 'only aapt': 0}
+de.duenndns.gmdice_11.apk: XML files equal 10, different 0, 206 attributes; resources 102 ours, 102 aapt, equal 102; facts {'package': 'de.duenndns.gmdice', 'version': '1.2-3-g973297a', 'label': 'GameMaster Dice', 'min_sdk': '11', 'target_sdk': '35', 'debuggable': False, 'permissions': []}
+{'XML equal': 10, 'XML different': 0, 'attributes': 206, 'resources equal': 102, 'only ours': 0, 'only aapt': 0}
+org.billthefarmer.tuner_158.apk: XML files equal 49, different 0, 647 attributes; resources 1021 ours, 1021 aapt, equal 1021; facts {'package': 'org.billthefarmer.tuner', 'version': '1.58', 'label': 'Tuner', 'min_sdk': '23', 'target_sdk': '35', 'debuggable': False, 'permissions': ['android.permission.RECORD_AUDIO', 'android.permission.READ_EXTERNAL_STORAGE']}
+{'XML equal': 49, 'XML different': 0, 'attributes': 647, 'resources equal': 1021, 'only ours': 0, 'only aapt': 0}
+
+Source rebuilt from DEX (lab/oracle_dex_source.py): calls that dexdump lists, and our own 20 methods compiled again and run with 625 pairs of numbers each:
+com_simplemobiletools.flashlight_44.apk: {'rebuilt': 17580, 'with_goto': 1099, 'not_rebuilt': 0}; calls 56174 in dexdump, in our source 56174; names whose number differs 0 {}; constructors 7600 in dexdump, 7600 in our source 
+com_tananaev.calculator_11.apk: {'rebuilt': 13077, 'with_goto': 666, 'not_rebuilt': 0}; calls 35052 in dexdump, in our source 35052; names whose number differs 0 {}; constructors 6139 in dexdump, 6139 in our source 
+de.duenndns.gmdice_11.apk: {'rebuilt': 105, 'with_goto': 2, 'not_rebuilt': 0}; calls 411 in dexdump, in our source 411; names whose number differs 0 {}; constructors 74 in dexdump, 74 in our source 
+org.billthefarmer.tuner_158.apk: {'rebuilt': 190, 'with_goto': 10, 'not_rebuilt': 0}; calls 1345 in dexdump, in our source 1345; names whose number differs 0 {}; constructors 180 in dexdump, 180 in our source 
+methods 20, rebuilt and compiled again 17, with goto (Java has none, not compared) ['a3', 'a5', 'a7']
+results compared 12500, equal 12500, different 0 []
+Not compared: methods with goto (1,777 of 30,952), kinds of variables, exceptions other than in our 2 test methods.
+
+Apps downloaded 2026-12-19 from https://f-droid.org/repo/ (free software; only read, never installed or run):
+24f744d92fe91f751262170304fa0260014130d5b4eb708b615a4dafe80026bb *com_simplemobiletools.flashlight_44.apk
+294a68bd00debbdc498a33b8a0191c32de549d9d1c39ed7076bd42922cb6aa0d *com_tananaev.calculator_11.apk
+4af3afcce636d343ccbb9696033b6e670bcdcb94f267c3251e733bc3a2af6caa *de.duenndns.gmdice_11.apk
+7fbfaee87f3402f7c4b269ac42a36a2ff2c91b382655647efad23d631caff944 *org.billthefarmer.tuner_158.apk

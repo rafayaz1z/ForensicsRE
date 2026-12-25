@@ -1,0 +1,24 @@
+Session 2026-12-12c task 4 (checkpoint 3k): headless browser screenshots of the 4 sample report HTML files.
+
+Samples: regenerated with the code of b1ec2b2 by lab/stage3k_samples.py (same cases as lab/stage3_proof_3e3.py:
+synthetic, clean, broken, hostile) into lab/out/samples-3k-20261212T164938Z/ (git-ignored).
+Browser: Google Chrome 158.0.8127.108 at C:\Program Files\Google\Chrome\Application\chrome.exe (already installed).
+Command, once per file (no security-lowering flags; a throw-away profile folder inside lab/out):
+  chrome.exe --headless=new --user-data-dir=D:/ForensicsRE/lab/out/shots-3k/profile --window-size=1200,2000
+             --screenshot=D:/ForensicsRE/lab/out/shots-3k/<name>.png file:///D:/ForensicsRE/lab/out/samples-3k-.../<name>.html
+All 4 exit 0; images in lab/out/shots-3k/ (git-ignored): synthetic 112,246 bytes, clean-case 149,177,
+broken-case 150,808, hostile-case 124,256.
+
+Looked at each image (Claude, with the Read tool):
+- synthetic: readable; headings, case, summary, evidence ("none found ... This does not mean the file is safe."),
+  findings with confidence and not checked, correction marks both ways; no sideways scroll bar; nothing cut at the
+  right edge.
+- clean-case: readable; long capability detail lines wrap inside the column; "Why it fired" list keeps its line
+  breaks; no sideways scroll bar; nothing cut.
+- broken-case: readable; summary says "the chain is NOT intact (see Warnings and Chain of custody)" and "2 warnings";
+  no sideways scroll bar; nothing cut.
+- hostile-case: readable; <script>, attribute-break and <img onerror> text shown as plain text (not run, no broken
+  layout); RLO and NUL shown as [U+202E] and [U+0000]; no sideways scroll bar; nothing cut.
+Limits: only the top 1200x2000 pixels of each page were captured (the Warnings, Limits and Chain of custody sections
+of the longer pages are below that and were not seen in a browser); one browser (Chrome), one window width; no
+screen reader, print or zoom check; the 20,000-character line of the hostile set is further down and was not seen.

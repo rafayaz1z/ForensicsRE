@@ -1,0 +1,68 @@
+Signs of obfuscation in MIPS, RISC-V and PowerPC programs (reva-more-08, gap G65), 2026-12-23
+What is looked for: XOR decoding loops only (byte load, XOR with a key in the instruction or in a register set to a small number a little
+before, byte store of the result, branch back to the load or before it). The words are read from their bits (engines/binary/obf_other.py).
+Judge of the planted code: llvm-objdump 21 (looked at by hand where a loop was missed).
+
+1. Planted: lab/obfuscation_other_samples.py, our own C programs, clang 21 for nine targets, -O0 and -O2, stripped, never run; per target
+   5 loops and 5 twins (copy without XOR) at each level. Second run (the first is below):
+   mips-linux-gnu -O0 planted found 5
+   mips-linux-gnu -O0 twin not found 5
+   mips-linux-gnu -O2 planted found 5
+   mips-linux-gnu -O2 twin not found 5
+   mips64-linux-gnuabi64 -O0 planted found 5
+   mips64-linux-gnuabi64 -O0 twin not found 5
+   mips64-linux-gnuabi64 -O2 planted found 5
+   mips64-linux-gnuabi64 -O2 twin not found 5
+   mips64el-linux-gnuabi64 -O0 planted found 5
+   mips64el-linux-gnuabi64 -O0 twin not found 5
+   mips64el-linux-gnuabi64 -O2 planted found 5
+   mips64el-linux-gnuabi64 -O2 twin not found 5
+   mipsel-linux-gnu -O0 planted found 5
+   mipsel-linux-gnu -O0 twin not found 5
+   mipsel-linux-gnu -O2 planted found 5
+   mipsel-linux-gnu -O2 twin not found 5
+   powerpc-linux-gnu -O0 planted found 5
+   powerpc-linux-gnu -O0 twin not found 5
+   powerpc-linux-gnu -O2 planted found 5
+   powerpc-linux-gnu -O2 twin not found 5
+   powerpc64-linux-gnu -O0 planted found 5
+   powerpc64-linux-gnu -O0 twin not found 5
+   powerpc64-linux-gnu -O2 planted found 5
+   powerpc64-linux-gnu -O2 twin not found 5
+   powerpc64le-linux-gnu -O0 planted found 5
+   powerpc64le-linux-gnu -O0 twin not found 5
+   powerpc64le-linux-gnu -O2 planted found 5
+   powerpc64le-linux-gnu -O2 twin not found 5
+   riscv32-linux-gnu -O0 planted found 5
+   riscv32-linux-gnu -O0 twin not found 5
+   riscv32-linux-gnu -O2 planted found 5
+   riscv32-linux-gnu -O2 twin not found 5
+   riscv64-linux-gnu -O0 planted found 5
+   riscv64-linux-gnu -O0 twin not found 5
+   riscv64-linux-gnu -O2 planted found 5
+   riscv64-linux-gnu -O2 twin not found 5
+   Ubuntu clang version 21.1.8 (6ubuntu1)
+   Total: 90 of 90 planted loops found, 0 of 90 twins.
+   First run: -O0 40 of 45 (RISC-V 64: the short byte forms c.lbu and c.sb of the Zcb extension were not read; added), -O2 mostly missed:
+   with a fixed length clang wrote the loop out byte by byte, so no loop was left (PowerPC, MIPS64 seen in llvm-objdump). The lab program
+   now makes the length depend on the run, as the ARM oracle did with the input. A loop written out byte by byte is not looked for.
+
+2. Ordinary files of these processors in the VM (glibc, musl and uClibc libraries and programs of Debian cross packages and Bootlin
+   toolchains, ~/par2): files with a sign, then the counts per processor number (8 MIPS, 20 PowerPC, 21 PowerPC 64, 243 RISC-V):
+   ordinary file with a sign: 20 libc.so.6 low 3
+   ordinary file with a sign: 20 ldconfig low 1
+   ordinary file with a sign: 20 localedef low 2
+   ordinary file with a sign: 21 libc.so.6 low 5
+   ordinary file with a sign: 21 libc.so low 1
+   ordinary file with a sign: 243 libc.so.6 low 1
+   ordinary 8 files 104
+   ordinary 20 files 107
+   ordinary 20 sign low 3
+   ordinary 21 files 147
+   ordinary 21 sign low 2
+   ordinary 243 files 146
+   ordinary 243 sign low 1
+   504 files, 6 with one single sign of low confidence, which makes no finding (G65 point 4); 0 findings.
+
+Not looked for on these processors: hashed function names, opaque jumps, flattened flow. S390 is not read (instructions of 2, 4 and 6
+bytes; no own reader). No real protected program of these processors was tried (G7).

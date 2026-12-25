@@ -1,0 +1,285 @@
+===== Scenario 5
+--- step 1 (0.5 s; runbook: 0.3 s): ok
+$ py -3.14 run.py init --case-id DEMO-P5s --examiner "Your name" --title "Program check" --authorized
+Case DEMO-P5s created at D:\ForensicsRE\cases\DEMO-P5s
+Authorization recorded in the custody log.
+
+--- step 2 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py evidence add lab\demo\program_signed.bin --case DEMO-P5s
+E001 added: D:\ForensicsRE\lab\demo\program_signed.bin
+  size   311488 bytes
+  sha256 0f88c0d80dc3a2465830de1733d9b12c570a99eca3035074cc65db938eb66bd5
+  md5    bd1ece9492aab029c21878ab0fb85b7b
+
+--- step 3 (1.3 s; runbook: 0.7 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5s --evidence E001 --addon programs_malware
+Analyzing E001 with Programs and Malware v0.5.0 (static: the file is read, never run)...
+
+A 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64). Attention: none found.
+
+What it is: a 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64).
+Built-in protections: ASLR on, DEP on, CFG on.
+It carries an embedded digital signature, and the file matches the hash stored in it (certificate chain checked as far as the file goes: 2 certificates, 2 expired by now, timestamp not checked; signer trust was not checked).
+An expired certificate alone does not mean that something is wrong with the file: Windows normally keeps a signature valid after expiry when it carries a trusted timestamp (this tool did not read one).
+It asks Windows for 374 functions from 45 libraries, plus 6 libraries loaded on first use.
+Its build date field holds a hash (reproducible build), not a real date.
+No signs of packing were found.
+Text inside mentions 3 web addresses, 3 domain names (kept as indicators for later threat-intelligence lookups).
+
+Abilities found:
+  - Contains web addresses or IP addresses [info]
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0001, F0002, F0003, F0004, F0005
+Full report:    D:\ForensicsRE\cases\DEMO-P5s\work\E001-programs_malware-001.json
+
+--- step 4 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py evidence add lab\demo\program_changed.bin --case DEMO-P5s
+E002 added: D:\ForensicsRE\lab\demo\program_changed.bin
+  size   311488 bytes
+  sha256 13b4e7bbbde95189712ba70d8b7fafacdce7d7405dce43bf408f5b6c39a3980c
+  md5    9001551fec664390cf61af2e7a3f99b4
+
+--- step 5 (1.2 s; runbook: 0.7 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5s --evidence E002 --addon programs_malware
+Analyzing E002 with Programs and Malware v0.5.0 (static: the file is read, never run)...
+
+A 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64). Attention: medium.
+
+What it is: a 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64).
+Built-in protections: ASLR on, DEP on, CFG on.
+It carries an embedded digital signature, but the file does NOT match the hash stored in it: changed after signing, or the signature is from another file (certificate chain checked as far as the file goes: 2 certificates, 2 expired by now, timestamp not checked; signer trust was not checked).
+It asks Windows for 374 functions from 45 libraries, plus 6 libraries loaded on first use.
+Its build date field holds a hash (reproducible build), not a real date.
+No signs of packing were found.
+Text inside mentions 3 web addresses, 3 domain names (kept as indicators for later threat-intelligence lookups).
+
+Abilities found:
+  - Contains web addresses or IP addresses [info]
+
+Warning signs in the file structure:
+  - the file does not match the hash stored in its digital signature
+
+Attention level: MEDIUM: some warning signs were found. They have innocent explanations too.
+Why this level: a medium-severity warning sign in the file structure.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0006, F0007, F0008, F0009, F0010
+Full report:    D:\ForensicsRE\cases\DEMO-P5s\work\E002-programs_malware-001.json
+
+--- step 6 (0.5 s; runbook: 0.4 s): ok
+$ py -3.14 run.py finding show --case DEMO-P5s F0007
+Id:           F0007
+Title:        Digital signature: the file does NOT match its signed hash (SHA-256); signer trust not checked
+Severity:     medium
+Confidence:   high
+Source:       programs_malware
+Evidence:     E002
+Location:     D:\ForensicsRE\lab\demo\program_changed.bin
+Event time:   not known
+Recorded:     2026-12-18T11:37:21+00:00
+Tags:         signature, signature_mismatch
+
+Detail:
+Reason: the hash of the file now is not the hash stored in the signature.
+SHA-256 stored in the signature: ea9c1c6079fbd8eb6e16ec65a3f4647bcb468cb363edf7ab28dadab0746f7b26
+SHA-256 of the file now: 4bb9255e6a5a912c2ed9f18b2a42e11910ee9172b3278fcecd075dd320115acc
+The checksum field and the signature table are left out of this hash, as the format says.
+The signature names this signer: "Microsoft Windows" (text read from the file, not checked).
+The file was changed after the hash was stored, or the signature came from another file. This does not say who changed it or why; damage while copying looks the same.
+
+Not checked:
+  - signer trust: whether the signer is who the signature names, and whether to trust that signer
+  - the root in Windows' trusted list, revocation and any timestamp (the certificate chain in the file is a finding of its own)
+
+--- step 7 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py evidence add lab\demo\dotnet\DemoLogin.bin --case DEMO-P5s
+E003 added: D:\ForensicsRE\lab\demo\dotnet\DemoLogin.bin
+  size   4608 bytes
+  sha256 cd01b80c11c8044893e9af3a5fa8968e894ffb96820340d2f94b931b065c5598
+  md5    5730f6f87b6fdc4df63a82e8845522c1
+
+--- step 8 (0.5 s; runbook: 0.4 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5s --evidence E003 --addon code_viewer
+Analyzing E003 with Code Viewer v0.1.0 (static: the file is read, never run)...
+
+.NET code listing: 4 types, 11 methods, 85 instructions (IL instructions, not source code)
+Listing: D:\ForensicsRE\cases\DEMO-P5s\work\E003-code_viewer-001.txt
+
+class Demo.Login    // token 0x02000002
+  private static extern uint GetTickCount()    // token 0x06000001
+    // no IL: calls GetTickCount in kernel32.dll
+  public static bool CheckPassword(string password)    // token 0x06000002
+    IL_0000: ldarg.0    // password
+    IL_0001: ldstr "falcon-2026"
+    IL_0006: call bool System.String::op_Equality(string, string)
+    IL_000B: ret
+  public static int Sum(int[] marks)    // token 0x06000003
+    IL_0000: ldc.i4.0
+    IL_0001: stloc.0
+    IL_0002: ldarg.0    // marks
+    IL_0003: stloc.2
+    IL_0004: ldc.i4.0
+    IL_0005: stloc.3
+    IL_0006: br.s IL_0014
+    IL_0008: ldloc.2
+    IL_0009: ldloc.3
+    IL_000A: ldelem.i4
+    IL_000B: stloc.1
+    IL_000C: ldloc.0
+    IL_000D: ldloc.1
+    IL_000E: add
+    IL_000F: stloc.0
+    IL_0010: ldloc.3
+    IL_0011: ldc.i4.1
+    IL_0012: add
+    IL_0013: stloc.3
+    IL_0014: ldloc.3
+    IL_0015: ldloc.2
+    IL_0016: ldlen
+    IL_0017: conv.i4
+    IL_0018: blt.s IL_0008
+    IL_001A: ldloc.0
+    IL_001B: ret
+  public static string Describe(int kind)    // token 0x06000004
+    IL_0000: ldarg.0    // kind
+    IL_0001: stloc.0
+    IL_0002: ldloc.0
+    IL_0003: switch (IL_001A, IL_0020, IL_0026, IL_002C)
+    IL_0018: br.s IL_0032
+    IL_001A: ldstr "guest"
+    IL_001F: ret
+    IL_0020: ldstr "student"
+    IL_0025: ret
+    IL_0026: ldstr "teacher"
+    IL_002B: ret
+    IL_002C: ldstr "admin"
+    IL_0031: ret
+    IL_0032: ldstr "unknown � [U+0627][U+0631][U+062F][U+0648]"
+    IL_0037: ret
+  private static int Main(string[] args)    // token 0x06000005
+    IL_0000: ldarg.0    // args
+    IL_0001: ldc.i4.0
+    IL_0002: ldelem.ref
+    IL_0003: call bool Demo.Login::CheckPassword(string)
+    IL_0008: brtrue.s IL_0011
+    IL_000A: ldstr "Wrong password"
+    IL_000F: br.s IL_0016
+    IL_0011: ldstr "Welcome"
+    IL_0016: call void System.Console::WriteLine(string)
+    IL_001B: call uint Demo.Login::GetTickCount()
+    IL_0020: ldc.i4.2
+    IL_0021: rem.un
+    IL_0022: stloc.0
+    IL_0023: leave.s IL_0034
+    IL_0025: pop
+    IL_0026: ldstr "Usage: login PASSWORD"
+    IL_002B: call void System.Console::WriteLine(string)
+    IL_0030: ldc.i4.2
+... 37 more lines in the listing file
+
+Findings saved: F0011
+Full report:    D:\ForensicsRE\cases\DEMO-P5s\work\E003-code_viewer-001.json
+
+--- step 9 (0.5 s; runbook: 0.4 s): ok
+$ py -3.14 run.py evidence add lab\demo\vuln\scan-20261217.xml --case DEMO-P5s
+E004 added: D:\ForensicsRE\lab\demo\vuln\scan-20261217.xml
+  size   34859 bytes
+  sha256 953c6b2379f6cc7f12a42633bc50f6ff1d51238b05274999594919da39b3705f
+  md5    ac7ac7b10e94bf64da69b673648012e1
+
+--- step 10 (0.5 s; runbook: 0.4 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5s --evidence E004 --addon vulnerability_check
+Analyzing E004 with Vulnerability Check v0.1.0 (static: the file is read, never run)...
+
+Nmap scan read: 1 host, 1 open port
+  Host 192.168.10.137: up; other ports: 999 closed
+    22/tcp open: ssh, OpenSSH 10.2p1 Ubuntu 2ubuntu3.8, Ubuntu Linux; protocol 2.0
+  28 CVE ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+  59 exploit database ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+
+Findings saved: F0012, F0013, F0014
+Full report:    D:\ForensicsRE\cases\DEMO-P5s\work\E004-vulnerability_check-001.json
+
+--- step 11 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py finding show --case DEMO-P5s F0013
+Id:           F0013
+Title:        28 CVE ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+Severity:     low
+Confidence:   low
+Source:       vulnerability_check
+Evidence:     E004
+Location:     D:\ForensicsRE\lab\demo\vuln\scan-20261217.xml
+Event time:   not known
+Recorded:     2026-12-18T11:37:24+00:00
+Tags:         cve-list, version-match
+
+Detail:
+Highest score in the list: 9.4 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 9.4 (1): CVE-2026-60002 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 8.1 (4): CVE-2026-123158, CVE-2026-35385, CVE-2026-35386, CVE-2026-35414 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 7.8 (1): CVE-2026-106583 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 7.5 (4): CVE-2026-106553, CVE-2026-106555, CVE-2026-59999, CVE-2026-60000 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 6.5 (5): CVE-2026-106552, CVE-2026-106585, CVE-2026-35387, CVE-2026-59998, CVE-2026-60001 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 5.4 (3): CVE-2026-59995, CVE-2026-59996, CVE-2026-59997 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 4.8 (1): CVE-2026-73282 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 4.3 (1): CVE-2026-106586 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.7 (1): CVE-2026-106582 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.6 (1): CVE-2026-106587 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.5 (1): CVE-2026-73281 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.3 (1): CVE-2026-106584 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.1 (1): CVE-2026-106588 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 2.9 (1): CVE-2026-106589 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 2.5 (2): CVE-2026-35388, CVE-2026-73283 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+
+Not checked:
+  - whether any listed id applies to the target: compare the installed package version with the notices of the distribution
+  - whether the service version Nmap saw is right: it comes from what the service says about itself
+  - which CVSS version a score uses, and whether the database was complete and up to date on the day of the scan
+  - ports and services the scan did not reach
+
+--- step 12 (0.4 s; runbook: 0.3 s): ok
+$ py -3.14 run.py finding list --case DEMO-P5s --min-severity low
+F0007  medium   programs_malware Digital signature: the file does NOT match its signed hash (SHA-256); signer trust not checked
+F0013  low      vulnerability_check 28 CVE ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+F0014  low      vulnerability_check 59 exploit database ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+
+--- step 13 (0.5 s; runbook: 1.8 s): ok
+$ py -3.14 run.py evidence verify --case DEMO-P5s
+E001  OK        fingerprints match
+E002  OK        fingerprints match
+E003  OK        fingerprints match
+E004  OK        fingerprints match
+
+--- step 14 (0.4 s; runbook: 0.3 s): ok
+$ py -3.14 run.py custody verify --case DEMO-P5s
+OK: chain intact (18 entries)
+Final fingerprint of the log: c0727ecbf96bee7cd284d7df67bad2950f43d80433543ea25847b073a0f67889
+
+--- step 15 (0.6 s; runbook: 0.6 s): ok
+$ py -3.14 run.py report --case DEMO-P5s --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO-P5s\reports\R0001
+  report.html  37310 bytes  sha256 32e956dfb0118bae1b8b11e76ddb87243f0309660b95a92a518343e9c3c4ce01
+  report.pdf  94146 bytes  sha256 4347b86a840cff7b59511efbe9e849029dda2a2b1d7a93bc0973f381e28ef26c
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 19).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+
+Scenario 5: 15 of 15 steps matched, total 9 s
+

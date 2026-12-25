@@ -1,0 +1,3 @@
+The VM home folder was replaced by ~ in these copies.
+run.log: original SHA-256 8e4d7ef3101880aa3995047258e67e80466f9676bce8d8553e0c7df77fc4aa25
+E001-accuracy-001.json: original SHA-256 ba42159115dbfd559d8e680b4af3cb21605e0baaa68d2754875440a5e076ec3d

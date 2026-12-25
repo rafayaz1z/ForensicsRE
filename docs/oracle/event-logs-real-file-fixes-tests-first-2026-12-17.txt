@@ -1,0 +1,6 @@
+FAIL: test_earlier_events_are_said (tests.test_event_logs.AddonTests.test_earlier_events_are_said)
+FAIL: test_sid_from_the_system_part (tests.test_event_logs.ClearedTests.test_sid_from_the_system_part)
+FAIL: test_export_gives_new_numbers_but_the_original_is_used (tests.test_event_logs.ReaderTests.test_export_gives_new_numbers_but_the_original_is_used)
+FAIL: test_list_value_gives_one_element_per_item (tests.test_event_logs.ReaderTests.test_list_value_gives_one_element_per_item)
+Ran 23 tests in 1.409s
+FAILED (failures=4)

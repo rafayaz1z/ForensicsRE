@@ -1,0 +1,20 @@
+vx-11 snmpv3-encrypted: our SNMPv3 authPriv client against net-snmp's own snmpget
+Date: 2026-12-21. Target: our own snmpd (net-snmp 5.9.4.pre2, Ubuntu VM 192.168.10.137, UDP port 16161, own config made by
+lab/vx11_snmpd.sh with made-up test users and passwords). Started for the test, stopped afterwards (pgrep: none left).
+Encryption: our own DES and AES from forensicsre/engines/ciphers.py (rx-01, NIST vectors), used only to talk to this service.
+
+User              signing   encryption   net-snmp snmpget   ours (run.py vuln snmp ... --privacy)
+fretestdes        SHA       DES          system page read   system page read
+fretestmd5        MD5       DES          system page read   system page read
+fretestaes        SHA       AES-128      system page read   system page read
+fretestaes192     SHA       AES-192      system page read   system page read
+fretestaes256     SHA-256   AES-256      system page read   system page read
+fretestaes256b    SHA-512   AES-256      system page read   system page read
+6 of 6 equal (sysLocation "ForensicsRE vx-11 test room", sysContact "nobody@forensicsre.invalid").
+
+Wrong encryption password (AES user): snmpd stays silent; ours says "no answer" and names this possibility.
+Wrong kind (AES against a DES user): snmpd reports a decryption error; ours says "cannot be decrypted".
+No password was found in the case folders (grep for both test passwords: none).
+The 6 encrypted answers are kept in tests/data/snmpv3-priv.json; the tests decrypt them offline.
+AES-192 and -256 keys are made longer as net-snmp does (key followed by the hash of the key so far). The Cisco form
+("Reeder", AES192C/AES256C in net-snmp) and 3DES are not built; not tried against Metasploitable (its SNMP has no v3 user).

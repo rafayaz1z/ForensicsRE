@@ -1,0 +1,36 @@
+lab/oracle_resources.py, 2026-12-18, Windows 11: 3,000 files chosen at random (seed 1) from System32, SysWOW64 and Program Files; read only
+files chosen 3000 of 25641; compared 2994; skipped {'large': 5, 'not PE': 1}
+resources 32905; files that differ 0; cut 0; not examined 0
+kinds {'unknown': 18889, 'dib': 5060, 'version-info': 3078, 'png': 2389, 'mui-config': 911, 'icon-group': 658, 'text': 575, 'xml': 513, 'cursor-group': 394, 'event-template': 166, 'typelib': 104, 'padding': 51, 'html': 44, 'gif': 31, 'wave': 27, 'avi': 8, 'cab': 3, 'zip': 2, 'ico': 1, 'pe': 1}
+files with a finding: 4 of 2994
+
+Content types against 'file --mime-type' (Ubuntu, 536 samples before the ico check was tightened): ours, theirs
+      8 avi	video/x-msvideo
+      2 cab	application/vnd.ms-cab-compressed
+     40 cursor-group	application/vnd.lotus-1-2-3
+     32 dib	image/x-ms-bmp
+      4 dib	image/x-tga
+      3 dib	application/octet-stream
+      1 dib	font/x-amiga-font
+     40 event-template	application/octet-stream
+     31 gif	image/gif
+     22 html	text/html
+      2 ico	application/octet-stream
+      1 ico	image/vnd.microsoft.icon
+     40 icon-group	application/octet-stream
+     40 mui-config	application/octet-stream
+      5 padding	application/octet-stream
+      1 pe	application/vnd.microsoft.portable-executable
+     40 png	image/png
+     35 text	text/plain
+      2 text	text/html
+      2 text	text/x-c
+      1 text	application/javascript
+     40 typelib	application/octet-stream
+     39 unknown	application/octet-stream
+      1 unknown	application/x-stargallery-thm
+     40 version-info	application/octet-stream
+     27 wave	audio/x-wav
+     39 xml	text/xml
+      1 xml	text/plain
+      2 zip	application/vnd.openxmlformats-officedocument.spreadsheetml.sheet

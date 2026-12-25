@@ -1,0 +1,63 @@
+FEF........FF.F
+======================================================================
+ERROR: test_changed_file_says_the_chain_is_about_the_signature_not_the_file (test_signer_chain.AddonTests.test_changed_file_says_the_chain_is_about_the_signature_not_the_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_signer_chain.py", line 107, in test_changed_file_says_the_chain_is_about_the_signature_not_the_file
+    chain = next(f for f in found if f.title.startswith("Signature chain"))
+StopIteration
+
+======================================================================
+FAIL: test_chain_is_a_finding_after_the_signature_finding (test_signer_chain.AddonTests.test_chain_is_a_finding_after_the_signature_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_signer_chain.py", line 87, in test_chain_is_a_finding_after_the_signature_finding
+    self.assertEqual(titles[at + 1], "Signature chain: signer ForensicsRE Lab Signer, 3 certificates, checked up to "
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     "a self-signed root in the file; signer trust not checked")
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Contains web addresses or IP addresses' != 'Signature chain: signer ForensicsRE Lab S[89 chars]cked'
+- Contains web addresses or IP addresses
++ Signature chain: signer ForensicsRE Lab Signer, 3 certificates, checked up to a self-signed root in the file; signer trust not checked
+
+
+======================================================================
+FAIL: test_summary_and_signature_finding_say_what_is_true_now (test_signer_chain.AddonTests.test_summary_and_signature_finding_say_what_is_true_now)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_signer_chain.py", line 94, in test_summary_and_signature_finding_say_what_is_true_now
+    self.assertTrue(sig.title.endswith("; signer trust not checked"), sig.title)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Digital signature: the file matches its signed hash (SHA-256); signer trust and certificate chain not checked
+
+======================================================================
+FAIL: test_broken_link_is_low (test_signer_chain.FindingTests.test_broken_link_is_low)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_signer_chain.py", line 145, in test_broken_link_is_low
+    self.assertIn("does NOT verify", f["title"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'does NOT verify' not found in 'Signature chain read: signer GorensicsRE Lab Signer, 1 certificates'
+
+======================================================================
+FAIL: test_expired_is_info_with_a_note (test_signer_chain.FindingTests.test_expired_is_info_with_a_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_signer_chain.py", line 137, in test_expired_is_info_with_a_note
+    self.assertIn("1 expired", f["title"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '1 expired' not found in 'Signature chain read: signer ForensicsRE Lab Signer, 3 certificates'
+
+======================================================================
+FAIL: test_signer_only_is_said_in_the_singular (test_signer_chain.FindingTests.test_signer_only_is_said_in_the_singular)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_signer_chain.py", line 149, in test_signer_only_is_said_in_the_singular
+    self.assertIn("1 certificate, checked as far as the file goes", f["title"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '1 certificate, checked as far as the file goes' not found in 'Signature chain read: signer ForensicsRE Lab Signer, 1 certificates'
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.933s
+
+FAILED (failures=5, errors=1)

@@ -1,0 +1,50 @@
+Large ordinary programs (gap G9, re-10), 2026-12-19, owner's PC.
+Time and memory of every step, msedge.dll (lab/bigfile_time.py):
+  read             1.3 s   peak   389 MiB
+msedge.dll 368 MiB
+  parse           18.9 s   peak   397 MiB
+  signature        0.2 s   peak   397 MiB
+  chain            0.0 s   peak   397 MiB
+  strings         13.7 s   peak   403 MiB
+  rules           15.7 s   peak   660 MiB
+  summary          0.0 s   peak   660 MiB
+  hidden          17.3 s   peak   660 MiB
+  hidden more     13.0 s   peak   660 MiB
+  obfuscation      1.3 s   peak   660 MiB
+  lookups          5.3 s   peak   660 MiB
+  upx              0.2 s   peak   660 MiB
+  resources        0.0 s   peak   660 MiB
+  nested           0.0 s   peak   660 MiB
+total 87 s, strings 22000 of the first 368 MiB, cut: True, rules 16: ['win.credentials.lsass_dump', 'win.inject.remote_thread', 'any.impact.ransom_note', 'win.collect.keylogger', 'win.exec.powershell', 'win.net.download', 'win.persist.run_key', 'win.anti.debug', 'win.collect.screen', 'any.indicators.network', 'win.collect.clipboard', 'win.crypto.api', 'win.discovery.files', 'win.discovery.processes', 'win.net.http', 'win.net.sockets']
+exit 0
+
+Before this change, msedge_renderer.dll (232 MiB): the section step hit the 10 s limit, and imports, exports, resources, CLR, debug and overlay were skipped.
+
+All 18 programs over 64 MiB; new rules = rules that did not fire when only the first 64 MiB were searched (lab/bigfile_rules.py, 3 at a time):
+msedge.dll 325 MiB 64 s, parser steps missing [], new rules [('win.credentials.lsass_dump', 'high'), ('any.impact.ransom_note', 'medium'), ('win.exec.powershell', 'medium'), ('win.net.download', 'medium'), ('win.persist.run_key', 'medium')]
+msedge_renderer.dll 232 MiB 48 s, parser steps missing [], new rules [('any.impact.ransom_note', 'medium')]
+MRT.exe 226 MiB 36 s, parser steps missing [], new rules []
+opencl-clang264.dll 144 MiB 33 s, parser steps missing [], new rules []
+CopilotUndockedHost_X64_157.0.4341.42.exe 117 MiB 26 s, parser steps missing [], new rules []
+opencl-clang232.dll 117 MiB 31 s, parser steps missing [], new rules []
+Microsoft.Mashup.Client.UI.dll 101 MiB 26 s, parser steps missing [], new rules []
+node.exe 89 MiB 24 s, parser steps missing [], new rules [('any.impact.ransom_note', 'medium')]
+OneDriveSetup.exe 85 MiB 21 s, parser steps missing [], new rules []
+igxess.dll 85 MiB 21 s, parser steps missing [], new rules []
+igc64.dll 84 MiB 23 s, parser steps missing [], new rules []
+msmdlocal_xl.dll 81 MiB 21 s, parser steps missing [], new rules [('win.exec.powershell_mention', 'info')]
+msmdlocal.dll 80 MiB 20 s, parser steps missing [], new rules [('win.exec.powershell_mention', 'info')]
+MSORES.DLL 79 MiB 22 s, parser steps missing [], new rules []
+MSORES.DLL 79 MiB 22 s, parser steps missing [], new rules []
+EXCEL.EXE 77 MiB 20 s, parser steps missing [], new rules []
+igc32.dll 75 MiB 20 s, parser steps missing [], new rules []
+igxess2.dll 68 MiB 20 s, parser steps missing [], new rules []
+18 files; new rule hits: [(('any.impact.ransom_note', 'medium'), 3), (('win.exec.powershell_mention', 'info'), 2), (('win.credentials.lsass_dump', 'high'), 1), (('win.exec.powershell', 'medium'), 1), (('win.net.download', 'medium'), 1), (('win.persist.run_key', 'medium'), 1)]
+   msedge.dll win.credentials.lsass_dump high None
+   msedge.dll any.impact.ransom_note medium None
+   msedge.dll win.exec.powershell medium None
+   msedge.dll win.net.download medium None
+   msedge.dll win.persist.run_key medium None
+   msedge_renderer.dll any.impact.ransom_note medium None
+   node.exe any.impact.ransom_note medium None
+exit 0

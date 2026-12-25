@@ -1,0 +1,187 @@
+Tests first for Stage 3 checkpoint 3f0 (no raw terminal output, gap G31), run on 2026-12-12 on Windows 11 on the OLD code (commit 393070c on branch stage3 plus the new tests/test_stage3f0_terminal.py; no other test changed).
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+Earlier uses wrote stage3e-, stage3e2-, stage3e3-tests-first-2026-12-12.txt.
+
+Python 3.14.6
+
+...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................EF...FFFFFFFFF.FEE
+======================================================================
+ERROR: test_ascii_stderr_does_not_crash (test_stage3f0_terminal.EncodingTests.test_ascii_stderr_does_not_crash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\forensicsre\cli.py", line 271, in main
+    return args.func(args)
+           ~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\forensicsre\cli.py", line 39, in cmd_evidence_add
+    item = _case(args).evidence.add(args.path, args.note or "")
+  File "D:\ForensicsRE\forensicsre\core\evidence.py", line 31, in add
+    raise FileNotFoundError(f"evidence not found: {source}")
+FileNotFoundError: evidence not found: C:\Users\labuser\AppData\Local\Temp\tmp8z2oc0tn\missingیہ نوٹ ہے
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 204, in test_ascii_stderr_does_not_crash
+    code = cli.main(["--root", str(self.base), "evidence", "add", str(self.base / ("missing" + URDU)),
+                     "--case", "TERM"])
+  File "D:\ForensicsRE\forensicsre\cli.py", line 273, in main
+    print(f"Error: {exc}", file=sys.stderr)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 80-81: ordinal not in range(128)
+
+======================================================================
+ERROR: test_one_implementation (test_stage3f0_terminal.SharedCodesTests.test_one_implementation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 223, in test_one_implementation
+    core_codes = importlib.import_module("forensicsre.core.codes")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.core.codes'
+
+======================================================================
+ERROR: test_terminal_and_report_give_the_same_codes (test_stage3f0_terminal.SharedCodesTests.test_terminal_and_report_give_the_same_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 215, in test_terminal_and_report_give_the_same_codes
+    terminal = importlib.import_module("forensicsre.core.terminal")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1335, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'forensicsre.core.terminal'
+
+======================================================================
+FAIL: test_cp1252_console_shows_codes (test_stage3f0_terminal.EncodingTests.test_cp1252_console_shows_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 192, in test_cp1252_console_shows_codes
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Error: 'charmap' codec can't encode characters in position 27-28: character maps to <undefined>
+
+
+======================================================================
+FAIL: test_analyze_module_output (test_stage3f0_terminal.RawControlTests.test_analyze_module_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 150, in test_analyze_module_output
+    self.assert_no_raw(out)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x1b' unexpectedly found in 'Analyzing E001 with A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG v1 (static: the file is read, never run)...\n\nSummary line one\nline two A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n\nFindings saved: F0001\nFull report:    reports/A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\nWarning: A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n' : '001 with A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG v1 (static: the file is read, never run)...\n\nSummary line one\nline two A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n\nFindings saved: F0001\nFull report:    reports/A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\nWarning: A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n'
+
+======================================================================
+FAIL: test_case_list_folder_name (test_stage3f0_terminal.RawControlTests.test_case_list_folder_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 169, in test_case_list_folder_name
+    self.assert_no_raw(out)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\u202e' unexpectedly found in 'TERM\nX\u202eY\n' : 'TERM\nX\u202eY\n'
+
+======================================================================
+FAIL: test_custody_show_and_verify_on_a_broken_line (test_stage3f0_terminal.RawControlTests.test_custody_show_and_verify_on_a_broken_line) (sub='show')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 131, in test_custody_show_and_verify_on_a_broken_line
+    self.assert_no_raw(out + err)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x1b' unexpectedly found in '  1  2026-12-12T09:00:00+00:00  Test Examiner   case_created\nA\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG  2026-12-12T09:00:00+00:00  A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG authorization_confirmed\n' : '  1  2026-12-12T09:00:00+00:00  Test Examiner   case_created\nA\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG  2026-12-12T09:00:00+00:00  A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG authorization_confirmed\n'
+
+======================================================================
+FAIL: test_custody_show_entry (test_stage3f0_terminal.RawControlTests.test_custody_show_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 122, in test_custody_show_entry
+    self.assert_no_raw(out)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x1b' unexpectedly found in '  1  2026-12-12T09:00:00+00:00  Test Examiner   case_created\n  2  2026-12-12T09:00:00+00:00  Test Examiner   authorization_confirmed\n  3  2026-12-12T09:00:00+00:00  Test Examiner   A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n' : '  1  2026-12-12T09:00:00+00:00  Test Examiner   case_created\n  2  2026-12-12T09:00:00+00:00  Test Examiner   authorization_confirmed\n  3  2026-12-12T09:00:00+00:00  Test Examiner   A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n'
+
+======================================================================
+FAIL: test_damaged_findings_line_reason (test_stage3f0_terminal.RawControlTests.test_damaged_findings_line_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 139, in test_damaged_findings_line_reason
+    self.assertIn("unknown field", err)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unknown field' not found in "Warning: findings file: could not read line 1: missing field 'title' (line skipped, file not changed)\n"
+
+======================================================================
+FAIL: test_error_message (test_stage3f0_terminal.RawControlTests.test_error_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 160, in test_error_message
+    self.assert_no_raw(err)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x1b' unexpectedly found in 'Error: evidence not found: C:\\Users\\labuser\\AppData\\Local\\Temp\\tmptfzb3wjh\\missingA\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n' : 'Error: evidence not found: C:\\Users\\labuser\\AppData\\Local\\Temp\\tmptfzb3wjh\\missingA\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n'
+
+======================================================================
+FAIL: test_evidence_list_and_verify (test_stage3f0_terminal.RawControlTests.test_evidence_list_and_verify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 113, in test_evidence_list_and_verify
+    self.assert_no_raw(out)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x1b' unexpectedly found in 'E001  0000000000000000...  1 bytes  C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp9vf766li\\gone/A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG.bin\n' : 'E001  0000000000000000...  1 bytes  C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp9vf766li\\gone/A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG.bin\n'
+
+======================================================================
+FAIL: test_finding_list (test_stage3f0_terminal.RawControlTests.test_finding_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 91, in test_finding_list
+    self.assert_no_raw(out)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x1b' unexpectedly found in 'F0001  low      manual     A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n' : 'F0001  low      manual     A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n'
+
+======================================================================
+FAIL: test_finding_show_single_and_multi_line_fields (test_stage3f0_terminal.RawControlTests.test_finding_show_single_and_multi_line_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 100, in test_finding_show_single_and_multi_line_fields
+    self.assert_no_raw(out)
+    ~~~~~~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 70, in assert_no_raw
+    self.assertNotIn(ch, text, repr(text[-300:]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\x1b' unexpectedly found in 'Id:           F0001\nTitle:        A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\nSeverity:     low\nConfidence:   not recorded\nSource:       manual\nEvidence:     -\nLocation:     A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\nEvent time:   not known\nRecorded:     2026-12-12T09:00:00+00:00\nTags:         -\n\nDetail:\nline one\nline two A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n\nNot checked:\n  - first A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n  - second\n' : 'nual\nEvidence:     -\nLocation:     A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\nEvent time:   not known\nRecorded:     2026-12-12T09:00:00+00:00\nTags:         -\n\nDetail:\nline one\nline two A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n\nNot checked:\n  - first A\x1b[2JB\x1b]0;owned\x07C\x9bD\rE\nFAKE: extra line\u202eG\n  - second\n'
+
+======================================================================
+FAIL: test_cli_has_no_bare_print (test_stage3f0_terminal.SharedCodesTests.test_cli_has_no_bare_print)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f0_terminal.py", line 234, in test_cli_has_no_bare_print
+    self.assertNotIn("print(", source)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'print(' unexpectedly found in '"""Command line for ForensicsRE (Stage 0 foundation + Stage 1 analyze)."""\nfrom __future__ import annotations\n\nimport argparse\nimport sys\nfrom pathlib import Path\n\nfrom . import TOOL_NAME, __version__\nfrom .core import addons as addons_mod\nfrom .core import coverage, packs\nfrom .core.case import AUTH_STATEMENT, Case\n\nDEFAULT_ROOT = Path(__file__).resolve().parent.parent\n\n\ndef _case(args) -> Case:\n    return Case(args.root, args.case)\n\n\ndef cmd_init(args) -> int:\n    authorized = args.authorized\n    if not authorized:\n        print(AUTH_STATEMENT)\n        authorized = input("Type YES to confirm: ").strip().upper() == "YES"\n    case = Case.create(args.root, args.case_id, args.examiner, args.title or "", authorized)\n    print(f"Case {case.case_id} created at {case.dir}")\n    print("Authorization recorded in the custody log.")\n    return 0\n\n\ndef cmd_cases(args) -> int:\n    base = Path(args.root) / "cases"\n    names = sorted(p.parent.name for p in base.glob("*/case.json")) if base.exists() else []\n    print("\\n".join(names) if names else "No cases yet.")\n    return 0\n\n\ndef cmd_evidence_add(args) -> int:\n    item = _case(args).evidence.add(args.path, args.note or "")\n    print(f"{item[\'id\']} added: {item[\'path\']}")\n    print(f"  size   {item[\'size\']} bytes")\n    print(f"  sha256 {item[\'sha256\']}")\n    print(f"  md5    {item[\'md5\']}")\n    return 0\n\n\ndef cmd_evidence_list(args) -> int:\n    items = _case(args).evidence.all()\n    if not items:\n        print("No evidence yet.")\n    for item in items:\n        print(f"{item[\'id\']}  {item[\'sha256\'][:16]}...  {item[\'size\']} bytes  {item[\'path\']}")\n    return 0\n\n\ndef cmd_evidence_verify(args) -> int:\n    results = _case(args).evidence.verify()\n    bad = 0\n    for r in results:\n        if r["ok"]:\n            print(f"{r[\'evidence_id\']}  OK        fingerprints match")\n        else:\n            bad += 1\n            print(f"{r[\'evidence_id\']}  CHANGED   {r.get(\'error\', \'fingerprints do not match\')}")\n    return 2 if bad else 0\n\n\ndef cmd_finding_add(args) -> int:\n    case = _case(args)\n    finding = case.findings.add(\n        title=args.title, detail=args.detail or "", severity=args.severity, source=args.source,\n        evidence_id=args.evidence, location=args.location, confidence=args.confidence,\n        not_checked=args.not_checked or [], tags=args.tags or [], event_time=args.event_time,\n        corrects=args.corrects,\n    )\n    detail = {"finding_id": finding.id, "severity": finding.severity, "source": finding.source,\n              "title": finding.title}\n    if finding.corrects:\n        detail["corrects"] = finding.corrects\n    case.custody.record("finding_added", detail)\n    print(f"{finding.id} saved ({finding.severity}): {finding.title}"\n          + (f" (corrects {finding.corrects})" if finding.corrects else ""))\n    return 0\n\n\ndef _warn_problems(store) -> None:\n    for p in store.read()[1]:\n        print(f"Warning: findings file: could not read line {p[\'line\']}: {p[\'reason\']} (line skipped, file not changed)",\n              file=sys.stderr)\n\n\ndef cmd_finding_list(args) -> int:\n    store = _case(args).findings\n    _warn_problems(store)\n    findings = store.filter(severity=args.severity, min_severity=args.min_severity, tag=args.tag,\n                            evidence_id=args.evidence, source=args.source)\n    corrected = {}\n    for f in store.all():\n        if f.corrects:\n            corrected.setdefault(f.corrects, []).append(f.id)\n    if not findings:\n        print("No findings match." if any((args.severity, args.min_severity, args.tag, args.evidence, args.source))\n              else "No findings yet.")\n    for f in findings:\n        notes = []\n        if f.corrects:\n            notes.append(f"corrects {f.corrects}")\n        if f.id in corrected:\n            notes.append(f"corrected by {\', \'.join(corrected[f.id])}")\n        print(f"{f.id}  {f.severity:<8} {f.source:<10} {f.title}" + (f"  [{\'; \'.join(notes)}]" if notes else ""))\n    return 0\n\n\ndef cmd_finding_show(args) -> int:\n    store = _case(args).findings\n    _warn_problems(store)\n    f = store.get(args.finding_id)\n    if f is None:\n        raise FileNotFoundError(f"finding {args.finding_id} not found (or its line could not be read)")\n    rows = [("Id", f.id), ("Title", f.title), ("Severity", f.severity),\n            ("Confidence", f.confidence or "not recorded"), ("Source", f.source), ("Evidence", f.evidence_id or "-"),\n            ("Location", f.location or "-"), ("Event time", f.event_time or "not known"), ("Recorded", f.created),\n            ("Tags", ", ".join(f.tags) or "-")]\n    if f.corrects:\n        rows.append(("Corrects", f.corrects))\n    later = [c.id for c in store.corrected_by(f.id)]\n    if later:\n        rows.append(("Corrected by", ", ".join(later)))\n    for name, value in rows:\n        print(f"{name + \':\':<14}{value}")\n    print("\\nDetail:")\n    print(f.detail or "(none)")\n    print("\\nNot checked:")\n    print("\\n".join(f"  - {n}" for n in f.not_checked) if f.not_checked else "  not recorded (this does not mean everything was checked)")\n    return 0\n\n\ndef cmd_analyze(args) -> int:\n    case = _case(args)\n    module, manifest = addons_mod.load_entry(args.root, args.addon)\n    print(f"Analyzing {args.evidence} with {manifest[\'name\']} v{manifest.get(\'version\')} "\n          "(static: the file is read, never run)...\\n")\n    result = module.run(case, args.evidence, root=args.root, manifest=manifest)\n    print(result["summary_text"])\n    print(f"\\nFindings saved: {\', \'.join(result[\'findings\']) or \'none\'}")\n    print(f"Full report:    {result[\'report_path\']}")\n    for w in result.get("warnings", []):\n        print(f"Warning: {w}")\n    return 0\n\n\ndef cmd_custody_show(args) -> int:\n    for row in _case(args).custody.lines():\n        e = row["entry"]\n        if e is None:\n            print(f"line {row[\'line\']}: could not read: {row[\'reason\']} (line not changed; run \'custody verify\')")\n            continue\n        print(f"{str(e.get(\'seq\', \'?\')):>3}  {str(e.get(\'time\', \'?\'))}  {str(e.get(\'actor\', \'?\')):<15} {e.get(\'action\', \'?\')}"\n              + (f"   [line {row[\'line\']}: {row[\'reason\']}]" if row["reason"] else ""))\n    return 0\n\n\ndef cmd_custody_verify(args) -> int:\n    case = _case(args)\n    ok, message, count = case.custody.verify()\n    if ok:\n        print(f"OK: {message} ({count} entries)")\n        print(f"Final fingerprint of the log: {case.custody.last_hash()}")\n        return 0\n    print(f"FAILED {message} ({count} lines). The chain is NOT intact. The file was not changed.")\n    print(f"Fingerprint of the last readable entry (not a valid final fingerprint): {case.custody.last_hash()}")\n    return 2\n\n\ndef cmd_board(args) -> int:\n    rows = coverage.build_board(args.root)\n    print(coverage.render_text(rows))\n    if args.markdown:\n        Path(args.markdown).write_text(coverage.render_markdown(rows), encoding="utf-8")\n        print(f"\\nMarkdown copy written to {args.markdown}")\n    return 0\n\n\ndef cmd_addons(args) -> int:\n    for item in addons_mod.list_addons(args.root):\n        flag = "  [PROBLEM: " + item["error"] + "]" if "error" in item else ""\n        print(f"{item[\'id\']:<22} {str(item.get(\'level\', \'?\')):<4} {item.get(\'status\', \'?\'):<9} {item.get(\'name\', \'\')}{flag}")\n    return 0\n\n\ndef cmd_packs_list(args) -> int:\n    items = packs.list_packs(args.root)\n    if not items:\n        print("No packs installed.")\n    for p in items:\n        if "error" in p:\n            print(f"{p[\'id\']}  PROBLEM: {p[\'error\']}")\n        else:\n            print(f"{p[\'id\']:<24} {p[\'type\']:<8} v{p[\'version\']:<8} {p[\'name\']}")\n    return 0\n\n\ndef cmd_packs_install(args) -> int:\n    data = packs.install_pack(args.root, args.folder)\n    print(f"Installed {data[\'name\']} v{data[\'version\']} ({data[\'type\']} pack)")\n    return 0\n\n\ndef build_parser() -> argparse.ArgumentParser:\n    p = argparse.ArgumentParser(prog="run.py", description=f"{TOOL_NAME} {__version__}")\n    p.add_argument("--root", default=str(DEFAULT_ROOT), help="project folder (default: where run.py lives)")\n    sub = p.add_subparsers(dest="command", required=True)\n\n    s = sub.add_parser("init", help="create a new case")\n    s.add_argument("--case-id", required=True)\n    s.add_argument("--examiner", required=True)\n    s.add_argument("--title", default="")\n    s.add_argument("--authorized", action="store_true", help="confirm authorization without asking")\n    s.set_defaults(func=cmd_init)\n\n    s = sub.add_parser("cases", help="list cases")\n    s.set_defaults(func=cmd_cases)\n\n    ev = sub.add_parser("evidence", help="evidence commands").add_subparsers(dest="sub", required=True)\n    s = ev.add_parser("add"); s.add_argument("path"); s.add_argument("--case", required=True)\n    s.add_argument("--note"); s.set_defaults(func=cmd_evidence_add)\n    s = ev.add_parser("list"); s.add_argument("--case", required=True); s.set_defaults(func=cmd_evidence_list)\n    s = ev.add_parser("verify"); s.add_argument("--case", required=True); s.set_defaults(func=cmd_evidence_verify)\n\n    fd = sub.add_parser("finding", help="findings notebook").add_subparsers(dest="sub", required=True)\n    s = fd.add_parser("add"); s.add_argument("--case", required=True); s.add_argument("--title", required=True)\n    s.add_argument("--detail"); s.add_argument("--severity", default="info")\n    s.add_argument("--source", default="manual"); s.add_argument("--evidence")\n    s.add_argument("--location"); s.add_argument("--confidence")\n    s.add_argument("--not-checked", nargs="*"); s.add_argument("--tags", nargs="*")\n    s.add_argument("--event-time", help="when it happened, ISO 8601, for example 2026-12-01T10:00:00+00:00")\n    s.add_argument("--corrects", help="id of an earlier finding this one corrects (the old one is never changed)")\n    s.set_defaults(func=cmd_finding_add)\n    s = fd.add_parser("list"); s.add_argument("--case", required=True)\n    s.add_argument("--severity", help="only this severity"); s.add_argument("--min-severity", help="this severity or higher")\n    s.add_argument("--tag"); s.add_argument("--evidence"); s.add_argument("--source")\n    s.set_defaults(func=cmd_finding_list)\n    s = fd.add_parser("show"); s.add_argument("--case", required=True); s.add_argument("finding_id")\n    s.set_defaults(func=cmd_finding_show)\n\n    s = sub.add_parser("analyze", help="analyze one evidence item with an add-on (static, read-only)")\n    s.add_argument("--case", required=True)\n    s.add_argument("--evidence", required=True, help="evidence id, for example E001")\n    s.add_argument("--addon", default="programs_malware", help="add-on to use (default: programs_malware)")\n    s.set_defaults(func=cmd_analyze)\n\n    cu = sub.add_parser("custody", help="chain of custody log").add_subparsers(dest="sub", required=True)\n    s = cu.add_parser("show"); s.add_argument("--case", required=True); s.set_defaults(func=cmd_custody_show)\n    s = cu.add_parser("verify"); s.add_argument("--case", required=True); s.set_defaults(func=cmd_custody_verify)\n\n    s = sub.add_parser("board", help="show the Coverage Board")\n    s.add_argument("--markdown", help="also write the board to this markdown file")\n    s.set_defaults(func=cmd_board)\n\n    s = sub.add_parser("addons", help="list add-ons"); s.set_defaults(func=cmd_addons)\n\n    pk = sub.add_parser("packs", help="pack manager").add_subparsers(dest="sub", required=True)\n    s = pk.add_parser("list"); s.set_defaults(func=cmd_packs_list)\n    s = pk.add_parser("install"); s.add_argument("folder"); s.set_defaults(func=cmd_packs_install)\n    return p\n\n\ndef main(argv=None) -> int:\n    args = build_parser().parse_args(argv)\n    try:\n        return args.func(args)\n    except (FileNotFoundError, FileExistsError, PermissionError, ValueError) as exc:\n        print(f"Error: {exc}", file=sys.stderr)\n        return 1\n'
+
+----------------------------------------------------------------------
+Ran 549 tests in 32.609s
+
+FAILED (failures=11, errors=3)

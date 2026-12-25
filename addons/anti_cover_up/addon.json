@@ -1,0 +1,16 @@
+{
+  "id": "anti_cover_up",
+  "name": "Anti-Cover-up Checks",
+  "description": "Signs of changed dates, cleared logs, settings that keep fewer traces, programs that remove traces, and hidden data; each with its ordinary causes",
+  "short": "Changed dates, cleared logs, hidden data",
+  "level": "2",
+  "status": "partial",
+  "stage": 5,
+  "version": "0.1.0",
+  "entry": "analyze.py",
+  "note": "0.1.0 (2026-12-22): one evidence item at a time: disk image (NTFS dates, streams, content against name, data outside the partitions), event log, SYSTEM or NTUSER.DAT hive, Prefetch file. NTFS times that disagree and event logs that were cleared are also reported in other add-ons (Disk images, Windows Activity). Not yet: change journal, $LogFile, shadow copies",
+  "suggests_for": [
+    "windows_disk",
+    "cleared_logs"
+  ]
+}

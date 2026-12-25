@@ -1,0 +1,24 @@
+rx-22: 32-bit x86 libraries packed by UPX 3.95, 3.96 and 4.0.2 (upx_unpack._elf_old_lib), 2026-12-22
+
+Answer key: "upx -d" of the same UPX releases (SHA-256 of the archives in docs/oracle/upx-more-2026-12-20.txt) and the original
+programs ("unpacked twins": every packed file was made from a program we built, so the right answer is known byte for byte).
+
+What these files are: UPX 3.95 to 4.0.2 leave the headers of a 32-bit library unpacked in place (with a few places changed), pack the
+code, and move the other loaded parts forward in the file without packing them. The moved parts can lie over each other: the writable
+part (and UPX's closing header) is written over the end of the read-only part. Those original bytes are in the packed file no more.
+"upx -d" refuses every such file:
+  lab/upx_old_lib_samples.sh (5 libraries of our own, gcc and clang, -O1 to -O3, with and without relro, 4 ways of packing, 3 versions):
+    60 packed files; upx -d: 40 "NotPackedException: not packed by UPX", 20 "InternalError: MemBuffer raw_bytes invalid size", 0 opened.
+  The 12 files of rx-04 (docs/oracle/upx-more-2026-12-20.txt): "upx -d" refused all 12 then too.
+
+Result (lab/oracle_upx_old_lib.py /tmp/rx22s2; lab/oracle_upx_versions.py ~/upxv/s1 plain names zeros pinfo):
+  60 new files, as packed:                       60 equal to the original outside the bytes the result names as lost; both checksums fit
+  60 new files, label wiped:                     60 the same (no checksum left; the finding says so)
+  60 new files, label and size table wiped:      60 the same (size taken from the end of the section table)
+  12 rx-04 files, 4 ways (plain, names, zeros, pinfo): 48 of 48 the same (452 lost bytes each)
+  the other 619 rx-04 files, 4 ways:             2,476 of 2,476 identical to upx -d as before
+  lost bytes: 452 (big.c libraries) or about 16 KB (the table libraries: a 16 KB writable part); no lost range stands whole anywhere in
+  the packed file (60 of 60 checked); pieces of 32 bytes that do turn up stand at other places, and stand there in the original too.
+Ordinary programs that look packed (lab/falsealarm_upx_nolabel.py): 0 of 2,500 (Ubuntu /usr/bin, x86-64 libraries and /usr/lib32);
+/usr/lib32 with the 60 packed files: exactly the 60 packed ones.
+Slips in this run: two commands in the VM threw away error output with 2>/dev/null (forbidden by the owner); nothing had failed there.

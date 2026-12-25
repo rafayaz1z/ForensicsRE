@@ -1,0 +1,12 @@
+{
+  "id": "password_helper",
+  "name": "Password Helper",
+  "description": "Password recovery on authorized evidence copies",
+  "level": "3",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": [
+    "encrypted_file"
+  ]
+}

@@ -1,0 +1,24 @@
+The rest of the open points of programs_malware (reva-final-10, gaps G1, G5, G9, G10, G14, G65, G71), 2026-12-23
+Every number: our result against an outside tool or against files whose content we know. Lab scripts are named in brackets.
+
+1. Signs of obfuscation in ARM programs, 32 and 64 bit (G65; obfuscation_arm_samples.py)
+   Own samples: code loops that decrypt 96 of 96, conditions that are always true 96 of 96, flattened functions 90 of 96, functions looked up by number 28 of 32.
+   The plain twins of all samples: 0 signs. 719 ordinary ARM files (113 MiB): 7 "looks packed" (tables, for example libmagic), 7 "decryption loop, low", 0 flattened.
+   Missed: one flattened form with gcc -O2 and -Os; the numbers in Windows ARM64 programs built with -O0.
+2. Texts in the resources of Windows programs (G14; oracle_restext.py, oracle_dialogs.py), 767 Windows files
+   2,410 text tables, 103 message tables, 446 dialogs, 52 menus, 19 shortcut tables, 11 others: all fit their form.
+   As Windows' own functions show them: 2,410 of 2,410 text tables, 52 of 52 menus, 23,155 of 23,243 messages (the other 88 differ only in how % codes are filled in).
+   Dialogs against windres: 307 the same, 0 different, 9 that windres could not read.
+3. Locked Office files (G71; locked_office_samples.py): 14 of 14 the same as msoffcrypto-tool 6.1.2. Tried: Excel's built-in password and passwords the examiner gives; nothing is guessed.
+   Not done: locks with certificates, DESX, old .doc and .ppt content; no file made by a real Excel was at hand.
+4. Core dumps of Linux programs (G1; elfcore_samples.sh, oracle_elfcore.py)
+   10 dumps written by qemu (x86-64, ARM, ARM64, PowerPC 64 big and little) and 1 by gdb: process number, threads, words of the start, files in memory and place in the code right (readelf -n).
+   3 dumps of the real Linux kernel: signal, words and files the same. qemu writes the user number wrongly on big-endian processors.
+   Not tried: MIPS, RISC-V, PowerPC 32 and S390 dumps.
+5. Hidden texts locked with DES, 3DES or AES as a stream (G5; oracle_hidden_des.py): 80 of 80 texts locked by openssl found, with the key next to them.
+6. Hidden texts behind the first 8 or 16 MiB (G9; falsealarm_far.py): 12 large Windows files, 11 without a text; the twelfth, Microsoft's removal tool MRT.exe, really holds texts under XOR 0x41.
+   Limit: 30 seconds and 100 texts for each file; the finding says how far it came. Slowest file 40.8 s in all.
+7. Rule pack 0.8.0 (G10; add_rules_0_8_0.py, rule_samples.py, re_falsealarm.py): 35 new rules, 109 in all, no old rule changed.
+   Compiled samples: 34 of 34 give their rule; the 35th (a network sniffer) could not be linked here (no libpcap) and is tested with built data.
+   Ordinary files that a new rule fires on: at most 0.33 % of 1,498 Windows files, 0.20 % of 1,499 program files, 0.12 % of 2,495 Linux files (limit: 2 %).
+   Left out: rules for one-line script starts through mshta and rundll32 (Windows' own protection stopped our test texts).

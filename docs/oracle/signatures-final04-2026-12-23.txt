@@ -1,0 +1,13 @@
+reva-final-04: edges of revocation lists, Windows catalogs and programs with more than one signature (G3), 2026-12-23.
+Code: revocation.py, revocation_check.py, catalog.py, authenticode.py, certchain.py, stamps.py.
+
+1. Revocation lists (CRL) against OpenSSL 3.5 `verify -crl_check -extended_crl -use_deltas` (Ubuntu VM, our own test certificates, lab/revocation_more_samples.sh):
+   36 combinations of certificate (good, revoked, on hold, revoked later) and list (full, delta, partitioned by address, only certificate authorities, only end users, only some reasons, next update far away).
+   All the same except one wanted difference: a certificate that a delta list revokes later is shown as revoked by us with "full far" + "delta" (the issuer signed that entry); OpenSSL does not use the delta there.
+   Time counts now: when the time stamp of the signature is older than the revocation, that is said (revoked, but signed before).
+2. Windows' own catalogs (.cat) against signtool (Windows 11, lab/oracle_catalog_stamps.py): 131 of 131 (every 40th catalog of the PC): signature good, the same signer, the same time of the time stamp, root in the trust list.
+   A second, disjoint set of 401 catalogs read with our tool only: all with a good signature, time stamp and root.
+3. Programs with further signatures against signtool /all (lab/oracle_further_signatures.py): 60 programs with 81 further signatures: all verified by both; 60 of 60 dates of the time stamps the same.
+
+NOT done: lists behind LDAP addresses; lists signed by someone else than the issuer of the certificate (they are named, not used). Lists are fetched from the internet only when the examiner asks for it
+(run.py revocation with a server named); every list that was used is kept as a work file with its SHA-256.

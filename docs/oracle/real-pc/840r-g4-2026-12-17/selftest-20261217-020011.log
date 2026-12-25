@@ -1,0 +1,37 @@
+FRE-SELFTEST BEGIN
+FRE-SELFTEST MODE real (HP HP EliteBook 840r G4)
+NAME          SIZE RO TYPE TRAN   MODEL                LABEL       MOUNTPOINTS
+loop0         269M  1 loop                                         /run/live/rootfs/filesystem.squashfs
+sda         298.1G  1 disk sata   TOSHIBA MK3261GSYN               
+├─sda1      198.1G  1 part                             Local Disk  
+└─sda2        100G  1 part                             Local Disk  
+sdb          14.8G  1 disk usb    USB DISK 2.0         FRE-EC24CB1 
+├─sdb1        334M  1 part                             FRE-EC24CB1 /run/live/medium
+└─sdb2        3.3M  1 part                                         
+nvme0n1     238.5G  1 disk nvme   KXG50ZNV256G TOSHIBA             
+├─nvme0n1p1   100M  1 part nvme                                    
+├─nvme0n1p2    16M  1 part nvme                                    
+├─nvme0n1p3 237.8G  1 part nvme                                    
+└─nvme0n1p4   546M  1 part nvme                                    
+FRE-CHECK release ok commit=ec24cb1 sha256=e8a13ddb086d392d8f6192d91194419008cd712decc6bcd1d9ed18aa45b52e52 built=20261216-232526 
+live medium: /dev/sdb1 (disk sdb)
+FRE-CHECK ro ok sda ro=1
+FRE-CHECK ro ok nvme0n1 ro=1
+FRE-CHECK no-mount ok 2 evidence disk(s), none mounted
+FRE-CHECK no-swap ok 
+FRE-CHECK start ok ForensicsRE 0.1.0; python 3.13.5
+FRE-CHECK write-refused skipped (QEMU-only check, real hardware)
+FRE-CHECK mount-ro skipped (QEMU-only check, real hardware)
+FRE-CHECK touch-refused skipped (QEMU-only check, real hardware)
+FRE-CHECK image-copy skipped (QEMU-only check, real hardware)
+FRE-CHECK analyze skipped (QEMU-only check, real hardware)
+FRE-CHECK report skipped (QEMU-only check, real hardware)
+FRE-CHECK custody skipped (QEMU-only check, real hardware)
+==== ForensicsRE self-test summary (real (HP HP EliteBook 840r G4)) ====
+PASS  Every disk read-only         sda ro=1; nvme0n1 ro=1
+PASS  No suspect disk mounted      2 evidence disk(s), none mounted
+PASS  Swap off                     
+PASS  ForensicsRE starts           ForensicsRE 0.1.0; python 3.13.5
+PASS  Release file                 commit=ec24cb1 sha256=e8a13ddb086d392d8f6192d91194419008cd712decc6bcd1d9ed18aa45b52e52 built=20261216-232526 
+skipped (QEMU-only check, real hardware): write-refused mount-ro touch-refused image-copy analyze report custody
+FRE-SELFTEST RESULT PASS (5 checks passed, 7 skipped)

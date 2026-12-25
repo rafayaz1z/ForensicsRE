@@ -1,0 +1,31 @@
+rx-08 (gap G55): lambdas, iterators, async, inner functions, filters and pointers in the rebuilt C#, 2026-12-20
+
+1. Round trip (py -3.14 lab/dotnet_roundtrip2.py): our own programs lab/roundtrip_state.cs and lab/roundtrip_unsafe.cs are compiled, rebuilt by our tool,
+   compiled again, both run, the printed lines compared.
+   state (lambdas, iterators, async): .NET Framework compiler and Roslyn, each with and without optimizing: 4 of 4 the same, no method left out
+   unsafe (filters, pointers, fixed, stackalloc, reference locals, inner functions): Roslyn, with and without optimizing: 2 of 2 the same
+   lab/roundtrip.cs (the older program): 4 of 4 the same
+2. ILSpy 11.3.0.10298 (decompiler library, see ilspy-2026-12-19.txt) in the Ubuntu VM with its lambdas, yield, async and local functions on
+   (UNDO=1 dotnet oracle.dll FILES > x.jsonl; python3 lab/oracle_ilspy.py --undo x.jsonl FILES). Only methods with await, yield or a lambda are compared.
+                          own programs (6 files)     40 libraries of the .NET SDK 10.0.116
+   methods compared        92                         848
+   await                   92                         848      equal
+   yield return            92                         848
+   lambdas                 92                         820      the differences looked at: two constructors whose header ILSpy's text keeps in front of the body
+                                                               (not in our count), one lambda with type arguments that we leave in the compiler's form
+   texts                   92                         810      the differences looked at: attributes, which we do not show
+   loops                   92                         843
+   catch, throw            92                         845      await inside catch or finally: ILSpy folds it, we write it out as the compiler stored it
+   switch                  92                         837
+   finally                 68                         672      foreach and using written out by us
+   called names            44                         124      new Func(...) and Invoke written out by us, foreach written out
+   Only a sample of the differences was looked at. Operators and the order of the statements are not compared here; the round trip does that for our programs.
+3. 348 ordinary .NET programs of this PC (Program Files and the .NET Framework folder, up to 2 MiB, 150,050 methods with IL; lab/dotnet_source_scan.py 350):
+                          before (rx-07)             now
+   rebuilt                149,193 (99.43%)           150,012 (99.97%)
+   still with a goto        3,808                      3,368
+   slowest program          23.3 s                     32.2 s  (the limit is 40 s)
+   crashes                  0                          0
+   helper classes put back  -                          2,131;  methods that still show them, with the reason: 26
+   Their source was not compiled again.
+4. A test with damaged files found one crash in the new code (a class name outside the name list); corrected before the commit.

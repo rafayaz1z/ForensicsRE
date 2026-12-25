@@ -1,0 +1,11 @@
+{
+  "id": "export_formats",
+  "name": "Export Formats",
+  "description": "Findings as a CSV file for spreadsheets; standard forensic exchange formats (CASE) later",
+  "level": "3",
+  "status": "partial",
+  "stage": 11,
+  "version": "0.1.1",
+  "suggests_for": [],
+  "note": "Built 2026-12-18: run.py finding export writes the findings of a case, with their not-checked lists, to exports/findings-NNN.csv and logs the file's SHA-256; cells that a spreadsheet could run as a formula are shown as text. CSV of findings only; the CASE format, evidence lists and custody export are not built (G61)."
+}

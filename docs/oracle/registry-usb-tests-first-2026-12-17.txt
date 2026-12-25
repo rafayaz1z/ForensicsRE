@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_registry_usb (unittest.loader._FailedTest.test_registry_usb)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_registry_usb
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "D:\ForensicsRE\tests\test_registry_usb.py", line 18, in <module>
+    from forensicsre.engines.windows import regf, usb  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'forensicsre.engines.windows'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

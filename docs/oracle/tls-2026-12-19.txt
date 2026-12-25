@@ -1,0 +1,12 @@
+va-17 (2026-12-19), lab/oracle_tls.py against lab/tls_servers.sh (openssl s_server on 127.0.0.1:47001 to 47008 in the lab VM)
+versions and accepted ciphers equal to nmap ssl-enum-ciphers (SSLv3 to TLS 1.3); fingerprint, key size, end date and hash equal to openssl x509:
+47001 default server          TLS 1.2 20, TLS 1.3 3 ciphers        EQUAL
+47002 everything switched on  TLS 1.0 20, 1.1 20, 1.2 61, 1.3 3    EQUAL   RSA 1024, SHA-1, DH 1024
+47003 TLS 1.3 only, EC key    3                                    EQUAL
+47004 TLS 1.1 only, run out   1                                    EQUAL
+47005 with chain              20, 3                                EQUAL
+47006 without chain           20                                   EQUAL
+47007 not valid yet           1, 1                                 EQUAL
+47008 anonymous and static    2                                    EQUAL   (first try: openssl s_client took the anonymous cipher and showed no certificate)
+SSL 3.0 is not built into this openssl: tested only with our own fake server.
+Cipher names: https://www.iana.org/assignments/tls-parameters/tls-parameters-4.csv, 2026-12-19, 30,018 bytes, SHA-256 949ed87e901bb77314a96ad5a7b78c0b4b38ec56d16425efa2057a2efbd1570f (IANA registries are public domain, CC0)

@@ -1,0 +1,7 @@
+{
+  "id": "starter-guides",
+  "type": "guide",
+  "name": "Starter Guides",
+  "version": "0.3.1",
+  "description": "Playbooks for the chat helper: malware triage, PE analysis, ELF analysis, ransomware, anti-forensics, log tampering, image tampering (3g), picture hidden data (2b); malware triage needs a program tag (0.3.1). Machine-readable in guides.json (format forensicsre-guides/1, docs/GUIDE_FORMAT.md)."
+}

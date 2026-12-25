@@ -1,0 +1,31 @@
+rx-30: big files: the middle of files over 16 GiB searched; faster counting and rule search for one-value stretches, 2026-12-22
+
+What was built (programs_malware 0.51.0):
+  analyze.py: texts and rules read every byte of a file over 16 GiB too (before: only the first and the last 8 GiB); the randomness
+    of such a file is still measured on 1,024 samples spread over the whole file (said in "not checked").
+  entropy.block_counts: a 1 MiB block that is one byte value repeated is counted in one step (block.count of its first byte).
+  rules/engine.py (TAKE_OVER): a 64 MiB rule-search part that is one byte value repeated gives the same matches, at the same places
+    inside it, as an earlier such part of the same length; they are taken over instead of searched again.
+Lab VM (Ubuntu 26.04.1, 5 GB memory), one run at a time; before = the rx-29 export (36b88cf), after = the rx-30 tree; findings and
+report compared byte for byte (lab/bigfile_same.py; ~/rx27tmp/rx30run.sh and rx30rerun.sh).
+
+1. 8 ordinary programs picked at random (seed 30) from /usr/bin and /usr/lib/x86_64-linux-gnu: 8 of 8 identical. In the first run
+   libsimdutf.so.31.0.0 differed only by its own time-limit note ("ciphers: 180 possible keys were not tried (time limit)") while the
+   VM was busy; run again alone: identical (6 s / 5 s).
+2. 1 GiB of mixed content (lab/bigfile_huge.py make, real bytes, no hole): identical findings. Times: first run after 190 s, before
+   152 s (after ran first, cold cache); run again back to back: before 99 s, after 100 s. Mixed content is not faster: the shortcuts are
+   only for one-value stretches. On Windows, 300 MiB of system libraries, rule search with TAKE_OVER on and off in one process:
+   12.0 to 13.9 s either way (noise).
+3. 20 GiB file (a program, then a hole the file system keeps no bytes for, an address at half the size
+   "http://middle.example.com/in-the-middle", a tail with "http://late.example.com/after-16-GiB" and a Telegram bot address):
+     before: 3,954 s, 2 findings; "rule matching stopped early (size or time limit); results are partial"; the middle not searched.
+     after:  1,109 s, 4 findings; rule search complete: "Contains the address of a chat service for programs" (api.telegram.org/bot
+             at offset 0x500000091) and "Contains web addresses or IP addresses" were missed before; the indicators now hold
+             middle.example.com/in-the-middle (6 URLs, 5 domains; before 5 and 4).
+   The rest of the findings is the same text.
+4. tests/test_bigfiles.py: a sparse file over 16 GiB with an address in the middle (found now); TAKE_OVER on and off give the same
+   matches on parts of one repeated byte; block_counts equals Counter on one-value, mixed and empty blocks.
+Found and kept as it was: when a file is searched part by part, a rule string of a repeated byte (such as 40 zero bytes, \x00{40})
+is counted differently near the borders of the parts than in a search in one piece (26 of 30 counts equal on a test file). It was so
+before rx-30 (the old code gives the same 26 of 30); TAKE_OVER gives exactly the old counts, 30 of 30. Recorded in G9.
+Not measured: files over 20 GiB; a 20 GiB file of mixed content (it would take about an hour and 20 GiB of disk; the VM has 16 GB free).

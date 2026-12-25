@@ -1,0 +1,16 @@
+Session 2026-12-12c task 2 (checkpoint 3i): full tests and the 3i proof on Ubuntu 26.04.1 over ssh forensicsre-vm (server and client both inside the VM, 127.0.0.1 there).
+Zip of b4628f5 made with: git -c core.autocrlf=false archive --format=zip; 290 files, 0 files with CR bytes, SHA-256 d200a3af160640272335c91dbd82f0cebf83a21048225e1efd5b2d4ef413db02 (checked on the VM below); new folder ~/forensicsre-6e3/src-3i; no sudo. Full proof output: docs/oracle/stage3i-proof-ubuntu-2026-12-12.txt.
+
+== checksum
+d200a3af160640272335c91dbd82f0cebf83a21048225e1efd5b2d4ef413db02  src-3i.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 717 tests in 34.002s
+
+OK (skipped=2)
+== 3i proof
+proof exit 0
+Changed files in the case folder: ['cases/T3B/custody.jsonl']
+Checks: 11 of 11 passed
+RESULT: all checks passed

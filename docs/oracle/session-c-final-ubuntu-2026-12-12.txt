@@ -1,0 +1,11 @@
+Session 2026-12-12c final run (task 4, checkpoint 3k): full tests on Ubuntu 26.04.1 over ssh forensicsre-vm.
+Zip of 225233d made with: git -c core.autocrlf=false archive --format=zip; 303 files, 0 files with CR bytes, SHA-256 4488360010b06a5ffaae289b6907168ffee9bcbc892d199ecb325af41e542c91 (checked on the VM below); new folder ~/forensicsre-6e3/src-final-c; no sudo. Windows 11 at the same commit: 733 OK (skipped=2).
+
+== checksum
+4488360010b06a5ffaae289b6907168ffee9bcbc892d199ecb325af41e542c91  src-final-c.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 733 tests in 48.761s
+
+OK (skipped=2)

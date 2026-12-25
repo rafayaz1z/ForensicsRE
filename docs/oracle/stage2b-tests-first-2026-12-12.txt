@@ -1,0 +1,542 @@
+Tests first for Stage 2b (Pictures add-on), session 2026-12-12d task 2.
+Run on Windows 11, Python 3.14, on a copy of the OLD code (git archive of HEAD 1ec6071: no addons/pictures/analyze.py, no checks.py, guide pack 0.2.0) in lab/out/old-2b/, with the new tests/test_stage2b_pictures.py and the edited tests/test_stage0.py, tests/test_stage3g_guides.py, tests/test_stage3_closing.py (guide pack 0.3.0, eight guides) copied in. Command: py -3.14 -m unittest discover -s tests (inside lab/out/old-2b).
+Note: the hostile-picture test was fixed before this run (my builder first put 1 MB into one JPEG segment, which cannot hold more than 65,533 bytes).
+
+.....................................................................................................................................................................................F.......................................................................................................................................................................EEEFFEEEEEFEEEEEEEEEEEEE............GET findings 200
+.GET report_refused 409
+.GET report_refused 409
+GET reports 200
+.GET reports 200
+GET report_file 200
+.GET report_refused 409
+GET report_file 200
+GET reports 200
+.GET report_refused 409
+GET reports 200
+.GET report_file 200
+GET report_file 200
+GET report_file 200
+GET reports 200
+....GET findings 200
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.................................................................................................................................................................................................................................................................................s.....s..........................................F............FF............................POST ask 413
+.POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask_forbidden 403
+POST ask 200
+POST ask 200
+.POST ask 411
+POST ask 400
+POST not_found 404
+.other error 414
+.GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET wrong_host 421
+GET findings 200
+GET findings 200
+GET findings 200
+.GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+GET not_found 404
+.....GET findings 200
+GET finding 200
+.POST ask 200
+POST ask 200
+POST ask 200
+POST ask 200
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+GET report_file 200
+GET report_file 200
+GET report_file 200
+GET not_found 404
+GET wrong_host 421
+POST ask 200
+POST ask_forbidden 403
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+POST ask 200
+POST ask 200
+.GET report_file 200
+GET report_file 200
+GET report_file 200
+GET not_found 404
+.POST ask 200
+.GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+GET ask 200
+POST ask 200
+GET not_found 404
+GET wrong_host 421
+POST ask_forbidden 403
+other error 414
+GET start 200
+GET findings 200
+GET finding 200
+GET reports 200
+GET board 200
+.POST ask 200
+POST ask 200
+POST ask 200
+POST ask 200
+........----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61637)
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage3j_ai.py", line 93, in do_POST
+    self.wfile.write(out)
+    ~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine
+----------------------------------------
+..........
+======================================================================
+ERROR: test_levels (test_stage2b_pictures.AIEstimateTests.test_levels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 218, in test_levels
+    self.assertIn("no indicators found", self.estimate(B.jpeg(exif=B.tiff(**CAMERA)), "c.jpg").title)
+                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 210, in estimate
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_never_a_verdict (test_stage2b_pictures.AIEstimateTests.test_never_a_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 231, in test_never_a_verdict
+    f = self.estimate(B.png(texts=[("prompt", "x")]))
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 210, in estimate
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_after_analysis_guides_cite_picture_findings_by_tag (test_stage2b_pictures.GuideAndChatTests.test_after_analysis_guides_cite_picture_findings_by_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 279, in test_after_analysis_guides_cite_picture_findings_by_tag
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_appended_data_severity (test_stage2b_pictures.ModuleTests.test_appended_data_severity) (sev='high', start=b'MZ\x90\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 135, in test_appended_data_severity
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_appended_data_severity (test_stage2b_pictures.ModuleTests.test_appended_data_severity) (sev='high', start=b'PK\x03\x04')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 135, in test_appended_data_severity
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_appended_data_severity (test_stage2b_pictures.ModuleTests.test_appended_data_severity) (sev='high', start=b'#!/b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 135, in test_appended_data_severity
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_appended_data_severity (test_stage2b_pictures.ModuleTests.test_appended_data_severity) (sev='medium', start=b'\xc8\xc9\xca\xcb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 135, in test_appended_data_severity
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_appended_data_severity (test_stage2b_pictures.ModuleTests.test_appended_data_severity) (sev='info', start=b'\x00\x00\x00\x00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 135, in test_appended_data_severity
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_dates (test_stage2b_pictures.ModuleTests.test_dates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 115, in test_dates
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_editing_software_is_low_and_not_proof (test_stage2b_pictures.ModuleTests.test_editing_software_is_low_and_not_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 103, in test_editing_software_is_low_and_not_proof
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_full_run (test_stage2b_pictures.ModuleTests.test_full_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 70, in test_full_run
+    r = self.run_pictures(ev)
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_name_mismatch (test_stage2b_pictures.ModuleTests.test_name_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 143, in test_name_mismatch
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_no_metadata (test_stage2b_pictures.ModuleTests.test_no_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 176, in test_no_metadata
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_nonstandard_quantization (test_stage2b_pictures.ModuleTests.test_nonstandard_quantization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 157, in test_nonstandard_quantization
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_not_a_picture_and_damaged (test_stage2b_pictures.ModuleTests.test_not_a_picture_and_damaged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 183, in test_not_a_picture_and_damaged
+    r = self.run_pictures(ev)
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_only_work_files_findings_and_custody_are_written (test_stage2b_pictures.ModuleTests.test_only_work_files_findings_and_custody_are_written)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 195, in test_only_work_files_findings_and_custody_are_written
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_several_exif_with_conflicts (test_stage2b_pictures.ModuleTests.test_several_exif_with_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 150, in test_several_exif_with_conflicts
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_text_indicators_saved_not_looked_up (test_stage2b_pictures.ModuleTests.test_text_indicators_saved_not_looked_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 164, in test_text_indicators_saved_not_looked_up
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_thumbnail_shape (test_stage2b_pictures.ModuleTests.test_thumbnail_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 126, in test_thumbnail_shape
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_hostile_picture_gives_an_honest_report (test_stage2b_pictures.ReportTests.test_hostile_picture_gives_an_honest_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 302, in test_hostile_picture_gives_an_honest_report
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+ERROR: test_module_wording_has_no_verdict_words (test_stage2b_pictures.WordingTests.test_module_wording_has_no_verdict_words)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 247, in test_module_wording_has_no_verdict_words
+    self.run_pictures(ev)
+    ~~~~~~~~~~~~~~~~~^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 54, in run_pictures
+    module, manifest = addons.load_entry(ROOT, "pictures")
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-2b\forensicsre\core\addons.py", line 54, in load_entry
+    raise ValueError(f"add-on '{addon_id}' has no working code yet (status: {data.get('status')})")
+ValueError: add-on 'pictures' has no working code yet (status: planned)
+
+======================================================================
+FAIL: test_custody_records_pack_versions (test_stage0.LoaderTests.test_custody_records_pack_versions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage0.py", line 186, in test_custody_records_pack_versions
+    self.assertEqual(case.custody.entries()[0]["packs"],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {"starter-guides": "0.3.0", "capabilities-core": "0.5.0"})  # 0.5.0 since G6 6e-5; guides 0.3.0 since 2b (0.2.0 since 3g)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'capabilities-core': '0.5.0', 'starter-guides': '0.2.0'} != {'starter-guides': '0.3.0', 'capabilities-core': '0.5.0'}
+- {'capabilities-core': '0.5.0', 'starter-guides': '0.2.0'}
+?                                                     ^
+
++ {'capabilities-core': '0.5.0', 'starter-guides': '0.3.0'}
+?                                                     ^
+
+
+======================================================================
+FAIL: test_guides_are_valid_and_have_a_picture_guide (test_stage2b_pictures.GuideAndChatTests.test_guides_are_valid_and_have_a_picture_guide)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 267, in test_guides_are_valid_and_have_a_picture_guide
+    self.assertIn("picture-hidden-data", ids)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture-hidden-data' not found in {'ransomware', 'image-tampering', 'anti-forensics', 'malware-triage', 'log-tampering', 'pe-analysis', 'elf-analysis'}
+
+======================================================================
+FAIL: test_picture_evidence_suggests_the_pictures_addon_before_analysis (test_stage2b_pictures.GuideAndChatTests.test_picture_evidence_suggests_the_pictures_addon_before_analysis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 273, in test_picture_evidence_suggests_the_pictures_addon_before_analysis
+    self.assertIn("(add-on pictures)", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '(add-on pictures)' not found in 'Case T3B: answer from the rule table and the guides (no AI).\nThis case has no findings yet. Add evidence and run analyze first; then ask again.\nFinding ids used: none\n'
+
+======================================================================
+FAIL: test_appended_data_severity (test_stage2b_pictures.ModuleTests.test_appended_data_severity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage2b_pictures.py", line 139, in test_appended_data_severity
+    self.assertEqual(len(high), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 3
+
+======================================================================
+FAIL: test_good_file_is_accepted (test_stage3g_guides.HostileGuideFileTests.test_good_file_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage3g_guides.py", line 111, in test_good_file_is_accepted
+    self.assertEqual(len(g.load_guide_file(self.write(good_data()), g.known_addon_ids(ROOT))), 8)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7 != 8
+
+======================================================================
+FAIL: test_pack_loads_with_the_seven_guides (test_stage3g_guides.PackTests.test_pack_loads_with_the_seven_guides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage3g_guides.py", line 60, in test_pack_loads_with_the_seven_guides
+    self.assertEqual(pack["version"], "0.3.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.2.0' != '0.3.0'
+- 0.2.0
+?   ^
++ 0.3.0
+?   ^
+
+
+======================================================================
+FAIL: test_pack_version_is_recorded_by_the_pack_manager (test_stage3g_guides.PackTests.test_pack_version_is_recorded_by_the_pack_manager)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-2b\tests\test_stage3g_guides.py", line 65, in test_pack_version_is_recorded_by_the_pack_manager
+    self.assertEqual(packs.snapshot(ROOT)["starter-guides"], "0.3.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.2.0' != '0.3.0'
+- 0.2.0
+?   ^
++ 0.3.0
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 791 tests in 215.972s
+
+FAILED (failures=7, errors=21, skipped=2)

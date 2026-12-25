@@ -1,0 +1,48 @@
+rx-25: rebuilt Python around try/finally (G69 causes A, C, D, B in 3.9/3.10, the earlier error named), 2026-12-22
+
+Answer key: Python's own compiler of each version (cpython builds 3.8.20 to 3.14.11 in the Ubuntu VM, ~/pys) and the story check
+lab/oracle_python_story.py (random functions, original and rebuilt source both run, every call, value and ending compared for 60 sets of
+answers); lab/python_story_shrink.py for small examples; the standard library compiled again (lab/oracle_pysource.py).
+"before" = main aa73aa5 (rx-24 code); "after" = rx-25. 3,000 random functions per version and seed.
+
+Story check, seed 7: rebuilt / same / same but for the earlier error named / different
+  version   before                         after
+  3.8       1,869 / 1,863 / 5 / 1          1,881 / 1,878 / 3 / 0
+  3.9       2,160 / ... / 12 (different)    2,248 / 2,244 / 3 / 1
+  3.10      1,909 / ... / 12                1,975 / 1,971 / 3 / 1
+  3.11      1,954 / ... / 9                 2,033 / 2,031 / 2 / 0
+  3.12      1,934 / ... / 9                 2,012 / 2,008 / 4 / 0
+  3.13      1,902 / ... / 2                 2,013 / 2,011 / 2 / 0
+  3.14      1,868 / 1,855 / 7 / 6           1,979 / 1,976 / 3 / 0
+  (before: the numbers of docs/oracle/python-finally-rx23-2026-12-22.txt; 3.14 run again here: the same 1,855 / 7 / 6)
+  different together: 51 -> 2 of about 14,100 rebuilt; more functions rebuilt in every version.
+Story check, seed 11 (both runs here):
+  version   before: same / earlier error / different     after
+  3.8       1,925 / 7 / 6                                1,946 / 5 / 3
+  3.9       2,157 / 11 / 15                              2,263 / 7 / 2
+  3.10      1,908 / 9 / 13                               1,996 / 7 / 2
+  3.11      1,940 / 19 / 9                               2,062 / 4 / 2
+  3.12      1,934 / 21 / 10                              2,054 / 7 / 2
+  3.13      1,925 / 6 / 6                                2,055 / 4 / 2
+  3.14      1,872 / 6 / 5                                1,993 / 3 / 2
+  different together: 64 -> 15; earlier error named: 79 -> 37.
+Standard library top folder (compiled again function by function; same / same ways / tidying / different / not rebuilt):
+  3.11  8,091/452/12/19/16 -> 8,096/459/3/18/14     3.12  7,667/318/13/10/19 -> 7,674/323/3/10/17
+  3.13  6,452/1,184/12/28/24 -> 6,457/1,188/6/28/21  3.14  6,723/1,259/17/26/32 -> 6,727/1,265/10/26/29
+
+What was repaired (tests/test_rx25_python_try_order.py holds the shrunk cases):
+  A  a while loop inside try/finally: the jumps back to the loop head are left out of the try's range by the compiler (a jump cannot
+     fail); Builder.around now ignores empty steps, and the flow marks a way that ran through a removed finally copy (it really left).
+  -  a finally part that never ends by itself (raises or returns): the compiler drops the return/break/continue in front of its copy;
+     the copy used to be written into the try body (it ran twice). Now a made-up end step LEAVE: "return" (with a value that waits).
+  C  a raise behind a try whose else part returns was moved into the inner except part: a bare raise re-raised the inner error; any
+     other raise named the inner error as the earlier one. Raises are no longer moved into except parts (Builder.raise_only).
+  D  (1) the way on after a with statement that takes the error leaves the try/finally: it now counts as a way out of the try;
+     (2) the end of a comprehension written inline (3.12 on) is not "beside" (its work was done just before);
+     (3) return c in a loop, the value taken before the finally part ran: no longer a break with return c behind the loop.
+  B in 3.9 and 3.10: a finally part with a try of its own whose way out goes through that try's except part is now NOT rebuilt
+     (the reason is written: "a finally part with a try of its own (Python 3.9 and 3.10)") instead of being written wrong.
+Still different (shrunk): 3.9 and 3.10, seed 7: one while-loop shape each (a test written twice by 3.10's compiler, no try);
+  seed 11, 3.14: (1) continue inside try/except inside the except part of a try/finally in a while loop: the continue is lost;
+  (2) return of a value worked out inside try/except inside for and two with statements: written as break and a return behind the loop.
+The try/finally warning of final-fix stays as it was: no shape is proven right by a random check, and both open 3.14 cases hold try parts.

@@ -1,0 +1,912 @@
+public class Shape
+{
+    public int Sides;
+    protected string name;
+    private static int made;
+
+    public Shape(string n)
+    {
+        this.Sides = 4;
+        this.name = n;
+        Shape.made = Shape.made + 1;
+    }
+
+    public virtual double Area(double a)
+    {
+        double V_0 = default(double);
+        V_0 = a * a;
+        return V_0;
+    }
+
+    public string Name
+    {
+        get
+        {
+            string V_0 = default(string);
+            V_0 = this.name;
+            return V_0;
+        }
+        set
+        {
+            this.name = value + "!";
+        }
+    }
+
+    public static int Made
+    {
+        get
+        {
+            int V_0 = default(int);
+            V_0 = Shape.made;
+            return V_0;
+        }
+    }
+}
+
+public class Round : Shape
+{
+
+    public Round(string n) : base(n + "-round")
+    {
+        this.Sides = 0;
+    }
+
+    public override double Area(double r)
+    {
+        double V_0 = default(double);
+        V_0 = r * r * 3.0;
+        return V_0;
+    }
+}
+
+public class Node
+{
+    public int Value;
+    public Node Next;
+
+    public Node()
+    {
+    }
+}
+
+public enum Level
+{
+    None = 0,
+    Low = 1,
+    High = 7,
+}
+
+public class Program
+{
+    private static int log;
+
+    private static string Rank(Level l, System.DayOfWeek d)
+    {
+        string V_0 = default(string);
+        bool V_1 = default(bool);
+        bool V_2 = default(bool);
+        bool V_3 = default(bool);
+        string V_4 = default(string);
+        bool stack0;
+        string stack0_;
+        V_0 = "";
+        V_1 = l != 0;
+        if (V_1)
+        {
+            V_0 = V_0 + "some";
+        }
+        if (l == 0)
+        {
+            stack0 = d != 0;
+        }
+        else
+        {
+            stack0 = false;
+        }
+        V_2 = stack0;
+        if (V_2)
+        {
+            V_0 = V_0 + "day";
+        }
+        while (V_3 = l != 0)
+        {
+            l = (Level)((int)l - 1);
+            V_0 = V_0 + ".";
+        }
+        if (d != 0)
+        {
+            stack0_ = V_0;
+        }
+        else
+        {
+            stack0_ = V_0 + "sunday";
+        }
+        V_4 = stack0_;
+        return V_4;
+    }
+
+    private static bool T(string s, bool v)
+    {
+        bool V_0 = default(bool);
+        int stack0;
+        int stack1;
+        stack0 = Program.log * 2;
+        if (!v)
+        {
+            stack1 = 0;
+        }
+        else
+        {
+            stack1 = 1;
+        }
+        Program.log = stack0 + stack1;
+        System.Console.Write(s);
+        V_0 = v;
+        return V_0;
+    }
+
+    public static int Gcd(int a, int b)
+    {
+        int V_0 = default(int);
+        bool V_1 = default(bool);
+        int V_2 = default(int);
+        while (V_1 = b != 0)
+        {
+            V_0 = a % b;
+            a = b;
+            b = V_0;
+        }
+        V_2 = a;
+        return V_2;
+    }
+
+    public static string Kind(int n)
+    {
+        bool V_0 = default(bool);
+        string V_1 = default(string);
+        bool V_2 = default(bool);
+        bool V_3 = default(bool);
+        bool stack0;
+        string stack0_;
+        V_0 = n < 0;
+        if (V_0)
+        {
+            V_1 = "negative";
+        }
+        else
+        {
+            V_2 = n == 0;
+            if (V_2)
+            {
+                V_1 = "zero";
+            }
+            else
+            {
+                if (n < 10)
+                {
+                    stack0 = n % 2 == 1;
+                }
+                else
+                {
+                    stack0 = false;
+                }
+                V_3 = stack0;
+                if (V_3)
+                {
+                    V_1 = "small odd";
+                }
+                else
+                {
+                    if (!(n > 1000 || n == 500))
+                    {
+                        stack0_ = "plain";
+                    }
+                    else
+                    {
+                        stack0_ = "big";
+                    }
+                    V_1 = stack0_;
+                }
+            }
+        }
+        return V_1;
+    }
+
+    public static int Loops(int n)
+    {
+        int V_0 = default(int);
+        int V_1 = default(int);
+        bool V_2 = default(bool);
+        bool V_3 = default(bool);
+        int V_4 = default(int);
+        bool V_5 = default(bool);
+        bool V_6 = default(bool);
+        bool V_7 = default(bool);
+        bool V_8 = default(bool);
+        int V_9 = default(int);
+        V_0 = 0;
+        V_1 = 0;
+        while (V_7 = V_1 < n)
+        {
+            V_2 = V_1 == 3;
+            if (!V_2)
+            {
+                V_3 = V_1 > 12;
+                if (V_3)
+                {
+                    break;
+                }
+                V_4 = V_1;
+                while (V_6 = V_4 > 0)
+                {
+                    V_5 = V_4 % 5 == 4;
+                    if (V_5)
+                    {
+                        break;
+                    }
+                    V_0 = V_0 + V_4 * V_1;
+                    V_4 = V_4 - 1;
+                }
+            }
+            V_1 = V_1 + 1;
+        }
+        do
+        {
+            V_0 = V_0 - 7;
+            n = n - 1;
+            V_8 = n > 0;
+        } while (V_8);
+        V_9 = V_0;
+        return V_9;
+    }
+
+    public static string Pick(int k)
+    {
+        string V_0 = default(string);
+        int V_1 = default(int);
+        int V_2 = default(int);
+        string V_3 = default(string);
+        V_0 = "x";
+        V_2 = k;
+        V_1 = V_2;
+        switch (V_1)
+        {
+            case 0: goto IL_002B;
+            case 1: goto IL_0033;
+            case 2: goto IL_0033;
+            case 3: goto IL_0041;
+            case 4: goto IL_0059;
+            case 5: goto IL_0049;
+        }
+        goto IL_0059;
+        IL_002B: ;
+        V_0 = "a";
+        goto IL_0061;
+        IL_0033: ;
+        V_0 = V_0 + "bc";
+        goto IL_0061;
+        IL_0041: ;
+        V_3 = "ret";
+        goto IL_0071;
+        IL_0049: ;
+        V_0 = V_0 + k.ToString();
+        goto IL_0061;
+        IL_0059: ;
+        V_0 = "def";
+        IL_0061: ;
+        V_3 = V_0 + k.ToString();
+        IL_0071: ;
+        return V_3;
+    }
+
+    public static string Words(string s)
+    {
+        string V_0 = default(string);
+        string V_1 = default(string);
+        string V_2 = default(string);
+        V_1 = s;
+        V_0 = V_1;
+        if (!(V_0 == "red"))
+        {
+            if (V_0 == "blue") goto IL_0029;
+            goto IL_0031;
+        }
+        V_2 = "rot";
+        goto IL_003F;
+        IL_0029: ;
+        V_2 = "blau";
+        goto IL_003F;
+        IL_0031: ;
+        V_2 = s + "?";
+        IL_003F: ;
+        return V_2;
+    }
+
+    public static int Safe(string s)
+    {
+        int V_0 = default(int);
+        bool V_1 = default(bool);
+        System.InvalidOperationException V_2 = default(System.InvalidOperationException);
+        int V_3 = default(int);
+        V_0 = 1;
+        try
+        {
+            try
+            {
+                V_0 = int.Parse(s);
+                V_1 = V_0 == 5;
+                if (V_1)
+                {
+                    throw new System.InvalidOperationException("five");
+                }
+            }
+            catch (System.FormatException ex)
+            {
+                V_0 = -1;
+            }
+            catch (System.InvalidOperationException ex)
+            {
+                V_2 = ex;
+                V_0 = V_2.Message.Length;
+            }
+        }
+        finally
+        {
+            Program.log = Program.log + 1;
+        }
+        V_3 = V_0;
+        return V_3;
+    }
+
+    public static uint Hash(string s)
+    {
+        uint V_0 = default(uint);
+        string V_1 = default(string);
+        int V_2 = default(int);
+        char V_3 = default(char);
+        uint V_4 = default(uint);
+        V_0 = 2166136261;
+        V_1 = s;
+        V_2 = 0;
+        while (V_2 < V_1.Length)
+        {
+            V_3 = V_1[V_2];
+            V_0 = V_0 ^ V_3;
+            V_0 = V_0 * 16777619;
+            V_0 = V_0 << 5 | V_0 >> 27;
+            V_2 = V_2 + 1;
+        }
+        V_4 = V_0;
+        return V_4;
+    }
+
+    public static long Wide(long x)
+    {
+        long V_0 = default(long);
+        long V_1 = default(long);
+        V_0 = x * 3L - 10L;
+        V_0 = V_0 ^ 366503875925L;
+        V_1 = V_0 >> 3 & -8L;
+        return V_1;
+    }
+
+    public static double Real(double x)
+    {
+        bool V_0 = default(bool);
+        double V_1 = default(double);
+        bool V_2 = default(bool);
+        V_0 = (x >= 1.5);
+        if (V_0)
+        {
+            V_1 = -x;
+        }
+        else
+        {
+            V_2 = !(x < 0.5);
+            if (V_2)
+            {
+                V_1 = x / 3.0;
+            }
+            else
+            {
+                V_1 = System.Math.Sqrt(x) + (double)(int)(x * 100.0) + (double)(float)x;
+            }
+        }
+        return V_1;
+    }
+
+    public static int List(int n)
+    {
+        Node V_0 = default(Node);
+        int V_1 = default(int);
+        int V_2 = default(int);
+        bool V_3 = default(bool);
+        bool V_4 = default(bool);
+        int V_5 = default(int);
+        V_0 = null;
+        V_2 = 0;
+        while (V_3 = V_2 < n)
+        {
+            var tmp1 = new Node() { Value = V_2 * V_2, Next = V_0 };
+            V_0 = tmp1;
+            V_2 = V_2 + 1;
+        }
+        V_1 = 0;
+        while (V_4 = V_0 != null)
+        {
+            V_1 = V_1 * 3 + V_0.Value;
+            V_0 = V_0.Next;
+        }
+        V_5 = V_1;
+        return V_5;
+    }
+
+    public static string Gen(int n)
+    {
+        System.Collections.Generic.Dictionary<string, int> V_0 = default(System.Collections.Generic.Dictionary<string, int>);
+        System.Collections.Generic.List<int> V_1 = default(System.Collections.Generic.List<int>);
+        int V_2 = default(int);
+        int V_3 = default(int);
+        int V_4 = default(int);
+        bool V_5 = default(bool);
+        System.Collections.Generic.List<int>.Enumerator V_6 = default(System.Collections.Generic.List<int>.Enumerator);
+        int V_7 = default(int);
+        bool V_8 = default(bool);
+        string V_9 = default(string);
+        V_0 = new System.Collections.Generic.Dictionary<string, int>();
+        V_1 = new System.Collections.Generic.List<int>();
+        V_3 = 0;
+        while (V_5 = V_3 < n)
+        {
+            V_1.Add(V_3 * 7 % 5);
+            var tmp1 = V_0;
+            V_4 = V_3 % 3;
+            tmp1["k" + V_4.ToString()] = V_3;
+            V_3 = V_3 + 1;
+        }
+        V_2 = 0;
+        V_6 = V_1.GetEnumerator();
+        try
+        {
+            while (V_6.MoveNext())
+            {
+                V_7 = V_6.Current;
+                V_2 = V_2 + V_7;
+            }
+        }
+        finally
+        {
+            V_6.Dispose();
+        }
+        var tmp2 = new string[6];
+        tmp2[0] = V_2.ToString();
+        tmp2[1] = ":";
+        V_4 = V_0["k1"];
+        tmp2[2] = V_4.ToString();
+        tmp2[3] = ":";
+        V_8 = V_0.ContainsKey("zz");
+        tmp2[4] = V_8.ToString();
+        V_4 = V_1.Count;
+        tmp2[5] = V_4.ToString();
+        V_9 = string.Concat(tmp2);
+        return V_9;
+    }
+
+    public static int Arr(int n)
+    {
+        int[] V_0 = default(int[]);
+        int[][] V_1 = default(int[][]);
+        int V_2 = default(int);
+        bool V_3 = default(bool);
+        int V_4 = default(int);
+        int stack0;
+        int stack1;
+        V_0 = new int[n];
+        V_2 = 0;
+        while (V_3 = V_2 < V_0.Length)
+        {
+            V_0[V_2] = n - V_2;
+            V_2 = V_2 + 1;
+        }
+        ref var tmp1 = ref V_0[1];
+        tmp1 = tmp1 + 5;
+        ref var tmp2 = ref V_0[2];
+        tmp2 = tmp2 + 1;
+        V_1 = new int[2][];
+        V_1[0] = V_0;
+        stack0 = V_1[0][1] * 100 + V_0[2];
+        if (V_1[1] != null)
+        {
+            stack1 = 0;
+        }
+        else
+        {
+            stack1 = 1;
+        }
+        V_4 = stack0 + stack1;
+        return V_4;
+    }
+
+    public static void Swap(ref int a, out int b)
+    {
+        b = a;
+        a = a + 1;
+    }
+
+    public static bool Logic(int a, int b)
+    {
+        bool V_0 = default(bool);
+        bool stack0;
+        if (!(Program.T("a", a > 1) && Program.T("b", b > 1)))
+        {
+            if (Program.T("c", a == b))
+            {
+                stack0 = !Program.T("d", a < 0);
+            }
+            else
+            {
+                stack0 = false;
+            }
+        }
+        else
+        {
+            stack0 = true;
+        }
+        V_0 = stack0;
+        return V_0;
+    }
+
+    public static string Chars(string s)
+    {
+        char[] V_0 = default(char[]);
+        int V_1 = default(int);
+        bool V_2 = default(bool);
+        bool V_3 = default(bool);
+        bool V_4 = default(bool);
+        string V_5 = default(string);
+        bool stack0;
+        V_0 = s.ToCharArray();
+        V_1 = 0;
+        while (V_4 = V_1 < V_0.Length)
+        {
+            if (V_0[V_1] >= 'a')
+            {
+                stack0 = V_0[V_1] <= 'z';
+            }
+            else
+            {
+                stack0 = false;
+            }
+            V_2 = stack0;
+            if (V_2)
+            {
+                V_0[V_1] = (char)(V_0[V_1] - 97 + 65);
+            }
+            else
+            {
+                V_3 = V_0[V_1] == ' ';
+                if (V_3)
+                {
+                    V_0[V_1] = '_';
+                }
+            }
+            V_1 = V_1 + 1;
+        }
+        V_5 = new string(V_0);
+        return V_5;
+    }
+
+    public static int Tern(int a, int b)
+    {
+        int V_0 = default(int);
+        int V_1 = default(int);
+        int stack0;
+        int stack1;
+        int stack2;
+        if (a <= b)
+        {
+            stack0 = b;
+        }
+        else
+        {
+            stack0 = a;
+        }
+        V_0 = stack0;
+        if (a >= 0)
+        {
+            stack0 = a;
+        }
+        else
+        {
+            stack0 = -a;
+        }
+        stack1 = V_0;
+        if (b != 0)
+        {
+            stack2 = 2;
+        }
+        else
+        {
+            stack2 = 1;
+        }
+        V_1 = stack0 + stack1 * stack2;
+        return V_1;
+    }
+
+    public static object Cast(object o)
+    {
+        string V_0 = default(string);
+        bool V_1 = default(bool);
+        object V_2 = default(object);
+        bool V_3 = default(bool);
+        V_0 = o as string;
+        V_1 = V_0 != null;
+        if (V_1)
+        {
+            V_2 = V_0.Length;
+        }
+        else
+        {
+            V_3 = o is int;
+            if (V_3)
+            {
+                V_2 = (int)o + 1;
+            }
+            else
+            {
+                V_2 = "none";
+            }
+        }
+        return V_2;
+    }
+
+    public static int Act(int n)
+    {
+        System.Func<int, int> V_0 = default(System.Func<int, int>);
+        int V_1 = default(int);
+        V_0 = new System.Func<int, int>(Program.Twice);
+        V_1 = V_0.Invoke(n) + V_0.Invoke(2);
+        return V_1;
+    }
+
+    private static int Twice(int x)
+    {
+        int V_0 = default(int);
+        V_0 = x * 2;
+        return V_0;
+    }
+
+    public static int Endless(int n)
+    {
+        int V_0 = default(int);
+        bool V_1 = default(bool);
+        int V_2 = default(int);
+        bool V_3 = default(bool);
+        bool V_4 = default(bool);
+        V_0 = 0;
+        goto IL_0027;
+        IL_0005: ;
+        V_0 = V_0 + 3;
+        V_1 = V_0 > n;
+        if (V_1)
+        {
+            V_2 = V_0;
+            goto IL_002C;
+        }
+        V_3 = V_0 == 9;
+        if (V_3)
+        {
+            V_0 = V_0 + 1;
+        }
+        IL_0027: ;
+        V_4 = true;
+        goto IL_0005;
+        IL_002C: ;
+        return V_2;
+    }
+
+    public static string Check(int a)
+    {
+        string V_0 = default(string);
+        int V_1 = default(int);
+        byte V_2 = default(byte);
+        uint V_3 = default(uint);
+        string V_4 = default(string);
+        V_0 = "";
+        try
+        {
+            var tmp1 = V_0;
+            V_1 = checked(a * 100000);
+            V_0 = tmp1 + V_1.ToString();
+            var tmp2 = V_0;
+            V_2 = checked((byte)(a / 10));
+            V_0 = tmp2 + V_2.ToString();
+            var tmp3 = V_0;
+            V_3 = checked(checked((uint)a) + 1);
+            V_0 = tmp3 + V_3.ToString();
+        }
+        catch (System.OverflowException ex)
+        {
+            V_0 = V_0 + "over";
+        }
+        V_4 = V_0;
+        return V_4;
+    }
+
+    public static void Main(string[] args)
+    {
+        int V_0 = default(int);
+        int V_1 = default(int);
+        Shape V_2 = default(Shape);
+        Shape V_3 = default(Shape);
+        int V_4 = default(int);
+        int V_5 = default(int);
+        long V_6 = default(long);
+        bool V_7 = default(bool);
+        uint V_8 = default(uint);
+        double V_9 = default(double);
+        int V_10 = default(int);
+        int V_11 = default(int);
+        bool V_12 = default(bool);
+        bool V_13 = default(bool);
+        bool V_14 = default(bool);
+        string stack0;
+        object stack1;
+        string stack1_;
+        object stack2;
+        string stack2_;
+        object stack3;
+        string stack3_;
+        V_4 = -2;
+        while (V_7 = V_4 < 14)
+        {
+            var tmp1 = new string[13];
+            tmp1[0] = V_4.ToString();
+            tmp1[1] = " ";
+            V_5 = Program.Gcd(V_4 * 6 + 100, 36);
+            tmp1[2] = V_5.ToString();
+            tmp1[3] = Program.Kind(V_4);
+            V_5 = Program.Loops(V_4);
+            tmp1[4] = V_5.ToString();
+            tmp1[5] = Program.Pick(V_4);
+            V_5 = Program.Tern(V_4, 5 - V_4);
+            tmp1[6] = V_5.ToString();
+            tmp1[7] = " ";
+            V_6 = Program.Wide((long)V_4);
+            tmp1[8] = V_6.ToString();
+            tmp1[9] = " ";
+            V_5 = Program.Endless(V_4);
+            tmp1[10] = V_5.ToString();
+            tmp1[11] = " ";
+            V_5 = Program.Act(V_4);
+            tmp1[12] = V_5.ToString();
+            System.Console.WriteLine(string.Concat(tmp1));
+            V_4 = V_4 + 1;
+        }
+        var tmp2 = new string[7];
+        tmp2[0] = Program.Kind(500);
+        tmp2[1] = Program.Kind(2000);
+        tmp2[2] = Program.Kind(400);
+        V_5 = Program.Loops(40);
+        tmp2[3] = V_5.ToString();
+        tmp2[4] = Program.Words("red");
+        tmp2[5] = Program.Words("blue");
+        tmp2[6] = Program.Words("pink");
+        System.Console.WriteLine(string.Concat(tmp2));
+        var tmp3 = new string[15];
+        V_5 = Program.Safe("12");
+        tmp3[0] = V_5.ToString();
+        tmp3[1] = " ";
+        V_5 = Program.Safe("x");
+        tmp3[2] = V_5.ToString();
+        tmp3[3] = " ";
+        V_5 = Program.Safe("5");
+        tmp3[4] = V_5.ToString();
+        tmp3[5] = " ";
+        tmp3[6] = Program.log.ToString();
+        tmp3[7] = " ";
+        V_8 = Program.Hash("ForensicsRE \u0627");
+        tmp3[8] = V_8.ToString();
+        tmp3[9] = " ";
+        V_5 = Program.List(6);
+        tmp3[10] = V_5.ToString();
+        tmp3[11] = " ";
+        tmp3[12] = Program.Gen(11);
+        tmp3[13] = " ";
+        V_5 = Program.Arr(5);
+        tmp3[14] = V_5.ToString();
+        System.Console.WriteLine(string.Concat(tmp3));
+        System.Console.WriteLine(Program.Check(5) + Program.Check(30000) + Program.Check(9000) + Program.Check(-5));
+        var tmp4 = new string[7];
+        V_9 = Program.Real(2.0);
+        tmp4[0] = V_9.ToString();
+        tmp4[1] = " ";
+        V_9 = Program.Real(1.0);
+        tmp4[2] = V_9.ToString();
+        tmp4[3] = " ";
+        V_9 = Program.Real(0.25);
+        tmp4[4] = V_9.ToString();
+        tmp4[5] = " ";
+        V_9 = Program.Real(double.NaN);
+        tmp4[6] = V_9.ToString();
+        System.Console.WriteLine(string.Concat(tmp4));
+        V_0 = 4;
+        Program.Swap(ref V_0, out V_1);
+        System.Console.WriteLine(V_0 * 10 + V_1);
+        V_10 = 0;
+        while (V_14 = V_10 < 4)
+        {
+            V_11 = 0;
+            while (V_13 = V_11 < 4)
+            {
+                V_12 = Program.Logic(V_10, V_11);
+                System.Console.WriteLine(V_12.ToString() + " " + Program.log.ToString());
+                V_11 = V_11 + 1;
+            }
+            V_10 = V_10 + 1;
+        }
+        System.Console.WriteLine(Program.Rank(0, (System.DayOfWeek)0) + Program.Rank((Level)7, (System.DayOfWeek)5) + Program.Rank(0, (System.DayOfWeek)1));
+        var tmp5 = Program.Chars("hello World {x}");
+        var tmp6 = Program.Cast("abc");
+        stack0 = tmp5;
+        stack1 = tmp6;
+        if (tmp6 == null)
+        {
+            stack1_ = null;
+        }
+        else
+        {
+            stack1_ = stack1.ToString();
+        }
+        var tmp7 = stack0;
+        var tmp8 = stack1_;
+        var tmp9 = Program.Cast(4);
+        stack0 = tmp7;
+        stack1_ = tmp8;
+        stack2 = tmp9;
+        if (tmp9 == null)
+        {
+            stack2_ = null;
+        }
+        else
+        {
+            stack2_ = stack2.ToString();
+        }
+        var tmp10 = stack0;
+        var tmp11 = stack1_;
+        var tmp12 = stack2_;
+        var tmp13 = Program.Cast(2.5);
+        stack0 = tmp10;
+        stack1_ = tmp11;
+        stack2_ = tmp12;
+        stack3 = tmp13;
+        if (tmp13 == null)
+        {
+            stack3_ = null;
+        }
+        else
+        {
+            stack3_ = stack3.ToString();
+        }
+        System.Console.WriteLine(stack0 + stack1_ + stack2_ + stack3_);
+        V_2 = new Round("r");
+        V_3 = new Shape("s");
+        V_2.Name = "new";
+        var tmp14 = new string[7];
+        tmp14[0] = V_2.Name;
+        V_9 = V_2.Area(2.0);
+        tmp14[1] = V_9.ToString();
+        V_9 = V_3.Area(3.0);
+        tmp14[2] = V_9.ToString();
+        tmp14[3] = V_3.Name;
+        tmp14[4] = V_2.Sides.ToString();
+        tmp14[5] = V_3.Sides.ToString();
+        V_5 = Shape.Made;
+        tmp14[6] = V_5.ToString();
+        System.Console.WriteLine(string.Concat(tmp14));
+    }
+
+    public Program()
+    {
+    }
+}

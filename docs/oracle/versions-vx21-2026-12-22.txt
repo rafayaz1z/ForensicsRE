@@ -1,0 +1,92 @@
+vx-21: versions for the services named in vx-12, or "version not shown by the service", 2026-12-22
+
+Target: the owner's practice VM Metasploitable 2, 192.168.20.128 (host-only network), all 30 open TCP ports (found with nmap -p-).
+Ours: run.py vuln services --case LAB-VX21 --ports (the 30) --authorized, from the lab VM. Answer key: nmap 7.98 -sV on the same ports.
+Only greetings and the questions of the PROBES table; no name, password or command sent.
+
+What changed:
+1. A program named from a greeting that carries no version now says so: "(version not shown by the service)" (vulncheck.program,
+   so the services and scan lines and their findings): Linux telnetd, Postfix smtpd, netkit-rsh rexecd, Netkit rshd, GNU Classpath
+   grmiregistry (2 ports), Apache Jserv. nmap -sV shows no version for any of them either. UnrealIRCd already said "no version is said".
+2. distccd (3632): its version comes only in the answer to a compile job (nmap -sV sends one: the server runs its compiler on
+   it); we do not send it and say why. nmap: "distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))".
+3. Found by this comparison and fixed: the port mapper's list over TCP came in two fragments (RFC 5531 record marking), and the
+   second fragment's mark was read as list data, so the list ended with a broken entry (mountd 2, "protocol 2147483720", port 17)
+   and lost mountd versions 2 and 3. Now the fragments are joined: mountd "version 1, 2, 3" (nmap 1-3).
+4. The port mapper names its own version from its list: rpcbind "version 2" (nmap "2 (RPC #100000)"); before: "version not given".
+
+Versions, port by port (ours | nmap):
+  equal (16): 21 vsftpd 2.3.4; 22 OpenSSH 4.7p1 Debian-8ubuntu1; 53 BIND 9.4.2; 80 Apache httpd 2.2.8 (Ubuntu) DAV/2; 111 rpcbind 2;
+    2049 nfs 2 to 4; 2121 ProFTPD 1.3.1; 3306 MySQL 5.0.51a-3ubuntu5; 5432 PostgreSQL 8.3.0 - 8.3.7; 5900 VNC 003.003 | protocol 3.3;
+    8180 Tomcat/Coyote JSP engine 1.1; 8787 Ruby DRb 1.8; 46252 status 1; 48401 nlockmgr 1, 3, 4 | 1-4 (nmap shows the range of the
+    same list); 56700 mountd 1, 2, 3 | 1-3 (was 1 before the fix).
+  both no version (9): 23, 25, 512, 514, 1099, 37158, 6667, 6697 (named, no version) and 513 (neither names it).
+  ours more exact (2): 139, 445 Samba 3.0.20-Debian | Samba smbd 3.X - 4.X (vx-04: from the answer to the first half of a sign-in).
+  not asked by us (1): 3632 distccd (point 2).
+  other (2): 8009 nmap "Apache Jserv (Protocol v1.3)": the protocol, which the service name ajp13 already says; 1524 nmap names the
+    prompt "Metasploitable root shell"; we say "command prompt", no version in either.
+Not compared: UDP versions (vx-07 did); servers other than Metasploitable for the 7 named programs.
+
+Ours:
+21/tcp open: ftp, vsftpd 2.3.4 [nothing sent]
+22/tcp open: ssh, OpenSSH 4.7p1 Debian-8ubuntu1 [nothing sent]
+23/tcp open: telnet, Linux telnetd (version not shown by the service) [nothing sent]
+25/tcp open: smtp, Postfix smtpd (version not shown by the service) [nothing sent]
+53/tcp open: domain, ISC BIND 9.4.2 [DNS version question]
+80/tcp open: http, Apache httpd 2.2.8 (Ubuntu) DAV/2 [HTTP HEAD request]
+111/tcp open: rpcbind, version 2 [question to the port mapper which programs it knows]
+139/tcp open: smb, Samba smbd 3.0.20-Debian SMB 1, group WORKGROUP [SMB version offer and the first half of a sign-in, without a name]
+445/tcp open: smb, Samba smbd 3.0.20-Debian SMB 1, group WORKGROUP [SMB version offer and the first half of a sign-in, without a name]
+512/tcp open: exec, netkit-rsh rexecd (version not shown by the service) [nothing sent]
+513/tcp open: service not recognised, not recognised; this port is usually login (rlogin) [HTTP HEAD request]
+514/tcp open: shell, Netkit rshd (version not shown by the service) [nothing sent]
+1099/tcp open: java-rmi, GNU Classpath grmiregistry it calls the caller localhost with its own port 1099; OpenJDK names the caller's real address (version not shown by the service) [Java RMI greeting]
+1524/tcp open: command prompt, version not given [nothing sent]
+2049/tcp open: nfs, versions 2 to 4 [empty NFS call]
+2121/tcp open: ftp, ProFTPD 1.3.1 [nothing sent]
+3306/tcp open: mysql, MySQL 5.0.51a -3ubuntu5 [nothing sent]
+3632/tcp open: service not recognised, not recognised; this port is usually distccd; distccd tells its version only in answer to a compile job, which would run its compiler; it is not sent (version not shown by the service) [HTTP HEAD request]
+5432/tcp open: postgresql, PostgreSQL DB 8.3.0 - 8.3.7 [PostgreSQL greeting without a name]
+5900/tcp open: vnc, VNC 003.003 [nothing sent]
+6000/tcp open: X11, access denied [X11 greeting without a name]
+6667/tcp open: irc, UnrealIRCd named from its greeting text only; other IRC servers can greet the same way, and no version is said [nothing sent]
+6697/tcp open: irc, UnrealIRCd named from its greeting text only; other IRC servers can greet the same way, and no version is said [nothing sent]
+8009/tcp open: ajp13, Apache Jserv (version not shown by the service) [AJP ping]
+8180/tcp open: http, Apache Tomcat/Coyote JSP engine 1.1 [HTTP HEAD request]
+8787/tcp open: drb, Ruby DRb 1.8 [HTTP HEAD request]
+37158/tcp open: java-rmi, GNU Classpath grmiregistry it calls the caller localhost with its own port 37158; OpenJDK names the caller's real address (version not shown by the service) [Java RMI greeting]
+46252/tcp open: status, version 1 [named by the port mapper on port 111]
+48401/tcp open: nlockmgr, version 1, 3, 4 [named by the port mapper on port 111]
+56700/tcp open: mountd, version 1, 2, 3 [named by the port mapper on port 111]
+
+nmap -sV:
+21/tcp    open  ftp         vsftpd 2.3.4
+22/tcp    open  ssh         OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+23/tcp    open  telnet      Linux telnetd
+25/tcp    open  smtp        Postfix smtpd
+53/tcp    open  domain      ISC BIND 9.4.2
+80/tcp    open  http        Apache httpd 2.2.8 ((Ubuntu) DAV/2)
+111/tcp   open  rpcbind     2 (RPC #100000)
+139/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+445/tcp   open  netbios-ssn Samba smbd 3.X - 4.X (workgroup: WORKGROUP)
+512/tcp   open  exec        netkit-rsh rexecd
+513/tcp   open  login?
+514/tcp   open  shell       Netkit rshd
+1099/tcp  open  java-rmi    GNU Classpath grmiregistry
+1524/tcp  open  bindshell   Metasploitable root shell
+2049/tcp  open  nfs         2-4 (RPC #100003)
+2121/tcp  open  ftp         ProFTPD 1.3.1
+3306/tcp  open  mysql       MySQL 5.0.51a-3ubuntu5
+3632/tcp  open  distccd     distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))
+5432/tcp  open  postgresql  PostgreSQL DB 8.3.0 - 8.3.7
+5900/tcp  open  vnc         VNC (protocol 3.3)
+6000/tcp  open  X11         (access denied)
+6667/tcp  open  irc         UnrealIRCd (Admin email admin@Metasploitable.LAN)
+6697/tcp  open  irc         UnrealIRCd
+8009/tcp  open  ajp13       Apache Jserv (Protocol v1.3)
+8180/tcp  open  http        Apache Tomcat/Coyote JSP engine 1.1
+8787/tcp  open  drb         Ruby DRb RMI (Ruby 1.8; path /usr/lib/ruby/1.8/drb)
+37158/tcp open  java-rmi    GNU Classpath grmiregistry
+46252/tcp open  status      1 (RPC #100024)
+48401/tcp open  nlockmgr    1-4 (RPC #100021)
+56700/tcp open  mountd      1-3 (RPC #100005)

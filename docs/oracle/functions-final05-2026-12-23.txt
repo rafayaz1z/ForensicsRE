@@ -1,0 +1,24 @@
+Library function names in stripped static programs: PowerPC, RISC-V, MIPS64 (n32), microMIPS (reva-final-05, gap G23), 2026-12-23
+Judge: the same program before 'strip' (lab/oracle_functions.py). Programs made in the VM with Bootlin toolchains stable-2025.08-1 (lab/functions_samples_tc.sh); musl for microMIPS built by us (lab/musl_micromips.sh).
+120 programs, 0 wrong names; 114 names stand at an address that the answer key does not list as a function (column: at no function; most in uClibc, reason not looked into). With a library version the patterns do not hold, 12 of about 22,000 names were those of a sibling with the same code.
+
+mips64-n32-uclibc files 6 | function starts found 2466 of 2727 (90.4%), not in the answer key 9 | named right 1962, wrong 0, at no function 9 | 0.2 s per file
+mips64el-n32-uclibc files 6 | function starts found 2472 of 2736 (90.4%), not in the answer key 9 | named right 1965, wrong 0, at no function 9 | 0.1 s per file
+powerpc-440fp-glibc files 6 | function starts found 8030 of 8094 (99.2%), not in the answer key 0 | named right 6276, wrong 0, at no function 0 | 0.8 s per file
+powerpc-440fp-uclibc files 6 | function starts found 2640 of 2880 (91.7%), not in the answer key 39 | named right 1965, wrong 0, at no function 24 | 0.3 s per file
+powerpc64le-power8-glibc files 6 | function starts found 8507 of 8540 (99.6%), not in the answer key 126 | named right 6393, wrong 0, at no function 0 | 0.3 s per file
+powerpc64le-power8-musl files 6 | function starts found 1274 of 1562 (81.6%), not in the answer key 27 | named right 1014, wrong 0, at no function 0 | 0.1 s per file
+riscv32-ilp32d-uclibc files 6 | function starts found 2721 of 2739 (99.3%), not in the answer key 45 | named right 1821, wrong 0, at no function 30 | 0.1 s per file
+riscv64-lp64d-glibc files 6 | function starts found 7824 of 7836 (99.8%), not in the answer key 12 | named right 5817, wrong 0, at no function 0 | 0.3 s per file
+riscv64-lp64d-musl files 6 | function starts found 1263 of 1632 (77.4%), not in the answer key 21 | named right 861, wrong 0, at no function 0 | 0.0 s per file
+riscv64-lp64d-uclibc files 6 | function starts found 2700 of 2718 (99.3%), not in the answer key 45 | named right 1779, wrong 0, at no function 30 | 0.1 s per file
+powerpc64-power8-glibc files 6 | function starts found 7892 of 7925 (99.6%), not in the answer key 60 | named right 6339, wrong 0, at no function 0 | 0.3 s per file
+powerpc64-power8-musl files 6 | function starts found 1274 of 1562 (81.6%), not in the answer key 27 | named right 1005, wrong 0, at no function 0 | 0.0 s per file
+micromips-musl files 6 | function starts found 1497 of 1590 (94.2%), not in the answer key 21 | named right 852, wrong 0, at no function 0 | 0.0 s per file
+micromipsel-musl files 6 | function starts found 1497 of 1590 (94.2%), not in the answer key 21 | named right 852, wrong 0, at no function 0 | 0.0 s per file
+mips32-glibc   files 6 | function starts found 6751 of 8019 (84.2%), not in the answer key 150 | named right 5480, wrong 0, at no function 0 | 0.7 s per file
+mips32-musl    files 6 | function starts found 1351 of 1614 (83.7%), not in the answer key 6 | named right 1083, wrong 0, at no function 0 | 0.1 s per file
+mips32-uclibc  files 6 | function starts found 2427 of 2664 (91.1%), not in the answer key 12 | named right 1950, wrong 0, at no function 6 | 0.3 s per file
+mips32el-glibc files 6 | function starts found 6751 of 8022 (84.2%), not in the answer key 150 | named right 5480, wrong 0, at no function 0 | 0.6 s per file
+mips32el-musl  files 6 | function starts found 1351 of 1614 (83.7%), not in the answer key 6 | named right 1083, wrong 0, at no function 0 | 0.1 s per file
+mips32el-uclibc files 6 | function starts found 2433 of 2673 (91.0%), not in the answer key 12 | named right 1956, wrong 0, at no function 6 | 0.3 s per file

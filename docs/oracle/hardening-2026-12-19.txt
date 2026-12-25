@@ -1,0 +1,24 @@
+va-21 hardening-more, checked 2026-12-19 on the Ubuntu 26.04.1 lab VM
+
+Version order (lab/oracle_versions.py)
+npm:  14400 pairs against node's semver module, different: 0
+Ruby: 14400 pairs against Gem::Version (Ruby 3.3.8), different: 0
+
+Packages found
+npm:  ours 1662, every package.json with name and version under the two folders (find) 1663.
+      Only find: /usr/share/nodejs/terser/bin/package.json (a file inside a package, not the top of one).
+Ruby: ours 93, gem list --local 93, no difference.
+
+Host facts against the system's own commands
+ufw status: inactive            ours: ufw off
+nft list ruleset: 0 lines       ours: no rule stops incoming connections
+aa-status: module loaded, 162 in enforce mode    ours: on, 162 enforce, 3 complain, 75 unconfined (aa-status: 240 loaded in all)
+systemctl: avahi-daemon and cups enabled         ours: the same two, as service and socket
+These are the same sources read twice, so they check our reading, not the advice itself. The CIS numbers come from the
+ComplianceAsCode control file for Ubuntu 24.04; OpenSCAP was not run again for these points.
+
+debsecan and the 33 entries
+debsecan's published list for trixie names the ids (example CVE-2026-107494) but holds no package row for them.
+Debian's security tracker file has them as resolved with a fixed version. 19165 of 57975 resolved tracker entries of trixie
+have no row in debsecan's list. So the difference is in debsecan's data and not in our comparison. Why Debian leaves them
+out is not known.

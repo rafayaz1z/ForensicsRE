@@ -1,0 +1,74 @@
+FF.E.F.F..
+======================================================================
+ERROR: test_missing_pack_fails_safely (tests.test_ordinal_names.ParserTests.test_missing_pack_fails_safely)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ordinal_names.py", line 75, in test_missing_pack_fails_safely
+    with mock.patch.object(pe, "ORDINAL_PACK", ROOT / "no-such-folder" / "ordinals.json"):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'forensicsre.engines.binary.pe' from 'D:\\ForensicsRE\\forensicsre\\engines\\binary\\pe.py'> does not have the attribute 'ORDINAL_PACK'
+
+======================================================================
+FAIL: test_64_bit_program_too (tests.test_ordinal_names.ParserTests.test_64_bit_program_too)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ordinal_names.py", line 45, in test_64_bit_program_too
+    self.assertEqual([x["name"] for x in f], ["SysAllocString", "SysFreeString"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [None, None] != ['SysAllocString', 'SysFreeString']
+
+First differing element 0:
+None
+'SysAllocString'
+
+- [None, None]
++ ['SysAllocString', 'SysFreeString']
+
+======================================================================
+FAIL: test_imphash_like_pefile (tests.test_ordinal_names.ParserTests.test_imphash_like_pefile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ordinal_names.py", line 62, in test_imphash_like_pefile
+    self.assertEqual(res["imphash"], want)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '78bccfab6a9b6735f3bcf8633935730e' != '65304fb917df0d72fa61d9307f518fe5'
+- 78bccfab6a9b6735f3bcf8633935730e
++ 65304fb917df0d72fa61d9307f518fe5
+
+
+======================================================================
+FAIL: test_rules_see_the_name (tests.test_ordinal_names.ParserTests.test_rules_see_the_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ordinal_names.py", line 71, in test_rules_see_the_name
+    self.assertIn("socket", facts["import"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'socket' not found in set()
+
+======================================================================
+FAIL: test_winsock_numbers_get_names (tests.test_ordinal_names.ParserTests.test_winsock_numbers_get_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ordinal_names.py", line 39, in test_winsock_numbers_get_names
+    self.assertEqual([x["name"] for x in f], ["socket", "connect", "closesocket"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [None, None, None] != ['socket', 'connect', 'closesocket']
+
+First differing element 0:
+None
+'socket'
+
+- [None, None, None]
++ ['socket', 'connect', 'closesocket']
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+FAILED (failures=4, errors=1)

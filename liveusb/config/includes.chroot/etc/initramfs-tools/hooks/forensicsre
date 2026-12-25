@@ -1,0 +1,14 @@
+#!/bin/sh
+# initramfs-tools hook: put the ForensicsRE write guard into the initramfs (blockdev, the setro helper and the
+# udev rule that calls it; the init-top script is copied by initramfs-tools itself from /etc/initramfs-tools/scripts).
+PREREQ="udev"
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+    prereqs) prereqs; exit 0 ;;
+esac
+. /usr/share/initramfs-tools/hook-functions
+copy_exec /usr/sbin/blockdev /usr/sbin
+copy_exec /usr/sbin/forensicsre-setro /usr/sbin
+mkdir -p "${DESTDIR}/usr/lib/udev/rules.d"
+cp -p /etc/udev/rules.d/90-forensicsre-readonly.rules "${DESTDIR}/usr/lib/udev/rules.d/"
+exit 0

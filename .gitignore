@@ -1,0 +1,34 @@
+cases/
+__pycache__/
+*.pyc
+# Lab-only virtual environment (oracles such as pefile). Never a product dependency.
+.venv-lab/
+# Raw lab output (large; summaries go to docs/).
+lab/out/
+# API keys for threat intelligence connectors. Never commit.
+config/keys.json
+# Local AI connector settings (copy of ai_config.example.json, filled in by the owner). Never commit.
+ai_config.json
+
+# Lab token-test run outputs (2026-12-14)
+lab/token/runs-*.txt
+lab/token/seeds-*.txt
+
+# Demo scenario disk images copied from the lab VM (2 GiB each; their SHA-256 is in lab/demo/images.sha256)
+lab/demo/*.img
+# Copies of a signed Windows program for demo scenario 5 (hashes in lab/demo/programs.sha256)
+lab/demo/program_*.bin
+lab/demo/dotnet/*.bin
+# Scan exports of the owner's own lab targets (hashes in docs/HISTORY.md)
+/scan.xml
+lab/demo/vuln/*.xml
+# Registry hives and event logs of the owner's Windows lab VM
+lab/demo/windows/*.hiv
+lab/demo/windows/*.evtx
+# Browser history files of the owner's Windows lab VM
+lab/demo/web/
+# Prefetch files and shortcuts of the owner's Windows lab VM
+lab/demo/windows/prefetch/
+lab/demo/windows/recent/
+# Lists of weak Debian keys of 2008: made by the user from GPL packages (docs/USER_GUIDE.md). Never commit.
+forensicsre/data/debian_weak_*.bin

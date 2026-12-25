@@ -1,0 +1,28 @@
+vx-20: DHCP for IPv6, asked safely (Information-request), 2026-12-22
+
+What was built: run.py vuln services ... --udp 547 asks the target one DHCPv6 Information-request (RFC 8415 section 18.2.6) from
+port 546: our client id, the options we would like to know (name servers 23, search domains 24, SNTP 31, refresh time 32, NTP 56),
+elapsed time 0; no IA_NA or IA_PD, so no address is asked for or handed out (the same idea as DHCPINFORM for IPv4 in vx-16). Only a
+Reply (type 7) with our number and our client id is read. Port 547 is not in the default UDP list (the rehearsed numbers stay).
+RFC 8415 lets a server ignore a question sent to its own address; dnsmasq 2.92 does (three forms tried: from the global or the
+link-local address, to the global or the link-local address: no answer, nothing in its log). So:
+  a global target is asked only at its address; no answer says that silence does not mean no server, and how to ask on the group;
+  a link-local target with its link (fe80::...%LINK) is asked at its address first, then at the DHCP group address ff02::1:2 of that
+  one link; only the answer whose sender is the target is kept, and the result says that every DHCPv6 server on that link heard it.
+
+Test service (ours only): dnsmasq 2.92 in its own network namespace (unshare -n, joined to the lab VM by one veth pair, no system
+configuration read, lease file in our folder; lab/vx20/dhcp6_lab.sh). When it stops, the namespace and both veth ends go away;
+checked after each run: no dnsmasq left, "Device fr6v0 does not exist".
+1. Our question and its answer, seen by tcpdump on the private link: to the target's link-local address (no answer), to
+   ff02::1:2 on fr6v0, Reply from the target; to the global address (no answer). Nothing else from us on the link (the one mDNS
+   packet seen in the first run was the VM's own avahi greeting the new link).
+2. dnsmasq's own log (--log-dhcp): DHCPINFORMATION-REQUEST with our client id 00:03:00:01:02:00:5e:46:52:45, the 5 options we asked
+   for, sent: client-id, server-id 00:01:00:01:32:bd:28:5c:ba:d3:c2:bf:59:0c, refresh time 1h, SNTP fd00:6:20::123, domain search
+   lab6.test, DNS fd00:6:20::53. Ours shows the same 5 values (tests/data/vx20/reply.bin is that answer).
+3. Answer key: nmap 7.98 --script broadcast-dhcp6-discover -e fr6v0 (it sends a Solicit to the group address and shows the
+   Advertise): server identifier, DNS servers, domain search and "NTP Servers" (option 31) equal to ours, 4 of 4. nmap also shows an
+   offered address (fd00:6:20::118): it asks for one; we do not. The refresh time (3600 s) is only in the answer to our kind of question.
+4. The real command, as an administrator in the VM: run.py vuln services --case LAB-VX20 --target fe80::...%fr6v0 --ports 22
+   --udp 547 --authorized: "547/udp open: dhcpv6-server, Reply; name servers ...; search domains lab6.test; ..." and finding F0001.
+Not tried: another DHCPv6 server (ISC dhcpd -6, Kea), which may answer at its own address; a relay; Windows (port 546 is held by its
+DHCP client, the tool then says "port 546 could not be opened"); a server that needs the Server Unicast option of RFC 3315.

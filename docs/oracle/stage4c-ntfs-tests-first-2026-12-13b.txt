@@ -1,0 +1,279 @@
+NTFS reader: new tests/test_stage4c_ntfs.py, tests/ntfs_builders.py and the edited 4b test on a copy of ecde4db (no ntfs.py)
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.............................................................................................................................................................................F..........................FFFEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_bad_boot_values (test_stage4c_ntfs.BootTests.test_bad_boot_values) (over={'bytes_per_sector': 300})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 68, in test_bad_boot_values
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_boot_values (test_stage4c_ntfs.BootTests.test_bad_boot_values) (over={'sectors_per_cluster': 3})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 68, in test_bad_boot_values
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_boot_values (test_stage4c_ntfs.BootTests.test_bad_boot_values) (over={'record_size': 5})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 68, in test_bad_boot_values
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_boot_values (test_stage4c_ntfs.BootTests.test_bad_boot_values) (over={'mft_lcn': 1000000000000})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 68, in test_bad_boot_values
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_boot_values (test_stage4c_ntfs.BootTests.test_bad_boot_values) (over={'oem': b'NOTNTFS '})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 68, in test_bad_boot_values
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_boot_fields (test_stage4c_ntfs.BootTests.test_boot_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 53, in test_boot_fields
+    res = read(N.sample().build())
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_large_cluster_encoding (test_stage4c_ntfs.BootTests.test_large_cluster_encoding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 74, in test_large_cluster_encoding
+    ntfs = mod()
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_budgets (test_stage4c_ntfs.HostileTests.test_budgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 177, in test_budgets
+    self.assertFalse(read(N.sample().build(), seconds=-1)["ok"])
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_random_and_mutated (test_stage4c_ntfs.HostileTests.test_random_and_mutated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 159, in test_random_and_mutated
+    checks.ntfs_checks(read(bytes(img)), "test")
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.engines.disk.checks' has no attribute 'ntfs_checks'. Did you mean: 'fat_checks'?
+
+======================================================================
+ERROR: test_runlist_limits (test_stage4c_ntfs.HostileTests.test_runlist_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 168, in test_runlist_limits
+    ntfs = mod()
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_truncated_at_every_record_boundary_and_inside (test_stage4c_ntfs.HostileTests.test_truncated_at_every_record_boundary_and_inside)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 148, in test_truncated_at_every_record_boundary_and_inside
+    read(img[:n])
+    ~~~~^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_attribute_length (test_stage4c_ntfs.RecordTests.test_bad_attribute_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 82, in setUp
+    self.res = read(N.sample().build())
+               ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_deleted_record (test_stage4c_ntfs.RecordTests.test_deleted_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 82, in setUp
+    self.res = read(N.sample().build())
+               ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_filetime (test_stage4c_ntfs.RecordTests.test_filetime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 82, in setUp
+    self.res = read(N.sample().build())
+               ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_fixup_error (test_stage4c_ntfs.RecordTests.test_fixup_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 82, in setUp
+    self.res = read(N.sample().build())
+               ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_mft_runs_followed_when_fragmented (test_stage4c_ntfs.RecordTests.test_mft_runs_followed_when_fragmented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 82, in setUp
+    self.res = read(N.sample().build())
+               ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_records_and_attributes (test_stage4c_ntfs.RecordTests.test_records_and_attributes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 82, in setUp
+    self.res = read(N.sample().build())
+               ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_si_fn_comparison (test_stage4c_ntfs.RecordTests.test_si_fn_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 82, in setUp
+    self.res = read(N.sample().build())
+               ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 37, in read
+    return mod().read_volume(r)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 30, in mod
+    from forensicsre.engines.disk import ntfs
+ImportError: cannot import name 'ntfs' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4c\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+FAIL: test_gpt_basic_data_without_fat_is_not_read (test_stage4b_fat.AddonTests.test_gpt_basic_data_without_fat_is_not_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4b_fat.py", line 390, in test_gpt_basic_data_without_fat_is_not_read
+    self.assertIn("does not start with a FAT or NTFS boot sector", summary.detail)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'does not start with a FAT or NTFS boot sector' not found in 'Disk image: GPT, 1 partition.\nSize: 4,194,304 bytes (8,192 sectors of 512 bytes).\nMBR boot signature: present; disk signature 12345678\nGPT: disk GUID 12345678-1234-5678-9abc-def012345678, usable sectors 34 to 8158, 128 entry slots; header CRC matches; entries CRC matches; backup found, 0 difference(s)\nPartitions:\n  GPT 1: sectors 2048 to 4095 (1.0 MiB), type ebd0a0a2-b9e5-4433-87c0-68b6b72699c7 (Microsoft basic data), name "data"\nUnpartitioned space of 1 MiB or more:\n  sectors 4096 to 8158 (2.0 MiB)\nFAT volume in partition GPT 1: not read (the partition does not start with a FAT boot sector).\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)'
+
+======================================================================
+FAIL: test_hostile_names_coded_on_screen_and_in_report (test_stage4c_ntfs.AddonTests.test_hostile_names_coded_on_screen_and_in_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 244, in test_hostile_names_coded_on_screen_and_in_report
+    self.assertIn("[U+202E]", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '[U+202E]' not found in 'Analyzing E001 with Disk images v0.2.0 (static: the file is read, never run)...\n\nDisk image: no partition table; sector 0 is a NTFS boot sector (a volume image).\nSize: 4,194,304 bytes (8,192 sectors of 512 bytes).\nBoot sector signature (55 AA): present (sector 0 is a filesystem boot sector, not a partition table)\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)\n\nFindings saved: F0001\nFull report:    C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp1tw3zfdl\\cases\\T3B\\work\\E001-disk-001.json\nId:           F0001\nTitle:        Disk image summary: no partition table; sector 0 is a NTFS boot sector (a volume image)\nSeverity:     info\nConfidence:   medium\nSource:       disk\nEvidence:     E001\nLocation:     C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp1tw3zfdl\\evidence-files\\h.img\nEvent time:   not known\nRecorded:     2026-12-13T14:57:43+00:00\nTags:         summary, disk_image, disk, attention:none found\n\nDetail:\nDisk image: no partition table; sector 0 is a NTFS boot sector (a volume image).\nSize: 4,194,304 bytes (8,192 sectors of 512 bytes).\nBoot sector signature (55 AA): present (sector 0 is a filesystem boot sector, not a partition table)\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)\n\nNot checked:\n  - the filesystems inside the partitions were not read (FAT reader: Stage 4b; NTFS, ext4 and others later)\n  - gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)\n  - only 512-byte sectors are read; 4,096-byte-sector tables are only noticed\n  - the image was not compared with the original disk (only the image file was read)\n'
+
+======================================================================
+FAIL: test_ntfs_partitions_in_mbr_and_gpt (test_stage4c_ntfs.AddonTests.test_ntfs_partitions_in_mbr_and_gpt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 221, in test_ntfs_partitions_in_mbr_and_gpt
+    self.assertIn("partition MBR 1", " ".join(f.title for f in self.case.findings.read()[0]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partition MBR 1' not found in 'Disk image summary: MBR, 1 partition'
+
+======================================================================
+FAIL: test_volume_image_findings (test_stage4c_ntfs.AddonTests.test_volume_image_findings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4c\tests\test_stage4c_ntfs.py", line 205, in test_volume_image_findings
+    self.assertTrue({"ntfs_si_fn_times", "ntfs_deleted", "ntfs_fixup_error"} <= tags)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 922 tests in 147.922s
+
+FAILED (failures=4, errors=18, skipped=2)

@@ -1,0 +1,138 @@
+Tests first for carving (overnight session 2026-12-14b, C1 to C3), run on Windows 11 on a copy of the OLD code (commit 85fee60 from git archive) plus the new tests/test_carve.py.
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+EEEEEEEEEEEEE...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.............................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_fat_free_clusters_are_carved (test_carve.AddonCarveTests.test_fat_free_clusters_are_carved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 240, in test_fat_free_clusters_are_carved
+    f = self.carve_finding()
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 197, in carve_finding
+    return next(f for f in self.case.findings.read()[0] if "carving" in f.tags)
+StopIteration
+
+======================================================================
+ERROR: test_nothing_found_says_so_honestly (test_carve.AddonCarveTests.test_nothing_found_says_so_honestly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 248, in test_nothing_found_says_so_honestly
+    f = self.carve_finding()
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 197, in carve_finding
+    return next(f for f in self.case.findings.read()[0] if "carving" in f.tags)
+StopIteration
+
+======================================================================
+ERROR: test_raw_image_without_filesystem_is_carved_whole (test_carve.AddonCarveTests.test_raw_image_without_filesystem_is_carved_whole)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 229, in test_raw_image_without_filesystem_is_carved_whole
+    f = self.carve_finding()
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 197, in carve_finding
+    return next(f for f in self.case.findings.read()[0] if "carving" in f.tags)
+StopIteration
+
+======================================================================
+ERROR: test_unpartitioned_space_is_carved (test_carve.AddonCarveTests.test_unpartitioned_space_is_carved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 210, in test_unpartitioned_space_is_carved
+    f = self.carve_finding()
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 197, in carve_finding
+    return next(f for f in self.case.findings.read()[0] if "carving" in f.tags)
+StopIteration
+
+======================================================================
+ERROR: test_each_format_found_with_length_hash_and_confidence (test_carve.CarveTests.test_each_format_found_with_length_hash_and_confidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 83, in test_each_format_found_with_length_hash_and_confidence
+    res = carve(place(layout), store=True)
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 32, in carve
+    from forensicsre.engines.carve import carve as c
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_fragmented_png_is_not_carved (test_carve.CarveTests.test_fragmented_png_is_not_carved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 135, in test_fragmented_png_is_not_carved
+    res = carve(img)
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 32, in carve
+    from forensicsre.engines.carve import carve as c
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_header_across_a_chunk_boundary (test_carve.CarveTests.test_header_across_a_chunk_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 148, in test_header_across_a_chunk_boundary
+    from forensicsre.engines.carve import carver
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_hostile_random_mutated_and_budgets (test_carve.CarveTests.test_hostile_random_mutated_and_budgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 162, in test_hostile_random_mutated_and_budgets
+    carve(bytes(m))
+    ~~~~~^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 32, in carve
+    from forensicsre.engines.carve import carve as c
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_no_double_counting_of_nested_headers (test_carve.CarveTests.test_no_double_counting_of_nested_headers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 114, in test_no_double_counting_of_nested_headers
+    res = carve(place([(1024, buf.getvalue()), (40000, outer)]))
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 32, in carve
+    from forensicsre.engines.carve import carve as c
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_our_picture_readers_open_the_carved_pictures (test_carve.CarveTests.test_our_picture_readers_open_the_carved_pictures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 100, in test_our_picture_readers_open_the_carved_pictures
+    res = carve(place([(512, I.png(width=7, height=5)), (8192, I.jpeg(width=33, height=21)),
+                       (30000, I.gif())]), store=True)
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 32, in carve
+    from forensicsre.engines.carve import carve as c
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_regions_only (test_carve.CarveTests.test_regions_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 142, in test_regions_only
+    res = carve(img, regions=[("gap", 90_000, 120_000)])
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 32, in carve
+    from forensicsre.engines.carve import carve as c
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_truncated_and_fake_headers_are_not_carved (test_carve.CarveTests.test_truncated_and_fake_headers_are_not_carved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 125, in test_truncated_and_fake_headers_are_not_carved
+    res = carve(img)
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 32, in carve
+    from forensicsre.engines.carve import carve as c
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+======================================================================
+ERROR: test_zip_bomb_member_is_capped (test_carve.CarveTests.test_zip_bomb_member_is_capped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-carve\tests\test_carve.py", line 173, in test_zip_bomb_member_is_capped
+    from forensicsre.engines.carve import carver
+ModuleNotFoundError: No module named 'forensicsre.engines.carve'
+
+----------------------------------------------------------------------
+Ran 992 tests in 133.290s
+
+FAILED (errors=13, skipped=2)

@@ -1,0 +1,174 @@
+FFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_both_are_partial (tests.test_board_live_usb.LiveUsbBoardTests.test_both_are_partial) (name='Evidence protection (read-only guard)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 20, in test_both_are_partial
+    self.assertEqual(self.rows[name]["status"], "partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'planned' != 'partial'
+- planned
++ partial
+
+
+======================================================================
+FAIL: test_both_are_partial (tests.test_board_live_usb.LiveUsbBoardTests.test_both_are_partial) (name='Live USB builder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 20, in test_both_are_partial
+    self.assertEqual(self.rows[name]["status"], "partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'planned' != 'partial'
+- planned
++ partial
+
+
+======================================================================
+FAIL: test_guard_note_says_software_only (tests.test_board_live_usb.LiveUsbBoardTests.test_guard_note_says_software_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 36, in test_guard_note_says_software_only
+    self.assertIn("not a hardware write blocker", self.rows[NAMES[0]]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not a hardware write blocker' not found in 'evidence files are only opened read-only today; the OS-level guard comes with the live USB'
+
+======================================================================
+FAIL: test_notes_do_not_claim_the_current_iso_on_the_820_g3 (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_do_not_claim_the_current_iso_on_the_820_g3) (name='Evidence protection (read-only guard)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 33, in test_notes_do_not_claim_the_current_iso_on_the_820_g3
+    self.assertIn("820 G3 only partly, with an older ISO", self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '820 G3 only partly, with an older ISO' not found in 'evidence files are only opened read-only today; the OS-level guard comes with the live USB'
+
+======================================================================
+FAIL: test_notes_do_not_claim_the_current_iso_on_the_820_g3 (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_do_not_claim_the_current_iso_on_the_820_g3) (name='Live USB builder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 33, in test_notes_do_not_claim_the_current_iso_on_the_820_g3
+    self.assertIn("820 G3 only partly, with an older ISO", self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '820 G3 only partly, with an older ISO' not found in ''
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Evidence protection (read-only guard)', must='QEMU')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'QEMU' not found in 'evidence files are only opened read-only today; the OS-level guard comes with the live USB'
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Evidence protection (read-only guard)', must='840r G4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '840r G4' not found in 'evidence files are only opened read-only today; the OS-level guard comes with the live USB'
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Evidence protection (read-only guard)', must='820 G3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '820 G3' not found in 'evidence files are only opened read-only today; the OS-level guard comes with the live USB'
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Evidence protection (read-only guard)', must='docs/GAPS.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'docs/GAPS.md' not found in 'evidence files are only opened read-only today; the OS-level guard comes with the live USB'
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Evidence protection (read-only guard)', must='G50')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'G50' not found in 'evidence files are only opened read-only today; the OS-level guard comes with the live USB'
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Live USB builder', must='QEMU')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'QEMU' not found in ''
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Live USB builder', must='840r G4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '840r G4' not found in ''
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Live USB builder', must='820 G3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '820 G3' not found in ''
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Live USB builder', must='docs/GAPS.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'docs/GAPS.md' not found in ''
+
+======================================================================
+FAIL: test_notes_name_the_tests_and_the_open_items (tests.test_board_live_usb.LiveUsbBoardTests.test_notes_name_the_tests_and_the_open_items) (name='Live USB builder', must='G50')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 27, in test_notes_name_the_tests_and_the_open_items
+    self.assertIn(must, self.rows[name]["note"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'G50' not found in ''
+
+======================================================================
+FAIL: test_saved_board_file_equals_the_data (tests.test_board_live_usb.LiveUsbBoardTests.test_saved_board_file_equals_the_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 46, in test_saved_board_file_equals_the_data
+    self.assertEqual(saved.strip(), coverage.render_markdown(coverage.build_board(ROOT)).strip())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '# Fo[4654 chars]AT.md |\n| Add-on | Disk images | Partial | Le[4929 chars]ed 5' != '# Fo[4654 chars]AT.md; 0.2.0 (demo scenarios 1 and 2, 2026-12-[5464 chars]ed 5'
+Diff is 14690 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_text_board_shows_partial (tests.test_board_live_usb.LiveUsbBoardTests.test_text_board_shows_partial) (name='Evidence protection (read-only guard)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 42, in test_text_board_shows_partial
+    self.assertIn(" Partial ", next(ln for ln in lines if name in ln))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ' Partial ' not found in 'Core    Evidence protection (read-only guard)    Planned   Stage 8               '
+
+======================================================================
+FAIL: test_text_board_shows_partial (tests.test_board_live_usb.LiveUsbBoardTests.test_text_board_shows_partial) (name='Live USB builder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_live_usb.py", line 42, in test_text_board_shows_partial
+    self.assertIn(" Partial ", next(ln for ln in lines if name in ln))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ' Partial ' not found in 'Core    Live USB builder                         Planned   Stage 8               '
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.038s
+
+FAILED (failures=18)

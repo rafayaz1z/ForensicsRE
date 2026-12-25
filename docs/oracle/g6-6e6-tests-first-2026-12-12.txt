@@ -1,0 +1,203 @@
+Tests first for G6 6e-6 (O1 except kernel modules, toolchain names), run on 2026-12-12 on Windows 11, Python 3.14.6, BEFORE the ELF parser change (rule pack 0.5.0 unchanged). Command: py -3.14 -m unittest discover -s tests
+
+FF......FF............................F.F.FFFFFFFF..............................................................................................................................................................................................................................................................................................
+======================================================================
+FAIL: test_attention_level (test_detection_guard.DetectionGuardTests.test_attention_level) (sample='object_odd_name_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 380, in test_attention_level
+    self.assertIsNone(problem, problem)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'object_odd_name_elf: attention LOW, required NONE FOUND (today LOW)' is not None : object_odd_name_elf: attention LOW, required NONE FOUND (today LOW)
+
+======================================================================
+FAIL: test_attention_level (test_detection_guard.DetectionGuardTests.test_attention_level) (sample='toolchain_names_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 380, in test_attention_level
+    self.assertIsNone(problem, problem)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'toolchain_names_elf: attention LOW, required NONE FOUND (today LOW)' is not None : toolchain_names_elf: attention LOW, required NONE FOUND (today LOW)
+
+======================================================================
+FAIL: test_structure_notes (test_detection_guard.DetectionGuardTests.test_structure_notes) (sample='object_odd_name_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 435, in test_structure_notes
+    self.assertEqual(must_lack & found, set(), "structure notes that must not be there")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'odd_section_name' : structure notes that must not be there
+
+======================================================================
+FAIL: test_structure_notes (test_detection_guard.DetectionGuardTests.test_structure_notes) (sample='toolchain_names_elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_detection_guard.py", line 435, in test_structure_notes
+    self.assertEqual(must_lack & found, set(), "structure notes that must not be there")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+'odd_section_name' : structure notes that must not be there
+
+======================================================================
+FAIL: test_module_is_recognised_by_structure_not_by_a_name_inside (test_g6_odd_names_6e6.O1ObjectFileTests.test_module_is_recognised_by_structure_not_by_a_name_inside)
+Text such as 'modinfo' inside a section of a plain object file does not make it a kernel module.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 94, in test_module_is_recognised_by_structure_not_by_a_name_inside
+    self.assertEqual(odd_names(data), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.mysecret' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name '.mysecret' is not one a normal toolchain produces."
+
+- ["Section name '.mysecret' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_relocatable_object_keeps_no_odd_name_note (test_g6_odd_names_6e6.O1ObjectFileTests.test_relocatable_object_keeps_no_odd_name_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 77, in test_relocatable_object_keeps_no_odd_name_note
+    self.assertEqual(odd_names(data), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.mysecret' is not one a no[95 chars]es."] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+"Section name '.mysecret' is not one a normal toolchain produces."
+
++ []
+- ["Section name '.mysecret' is not one a normal toolchain produces.",
+-  "Section name '.module_license' is not one a normal toolchain produces."]
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal) (section='.relro_padding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 108, in test_toolchain_names_are_normal
+    self.assertEqual(odd_names(program(name)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.relro_padding' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name '.relro_padding' is not one a normal toolchain produces."
+
+- ["Section name '.relro_padding' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal) (section='.note')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 108, in test_toolchain_names_are_normal
+    self.assertEqual(odd_names(program(name)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.note' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name '.note' is not one a normal toolchain produces."
+
+- ["Section name '.note' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal) (section='.probes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 108, in test_toolchain_names_are_normal
+    self.assertEqual(odd_names(program(name)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.probes' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name '.probes' is not one a normal toolchain produces."
+
+- ["Section name '.probes' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal) (section='.altinstructions')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 108, in test_toolchain_names_are_normal
+    self.assertEqual(odd_names(program(name)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.altinstructions' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name '.altinstructions' is not one a normal toolchain produces."
+
+- ["Section name '.altinstructions' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal) (section='.altinstr_replacement')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 108, in test_toolchain_names_are_normal
+    self.assertEqual(odd_names(program(name)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.altinstr_replacement' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name '.altinstr_replacement' is not one a normal toolchain produces."
+
+- ["Section name '.altinstr_replacement' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal) (section='rodata.cst32')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 108, in test_toolchain_names_are_normal
+    self.assertEqual(odd_names(program(name)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name 'rodata.cst32' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name 'rodata.cst32' is not one a normal toolchain produces."
+
+- ["Section name 'rodata.cst32' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal) (section='.gresource.gtk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 108, in test_toolchain_names_are_normal
+    self.assertEqual(odd_names(program(name)), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ["Section name '.gresource.gtk' is not one a normal toolchain produces."] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"Section name '.gresource.gtk' is not one a normal toolchain produces."
+
+- ["Section name '.gresource.gtk' is not one a normal toolchain produces."]
++ []
+
+======================================================================
+FAIL: test_toolchain_names_are_normal (test_g6_odd_names_6e6.ToolchainNameTests.test_toolchain_names_are_normal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g6_odd_names_6e6.py", line 109, in test_toolchain_names_are_normal
+    self.assertEqual(attention(program(*TOOLCHAIN)), "none found")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'low' != 'none found'
+- low
++ none found
+
+
+----------------------------------------------------------------------
+Ran 327 tests in 11.104s
+
+FAILED (failures=14)

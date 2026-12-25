@@ -1,0 +1,71 @@
+Legend width check, session 2026-12-14a (stage5 at 34845e1). Samples made with lab/stage5d_samples.py (a copy of
+lab/stage3_proof_3e3.py writing docs/oracle/stage5d-samples-proof-2026-12-14.txt) into lab/out/overnight/3e3-20261213T210959Z.
+pdftotext 26.01.0 -layout on Ubuntu 26.04.1 (folder ~/forensicsre-6e3/pdf-1214a; PDF SHA-256 equal on both systems).
+Our reader: lab/pdf_text_check.py. Limit: MAX_CHARS_BODY 91 Courier letters at 9 points = 495 points (text width).
+In the hostile sample the search starts at an earlier line holding 'Codes such as' (hostile text), so more lines are counted; the widest is still 91.
+
+== synthetic.pdf (36a8ce8f9a20f306...)
+our reader: legend has 5 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 39] work-file listing keeps the exact name.
+pdftotext -layout: legend has 5 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 39] work-file listing keeps the exact name.
+exit 0
+== clean-case.pdf (8c1484e2bfe6a24c...)
+our reader: legend has 5 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 39] work-file listing keeps the exact name.
+pdftotext -layout: legend has 5 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 39] work-file listing keeps the exact name.
+exit 0
+== broken-case.pdf (d63b8df4d736e726...)
+our reader: legend has 5 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 39] work-file listing keeps the exact name.
+pdftotext -layout: legend has 5 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 39] work-file listing keeps the exact name.
+exit 0
+== hostile-case.pdf (cf5d809af6719384...)
+our reader: legend has 9 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 89] Note: [U+XXXX] = a character shown as its code: one this PDF cannot draw, or one coded on
+  [ 81] purpose (see "Limits of this report"). The HTML report shows the real text of the
+  [ 32] characters this PDF cannot draw.
+  [ 39] Page 23 of 24 - ForensicsRE case report
+  [ 39] work-file listing keeps the exact name.
+pdftotext -layout: legend has 10 lines, widest 91 characters, limit 91 (495 points): FITS
+  [ 85] Codes such as [U+202E] stand for a character shown as its code: one that is hidden or
+  [ 90] controls the text, one this report cannot show, or one coded on purpose (a double quote or
+  [ 80] a line break inside a quoted value). Text that itself contains "[U+" is shown as
+  [ 91] "[U+005B]U+". A double quote inside a name from a disk image is shown as ' in findings; the
+  [ 89] Note: [U+XXXX] = a character shown as its code: one this PDF cannot draw, or one coded on
+  [ 81] purpose (see "Limits of this report"). The HTML report shows the real text of the
+  [ 32] characters this PDF cannot draw.
+  [ 39] Page 23 of 24 - ForensicsRE case report
+  [  0] 
+  [ 39] work-file listing keeps the exact name.
+exit 0

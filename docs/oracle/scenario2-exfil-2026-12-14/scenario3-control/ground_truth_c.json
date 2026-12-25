@@ -1,0 +1,310 @@
+{
+  "format": "forensicsre-groundtruth/1",
+  "image": {
+    "name": "compare.img",
+    "size": 2684354560,
+    "sha256": "1868cf0220e7ff9ed7e5e4c9456f2288cfb6f71ec23a352b23f5cd914bf2083e"
+  },
+  "built_by": "lab/demo/c_build.py (mkfs.vfat, mkntfs, mkfs.ext4, loop mounts; synthetic content)",
+  "volumes": [
+    {
+      "id": "V1",
+      "start": 1048576,
+      "fs": "FAT32"
+    },
+    {
+      "id": "V2",
+      "start": 630194176,
+      "fs": "NTFS"
+    },
+    {
+      "id": "V3",
+      "start": 1469054976,
+      "fs": "ext4"
+    }
+  ],
+  "items": [
+    {
+      "id": "V1-001",
+      "kind": "file",
+      "volume": "V1",
+      "path": "/Projects/Falcon/2024/Q4/plan.txt",
+      "size": 680,
+      "sha256": "599d5171a8b29f1c03c5007955d24b11edfa1f28a4468c08ac402e493b3a68fa"
+    },
+    {
+      "id": "V1-002",
+      "kind": "deleted_file",
+      "volume": "V1",
+      "path": "/Projects/Falcon/2024/Q4/budget.csv",
+      "size": 750,
+      "sha256": "42bc32acad8e64fa17e98191921438de207f00767a6a86b4572a74a028440b9a"
+    },
+    {
+      "id": "V1-003",
+      "kind": "file",
+      "volume": "V1",
+      "path": "/Projects/Falcon/notes with spaces.txt",
+      "size": 135,
+      "sha256": "7b07d066aa746e29fa176ad6cbc47ed8727adf1bcf820b73d43a4937428b3bff"
+    },
+    {
+      "id": "V1-004",
+      "kind": "file",
+      "volume": "V1",
+      "path": "/Projects/اردو/فائل.txt",
+      "size": 80,
+      "sha256": "f3d52701b45e86d34108a697ea85c0f0458fa97f43bbf27dc058d80dba3c68b1"
+    },
+    {
+      "id": "V1-005",
+      "kind": "deleted_file",
+      "volume": "V1",
+      "path": "/Docs/report.pdf",
+      "size": 465,
+      "sha256": "938e0aa24c0019a410476e2f3c694e0915fc3771e490495a42d84cefd5d10bdc"
+    },
+    {
+      "id": "V1-006",
+      "kind": "file",
+      "volume": "V1",
+      "path": "/Docs/archive.zip",
+      "size": 2854,
+      "sha256": "e49f7f3eaeedd8f5d72b992dd0204f031c53647ad937634705f70c8f5cc78b1d"
+    },
+    {
+      "id": "V1-007",
+      "kind": "file",
+      "volume": "V1",
+      "path": "/Docs/big.bin",
+      "size": 6291456,
+      "sha256": "5952234eabaa545ad5b93960af4064a700191f2c5ee077aced6baecced41bc97"
+    },
+    {
+      "id": "V1-008",
+      "kind": "file",
+      "volume": "V1",
+      "path": "/Pictures/photo.jpg",
+      "size": 211,
+      "sha256": "852471cca71be0df42daee9f555072a692918118811d056bb6aab292d8e47952"
+    },
+    {
+      "id": "V1-009",
+      "kind": "deleted_file",
+      "volume": "V1",
+      "path": "/Pictures/diagram.png",
+      "size": 83,
+      "sha256": "c42ef93bfe0dd0d9898f89ec1254400d7d67f9e3fff6a13b0315a4d4d2579df0"
+    },
+    {
+      "id": "V1-010",
+      "kind": "file",
+      "volume": "V1",
+      "path": "/Pictures/anim.gif",
+      "size": 45,
+      "sha256": "36c230800b5533d26b4e7863f96ac3de543e45f60dcf782cf6a756b93a251512"
+    },
+    {
+      "id": "V2-011",
+      "kind": "file",
+      "volume": "V2",
+      "path": "/Projects/Falcon/2024/Q4/plan.txt",
+      "size": 680,
+      "sha256": "82230e67c2f2473fa1d0378a086057b8cd88c64c0a1d4fba2f3af576ac68a1f3"
+    },
+    {
+      "id": "V2-012",
+      "kind": "deleted_file",
+      "volume": "V2",
+      "path": "/Projects/Falcon/2024/Q4/budget.csv",
+      "size": 750,
+      "sha256": "8de1be08819a691df9ebaf71fe6ab970d9b577305f6c9b3a28256b8b599afead"
+    },
+    {
+      "id": "V2-013",
+      "kind": "file",
+      "volume": "V2",
+      "path": "/Projects/Falcon/notes with spaces.txt",
+      "size": 135,
+      "sha256": "2e0db480844a803f4ba20d2733338e3194303921e809bcf6ca2788f0a3132eca"
+    },
+    {
+      "id": "V2-014",
+      "kind": "file",
+      "volume": "V2",
+      "path": "/Projects/اردو/فائل.txt",
+      "size": 80,
+      "sha256": "b7fa15a21fac3cb17d3d3a1a24f29168546aac9224d5a717af6d960ec646add8"
+    },
+    {
+      "id": "V2-015",
+      "kind": "deleted_file",
+      "volume": "V2",
+      "path": "/Docs/report.pdf",
+      "size": 465,
+      "sha256": "6d888ee991153a3bb51d05fcc5c694fb4ad39883f3c47e05d86270ecfb685e6b"
+    },
+    {
+      "id": "V2-016",
+      "kind": "file",
+      "volume": "V2",
+      "path": "/Docs/archive.zip",
+      "size": 2854,
+      "sha256": "e49f7f3eaeedd8f5d72b992dd0204f031c53647ad937634705f70c8f5cc78b1d"
+    },
+    {
+      "id": "V2-017",
+      "kind": "file",
+      "volume": "V2",
+      "path": "/Docs/big.bin",
+      "size": 6291456,
+      "sha256": "97bd82b0a57f7d5f55b2d01df6f6adf3f49947d9420af26a31510da3f50b2cb2"
+    },
+    {
+      "id": "V2-018",
+      "kind": "file",
+      "volume": "V2",
+      "path": "/Pictures/photo.jpg",
+      "size": 211,
+      "sha256": "6844790d94b01d0c3d67ae92ee41e2c635c939c5ddf29ac0c85370e56eabdc11"
+    },
+    {
+      "id": "V2-019",
+      "kind": "deleted_file",
+      "volume": "V2",
+      "path": "/Pictures/diagram.png",
+      "size": 83,
+      "sha256": "c42ef93bfe0dd0d9898f89ec1254400d7d67f9e3fff6a13b0315a4d4d2579df0"
+    },
+    {
+      "id": "V2-020",
+      "kind": "file",
+      "volume": "V2",
+      "path": "/Pictures/anim.gif",
+      "size": 45,
+      "sha256": "5d79d1e27af103111b8807abd4f49ba19f0672e94913b4eb53f58b0d63da9af5"
+    },
+    {
+      "id": "V3-021",
+      "kind": "file",
+      "volume": "V3",
+      "path": "/Projects/Falcon/2024/Q4/plan.txt",
+      "size": 680,
+      "sha256": "42f4ac9c0df4547442e172682c02a22f0c48f7eb942b1907fa17574a10cc3fc7"
+    },
+    {
+      "id": "V3-022",
+      "kind": "deleted_file",
+      "volume": "V3",
+      "path": "/Projects/Falcon/2024/Q4/budget.csv",
+      "size": 720,
+      "sha256": "c4d1c38eef626e1836ba6a0e1cdd0f9fc93b77d3f9e49223d8e077684c697584"
+    },
+    {
+      "id": "V3-023",
+      "kind": "file",
+      "volume": "V3",
+      "path": "/Projects/Falcon/notes with spaces.txt",
+      "size": 135,
+      "sha256": "c87344a3908e7a32488368da56d9c10fe65cd75f8443e9b807ba7ca5aa38a9e4"
+    },
+    {
+      "id": "V3-024",
+      "kind": "file",
+      "volume": "V3",
+      "path": "/Projects/اردو/فائل.txt",
+      "size": 80,
+      "sha256": "0757d697953b0a943d52fe9ec75c926d3f4ccb285394ed049eb5078bb99f2036"
+    },
+    {
+      "id": "V3-025",
+      "kind": "deleted_file",
+      "volume": "V3",
+      "path": "/Docs/report.pdf",
+      "size": 465,
+      "sha256": "62f9a0f62c6bc61ff05d34075c5fa95cf234898abd5d575ae79e8f4430b560f4"
+    },
+    {
+      "id": "V3-026",
+      "kind": "file",
+      "volume": "V3",
+      "path": "/Docs/archive.zip",
+      "size": 2854,
+      "sha256": "e49f7f3eaeedd8f5d72b992dd0204f031c53647ad937634705f70c8f5cc78b1d"
+    },
+    {
+      "id": "V3-027",
+      "kind": "file",
+      "volume": "V3",
+      "path": "/Docs/big.bin",
+      "size": 6291456,
+      "sha256": "7fe192c632899e55645d25a296ed793b4b2e3f76be24fef3812a699d5c20d005"
+    },
+    {
+      "id": "V3-028",
+      "kind": "file",
+      "volume": "V3",
+      "path": "/Pictures/photo.jpg",
+      "size": 211,
+      "sha256": "848342a41a3a42d68a388d6f8a1e4df8819cff12d642d3168339d0cee78b8e31"
+    },
+    {
+      "id": "V3-029",
+      "kind": "deleted_file",
+      "volume": "V3",
+      "path": "/Pictures/diagram.png",
+      "size": 83,
+      "sha256": "c42ef93bfe0dd0d9898f89ec1254400d7d67f9e3fff6a13b0315a4d4d2579df0"
+    },
+    {
+      "id": "V3-030",
+      "kind": "file",
+      "volume": "V3",
+      "path": "/Pictures/anim.gif",
+      "size": 45,
+      "sha256": "18ade30e2a09fdb658ff23889749c2fdd976525f0150e4a90d1f95539a5a22c4"
+    },
+    {
+      "id": "C031",
+      "kind": "carve",
+      "offset": 2313158779,
+      "size": 94,
+      "sha256": "59c8f2946c8485232d503204886be80f276c0bc00d62431d814a168ea7771ea7"
+    },
+    {
+      "id": "C032",
+      "kind": "carve",
+      "offset": 2316304678,
+      "size": 87,
+      "sha256": "15e0405a36901e84fdceb5a870788d433b5042997d791d2f0f8c4f80c41ba996"
+    },
+    {
+      "id": "C033",
+      "kind": "carve",
+      "offset": 2319450570,
+      "size": 215,
+      "sha256": "d69efb92bc840f416a63e2c1936ba14c09d74444ee932d965b20358265af56cf"
+    },
+    {
+      "id": "C034",
+      "kind": "carve",
+      "offset": 2322596590,
+      "size": 48,
+      "sha256": "0f2e907659459912e116ca4048535c25479d25411b177e05542955f41b26f9f2"
+    },
+    {
+      "id": "C035",
+      "kind": "carve",
+      "offset": 2325742443,
+      "size": 220,
+      "sha256": "49d41616fcf4ec211c5c8b4fb6ea3b1bc7acdd1823b959b4b6e91f07c43b9d2f"
+    },
+    {
+      "id": "C036",
+      "kind": "carve",
+      "offset": 2328888468,
+      "size": 462,
+      "sha256": "2860279d99ab63828f1614f29f012d391c7d65aad0d69d040e23f674fa250f8e"
+    }
+  ]
+}

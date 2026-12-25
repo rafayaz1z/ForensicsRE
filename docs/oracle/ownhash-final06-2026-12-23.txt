@@ -1,0 +1,13 @@
+Function names hidden as numbers, with a recipe of the program's own (reva-final-06, gap G66), 2026-12-23
+Code: seedhash.py, wordhashes.py. A recipe may have its own multiplier, its own number of turned bits, or be xxHash32, xxHash64 or MurmurHash64A with a start value.
+
+1. Planted (lab/seedhash_own_samples.sh, Ubuntu VM; judge: the list of planted names, lab/oracle_seedhash.py): 756 programs, 6,102 names, 6,096 found, 0 wrong.
+   Linux aarch64 890 of 890, Linux ARM 32 bit 888 of 890, Linux x86-64 890 of 890, Windows ARM64 858 of 858, Windows x86 856 of 858, Windows ARM 32 bit 856 of 858, Windows x86-64 858 of 858.
+   Start value (or XOR number) named right in 720 of 756 programs (all misses in 32-bit programs). Slowest program 14.5 s.
+2. Ordinary programs of Windows 11 (lab/falsealarm_seedhash.py): 41 programs, no name reported (a name there would most likely be wrong); in 5 the time limit was reached.
+   Found on the way: a turn by 16 bits gave invented names in 2 of 30 programs, because the letters then fall on only two places. Turns that leave fewer than 8 places are no longer tried.
+
+NOT done: such recipes with a turn by 8, 16 or 24 bits of the program's own; more than 40 own numbers in one program (the most used come first); recipes with tables or several steps.
+
+CORRECTION (2026-12-23, reva-more-02): the 6,096 names of point 1 were counted before turns by 8, 16 and 24 bits were taken out (point 2). The committed code finds 5,980 of 6,102, 0 wrong;
+the 116 others are in 14 programs that turn by 24 bits.

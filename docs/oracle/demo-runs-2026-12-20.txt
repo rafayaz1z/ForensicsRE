@@ -1,0 +1,45 @@
+lab/demo_run.py on demo-candidate (merge of va-25-metasploitable e335882), Windows 11, Python 3.14.6, every scenario twice in a row, 2026-12-20
+
+run 1 exit 0 PASS: scenario 1, case DEMO1-20261220-023549, 22 s
+run 2 exit 0 PASS: scenario 1, case DEMO1-20261220-023615, 24 s
+run 1 exit 0 PASS: scenario 2, case DEMO2-20261220-023641, 22 s
+run 2 exit 0 PASS: scenario 2, case DEMO2-20261220-023709, 22 s
+run 1 exit 0 PASS: scenario 3, case DEMO3-20261220-023733, 29 s
+run 2 exit 0 PASS: scenario 3, case DEMO3-20261220-023812, 29 s
+run 1 exit 0 PASS: scenario 4, case DEMO4-20261220-023844, 3 s
+run 2 exit 0 PASS: scenario 4, case DEMO4-20261220-023847, 3 s
+run 1 exit 0 PASS: scenario 4b, case DEMO4b-20261220-023851, 2 s
+run 2 exit 0 PASS: scenario 4b, case DEMO4b-20261220-023853, 2 s
+run 1 exit 0 PASS: scenario 5, case DEMO5-20261220-023855, 12 s
+run 2 exit 0 PASS: scenario 5, case DEMO5-20261220-023907, 11 s
+run 1 exit 0 PASS: scenario 6, case DEMO6-20261220-023919, 5 s
+run 2 exit 0 PASS: scenario 6, case DEMO6-20261220-023924, 4 s
+run 1 exit 0 PASS: scenario 7, case DEMO7-20261220-023928, 30 s
+run 2 exit 0 PASS: scenario 7, case DEMO7-20261220-023958, 25 s
+run 1 exit 0 PASS: scenario tour, case DEMOtour-20261220-024023, 9 s
+run 2 exit 0 PASS: scenario tour, case DEMOtour-20261220-024032, 9 s
+
+Scenario 7-offline was not built at that time.
+
+LAST STATE, after the merge of va-25-offline (16183bd), every scenario twice in a row:
+
+run 1 exit 0 PASS: scenario 1, case DEMO1-20261220-041730, 27 s
+run 2 exit 0 PASS: scenario 1, case DEMO1-20261220-041803, 33 s
+run 1 exit 0 PASS: scenario 2, case DEMO2-20261220-041838, 28 s
+run 2 exit 0 PASS: scenario 2, case DEMO2-20261220-041916, 28 s
+run 1 exit 0 PASS: scenario 3, case DEMO3-20261220-041946, 35 s
+run 2 exit 0 PASS: scenario 3, case DEMO3-20261220-042029, 36 s
+run 1 exit 0 PASS: scenario 4, case DEMO4-20261220-042108, 3 s
+run 2 exit 0 PASS: scenario 4, case DEMO4-20261220-042112, 3 s
+run 1 exit 0 PASS: scenario 4b, case DEMO4b-20261220-042116, 2 s
+run 2 exit 0 PASS: scenario 4b, case DEMO4b-20261220-042118, 2 s
+run 1 exit 0 PASS: scenario 5, case DEMO5-20261220-042120, 13 s
+run 2 exit 0 PASS: scenario 5, case DEMO5-20261220-042133, 13 s
+run 1 exit 0 PASS: scenario 6, case DEMO6-20261220-042147, 5 s
+run 2 exit 0 PASS: scenario 6, case DEMO6-20261220-042152, 4 s
+run 1 exit 0 PASS: scenario 7, case DEMO7-20261220-042156, 32 s
+run 2 exit 0 PASS: scenario 7, case DEMO7-20261220-042229, 27 s
+run 1 exit 0 PASS: scenario 7-offline, case DEMO7-offline-20261220-042257, 8 s
+run 2 exit 0 PASS: scenario 7-offline, case DEMO7-offline-20261220-042305, 8 s
+run 1 exit 0 PASS: scenario tour, case DEMOtour-20261220-042313, 9 s
+run 2 exit 0 PASS: scenario tour, case DEMOtour-20261220-042323, 10 s

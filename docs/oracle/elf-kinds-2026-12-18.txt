@@ -1,0 +1,25 @@
+ELF kinds (gap G1 part), branch pe-elf-gaps, 2026-12-18, Ubuntu 26.04.1 VM, readelf (binutils 2.46).
+Files built by lab/elf_kinds.sh (gcc 15.2, gcc -m32, -static, strip, -no-pie, -c, -shared; aarch64-linux-gnu-as/ld and mips-linux-gnu-as/ld on own assembly). Compared by lab/oracle_elf_check.py.
+
+Before the fix (commit 42fe651): 25 differences: 3 in the MIPS files (type names MIPS_ABIFLAGS, MIPS_REGINFO, GNU_ATTRIBUTES and segment names ABIFLAGS, REGINFO shown as numbers), 22 in object files.
+After the fix (commit f3ffb40): 22 differences, all in the 4 object files (.o):
+  - nx, pie, relro, canary, fortify: ours None (not known: an object file has no program headers, these checks do not apply), the lab script derives 'no'/'dso' from absent headers. Not a reader error.
+  - imports in object32.o (2) and object64.o (1): ours lists the undefined symbols of .symtab (what the object needs from outside), readelf's dynamic symbol table is empty. A difference of definition, recorded in G1.
+All 9 programs and libraries (dyn64/dyn32 unstripped, static64/static32 unstripped, static64 stripped, nopie64, libhello64.so, aarch64-static, mips-be-static): every field equal (21 of 21 each).
+
+8cdbf377206958e6619fca61d3746d8f5c059a60ecd5e93aaea9afcee468b73f  a64.o
+de2186ba914db4a3bffc4ccaae6f703ddefd74634e0a378c17da4bb297769f62  a64.s
+942b238e7671a1e38b18e0bafa5f7c72e2220cc3b3a1b0c57191e723db45c3dc  aarch64-static
+aa98553d43dce8a5828caa8cbf066ede1115540608f580535e28b32a589e26bc  dyn32-unstripped
+b7e74ec6cb5519e279927b1d44da87fe3d3ea30bd5ab7dc762fcc5cc95712978  dyn64-unstripped
+db330e9fcdb84838568be6e97e7804ef5218bd7fe2f682f5edd07771aba7dfaf  hello.c
+ce46415a624214b7f3ea220355b5ebd20505e9af1023916b5df3c227bb537595  libhello64.so
+8cdbd32e998647ad4f7949b2576e084a414def5c74c0c453b9bc4f4dab95652e  mips-be-static
+a314da79d3dc9ca90538c3a125817199c033b0509b9cbb6317655a18b7873796  mips.o
+0839bce1b11d1ba74d7f7568ac8a5247be6033f37cb170dca51aac65e11dc10b  mips.s
+56f0113a90bc1b45760dadad2eeaa27cea60c8312f23fbf95c3ae644a8b5aba3  nopie64
+ad75d64ad293a186b6ab1109870076dbdc5232b9b844f03c4c83779dbf86ace9  object32.o
+7b113a08acc999f7111a57f5794ed3f1a83188b61761a73f4c940c848c07919e  object64.o
+6e3b580d68631f262cca1a2e294f799b30fd9ce848483093a215fe5cc037b7f7  static32-unstripped
+4d5791c847c3326ebe9195a0429e7b0481beb9a2b8f65abfe8aec9a5ece59020  static64-stripped
+ff684a6b772a1b8d3f47b7ffcf24c095669c60fe853f28d31620658d4c6dfb9a  static64-unstripped

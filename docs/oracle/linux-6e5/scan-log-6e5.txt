@@ -1,0 +1,6 @@
+Scanning 4234 files with 2 workers -> /home/labuser/forensicsre-6e3/out-6e5/falsealarm-linux-0.5.0.jsonl
+  1000/4234 files, about 1 min left
+  2000/4234 files, about 3 min left
+  3000/4234 files, about 1 min left
+  4000/4234 files, about 0 min left
+Done in 2.9 min.

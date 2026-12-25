@@ -1,0 +1,79 @@
+{
+ "mips-fault": {
+  "pid": 917189,
+  "parent": 917179,
+  "user": 1000,
+  "signal": "SIGSEGV",
+  "crash": [
+   4195788,
+   36
+  ],
+  "files_in_memory_readelf": 0
+ },
+ "mipsel-abort": {
+  "pid": 917219,
+  "parent": 917179,
+  "user": 1000,
+  "signal": "SIGABRT",
+  "crash": [
+   4195772,
+   36
+  ],
+  "files_in_memory_readelf": 0
+ },
+ "mips64-n64-fault": {
+  "pid": 917254,
+  "parent": 917179,
+  "user": 1000,
+  "signal": "SIGSEGV",
+  "crash": [
+   4831857752,
+   56
+  ],
+  "files_in_memory_readelf": 0
+ },
+ "mips64el-n32-fault": {
+  "pid": 917333,
+  "parent": 917179,
+  "user": 1000,
+  "signal": "SIGSEGV",
+  "crash": [
+   268437004,
+   60
+  ],
+  "files_in_memory_readelf": 0
+ },
+ "s390x-fault": {
+  "pid": 917279,
+  "parent": 917179,
+  "user": 1000,
+  "signal": "SIGSEGV",
+  "crash": [
+   16968608,
+   40
+  ],
+  "files_in_memory_readelf": 0
+ },
+ "powerpc32-fault": {
+  "pid": 917441,
+  "parent": 917355,
+  "user": 1000,
+  "signal": "SIGSEGV",
+  "crash": [
+   268436892,
+   40
+  ],
+  "files_in_memory_readelf": 0
+ },
+ "mips64-n32-fault": {
+  "pid": 917305,
+  "parent": 917179,
+  "user": 1000,
+  "signal": "SIGSEGV",
+  "crash": [
+   268437004,
+   60
+  ],
+  "files_in_memory_readelf": 0
+ }
+}

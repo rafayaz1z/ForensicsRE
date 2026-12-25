@@ -1,0 +1,8 @@
+va-14 (2026-12-19): nmap -sV -Pn -p 22,80,631 --max-hostgroup 1 on 127.0.0.1 and the lab VM's own address, 8 times in turn; four runs killed after 3, 8, 14 and 20 seconds. lab/oracle_scan_files.py
+stop14.xml: 4595 bytes, ends with </nmaprun>: False; hosts read 4; their open ports equal to the full scan: 4 of 4; notes ['the file is unfinished or damaged at byte 4,595 of 4,595 (no element found); everything after that place was not read', 'the file does not say that the scan ended normally']
+stop20.xml: 6487 bytes, ends with </nmaprun>: False; hosts read 6; their open ports equal to the full scan: 6 of 6; notes ['the file is unfinished or damaged at byte 6,487 of 6,487 (no element found); everything after that place was not read', 'the file does not say that the scan ended normally']
+stop3.xml: 765 bytes, ends with </nmaprun>: False; hosts read 0; their open ports equal to the full scan: 0 of 0; notes ['the file is unfinished or damaged at byte 765 of 765 (no element found); everything after that place was not read', 'the file does not say that the scan ended normally']
+stop8.xml: 1784 bytes, ends with </nmaprun>: False; hosts read 1; their open ports equal to the full scan: 1 of 1; notes ['the file is unfinished or damaged at byte 1,784 of 1,784 (no element found); everything after that place was not read', 'the file does not say that the scan ended normally']
+full.xml: 8700 bytes, ends with </nmaprun>: True; hosts read 8; their open ports equal to the full scan: 8 of 8; notes []
+1500 cuts of full.xml: 0 with something the whole file does not hold; facts 0 to 12 of 12
+A first count gave 416 of the 1500 cuts: all were ports whose service part was cut off, so product and version were empty (missing, not wrong). Filled fields are counted now.

@@ -1,0 +1,166 @@
+suspect-ext4.img: needs_recovery is set (Journal start: 1)
+WARNING: Number of clusters for 32 bit FAT is less then suggested minimum.
+/home/labuser/forensicsre-6e3/rp-old3/suspect-ntfs.img is not a block device.
+mkntfs forced anyway.
+The sector size was not specified for /home/labuser/forensicsre-6e3/rp-old3/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 512 bytes.
+The partition start sector was not specified for /home/labuser/forensicsre-6e3/rp-old3/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of sectors per track was not specified for /home/labuser/forensicsre-6e3/rp-old3/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of heads was not specified for /home/labuser/forensicsre-6e3/rp-old3/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+To boot from a device, Windows needs the 'partition start sector', the 'sectors per track' and the 'number of heads' to be set.
+Windows will not be able to boot from this device.
+3108aac2de835c0f0235319d1ea5ceba8e72345f73065c57bde288c336b9b720  disk1.img
+f04c1faca618ad88e5a3e953f74f28aeeb02b8a72288650236f56bf6ec5d5ff4  disk2.img
+426b5f74e2723fe4a07a9a9da04eec74fe4aa85029ea4d3a84445f30dfb03a6e  suspect-ext4.img
+c04ce0d42d0b2bc9e11128b3f0a622295d08f3c143238debfc22726be33b424d  suspect-fat.img
+68e3c66788b58ec01978d687c2b18e4d9611d3ea0e70aec5c3c899507b3e8b3d  suspect-ntfs.img
+/home/labuser/forensicsre-6e3/rp-old3/win-p2.img: used log page at byte 25165824, volume marked dirty
+/home/labuser/forensicsre-6e3/rp-old3/win-p3.img: pending log page at byte 25165824, volume marked dirty
+control: read-write mount changes the copy of partition 2 and is refused for partition 3
+devices: {'win': 'nvme0n1', 'ntfs': 'nvme0n1p2', 'pending': 'nvme0n1p3', 'bad': 'sdd', 'badpart': 'sdd1', 'out': 'sdf', 'outpart': 'sdf1', 'neighbour': 'sdf2'}
+HOST-CHECK menu-poweroff FAIL
+---- screen: ntfs
+nvme0n1p2
+mount: /mnt/ro-nvme0n1p2: unknown filesystem type 'ntfs'.
+       dmesg(1) may have more information after failed mount system call.
+
+ForensicsRE live system  (commit=066132b)
+All disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.
+Case folder: not chosen yet (choose an output drive first)
+Suspect disks this session: nvme0n1 nvme0n1p2
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: pending
+nvme0n1p3
+mount: /mnt/ro-nvme0n1p3: unknown filesystem type 'ntfs'.
+       dmesg(1) may have more information after failed mount system call.
+
+ForensicsRE live system  (commit=066132b)
+All disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.
+Case folder: not chosen yet (choose an output drive first)
+Suspect disks this session: nvme0n1 nvme0n1p2 nvme0n1p3
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: bad
+YES
+mount: /mnt/output-drive: wrong fs type, bad option, bad superblock on /dev/sdd1, missing codepage or helper program, or other error.
+       dmesg(1) may have more information after failed mount system call.
+Case folder: not set (mount failed)
+
+ForensicsRE live system  (commit=066132b)
+All disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.
+Case folder: not chosen yet (choose an output drive first)
+Suspect disks this session: nvme0n1 nvme0n1p2 nvme0n1p3
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: out
+YES
+mount: /mnt/output-drive: WARNING: source write-protected, mounted read-only.
+mkdir: cannot create directory ‘/mnt/output-drive/forensicsre’: Read-only file system
+Case folder: not set (mount failed)
+
+ForensicsRE live system  (commit=066132b)
+All disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker.
+Case folder: not chosen yet (choose an output drive first)
+Suspect disks this session: nvme0n1 nvme0n1p2 nvme0n1p3
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: dmesg
+sudo dmesg | grep -E 'read-only block-device|exFAT|ntfs3|FRE-GUARD|I/O error' | tail -60; b====; echo "${b}DONE"
+[    5.895549] FRE-GUARD initramfs ro vda ok
+[    5.897705] FRE-GUARD initramfs ro vdb ok
+[    5.944405] FRE-GUARD initramfs ro nvme0n1 ok
+[    6.074953] FRE-GUARD initramfs ro nvme0n1p2 ok
+[    6.083492] FRE-GUARD initramfs ro nvme0n1p1 ok
+[    6.109721] FRE-GUARD initramfs ro nvme0n1p3 ok
+[    7.167850] FRE-GUARD initramfs init-top begin
+[    7.197606] FRE-GUARD initramfs ro nvme0n1 ok
+[    7.221896] FRE-GUARD initramfs ro nvme0n1p1 ok
+[    7.250819] FRE-GUARD initramfs ro nvme0n1p2 ok
+[    7.289968] FRE-GUARD initramfs ro nvme0n1p3 ok
+[    7.336060] FRE-GUARD initramfs ro vda ok
+[    7.363247] FRE-GUARD initramfs ro vdb ok
+[    7.365356] FRE-GUARD initramfs init-top end
+[    7.477974] FRE-GUARD initramfs ro sdb ok
+[    7.525212] FRE-GUARD initramfs ro sda ok
+[    7.655060] FRE-GUARD initramfs ro sdc ok
+[    7.693790] FRE-GUARD initramfs ro sdd ok
+[    7.786452] FRE-GUARD initramfs ro sdd1 ok
+[    7.819297] FRE-GUARD initramfs ro sde ok
+[    7.908867] FRE-GUARD initramfs ro sde2 ok
+[    7.917432] FRE-GUARD initramfs ro sde1 ok
+[    8.625085] FRE-GUARD initramfs medium by-label FRE-066132B sde1
+[   10.953040] FRE-GUARD initramfs ro vdb ok
+[   11.128595] FRE-GUARD initramfs ro sdb ok
+[   11.137491] FRE-GUARD initramfs ro nvme0n1 ok
+[   11.199027] FRE-GUARD initramfs ro sdc ok
+[   11.228624] FRE-GUARD initramfs ro sde ok
+[   11.272382] FRE-GUARD initramfs ro vda ok
+[   11.310149] FRE-GUARD initramfs ro sda ok
+[   11.352458] FRE-GUARD initramfs ro sdd ok
+[   11.524701] FRE-GUARD initramfs ro nvme0n1p1 ok
+[   11.567777] FRE-GUARD initramfs ro nvme0n1p3 ok
+[   11.756606] FRE-GUARD initramfs ro nvme0n1p2 ok
+[   11.776448] FRE-GUARD initramfs ro sde2 ok
+[   11.797182] FRE-GUARD initramfs ro sde1 ok
+[   11.847253] FRE-GUARD initramfs ro sdd1 ok
+[   11.937537] FRE-GUARD initramfs ro sde ok
+[   12.026770] FRE-GUARD initramfs ro sdc ok
+[   12.066993] FRE-GUARD initramfs ro sdb ok
+[   12.089550] FRE-GUARD initramfs ro sda ok
+[   12.106147] FRE-GUARD initramfs ro sdd ok
+[   24.692944] FRE-GUARD system ro vda ok
+[   24.721774] FRE-GUARD system ro vdb ok
+[   24.745590] FRE-GUARD system ro nvme0n1 ok
+[   26.269576] FRE-GUARD system ro nvme0n1p1 ok
+[   26.305510] FRE-GUARD system ro nvme0n1p2 ok
+[   26.348619] FRE-GUARD system ro nvme0n1p3 ok
+[   27.460423] FRE-GUARD system ro sda ok
+[   27.520975] FRE-GUARD system ro sdd ok
+[   27.569723] FRE-GUARD system ro sde ok
+[   27.610721] FRE-GUARD system ro sdc ok
+[   27.709875] FRE-GUARD system ro sdb ok
+[   28.921041] FRE-GUARD system ro sde2 ok
+[   29.113891] FRE-GUARD system ro sdd1 ok
+[   29.856529] FRE-GUARD system ro sde1 ok
+[   67.574115] FRE-GUARD system ro sdf ok
+[   67.718617] FRE-GUARD system ro sdf2 ok
+[   67.718735] FRE-GUARD system ro sdf1 ok
+[   80.781664] exFAT-fs (sdf1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+===DONE
+HOST-CHECK path FAIL command -v blockdev as examiner
+HOST-CHECK start-all-ro ok 17 devices, writable: none
+HOST-CHECK ntfs-mounted-ro FAIL not mounted
+HOST-CHECK ntfs-file-read FAIL text of note.txt
+HOST-CHECK ntfs-pending-log-mounted-ro FAIL not mounted
+HOST-CHECK ntfs-pending-log-file-read FAIL text of note.txt
+HOST-CHECK ntfs-banner FAIL (no 'Mounted:' line)
+HOST-CHECK ntfs-all-ro ok writable: none
+HOST-CHECK bad-not-mounted ok not mounted
+HOST-CHECK bad-ro-again ok writable: none
+HOST-CHECK bad-banner FAIL (no 'Mounted:' line)
+HOST-CHECK output-mounted-rw FAIL ('sdf1', '/mnt/output-drive', 'exfat', ['ro', 'relatime', 'fmask=0022', 'dmask=0022', 'iocharset=utf8', 'errors=remount-ro'])
+HOST-CHECK output-only-writable FAIL writable: none
+HOST-CHECK neighbour-ro ok sdf2
+HOST-CHECK output-case-folder FAIL
+HOST-CHECK output-dirty-warning FAIL our warning, not only the kernel's
+HOST-CHECK output-ro-table FAIL lsblk table after mounting
+HOST-CHECK output-banner FAIL (no 'Mounted:' line)
+HOST-CHECK output-write ok file written as examiner
+HOST-CHECK no-write-to-ro-disk ok no kernel message about a write to a read-only device
+HOST-CHECK unchanged-win.img ok before=9bf72519aef11574406475f81eda9b1e097e33d638fda67e4726fb4e3f281b6a after=9bf72519aef11574406475f81eda9b1e097e33d638fda67e4726fb4e3f281b6a
+HOST-CHECK unchanged-bad.img ok before=6e6139f1630b65ae5f7ab148eb017e866fd43ed3f23807dd16a916102cc6fa9b after=6e6139f1630b65ae5f7ab148eb017e866fd43ed3f23807dd16a916102cc6fa9b
+HOST-CHECK unchanged-disk1.img ok before=3108aac2de835c0f0235319d1ea5ceba8e72345f73065c57bde288c336b9b720 after=3108aac2de835c0f0235319d1ea5ceba8e72345f73065c57bde288c336b9b720
+HOST-CHECK unchanged-disk2.img ok before=f04c1faca618ad88e5a3e953f74f28aeeb02b8a72288650236f56bf6ec5d5ff4 after=f04c1faca618ad88e5a3e953f74f28aeeb02b8a72288650236f56bf6ec5d5ff4
+HOST-CHECK unchanged-suspect-ext4.img ok before=426b5f74e2723fe4a07a9a9da04eec74fe4aa85029ea4d3a84445f30dfb03a6e after=426b5f74e2723fe4a07a9a9da04eec74fe4aa85029ea4d3a84445f30dfb03a6e
+HOST-CHECK unchanged-suspect-fat.img ok before=c04ce0d42d0b2bc9e11128b3f0a622295d08f3c143238debfc22726be33b424d after=c04ce0d42d0b2bc9e11128b3f0a622295d08f3c143238debfc22726be33b424d
+HOST-CHECK unchanged-suspect-ntfs.img ok before=68e3c66788b58ec01978d687c2b18e4d9611d3ea0e70aec5c3c899507b3e8b3d after=68e3c66788b58ec01978d687c2b18e4d9611d3ea0e70aec5c3c899507b3e8b3d
+HOST-CHECK output-read-back FAIL ls: cannot access '/home/labuser/forensicsre-6e3/rp-old3/mnt/forensicsre': No such file or directory cat: /home/labuser/forensicsre-6e3/rp-old3/mnt/forensicsre/menu-test.txt: No such file or directory
+MENU TEST RESULT: FAIL (14 of 28 checks ok; failed: ['path', 'ntfs-mounted-ro', 'ntfs-file-read', 'ntfs-pending-log-mounted-ro', 'ntfs-pending-log-file-read', 'ntfs-banner', 'bad-banner', 'output-mounted-rw', 'output-only-writable', 'output-case-folder', 'output-dirty-warning', 'output-ro-table', 'output-banner', 'output-read-back'])

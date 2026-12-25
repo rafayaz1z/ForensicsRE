@@ -1,0 +1,314 @@
+ForensicsRE: Stage 3 code review (written 2026-12-13d, branch stage5)
+=====================================================================
+
+Scope: forensicsre/core/custody.py (with its lock, forensicsre/core/locking.py), forensicsre/core/case.py,
+forensicsre/report/save.py, forensicsre/web/server.py, forensicsre/helper/ai.py.
+Line numbers are taken from commit fc54604 (the code of these files is unchanged since the Stage 3 closing fixes
+5f0efdd and 3f3 93e598b). The review reads code; it does not re-run anything. Test evidence is named where it exists.
+
+Update after step 3 of 2026-12-13d (same day): case.json is now written atomically (case.py _write_new_json:
+<name>.partial opened "xb", flush, fsync, rename), and on Windows Python older than 3.12 is refused at start-up
+(core/pycheck.py, run.py, cli.main). The findings in the limits lists became gaps G42 to G46 in docs/GAPS.md.
+Line numbers below are those of fc54604; case.py lines after line 19 moved by the new helper.
+
+Legend for every check: YES = the code does it, with the line that shows it. PARTLY = it does part of it, the rest is
+said. NO = it does not. N/A = the check does not apply to this file.
+Checks asked for: read-only, atomic writes, path escape guard, 127.0.0.1 bind, HTML escaping, AI marked as AI and never
+a finding, no network except the local model.
+
+Summary table
+-------------
+File                 read-only   atomic writes  path guard   127.0.0.1  HTML escape  AI rules  network
+custody.py+locking   PARTLY(1)   PARTLY(2)      N/A          N/A        N/A          N/A       none
+case.py              PARTLY(3)   NO(4)          YES          N/A        N/A          N/A       none
+save.py              YES         YES            YES          N/A        YES(5)       N/A       none
+web/server.py        YES(6)      N/A            YES          YES        YES          YES(7)    127.0.0.1 only
+helper/ai.py         YES         N/A            N/A          N/A        N/A          YES       local model(8)
+(1) reading never writes; record() appends by design.  (2) append + fsync, not rename; a cut write leaves a half line
+that verify() reports.  (3) create() writes case.json once.  (4) case.json is written with write_text, not
+write-then-rename.  (5) through report/html.py.  (6) one write: the ask_answered custody entry.  (7) the web chat never
+calls the AI.  (8) other hosts only with allow_non_local true and a custody entry first.
+
+
+1. forensicsre/core/custody.py (168 lines) and forensicsre/core/locking.py (80 lines)
+====================================================================================
+
+What it does
+  The chain of custody log: cases/<ID>/custody.jsonl, one JSON entry per line. Each entry holds seq, time, actor,
+  action, detail, tool, packs, prev_hash and entry_hash (SHA-256 of the canonical entry without entry_hash).
+  verify() walks the chain and stops at the first damaged or broken line. record() adds one entry.
+  Analogy: a bound diary with numbered pages where every page repeats a fingerprint of the page before it.
+
+Read-only: PARTLY (reading never writes; writing is append-only)
+  custody.py:60       lines() reads the file line by line; damaged lines become rows with a reason, never repaired.
+  custody.py:106      verify() reads only; "at line N: <reason>" for the first problem; never "chain intact" with damage.
+  custody.py:12       docstring rule: "reading and verifying never write to the file".
+  custody.py:164      the only open for writing: mode "a" (append). No truncate, no seek, no rewrite of old lines.
+  Tests: tests/test_stage3a2_custody.py (old-format log verifies and is not written).
+
+Atomic writes: PARTLY (append, flush, fsync; not write-then-rename, which is impossible for an append-only log)
+  custody.py:164-167  open("a"), write(prefix + entry + "\n"), flush(), os.fsync().
+  custody.py:160-163  if the file does not end in "\n" (a half line from a power cut), the new entry starts on a fresh
+                      line, so the damaged bytes stay as they were and verify() still fails at them.
+  A write cut in the middle leaves a half line. That is detected (verify fails at that line), not prevented.
+
+Lock between programs (3f3)
+  custody.py:141-144  record() holds file_lock(custody.lock) around _append(): reading the last entry and appending
+                      happen together, so two programs cannot get the same seq or prev_hash.
+  custody.py:34       LOCK_TIMEOUT = 30 s; then TimeoutError (an OSError) and nothing is written.
+  locking.py:61-80    file_lock(): os.open(O_RDWR|O_CREAT) on the lock file (66), non-blocking lock tried every 50 ms
+                      until the deadline (68-73), unlock in finally (75-78), close in finally (79-80).
+  locking.py:31-34    Windows: msvcrt.locking(fd, LK_NBLCK, 1) on byte 0.
+  locking.py:47-49    POSIX: fcntl.flock(fd, LOCK_EX | LOCK_NB).
+  The operating system frees the lock if the program dies.
+  Evidence: lab/stage3f3_race.py, 3 of 3 rounds pass with the lock on Windows and Ubuntu; without the lock the chain
+  broke in 3 of 3 rounds on Windows (docs/oracle/stage3f3-race-windows-2026-12-12.txt).
+
+Path escape guard: N/A here (the log path comes from Case, which checks the case id; see case.py).
+127.0.0.1 bind, HTML escaping, AI rules: N/A.  Network: none (no socket or urllib import).
+
+Not checked / limits
+  - Tamper-evident, not tamper-proof: anyone who can write the file can rewrite every line and recompute every hash.
+    There is no outside anchor (no signature, no copy kept elsewhere).
+  - The lock is advisory: a program that does not use it (a text editor, another tool) is not stopped.
+  - seq is len(rows) + 1, so it counts damaged lines too; this is deliberate (verify still fails at the damaged line).
+  - The time comes from the local clock (utc_now); a wrong clock is not detected.
+  - Lock behaviour on network drives (SMB, NFS) was not tested.
+  - fsync on a disk that lies about write caching cannot be checked from Python.
+
+
+2. forensicsre/core/case.py (87 lines)
+=====================================
+
+What it does
+  Opens or creates a case folder cases/<ID>/ with case.json, custody.jsonl, findings.jsonl, work/ and reports/.
+  create() requires the examiner's name and the authorization confirmation (ground rule 5) and logs both.
+
+Read-only: PARTLY
+  case.py:43-56       Case.__init__ only reads case.json and builds the stores; it writes nothing.
+  case.py:67-87       create() writes: the two folders (77), case.json (83), and two custody entries (85-86).
+  case.py:58-64       reports_dir() may make the reports folder (62); nothing else.
+
+Atomic writes: NO for case.json
+  case.py:83          case.json is written with Path.write_text, not to a temporary file and then renamed. A crash
+                      during create() can leave a half-written case.json. It is written once, when the case is made,
+                      and never rewritten, so the risk is limited to the moment of creation.
+  case.py:74-75       an existing case folder is refused (FileExistsError); mkdir without exist_ok at 77 also fails if
+                      another program created it in between.
+
+Path escape guard: YES
+  case.py:15          CASE_ID_RE = ^[A-Za-z0-9][A-Za-z0-9_-]{1,63}$
+  case.py:22-27       check_case_id() uses fullmatch, so "../x", "C:\x", "/abs" and "T3B\n" (a trailing line break,
+                      which "$" alone would allow) are refused. Called in __init__ (44) and create() (68).
+  case.py:30-34       is_link(): symlink, or Windows junction through os.path.isjunction (Python 3.12 and newer).
+  case.py:36-39       refuse_link(): raises if the path is a link.
+  case.py:48-49       the case folder and its reports folder are refused when they are links.
+  case.py:58-64       reports_dir() checks the link before and after mkdir.
+  Tests: tests/test_stage3f3.py (ids, symlink and junction folders; 2 symlink tests skip on Windows, 2 junction tests
+  skip on Ubuntu).
+
+127.0.0.1 bind, HTML escaping, AI rules: N/A.  Network: none.
+
+Not checked / limits
+  - Time-of-check to time-of-use: a link created after refuse_link() and before a write is not caught.
+  - The "cases" folder itself and the project root are not checked for links.
+  - On Python 3.11 os.path.isjunction does not exist, so junctions are not detected there. FIXED 2026-12-13d for
+    Windows: Python older than 3.12 is refused at start-up; CLAUDE.md now says 3.12 or newer.
+  - case.json is not atomic (above). FIXED 2026-12-13d (see the update note at the top).
+  - Windows short names (8.3) and case-insensitive names are not a risk for ids that pass the regex, but were not
+    tested as such.
+
+
+3. forensicsre/report/save.py (211 lines)
+========================================
+
+What it does
+  run.py report: builds the report data, runs the honesty checks, and saves report.html, report.pdf and
+  honesty-notes.json in a new numbered folder cases/<ID>/reports/R000N/, then logs report_created. A report that
+  fails the honesty checks is refused: nothing is saved and report_refused is logged.
+
+Read-only: YES (evidence is never opened for writing)
+  save.py:153         _build() -> model.build_report_data(), which re-hashes evidence read-only; EvidenceStore.verify()
+                      (which writes a custody entry) is never called (docstring lines 28-29).
+  save.py:191         the saved files are read back and hashed: the fingerprint is of what is on disk.
+
+Atomic writes: YES
+  save.py:72-73       _make_folder(): mkdir without exist_ok; a taken number raises FileExistsError.
+  save.py:149-171     the number is read, the report built and checked, the folder made; if the number was taken in
+                      between, it is recomputed and rebuilt (up to NUMBER_TRIES = 20, line 51).
+  save.py:104-122     _write_new(): open(<name>.partial, "xb") (create-only, 107), write, flush, os.fsync (110), then
+                      rename to the final name (112-118), retried RENAME_TRIES = 5 times on PermissionError
+                      (antivirus, indexer); after that FilesNotSaved and the .partial file is kept (nothing is deleted).
+  save.py:64-65       _rename() is os.rename: on Windows it refuses an existing target; on POSIX it would replace one,
+                      but the folder is new and empty (made at 166), so there is nothing to replace.
+  save.py:88-90       folder fsync on POSIX only (Windows cannot open a folder for fsync).
+  save.py:178-187     every OSError while writing (disk full, I/O error) gives status files_not_saved with the list of
+                      complete files and kept .partial files; never a traceback (exit 3).
+  save.py:199-202     report_created is written LAST, after every file is saved; if it cannot be written, status
+                      not_logged (exit 3) with the saved files listed.
+  save.py:203-209     if another program wrote to the log between the check and the append, a second entry
+                      report_fingerprint_mismatch is added (an entry is never changed after it is written).
+
+Path escape guard: YES
+  save.py:148         reports = case.reports_dir(): refused when it is a symlink or junction.
+  save.py:47          REPORT_DIR_RE = R([0-9]{4,}); folder names are generated (R%04d, line 150), never taken from input.
+  File names are the fixed keys of `files` ("report.html", "report.pdf", "honesty-notes.json").
+
+HTML escaping: YES (by the report writer it calls)
+  report/html.py:83   every segment is printed with html.escape(segment_text(seg), quote=True); hidden characters
+                      are coded as [U+XXXX] first (core/codes.py). report/html.py:28 CSP: default-src 'none', no
+                      scripts, no images, no fonts.
+  Tests: tests/test_stage3d_html.py (hostile text), tests/test_stage3e3_spoofing.py.
+
+127.0.0.1 bind, AI rules: N/A.  Network: none.
+
+Not checked / limits
+  - A refused report is logged with rule ids and counts only (save.py:159), not with the problem texts.
+  - If the process is killed between the rename and report_created, a report folder exists without a custody entry;
+    the next report warns about it (model.py), but nothing repairs it.
+  - fsync on Windows covers the files, not the folder entry.
+  - The PDF is checked by pdftotext and by our own reader; no second independent PDF reader yet (gap G29).
+
+
+4. forensicsre/web/server.py (595 lines)
+=======================================
+
+What it does
+  run.py serve --case ID: a small local web page for one case: start page, findings list, one finding, saved
+  reports (served only when they match their custody entry), the Coverage Board, and a question form that calls
+  helper.chat.ask() (the same rule-made answer as run.py ask, no AI). Standard library http.server only.
+  Analogy: a reading room with one locked door on this computer; the key is a long random code in the address.
+
+127.0.0.1 bind: YES
+  server.py:61        HOST = "127.0.0.1", a constant; there is no option to change it.
+  server.py:575       httpd = Server((HOST, port), Handler).
+  server.py:544       allow_reuse_address = False; server.py:546-549 SO_EXCLUSIVEADDRUSE on Windows (no other
+                      program may bind the same port).
+  server.py:433-441   _host_ok(): exactly one Host header, equal to 127.0.0.1:PORT or localhost:PORT, else 421
+                      (against DNS rebinding).
+  server.py:443-448   _origin_ok(): a POST needs Origin http://<host>, or without Origin a Referer starting with
+                      http://<host>/, else 403 (against forms on other web sites). Used at 506-509.
+
+Token check: server.py:46 secrets; make_server() line 323 token = secrets.token_urlsafe(32) (256 bits).
+  server.py:70        TOKEN_PART: only a token-shaped first path part can match a route.
+  server.py:450-461   _match(): the raw request target (not decoded; parse_request turns a leading // into /, so the
+                      raw line is used) is fullmatched against fixed patterns (326-334); the token is compared with
+                      hmac.compare_digest (458). A wrong token, an unknown route and any other path give the same 404.
+  server.py:368-378   logging prints only the method, the route name and the status; log_error and log_message print
+                      nothing, so the token and the path never reach the terminal.
+
+Path escape guard: YES
+  server.py:326-334   routes are fixed regular expressions: finding ids F[0-9]{4,6}, report ids R[0-9]{4,9}, and
+                      the three file names report.html|report.pdf|honesty-notes.json. "..", %2e%2e, backslashes and
+                      encoded slashes cannot match.
+  server.py:189-194   _report_folders(): only folders named like R0001 that are not links.
+  server.py:255-266   report_file(): the name must be one of REPORT_FILES; the reports folder, the report folder and
+                      the file are refused when they are links.
+  server.py:239-253   file_status(): the bytes are served only when their SHA-256 equals the report_created entry of
+                      that report (compare_digest, 251), and that entry still matches its own entry_hash (228-233);
+                      otherwise 409 and a "does not match its custody entry" page (268-273). MAX_FILE 64 MiB (66, 242).
+
+Read-only: YES (one write: the ask_answered custody entry, through chat.ask)
+  server.py:298-300   ask() calls helper.chat.ask(); that is the only write (one custody entry).
+  Every other page only reads the case (findings.read, custody.lines, coverage.build_board).
+
+HTML escaping: YES
+  server.py:104-106   esc(): code_text() (hidden characters as [U+XXXX]) then html.escape(..., quote=True).
+  server.py:142-187   start, findings and finding pages: every value from the case goes through esc() (title,
+                      examiner, id, severity, confidence, source, detail, not-checked entries).
+  server.py:291       answer lines: html.escape(safe_parts(line), quote=True).
+  server.py:395-405   error pages use fixed texts only; nothing from the request is repeated.
+  server.py:76-77     PAGE_CSP: default-src 'none'; form-action 'self'; frame-ancestors 'none'; plus nosniff,
+                      no-store, X-Frame-Options DENY and a Referrer-Policy on every answer (381-393).
+
+AI marked as AI and never a finding: YES (the AI is not used here)
+  server.py:298-300   the web chat calls chat.ask() only; ai.reword() is never imported by server.py.
+
+Network: 127.0.0.1 only; the server makes no outgoing connection.
+
+Limits that protect the server
+  server.py:62-69     request line 8,192 bytes (414), path 1,024 characters (404), 50 headers (431), body 64 KB (413),
+                      socket timeout 10 s, 8 connections at once (503), DEADLINE 10 s per connection.
+  server.py:344-357   a timer shuts the socket down when the connection's deadline passes (slow clients).
+  server.py:510-535   POST: no Transfer-Encoding, Content-Length required and numeric, form type only, at most 5
+                      fields, exactly one "question".
+  Tests: tests/test_stage3i_serve.py, tests/test_stage3_closing.py; proof lab/stage3i_proof.py and
+  lab/stage3_closing_proof.py with real processes on Windows and inside the Ubuntu VM.
+
+Not checked / limits
+  - Anyone on the same computer who learns the address (terminal scroll-back, a screenshot, browser history) can read
+    the case; other local users can connect to 127.0.0.1 too. The token is the only barrier.
+  - No HTTPS (plain HTTP on the loopback interface).
+  - Finding ids in the button addresses (server.py:162 button(..., f"findings/{f.id}")) are not escaped in the form
+    action. They come from findings.py, whose ID_RE ^F\d{4,}$ (findings.py:23, checked with match) also accepts a
+    trailing line break and non-ASCII digits; neither can break out of the attribute (no quote or angle bracket), so
+    this is a nit, not a hole. findings.py is frozen and was not changed.
+  - Not tested in a real browser except the read-only report screenshots (G28); no test with a browser extension.
+  - Time-of-check to time-of-use between is_link() and read_bytes() is not closed.
+  - Thread exhaustion is limited to 8 connections; a local program that opens 8 slow connections can keep the page
+    busy for the deadline (10 s) each time.
+
+
+5. forensicsre/helper/ai.py (246 lines)
+======================================
+
+What it does
+  run.py ask --ai: optional. The rule-made answer is made and logged first (chat.ask). If the AI is on, its text is
+  sent to a local chat model for plainer wording; the reply is checked and, if it passes, printed in a labelled block
+  ABOVE the unchanged rule-made answer. The AI never decides a fact, a finding id, a guide or a suggestion.
+
+Read-only: YES
+  ai.py:89-122        load_config() only reads ai_config.json (git-ignored).
+  ai.py:206-246       reword() writes only custody entries: ai_nonlocal_send (221-222, before any non-local send) and
+                      ai_wording_used (229-232, host, model, SHA-256 of the AI text, validation result).
+
+AI marked as AI and never a finding: YES
+  ai.py:53            LABEL = "Wording by AI (not checked by the rules; the facts are below)".
+  ai.py:54            FACTS = "Facts from the rule table (unchanged):".
+  ai.py:242-245       the AI lines are printed between LABEL and FACTS, each line coded once (origin coded_quoted).
+  cli.py:234-249      cmd_ask(): the AI lines are only printed (say_parts); the rule-made answer is printed after them
+                      unchanged. ai.py has no import of findings and never calls findings.add; no report reads AI text.
+  ai.py:153-176       validate(): no text, too long (MAX_REPLY 8,000), control or hidden characters, a missing finding
+                      id of the rule answer, a finding id not in the sent text, STRICT_CHECKS (63-71: web address,
+                      backtick, $ | ; > <, &&, drive or slash path), new numbers, a verdict word -> refused with a
+                      reason; the rule-made answer is printed anyway.
+
+No network except the local model: YES (unless the owner switches on allow_non_local)
+  ai.py:51-52         DEFAULTS: enabled false, base_url http://127.0.0.1:1234/v1, allow_non_local false.
+  ai.py:101-102       AI off unless enabled is exactly true; model name required (103-104).
+  ai.py:110-121       base_url must be http or https with a host; user, password, query and fragment refused.
+  ai.py:125-142       is_local(): a literal loopback address (IPv4-mapped ::ffff:127.0.0.1 refused), or "localhost"
+                      when every address it resolves to is loopback.
+  ai.py:217-225       a non-local host is refused unless allow_non_local is true, and then only after the
+                      ai_nonlocal_send custody entry is written; if that entry fails, nothing is sent.
+  ai.py:79-86         opener(): no proxy handler (proxy environment variables ignored), redirects never followed.
+  ai.py:179-203       _call(): one POST to <base_url>/chat/completions, timeout 1 to 300 s, reply read up to
+                      MAX_RESPONSE 256 KiB (60), JSON in the OpenAI chat format only.
+  ai.py:145-150       sent_text(): what is sent is the rule-made answer as printed, with custody messages (origin
+                      "evidence") replaced by "[custody message left out]"; never evidence files or the question.
+  Only ai.py and web/server.py import socket or urllib in forensicsre/ (checked with grep).
+
+127.0.0.1 bind, path guard, HTML escaping: N/A (no server, no file paths from input, terminal output only, coded
+through core/terminal.py).
+
+Not checked / limits
+  - Never run against a real model: tested only with a fake local server (tests/test_stage3j_ai.py,
+    lab/stage3j_proof.py); the LM Studio model name is still empty (gap G37).
+  - "localhost" is resolved in is_local() and again by urllib when connecting; a change of name resolution between
+    the two is not caught (a hosts-file change on the same computer).
+  - The validator checks words, ids, numbers and patterns. It cannot tell whether the AI changed the meaning of a
+    sentence without using any of them; that is why the AI text is labelled and the rule-made facts follow unchanged.
+  - Finding titles copied from evidence are part of the sent text, so text in evidence can try to instruct the model
+    (prompt injection); the reply still has to pass validate() and is labelled as AI wording.
+  - With allow_non_local and https, certificate checking is urllib's default; not tested.
+  - The web page never offers the AI (by design); only run.py ask --ai uses it.
+
+
+6. Cross-file "not checked" list
+================================
+  - No independent security review or fuzzing tool was run on these files; the evidence is the project's own tests,
+    proof scripts and the race script.
+  - Debian was not tested (G13); Windows 11 and Ubuntu 26.04.1 only.
+  - Behaviour on network drives, FAT-formatted case folders (no fsync of folders, no locks) and read-only media was
+    not tested.
+  - Python versions other than 3.14 were not tested (G22 for the rule engine; isjunction for case.py).

@@ -1,0 +1,44 @@
+rx-16 (2026-12-22): the rest of MIPS MSA, MIPS16e and microMIPS against GNU objdump 2.45.90 (Ubuntu VM), word by word.
+
+1. MSA (lab/msa2_words.py 60000 16: 60,000 random MSA words and 6,000 MSA branch words; lab/msa2_run.sh;
+   mips-linux-gnu-objdump -m mips:isa32r5 -M msa, -EL and -EB; mips64-linux-gnuabi64-objdump -m mips:isa64r5 -M msa,gpr-names=64):
+   (the big-end file reads the same little-end bytes the other way round, so it holds far fewer MSA words)
+lab\out\msa2-el.txt (32 bits, little end): equal 28349, different 0, only ours 0, read by objdump only 0 (most: )
+lab\out\msa2-eb.txt (32 bits, big end): equal 414, different 0, only ours 0, read by objdump only 0 (most: )
+lab\out\msa2-64.txt (64 bits, little end): equal 28354, different 0, only ours 0, read by objdump only 0 (most: )
+
+2. microMIPS (lab/mm_words.py micromips 60000 16; lab/mm_run.sh; objdump -b binary -m mips:micromips -EB, which reads
+   microMIPS64 with every ASE: so the 64-bit words are compared with bits=64). mm-short: every 16-bit word; mm-long: 60,000
+   random 32-bit words; mm-pools: every second half of POOL32A, B and C with registers 5 and 6; mm-pool32a0: POOL32A with
+   zero registers; mm-pool32i: every POOL32I sub-code. "read by objdump only": words we leave as numbers (cop2, floating
+   point POOL32F, 64-bit POOL32S, DSP, MT, virtualisation, MSA arithmetic, and register lists objdump writes as
+   "UNKNOWN" or empty).
+lab\out\mm-short.txt (micromips): equal 20608, different 0, only ours 0, read by objdump only 0 (most: )
+lab\out\mm-long.txt (micromips): equal 47613, different 0, only ours 0, read by objdump only 1487 (most: cop2 172, dext 78, dins 58, sdm 42, swm 37, ldm 36, nmsub.ps 30, lwm 29, st.b 29, nmadd.d 29, nmadd.ps 28, madd.s 27)
+lab\out\mm-pools.txt (micromips): equal 131039, different 0, only ours 0, read by objdump only 11006 (most: cop2 8192, addq.ph 32, muleq_s.w.phl 32, fork 32, mul.ph 32, repl.ph 32, addqh.ph 32, muleq_s.w.phr 32, precr.qb.ph 32, addqh.w 32, muleu_s.ph.qbl 32, precrq.qb.ph 32)
+lab\out\mm-pool32i.txt (micromips): equal 164, different 0, only ours 0, read by objdump only 0 (most: )
+lab\out\mm-pool32a0.txt (micromips): equal 12243, different 0, only ours 0, read by objdump only 33057 (most: cop2 24576, addq.ph 96, muleq_s.w.phl 96, fork 96, mul.ph 96, repl.ph 96, addqh.ph 96, muleq_s.w.phr 96, precr.qb.ph 96, addqh.w 96, muleu_s.ph.qbl 96, precrq.qb.ph 96)
+
+3. MIPS16e (lab/mm_words.py mips16 60000 16; lab/m16_asm.py puts the words into an assembled MIPS16 function so objdump reads
+   them from an ELF whose flags say plain MIPS16e; lab/m16_run.sh; 32 bits and 64 bits). m16-short: every 16-bit word but
+   EXTEND and JAL; m16-ext: 60,000 random EXTEND pairs; m16-jal: 60,000 JAL/JALX; m16-svrs: every EXTEND value with five
+   save/restore words. "read by objdump only": asmacro and entry/exit (MIPS16e2 and the original MIPS16, not read by us).
+lab\out\m16-short.txt (mips16): equal 49554, different 0, only ours 0, read by objdump only 64 (most: entry 40, exit 24)
+lab\out\m16-ext.txt (mips16): equal 47323, different 0, only ours 0, read by objdump only 2134 (most: asmacro 2074, entry 38, exit 22)
+lab\out\m16-jal.txt (mips16): equal 60000, different 0, only ours 0, read by objdump only 0 (most: )
+lab\out\m16-svrs.txt (mips16): equal 10240, different 0, only ours 0, read by objdump only 0 (most: )
+lab\out\m16-short-64.txt (mips16): equal 60898, different 0, only ours 0, read by objdump only 64 (most: entry 40, exit 24)
+lab\out\m16-ext-64.txt (mips16): equal 57394, different 0, only ours 0, read by objdump only 2134 (most: asmacro 2074, entry 38, exit 22)
+lab\out\m16-svrs-64.txt (mips16): equal 10240, different 0, only ours 0, read by objdump only 0 (most: )
+
+4. Own programs (lab/demo_files/mips16: m16prog.s assembled with GNU as, ordinary MIPS calling MIPS16e with jalx; mmprog.c
+   built with clang 21 -mmicromips -O1 -fno-builtin; lab/prog_run.sh; objdump -d): the product's own listing (risc.Program),
+   only the functions marked MIPS16 or microMIPS, address by address.
+functions in MIPS16e or microMIPS: {'0x400114': 'MIPS16e', '0x400170': 'MIPS16e'}
+lab\demo_files\mips16\m16prog: equal 48, different 0, missing in ours 0; not decoded by us: 0
+functions in MIPS16e or microMIPS: {'0x400110': 'microMIPS', '0x400130': 'microMIPS'}
+lab\demo_files\mips16\mmprog: equal 57, different 0, missing in ours 0; not decoded by us: 0
+
+Failed on the way: clang --target=mips-linux-gnu -mips16 crashed ("fatal error: error in backend: Not supported instr"), so the
+MIPS16e program is hand-written assembly; objdump -M micromips / -M mips16 with -m mips:isa32r5 did not switch the mode (the
+machines mips:micromips and mips:16 do); gpr-names=n64 is not an objdump value (64 is).

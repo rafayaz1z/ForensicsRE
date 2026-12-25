@@ -1,0 +1,74 @@
+Stage 3f tamper check, Windows 11, commit 532aed8, 2026-12-12. A throw-away copy of cases/DC3F-WIN (plus packs/) in the git-ignored lab/out/tamper-3f; one custody line changed in the COPY only by a scratch script; the original case verified intact at the end. Output copied unchanged from lab/out/donecheck-tamper.txt.
+
+Tamper check (throw-away copy of cases/DC3F-WIN with packs/ in lab/out/tamper-3f; custody line 3 action 'evidence_added' changed to 'changed by hand' in the copy only)
+
+$ py -3.14 run.py --root lab/out/tamper-3f custody verify --case DC3F-WIN
+FAILED at line 3: content was changed after it was written (entry_hash does not match) (7 lines). The chain is NOT intact. The file was not changed.
+Fingerprint of the last readable entry (not a valid final fingerprint): fd1d97b5b64e9f20054a1f301b4a5269ecd3ff69709fc5ba5f6871925ba63d44
+(exit 2)
+
+$ py -3.14 run.py --root lab/out/tamper-3f report --case DC3F-WIN --format both
+WARNING: the custody log is NOT intact. The report was saved and says so; its report_created entry records custody_intact: false.
+Report R0003 saved in lab\out\tamper-3f\cases\DC3F-WIN\reports\R0003
+  report.html  10100 bytes  sha256 7041713ae81662dec92d4c735b387f6064c1ff5ebe49d8ab686cde7792305d5e
+  report.pdf  22756 bytes  sha256 585a3f508f2816e5579f83160f040668882a2d35ee9891a654626fe6e0476456
+  honesty-notes.json  42 bytes  sha256 88c7265eebc55cca50c5d7904c6f151ff3a88ccf3582831a3f25cd5b29e984f6
+Custody entry report_created added (seq 8).
+(exit 0)
+
+$ py -3.14 lab/stage3f_donecheck.py DC3F-WIN --root lab/out/tamper-3f
+Done-check of case DC3F-WIN (root lab/out/tamper-3f), Python 3.14.6
+custody verify: FAILED at line 3: content was changed after it was written (entry_hash does not match) (8 lines)
+report_created entries: 3; report_refused entries: 0
+
+== R0001 (custody seq 6): formats ['html', 'pdf'], rechecked True, custody_intact True, fingerprint_mismatch False, honesty notes 0, report time 2026-12-12T11:14:53+00:00
+   files in folder: ['honesty-notes.json', 'report.html', 'report.pdf']; not in the entry: none
+   honesty-notes.json: 42 bytes, sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511 -> MATCHES
+   report.html: 9811 bytes, sha256 ff8ebfd6870001449239f0e5c92932818e155adb6155f82acf7e2462532c4776 -> MATCHES
+   report.pdf: 22099 bytes, sha256 f727b2bc8b2bb8693634cb08a7494f9ddecd809d6f208ed10f04f7e075ad1c0a -> MATCHES
+   | Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.
+   | Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: c741dc9495d7a9ca0a0b93c54b536beab4f47176d087249452484101b8683eea. Saving this report adds a "report_created" entry after it, so the log's current final fingerprint is different; that entry records this value.
+   report number line: yes
+   report time line: yes
+   fingerprint line = prev_hash = fingerprint_shown: yes
+   'none found' lines say 'does not mean the file is safe': yes
+
+== R0002 (custody seq 7): formats ['html', 'pdf'], rechecked True, custody_intact True, fingerprint_mismatch False, honesty notes 0, report time 2026-12-12T11:14:53+00:00
+   files in folder: ['honesty-notes.json', 'report.html', 'report.pdf']; not in the entry: none
+   honesty-notes.json: 42 bytes, sha256 2c8d5a01e1335df56416894a4a82b7b20a6a33689a9bb9221673a2fa357c8d9c -> MATCHES
+   report.html: 9811 bytes, sha256 45de59375fa4370d51123af931999ffb9f9d238e35f25e91fa869ec3963f430b -> MATCHES
+   report.pdf: 22099 bytes, sha256 90958a97228c13d07b8ac35cce4f21a2039932af01e9b5a04b3f196d89f19755 -> MATCHES
+   | Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.
+   | Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: 50e5b7f4d5bb483b11daf5e5ec50f284572a8600d65afc703863f9af73a9dda5. Saving this report adds a "report_created" entry after it, so the log's current final fingerprint is different; that entry records this value.
+   report number line: yes
+   report time line: yes
+   fingerprint line = prev_hash = fingerprint_shown: yes
+   'none found' lines say 'does not mean the file is safe': yes
+
+== R0003 (custody seq 8): formats ['html', 'pdf'], rechecked True, custody_intact False, fingerprint_mismatch False, honesty notes 0, report time 2026-12-12T11:15:25+00:00
+   files in folder: ['honesty-notes.json', 'report.html', 'report.pdf']; not in the entry: none
+   honesty-notes.json: 42 bytes, sha256 88c7265eebc55cca50c5d7904c6f151ff3a88ccf3582831a3f25cd5b29e984f6 -> MATCHES
+   report.html: 10100 bytes, sha256 7041713ae81662dec92d4c735b387f6064c1ff5ebe49d8ab686cde7792305d5e -> MATCHES
+   report.pdf: 22756 bytes, sha256 585a3f508f2816e5579f83160f040668882a2d35ee9891a654626fe6e0476456 -> MATCHES
+   | Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.
+   report number line: yes
+   report time line: yes
+   no final fingerprint line: yes
+   says NOT intact: yes
+   'cannot be trusted' sentences: yes
+   'none found' lines say 'does not mean the file is safe': yes
+
+report folders: ['R0001', 'R0002', 'R0003']; without a report_created entry: none
+RESULT: all checks passed
+(exit 0)
+
+== the R0003 report.html lines about custody
+  | Custody log: the chain is NOT intact (see Warnings and Chain of custody).
+  | The custody log is NOT intact: "at line 3: content was changed after it was written (entry_hash does not match)". No final fingerprint is given for it.
+  | Custody check: the chain is NOT intact: "at line 3: content was changed after it was written (entry_hash does not match)". The log file was not changed.
+  | These pack versions are read from a custody log that failed verification, so they cannot be trusted.
+  | These work-file fingerprints are compared with a custody log that failed verification, so they cannot be trusted.
+
+== original case unchanged:
+OK: chain intact (7 entries)
+Final fingerprint of the log: fd1d97b5b64e9f20054a1f301b4a5269ecd3ff69709fc5ba5f6871925ba63d44

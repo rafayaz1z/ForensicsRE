@@ -1,0 +1,43 @@
+suspect-ext4.img: needs_recovery is set (Journal start: 1)
+WARNING: Number of clusters for 32 bit FAT is less then suggested minimum.
+/home/labuser/forensicsre-6e3/final-uefi-plain/suspect-ntfs.img is not a block device.
+mkntfs forced anyway.
+The sector size was not specified for /home/labuser/forensicsre-6e3/final-uefi-plain/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 512 bytes.
+The partition start sector was not specified for /home/labuser/forensicsre-6e3/final-uefi-plain/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of sectors per track was not specified for /home/labuser/forensicsre-6e3/final-uefi-plain/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of heads was not specified for /home/labuser/forensicsre-6e3/final-uefi-plain/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+To boot from a device, Windows needs the 'partition start sector', the 'sectors per track' and the 'number of heads' to be set.
+Windows will not be able to boot from this device.
+b43d50b7f14f482e9062124febc2a11f59dc6a5348897cceaea4ce814a6a64f9  disk1.img
+f05d2f7d060da0229f33cd4bb740f63a8b21478d17d6fd43d5c92861c5e2c05c  disk2.img
+16882d29613647f367282ec2f5db0ec5d47bfd85b5f846d4e168a1e049debb79  suspect-ext4.img
+035a3d0c9f445b5d0321f32421ae2db6e918c8258a3334973a4377b594098371  suspect-fat.img
+381c0e1997e46085623f7b73015c3427216686cd3eaba655de4f4adf85a3501a  suspect-ntfs.img
+== plain: linux /live/vmlinuz-6.12.121+deb13-amd64 boot=live components live-media=/dev/disk/by-label/FORENSICSRE nopersistence username=examiner hostname=forensicsre locales=en_US.UTF-8 printk.devkmsg=on console=tty0 console=ttyS0,115200n8 findiso=${iso_path} forensicsre.selftest=1
+== plain: initrd /live/initrd.img-6.12.121+deb13-amd64
+BdsDxe: starting Boot0005 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-4.1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x7,0x0)/USB(0x0,0x0)
+HOST-CHECK disks-unchanged ok
+HOST-CHECK suspects-unchanged ok suspect-ext4 before=16882d29613647f367282ec2f5db0ec5d47bfd85b5f846d4e168a1e049debb79 after=16882d29613647f367282ec2f5db0ec5d47bfd85b5f846d4e168a1e049debb79
+HOST-CHECK suspects-unchanged ok suspect-fat before=035a3d0c9f445b5d0321f32421ae2db6e918c8258a3334973a4377b594098371 after=035a3d0c9f445b5d0321f32421ae2db6e918c8258a3334973a4377b594098371
+HOST-CHECK suspects-unchanged ok suspect-ntfs before=381c0e1997e46085623f7b73015c3427216686cd3eaba655de4f4adf85a3501a after=381c0e1997e46085623f7b73015c3427216686cd3eaba655de4f4adf85a3501a
+HOST-CHECK uefi-boot ok (efi: EFI v2.7 by Ubuntu distribution of EDK II)
+HOST-CHECK secure-boot-state: Secure boot disabled
+guard: first FRE-GUARD line at 7.947943 s, first mount of an sd/vd disk at 49.069532 s; disks mounted: ['vda']; mounted before the guard: none
+GUARD ORDER RESULT: PASS
+  release: ok commit=69976db sha256=dc521ee14b69ae0b94158af428d6a0a67e475ea5a8c93c7c442f973b96352d07 built=20261214-121951
+  ro: ok sda ro=1
+  ro: ok sdb ro=1
+  ro: ok sdd ro=1
+  ro: ok vda ro=1
+  ro: ok vdb ro=1
+  write-refused: ok vda (dd: error writing '/dev/vda': Operation not permitted )
+  mount-ro: ok vda options=ro,relatime,norecovery
+  touch-refused: ok vda
+  no-swap: ok
+  start: ok ForensicsRE 0.1.0; python 3.13.5
+  image-copy: ok vda sha256=b43d50b7f14f482e9062124febc2a11f59dc6a5348897cceaea4ce814a6a64f9
+  analyze: ok findings=1
+  report: ok R0001
+  custody: ok Final fingerprint of the log: da6e42baafd9eca1c7919de1a0f4b5484ce921f4ff171e97907944246680c144
+begin seen: True; script says: PASS; missing: none; failed: none; read-only disks: ['sda', 'sdb', 'sdd', 'vda', 'vdb']
+BOOT TEST RESULT: PASS

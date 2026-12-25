@@ -1,0 +1,22 @@
+Leak check, live-usb, 2026-12-14 (after the sudo set-up of the morning). The VM password itself was NOT used in any
+search. Searched for the text "sudo -S" and for "NOPASSWD"; only file names and line numbers are recorded.
+
+Windows, D:\ForensicsRE working tree including git-ignored files (grep -rnI, .git excluded):
+  "sudo -S": no file.    "NOPASSWD": no file.
+Git history: git grep over every commit of every ref (git rev-list --all), git log -p --all, commit messages:
+  "sudo -S": 0 lines.    "NOPASSWD": 0 lines.
+  Control: FRE-GUARD found in 27 working-tree files, 85 file versions in history, 277 git log -p lines.
+VM forensicsre-vm, /home/labuser (sudo grep -rnI, so the root-owned build folders were read too):
+  "sudo -S": 0 files.
+  "NOPASSWD": 20 hits, all Debian package files inside the 4 live-build chroots (one per build):
+    <live-chroot>/usr/lib/live/config/0040-sudo:68                  (live-config, 4 copies)
+    <live-chroot>/usr/share/doc/sudo/examples/sudoers:72,105,132     (sudo examples, 4 copies)
+    <live-chroot>/usr/share/doc/sudo/examples/sudoers.dist:128       (4 copies)
+  Control: FRE-GUARD found in 153 files.
+VM /etc outside /etc/sudoers.d, "NOPASSWD": /etc/cloud/cloud.cfg:99 (package cloud-init-base, Ubuntu default).
+VM /home/labuser/.bash_history: dated Dec 12, not changed since (ssh commands do not write it).
+
+Not searched: this assistant's own conversation transcript under D:\ClaudeData (not readable here). The password
+appeared there once in the morning's command that created /etc/sudoers.d/forensicsre (sent to sudo -S on stdin);
+the text "sudo -S" itself is therefore in that transcript. /root/.bash_history was not read (permission denied
+for the listing; not searched with sudo).

@@ -1,0 +1,14 @@
+REAL FILES
+Windows says / ForensicsRE says: files
+  Valid / match: 1500
+signer name: {'equal': 1500}
+not equal: 0
+COPIES
+Windows says / ForensicsRE says: files
+  HashMismatch / mismatch: 80
+  NotSigned / mismatch: 40
+  Valid / match: 80
+signer name: {'equal': 158, 'different': 2}
+not equal: 40
+  NotSigned / mismatch (the hash of the file now is not the hash stored in the signature; 8 bytes follow the signature, which is normally the last part of the file): D:\ForensicsRE\lab\out\sig-copies\00-added.dll.bin
+  NotSigned / mismatch (the hash of the file now is not the hash stored in the signature; 8 bytes follow the signature, which is normally the last part of the file): D:\ForensicsRE\lab\out\sig-copies\01-added.dll.bin

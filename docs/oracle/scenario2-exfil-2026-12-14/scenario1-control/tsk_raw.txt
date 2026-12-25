@@ -1,0 +1,141 @@
+Sleuth Kit 4.12.1
+$ mmls IMAGE
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
+
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000002047   0000002048   Unallocated
+002:  000:000   0000002048   0002869247   0002867200   NTFS / exFAT (0x07)
+003:  000:001   0002869248   0004098047   0001228800   Win95 FAT32 (0x0c)
+004:  -------   0004098048   0004194303   0000096256   Unallocated
+
+partition at sector 2048: fsstat exit 0, type NTFS
+$ fls -r -p -o 2048 IMAGE (exit 0)
+r/r 4-128-1:	$AttrDef
+r/r 8-128-2:	$BadClus
+r/r 8-128-1:	$BadClus:$Bad
+r/r 6-128-1:	$Bitmap
+r/r 7-128-1:	$Boot
+d/d 11-144-2:	$Extend
+r/r 25-144-2:	$Extend/$ObjId:$O
+r/r 24-144-3:	$Extend/$Quota:$O
+r/r 24-144-2:	$Extend/$Quota:$Q
+r/r 26-144-2:	$Extend/$Reparse:$R
+r/r 2-128-1:	$LogFile
+r/r 0-128-1:	$MFT
+r/r 1-128-1:	$MFTMirr
+r/r 9-128-2:	$Secure:$SDS
+r/r 9-144-3:	$Secure:$SDH
+r/r 9-144-4:	$Secure:$SII
+r/r 10-128-1:	$UpCase
+r/r 10-128-2:	$UpCase:$Info
+r/r 3-128-3:	$Volume
+d/d 106-144-2:	Pictures
+r/r 107-128-2:	Pictures/site_photo.jpg
+d/d 64-144-2:	Projects
+d/d 65-144-2:	Projects/Falcon
+r/r 94-128-2:	Projects/Falcon/falcon_costs_29.csv
+r/r 68-128-2:	Projects/Falcon/falcon_archive_03.zip
+r/r 72-128-2:	Projects/Falcon/falcon_archive_07.zip
+r/r 76-128-2:	Projects/Falcon/falcon_archive_11.zip
+r/r 80-128-2:	Projects/Falcon/falcon_archive_15.zip
+r/r 84-128-2:	Projects/Falcon/falcon_archive_19.zip
+r/r 88-128-2:	Projects/Falcon/falcon_archive_23.zip
+r/r 92-128-2:	Projects/Falcon/falcon_archive_27.zip
+r/r 96-128-2:	Projects/Falcon/falcon_archive_31.zip
+r/r 100-128-2:	Projects/Falcon/falcon_archive_35.zip
+r/r 66-128-2:	Projects/Falcon/falcon_costs_01.csv
+r/r 70-128-2:	Projects/Falcon/falcon_costs_05.csv
+r/r 74-128-2:	Projects/Falcon/falcon_costs_09.csv
+r/r 78-128-2:	Projects/Falcon/falcon_costs_13.csv
+r/r 82-128-2:	Projects/Falcon/falcon_costs_17.csv
+r/r 86-128-2:	Projects/Falcon/falcon_costs_21.csv
+r/r 90-128-2:	Projects/Falcon/falcon_costs_25.csv
+r/r 98-128-2:	Projects/Falcon/falcon_costs_33.csv
+r/r 102-128-2:	Projects/Falcon/falcon_costs_37.csv
+r/r 69-128-2:	Projects/Falcon/falcon_design_04.txt
+r/r 73-128-2:	Projects/Falcon/falcon_design_08.txt
+r/r 77-128-2:	Projects/Falcon/falcon_design_12.txt
+r/r 81-128-2:	Projects/Falcon/falcon_design_16.txt
+r/r 85-128-2:	Projects/Falcon/falcon_design_20.txt
+r/r 89-128-2:	Projects/Falcon/falcon_design_24.txt
+r/r 93-128-2:	Projects/Falcon/falcon_design_28.txt
+r/r 97-128-2:	Projects/Falcon/falcon_design_32.txt
+r/r 101-128-2:	Projects/Falcon/falcon_design_36.txt
+r/r 105-128-2:	Projects/Falcon/falcon_design_40.txt
+r/r 67-128-2:	Projects/Falcon/falcon_report_02.pdf
+r/r 71-128-2:	Projects/Falcon/falcon_report_06.pdf
+r/r 75-128-2:	Projects/Falcon/falcon_report_10.pdf
+r/r 79-128-2:	Projects/Falcon/falcon_report_14.pdf
+r/r 83-128-2:	Projects/Falcon/falcon_report_18.pdf
+r/r 87-128-2:	Projects/Falcon/falcon_report_22.pdf
+r/r 91-128-2:	Projects/Falcon/falcon_report_26.pdf
+r/r 95-128-2:	Projects/Falcon/falcon_report_30.pdf
+r/r 99-128-2:	Projects/Falcon/falcon_report_34.pdf
+-/r * 103-128-2:	Projects/Falcon/falcon_report_38.pdf
+-/r * 104-128-2:	Projects/Falcon/falcon_archive_39.zip
+V/V 108:	$OrphanFiles
+-/r * 16:	$OrphanFiles/OrphanFile-16
+-/r * 17:	$OrphanFiles/OrphanFile-17
+-/r * 18:	$OrphanFiles/OrphanFile-18
+-/r * 19:	$OrphanFiles/OrphanFile-19
+-/r * 20:	$OrphanFiles/OrphanFile-20
+-/r * 21:	$OrphanFiles/OrphanFile-21
+-/r * 22:	$OrphanFiles/OrphanFile-22
+-/r * 23:	$OrphanFiles/OrphanFile-23
+
+left out at sector 2048: {'virtual or orphan': 9, 'volume label': 0, 'named stream': 9}
+partition at sector 2869248: fsstat exit 0, type FAT32
+$ fls -r -p -o 2869248 IMAGE (exit 0)
+r/r 3:	USBSTICK    (Volume Label Entry)
+d/d 5:	Falcon
+r/r 135:	Falcon/falcon_costs_01.csv
+r/r 137:	Falcon/misc_5.csv
+r/r * 138:	Falcon/_ALCON~1.PDF
+r/r 141:	Falcon/old_notes_2.txt
+r/r 144:	Falcon/falcon_design_04.txt
+r/r 146:	Falcon/backup_8.pdf
+r/r 148:	Falcon/x11.txt
+r/r 150:	Falcon/tmp_14.csv
+r/r 153:	Falcon/falcon_archive_07.zip
+r/r * 156:	Falcon/falcon_design_08.txt
+r/r * 159:	Falcon/falcon_costs_09.csv
+r/r 162:	Falcon/falcon_report_10.pdf
+r/r * 165:	Falcon/falcon_archive_11.zip
+r/r * 168:	Falcon/falcon_design_12.txt
+r/r 171:	Falcon/falcon_costs_13.csv
+r/r * 174:	Falcon/falcon_report_14.pdf
+r/r * 177:	Falcon/falcon_archive_15.zip
+r/r 180:	Falcon/falcon_design_16.txt
+r/r 183:	Falcon/falcon_costs_17.csv
+r/r * 186:	Falcon/falcon_report_18.pdf
+r/r 189:	Falcon/falcon_archive_19.zip
+r/r 192:	Falcon/falcon_design_20.txt
+r/r * 195:	Falcon/falcon_costs_21.csv
+r/r 198:	Falcon/falcon_report_22.pdf
+r/r 201:	Falcon/falcon_archive_23.zip
+r/r * 204:	Falcon/falcon_design_24.txt
+r/r 207:	Falcon/falcon_costs_25.csv
+r/r 210:	Falcon/falcon_report_26.pdf
+r/r * 213:	Falcon/falcon_archive_27.zip
+r/r 216:	Falcon/falcon_design_28.txt
+r/r 219:	Falcon/falcon_costs_29.csv
+r/r * 222:	Falcon/falcon_report_30.pdf
+r/r 225:	Falcon/falcon_archive_31.zip
+r/r 228:	Falcon/falcon_design_32.txt
+r/r 231:	Falcon/falcon_costs_33.csv
+r/r 234:	Falcon/falcon_report_34.pdf
+r/r 237:	Falcon/falcon_archive_35.zip
+r/r 240:	Falcon/falcon_design_36.txt
+r/r 243:	Falcon/falcon_costs_37.csv
+r/r 246:	Falcon/falcon_report_38.pdf
+r/r 249:	Falcon/falcon_archive_39.zip
+r/r 252:	Falcon/falcon_design_40.txt
+v/v 19621123:	$MBR
+v/v 19621124:	$FAT1
+v/v 19621125:	$FAT2
+V/V 19621126:	$OrphanFiles
+
+left out at sector 2869248: {'virtual or orphan': 4, 'volume label': 1, 'named stream': 0}

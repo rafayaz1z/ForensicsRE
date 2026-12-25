@@ -1,0 +1,98 @@
+Oracle: GNU readelf (GNU Binutils for Ubuntu) 2.46
+
+### /bin/ls
+
+SHA-256 `f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02`, 11807104 bytes
+
+| Field | Result | Ours | readelf |
+|---|---|---|---|
+| class | PASS | 'ELF64' | 'ELF64' |
+| endian | PASS | 'little' | 'little' |
+| type | PASS | 3 | 3 |
+| entry_point | PASS | 1087792 | 1087792 |
+| phnum | PASS | 15 | 15 |
+| shnum | PASS | 34 | 34 |
+| segments | PASS | 15 items | 15 items |
+| interpreter | PASS | '/lib64/ld-linux-x86-64.so.2' | '/lib64/ld-linux-x86-64.so.2' |
+| sections | PASS | 34 items | 34 items |
+| needed | PASS | 6 items | 6 items |
+| rpath | PASS | None | None |
+| runpath | PASS | None | None |
+| dynamic_symbols | PASS | 306 | 306 |
+| imports | PASS | 305 items | 305 items |
+| stripped | PASS | True | True |
+| build_id | PASS | '1fb6b102c123cbc300395919f1c5072c745dd8aa' | '1fb6b102c123cbc300395919f1c5072c745dd8aa' |
+| nx | PASS | 'yes' | 'yes' |
+| pie | PASS | 'yes' | 'yes' |
+| relro | PASS | 'full' | 'full' |
+| canary | PASS | 'yes' | 'yes' |
+| fortify | PASS | 'yes' | 'yes' |
+
+Result: 21/21 fields match.
+
+### /usr/bin/ssh
+
+SHA-256 `af809334cc71603f0e27a53e2234e15bd3c36503b3af7d367d103d2db2ffc15f`, 924800 bytes
+
+| Field | Result | Ours | readelf |
+|---|---|---|---|
+| class | PASS | 'ELF64' | 'ELF64' |
+| endian | PASS | 'little' | 'little' |
+| type | PASS | 3 | 3 |
+| entry_point | PASS | 71664 | 71664 |
+| phnum | PASS | 14 | 14 |
+| shnum | PASS | 32 | 32 |
+| segments | PASS | 14 items | 14 items |
+| interpreter | PASS | '/lib64/ld-linux-x86-64.so.2' | '/lib64/ld-linux-x86-64.so.2' |
+| sections | PASS | 32 items | 32 items |
+| needed | PASS | 5 items | 5 items |
+| rpath | PASS | None | None |
+| runpath | PASS | None | None |
+| dynamic_symbols | PASS | 399 | 399 |
+| imports | PASS | 385 items | 385 items |
+| stripped | PASS | True | True |
+| build_id | PASS | '6ec677f5c31dd2938a2454c2b214811028cdee7d' | '6ec677f5c31dd2938a2454c2b214811028cdee7d' |
+| nx | PASS | 'yes' | 'yes' |
+| pie | PASS | 'yes' | 'yes' |
+| relro | PASS | 'full' | 'full' |
+| canary | PASS | 'yes' | 'yes' |
+| fortify | PASS | 'yes' | 'yes' |
+
+Result: 21/21 fields match.
+
+### /lib/x86_64-linux-gnu/libc.so.6
+
+SHA-256 `84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476`, 2190608 bytes
+
+| Field | Result | Ours | readelf |
+|---|---|---|---|
+| class | PASS | 'ELF64' | 'ELF64' |
+| endian | PASS | 'little' | 'little' |
+| type | PASS | 3 | 3 |
+| entry_point | PASS | 174112 | 174112 |
+| phnum | PASS | 15 | 15 |
+| shnum | PASS | 64 | 64 |
+| segments | PASS | 15 items | 15 items |
+| interpreter | PASS | '/lib64/ld-linux-x86-64.so.2' | '/lib64/ld-linux-x86-64.so.2' |
+| sections | PASS | 64 items | 64 items |
+| needed | PASS | 1 items | 1 items |
+| rpath | PASS | None | None |
+| runpath | PASS | None | None |
+| dynamic_symbols | PASS | 3189 | 3189 |
+| imports | PASS | 20 items | 20 items |
+| stripped | PASS | True | True |
+| build_id | PASS | 'bafde70e5a4c09180547ce14c4440421e46a7a5c' | 'bafde70e5a4c09180547ce14c4440421e46a7a5c' |
+| nx | PASS | 'yes' | 'yes' |
+| pie | PASS | 'yes' | 'yes' |
+| relro | PASS | 'full' | 'full' |
+| canary | PASS | 'yes' | 'yes' |
+| fortify | PASS | 'yes' | 'yes' |
+
+Result: 21/21 fields match.
+
+TOTAL MISMATCHES: 0
+Thu Dec 10 06:39:08 PM PKT 2026
+GNU readelf (GNU Binutils for Ubuntu) 2.46
+f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02  /bin/ls
+af809334cc71603f0e27a53e2234e15bd3c36503b3af7d367d103d2db2ffc15f  /usr/bin/ssh
+84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476  /lib/x86_64-linux-gnu/libc.so.6

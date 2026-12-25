@@ -1,0 +1,7 @@
+{
+  "id": "team_workers",
+  "name": "Team workers",
+  "description": "Extra computers that take processing jobs from the main computer.",
+  "status": "reserved",
+  "stage": 11
+}

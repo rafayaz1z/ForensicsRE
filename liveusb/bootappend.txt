@@ -1,0 +1,1 @@
+boot=live components live-media=/dev/disk/by-label/@LABEL@ nopersistence username=examiner hostname=forensicsre locales=en_US.UTF-8 printk.devkmsg=on console=tty0 console=ttyS0,115200n8

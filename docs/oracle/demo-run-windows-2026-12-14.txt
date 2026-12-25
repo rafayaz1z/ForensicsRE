@@ -1,0 +1,483 @@
+lab/demo_run.py on Windows 11 (Python 3.14.6), images of lab/demo/images.sha256, 2026-12-14. Full logs (local paths left as they are; they are this PC's case folders):
+
+===== demo-run-s1-20261214-233322.log
+$ run.py init --case-id DEMO1-20261214-233322 --examiner Demo run (lab/demo_run.py) --title Demo scenario 1: insider cover-up --authorized
+Case DEMO1-20261214-233322 created at D:\ForensicsRE\cases\DEMO1-20261214-233322
+Authorization recorded in the custody log.
+(exit 0, 0.2 s)
+
+$ run.py evidence add D:\ForensicsRE\lab\demo\scenario1.img --case DEMO1-20261214-233322 --note demo scenario 1 image
+E001 added: D:\ForensicsRE\lab\demo\scenario1.img
+  size   2147483648 bytes
+  sha256 3a3323bcce89948d57c21da08a2e307d712d68cf2cc972374b5b2d4751b8c761
+  md5    bb2667371a1aabc280caa71c0449db0f
+(exit 0, 5.7 s)
+
+$ run.py analyze --case DEMO1-20261214-233322 --evidence E001 --addon disk --carve --max-read-mib 8192 --max-seconds 1800 --ntfs-records 100000
+Analyzing E001 with Disk images v0.8.0 (static: the file is read, never run)...
+
+Disk image: MBR, 2 partitions.
+Size: 2,147,483,648 bytes (4,194,304 sectors of 512 bytes).
+MBR boot signature: present; disk signature 96a9d438
+Partitions:
+  MBR 1: sectors 2048 to 2869247 (1,400.0 MiB), type 0x07 (NTFS / exFAT / HPFS)
+  MBR 2: sectors 2869248 to 4098047 (600.0 MiB), type 0x0C (FAT32 (LBA))
+Unpartitioned space of 1 MiB or more:
+  sectors 4098048 to 4194303 (47.0 MiB)
+Carving: 6 possible files in 12 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 2: FAT32, label "USBSTICK", serial 3C4B-AE95; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (153258 free in the FAT that was read).
+  Files 30, folders 1, deleted entries 12, extracted 30; FAT copies: same.
+NTFS volume in partition MBR 1: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 6648DC0F1265C5AA.
+  MFT records read: 108 (the first 108 only); MFT data runs: 1; not in use with a name 2; fixup errors 0.
+  Folder paths (from $FILE_NAME parent references): 59 of 59 named records have a full path; the others list the reason in the work file (parent not read, reused or not a folder).
+  File contents ($DATA): 50 of 50 files read and hashed (deleted 2, with holes or uninitialized parts read as zeros 0); not read: compressed 0, encrypted 0, other 0; named streams not read 3; extracted 48.
+Exfiltration-traces check (extracted files, deleted names, carved files): 0 log or script files read; 7 archives and 0 lines; see the finding "Possible exfiltration traces".
+Encrypted-file check (extracted files only): 59 checked, 19 under 512 bytes, 0 not extracted; high entropy without a known file header 0; known formats with high entropy 1; possible ransom notes 0; signs not enough for a finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: low
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008, F0009
+Full report:    D:\ForensicsRE\cases\DEMO1-20261214-233322\work\E001-disk-001.json
+(exit 0, 12.9 s)
+
+$ run.py evidence add D:\ForensicsRE\cases\DEMO1-20261214-233322\work\E001-disk-001-files\V1-0048.bin --case DEMO1-20261214-233322 --note site_photo.jpg extracted by the disk analysis of E001
+E002 added: D:\ForensicsRE\cases\DEMO1-20261214-233322\work\E001-disk-001-files\V1-0048.bin
+  size   431 bytes
+  sha256 67717fccee87a1a37e10e5b56b6aa5d756d2b470facb1e4dcbf15e8ffd3a374b
+  md5    f0276be3783e89935b338263ed2f9756
+(exit 0, 0.2 s)
+
+$ run.py analyze --case DEMO1-20261214-233322 --evidence E002
+Add-on chosen by content (first bytes, not the file name): pictures (the content is a picture). Content type: jpeg.
+Analyzing E002 with Pictures v0.1.0 (static: the file is read, never run)...
+
+Picture summary: JPEG picture, 96x72.
+Metadata: 1 EXIF block(s), 0 XMP packet(s), 1 comment(s), 0 text chunk(s).
+Indicators: 4 (0 medium or high).
+AI-image likelihood estimate: no indicators found (an estimate from metadata, not proof).
+Attention: low. These are signs in the metadata and structure to review, not proof of what happened to the picture.
+
+Findings saved: F0010, F0011, F0012, F0013, F0014, F0015, F0016
+Full report:    D:\ForensicsRE\cases\DEMO1-20261214-233322\work\E002-pictures-001.json
+(exit 0, 0.4 s)
+
+$ run.py finding list --case DEMO1-20261214-233322 --min-severity low
+F0004  low      disk       Unusual time stamps: 42 entries (partition MBR 2)
+F0006  low      disk       $STANDARD_INFORMATION and $FILE_NAME times disagree: 21 records (partition MBR 1)
+F0008  low      disk       Possible exfiltration traces: 7 archives in a staging place, deleted or carved
+F0012  low      pictures   Editing software named in the metadata: GIMP 2.10.38
+F0013  low      pictures   The metadata's modified date is later than the original date
+(exit 0, 0.2 s)
+
+$ run.py ask --case DEMO1-20261214-233322 what should I do next?
+Case DEMO1-20261214-233322: answer from the rule table and the guides (no AI).
+Guide image-tampering (pack starter-guides 0.3.1): "A picture may have been edited or generated"
+  Why this guide: finding tag "image_edited" in finding F0012.
+  Meaning: "A picture in the case is part of the question. Edits and generated pictures can only be estimated from indicators; no tool can show for sure that a picture is fake."
+  Step 1: "Keep the original file untouched and work on a copy."
+  Step 2: "Check the embedded data (camera, software, dates) and whether it fits the story."
+  Step 3: "Look for signs of recompression or resizing, which make every check less reliable."
+  Step 4: "Record what could not be checked."
+  Limit: "The Pictures add-on reads only the structure and the metadata; the pixels are not analyzed yet (gap G38)."
+  Limit: "No indicators found does not mean the picture is unchanged or was made by a camera."
+Suggestion: "Text from Images" (add-on text_from_images)
+  Reason: finding tag "picture" in finding F0010 (suggests_for picture).
+  What it would do: "OCR for pictures and scans"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Already run in this case, so not suggested again: add-on pictures (findings F0010, F0011, F0012, F0013, F0014, F0015, F0016).
+Already run in this case, so not suggested again: add-on disk (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008, F0009).
+Findings used:
+F0012 (low, confidence medium): "Editing software named in the metadata: GIMP 2.10.38"
+    not checked: "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)"
+    not checked: "metadata can be copied, edited or removed; it was not compared with any outside source"
+    not checked: "the file was not opened or displayed by a picture program"
+F0010 (info, confidence medium): "Picture summary: JPEG picture, 96x72"
+    not checked: "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)"
+    not checked: "metadata can be copied, edited or removed; it was not compared with any outside source"
+    not checked: "the file was not opened or displayed by a picture program"
+Finding ids used: F0012, F0010
+(exit 0, 0.2 s)
+
+$ run.py timeline --case DEMO1-20261214-233322
+600 times from 4 work files, sorted; full list in work/timeline-001.csv.
+Sources: EXIF tag 3; FAT folder entry 129; NTFS $FILE_NAME 236; NTFS $STANDARD_INFORMATION 232.
+Zones: UTC 468; local, no zone stored 132.
+Times marked "local, no zone stored" are sorted by their stored value; they may be hours away from the UTC times around them.
+First 40 lines:
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_archive_07.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_archive_07.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_archive_19.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_archive_19.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_costs_01.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_costs_01.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_costs_13.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_costs_13.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_design_04.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_design_04.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_design_16.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_design_16.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_report_10.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_report_10.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_report_22.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_report_22.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-01 09:15:00  EXIF DateTimeDigitized V1-0048.bin  [EXIF tag, local, no zone stored, E002]
+  2026-12-01 09:15:00  EXIF DateTimeOriginal V1-0048.bin  [EXIF tag, local, no zone stored, E002]
+  2026-12-13 22:41:07  EXIF DateTime V1-0048.bin  [EXIF tag, local, no zone stored, E002]
+  2026-12-14 00:00:00  accessed      /Falcon  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/?ALCON~1.PDF  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/backup_8.pdf  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_07.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_11.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_15.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_19.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_23.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_27.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_31.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_35.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_39.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_01.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_09.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_13.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_17.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_21.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_25.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_29.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_33.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_37.csv  [FAT folder entry, local, no zone stored, E001]
+Finding saved: F0017
+Timeline: D:\ForensicsRE\cases\DEMO1-20261214-233322\work\timeline-001.csv
+(exit 0, 0.3 s)
+
+$ run.py score --case DEMO1-20261214-233322 --evidence E001 --truth D:\ForensicsRE\lab\demo\truth\scenario1.json --compare Sleuth Kit=D:\ForensicsRE\lab\demo\truth\scenario1-tsk.json
+ForensicsRE found 79 of 81 planted items. files: 69 of 69 found; 69 of 69 hashes equal; deleted files: 10 of 12 found; 2 of 2 hashes equal; carved files: 0 of 0 found; no hashes compared.
+Against Sleuth Kit: 78 of 78 files with the same path, 78 of 78 compared hashes equal; folders 5 of 5; deleted 14 of 14.
+Planted actions (indicators): 11 found, 0 missed, 0 wrong, of 11.
+Comparison sheet: work/E001-accuracy-001.md.
+Findings saved: F0018
+Comparison sheet: D:\ForensicsRE\cases\DEMO1-20261214-233322\work\E001-accuracy-001.md
+(exit 0, 0.2 s)
+
+$ run.py evidence verify --case DEMO1-20261214-233322
+E001  OK        fingerprints match
+E002  OK        fingerprints match
+(exit 0, 6.7 s)
+
+$ run.py custody verify --case DEMO1-20261214-233322
+OK: chain intact (13 entries)
+Final fingerprint of the log: 0468f24323a1641ee83f53e1c0b1700ed0fb0031a9ac734add71f321cf0d21a7
+(exit 0, 0.2 s)
+
+$ run.py report --case DEMO1-20261214-233322 --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO1-20261214-233322\reports\R0001
+  report.html  54441 bytes  sha256 20fdce50c22f0fda623db6e866f9fe69a8b28fa304d7a8e48e2323049267d435
+  report.pdf  136181 bytes  sha256 ce787a3f0a83bdbc20602e8c789e587befc12658d85272f0d390227fc44ed08a
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 14).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+(exit 0, 6.8 s)
+
+
+===== demo-run-s2-20261214-233359.log
+$ run.py init --case-id DEMO2-20261214-233359 --examiner Demo run (lab/demo_run.py) --title Demo scenario 2: ransomware with double extortion --authorized
+Case DEMO2-20261214-233359 created at D:\ForensicsRE\cases\DEMO2-20261214-233359
+Authorization recorded in the custody log.
+(exit 0, 0.2 s)
+
+$ run.py evidence add D:\ForensicsRE\lab\demo\scenario2.img --case DEMO2-20261214-233359 --note demo scenario 2 image
+E001 added: D:\ForensicsRE\lab\demo\scenario2.img
+  size   2147483648 bytes
+  sha256 5a898ec90439cb970f60054b6135337297fbb82d0c6c585b03113a46115592b3
+  md5    0f857cd557a1e262b220834d07702a0f
+(exit 0, 6.0 s)
+
+$ run.py analyze --case DEMO2-20261214-233359 --evidence E001 --addon disk --carve --max-read-mib 8192 --max-seconds 1800 --ntfs-records 100000
+Analyzing E001 with Disk images v0.8.0 (static: the file is read, never run)...
+
+Disk image: MBR, 2 partitions.
+Size: 2,147,483,648 bytes (4,194,304 sectors of 512 bytes).
+MBR boot signature: present; disk signature 19c9a9d3
+Partitions:
+  MBR 1: sectors 2048 to 2869247 (1,400.0 MiB), type 0x83 (Linux)
+  MBR 2: sectors 2869248 to 4098047 (600.0 MiB), type 0x0C (FAT32 (LBA))
+Unpartitioned space of 1 MiB or more:
+  sectors 4098048 to 4194303 (47.0 MiB)
+Carving: 1 possible file in 2 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 2: FAT32, label "STAGE", serial 3A3C-487A; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (153288 free in the FAT that was read).
+  Files 1, folders 0, deleted entries 1, extracted 1; FAT copies: same.
+ext4 volume in partition MBR 1: block size 4096, 11 groups (11 read), 89760 inodes, label "SHARE", UUID 837aee5cc00142f4a25b514c5f9885eb, state cleanly unmounted.
+  Features: has_journal, ext_attr, resize_inode, dir_index, orphan_file, filetype, extent, 64bit, flex_bg, metadata_csum_seed, sparse_super, large_file, huge_file, dir_nlink, extra_isize, metadata_csum.
+  Entries read: 73 (files 66, folders 7, symbolic links 0); extracted 66; files with holes or unwritten parts read as zeros 0; leftover folder entries 0.
+  Checksums: superblock matches; group descriptors 11 match, 0 do not; inodes 73 match, 0 do not.
+Exfiltration-traces check (extracted files, deleted names, carved files): 1 log or script files read; 2 archives and 1 lines; see the finding "Possible exfiltration traces".
+Encrypted-file check (extracted files only): 60 checked, 7 under 512 bytes, 0 not extracted; high entropy without a known file header 60 (most common extension '.locked': 60); known formats with high entropy 0; possible ransom notes 3; see the encrypted-files finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: medium
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008
+Full report:    D:\ForensicsRE\cases\DEMO2-20261214-233359\work\E001-disk-001.json
+(exit 0, 13.3 s)
+
+$ run.py finding list --case DEMO2-20261214-233359 --min-severity low
+F0004  low      disk       Unusual time stamps: 2 entries (partition MBR 2)
+F0006  medium   disk       Possible exfiltration traces: 2 archives in a staging place, deleted or carved; 1 log or script line naming an upload tool
+F0007  medium   disk       Possible encrypted files: 60 high-entropy files without a known header, 60 ending in .locked, 3 possible ransom notes
+(exit 0, 0.2 s)
+
+$ run.py ask --case DEMO2-20261214-233359 what should I do next?
+Case DEMO2-20261214-233359: answer from the rule table and the guides (no AI).
+Guide ransomware (pack starter-guides 0.3.1): "Signs that point to ransomware"
+  Why this guide: words in the finding title "ransom" in finding F0007.
+  Meaning: "Something in the case looks like part of a ransomware attack: a ransom note, deleting backups or shadow copies, or a pattern of encrypting many files. One sign alone does not show that an attack happened."
+  Step 1: "Keep the evidence untouched and record what was found first; do not try to decrypt files on the original disk."
+  Step 2: "Look for the note, the list of changed files and their dates, and the program that ran first."
+  Step 3: "Check memory and network recordings if they exist (data theft often happens before encryption)."
+  Step 4: "Write down which signs were seen and which were only expected but not found."
+  Limit: "Backup tools and administrators also delete shadow copies."
+  Limit: "A note-like text inside a program is a string match, not a seen attack."
+Suggestion: "Ransomware Investigator" (add-on ransomware)
+  Reason: words in the finding title "ransom" in finding F0007 (guide ransomware).
+  What it would do: "Joins disk, memory and network clues about a ransomware attack"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Memory" (add-on memory)
+  Reason: words in the finding title "ransom" in finding F0007 (guide ransomware).
+  What it would do: "Looks inside RAM copies (limited, grows with Version Packs)"
+  Risk: Reads copies of the evidence only; it does not change the evidence. Memory copies can be very large.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Network" (add-on network)
+  Reason: words in the finding title "ransom" in finding F0007 (guide ransomware).
+  What it would do: "Reads recorded traffic and finds suspicious connections"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Already run in this case, so not suggested again: add-on disk (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008).
+Findings used:
+F0007 (medium, confidence medium): "Possible encrypted files: 60 high-entropy files without a known header, 60 ending in .locked, 3 possible ransom notes"
+    not checked: "only files the disk analysis extracted were checked: files not extracted (size or count limits, NTFS compressed or encrypted $DATA, deleted files) were not checked"
+    not checked: "entropy was measured on the first 64 KiB only; files encrypted only in part, or whose header was kept, may not be seen"
+    not checked: "file headers were compared with a fixed list; a format not on the list with high entropy is counted as [U+0022]no known header[U+0022]"
+    not checked: "encrypted containers, password-protected archives and backups made on purpose by a user look the same; the check does not say who encrypted the files or when"
+    not checked: "the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)"
+Finding ids used: F0007
+(exit 0, 0.2 s)
+
+$ run.py timeline --case DEMO2-20261214-233359
+298 times from 3 work files, sorted; full list in work/timeline-001.csv.
+Sources: FAT folder entry 6; ext inode 292.
+Zones: UTC 292; local, no zone stored 6.
+Times marked "local, no zone stored" are sorted by their stored value; they may be hours away from the UTC times around them.
+First 40 lines:
+  2026-12-14 00:00:00  accessed      /FORENSICSRE-LAB-TARGET  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /x.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:22  modified      /FORENSICSRE-LAB-TARGET  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:22  modified      /x.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:23  created       /  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  created       /FORENSICSRE-LAB-TARGET  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:23  accessed      /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  changed       /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  created       /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  modified      /lost+found  [ext inode, UTC, E001]
+  2026-12-14 18:21:23  created       /x.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:21:23.872822  created       /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  changed       /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  modified      /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  created       /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874416  created       /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874679  changed       /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874679  modified      /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874679  created       /docs/hr  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874836  created       /docs/projects  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874891  changed       /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874891  modified      /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.874891  created       /docs/finance  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs/FORENSICSRE-LAB-TARGET  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs/hr  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.897823  accessed      /docs/projects  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  changed       /  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  modified      /  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  changed       /logs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  created       /logs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  modified      /logs  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  accessed      /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.914824  created       /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.916345  changed       /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.916345  modified      /logs/transfer.log  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.920824  created       /docs/finance/bundle_03.zip.locked  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.924824  changed       /docs/finance/bundle_03.zip.locked  [ext inode, UTC, E001]
+  2026-12-14 18:21:23.924824  modified      /docs/finance/bundle_03.zip.locked  [ext inode, UTC, E001]
+Finding saved: F0009
+Timeline: D:\ForensicsRE\cases\DEMO2-20261214-233359\work\timeline-001.csv
+(exit 0, 0.2 s)
+
+$ run.py score --case DEMO2-20261214-233359 --evidence E001 --truth D:\ForensicsRE\lab\demo\truth\scenario2.json --compare Sleuth Kit=D:\ForensicsRE\lab\demo\truth\scenario2-tsk.json
+ForensicsRE found 66 of 126 planted items. files: 64 of 64 found; 64 of 64 hashes equal; deleted files: 1 of 61 found; no hashes compared; carved files: 1 of 1 found; 1 of 1 hashes equal.
+Against Sleuth Kit: 67 of 67 files with the same path, 67 of 67 compared hashes equal; folders 6 of 6; deleted 1 of 1.
+Planted actions (indicators): 3 found, 0 missed, 0 wrong, of 3.
+Comparison sheet: work/E001-accuracy-001.md.
+Findings saved: F0010
+Comparison sheet: D:\ForensicsRE\cases\DEMO2-20261214-233359\work\E001-accuracy-001.md
+(exit 0, 0.2 s)
+
+$ run.py evidence verify --case DEMO2-20261214-233359
+E001  OK        fingerprints match
+(exit 0, 6.2 s)
+
+$ run.py custody verify --case DEMO2-20261214-233359
+OK: chain intact (9 entries)
+Final fingerprint of the log: 5cc85ee4c4aa13cfaceadb361651ad7dd3f38f19fb0841fa808ada7cdaf5f1be
+(exit 0, 0.2 s)
+
+$ run.py report --case DEMO2-20261214-233359 --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO2-20261214-233359\reports\R0001
+  report.html  32389 bytes  sha256 113c9fbb9cd0eda591e973e71ad7fafd3599d975bab01711d28ebccc25f601bb
+  report.pdf  80609 bytes  sha256 fe847df7951046b2d70bdd97d02eddae69efd929a89dca2f6c2213caad944f2b
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 10).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+(exit 0, 6.4 s)
+
+
+===== demo-run-s3-20261214-233435.log
+$ run.py init --case-id DEMO3-20261214-233435 --examiner Demo run (lab/demo_run.py) --title Demo scenario 3: tool comparison --authorized
+Case DEMO3-20261214-233435 created at D:\ForensicsRE\cases\DEMO3-20261214-233435
+Authorization recorded in the custody log.
+(exit 0, 0.2 s)
+
+$ run.py evidence add D:\ForensicsRE\lab\demo\scenario3.img --case DEMO3-20261214-233435 --note demo scenario 3 image
+E001 added: D:\ForensicsRE\lab\demo\scenario3.img
+  size   2684354560 bytes
+  sha256 1868cf0220e7ff9ed7e5e4c9456f2288cfb6f71ec23a352b23f5cd914bf2083e
+  md5    4c1435eb3be3783140295b9c52b211ec
+(exit 0, 8.2 s)
+
+$ run.py analyze --case DEMO3-20261214-233435 --evidence E001 --addon disk --carve --max-read-mib 8192 --max-seconds 1800 --ntfs-records 100000
+Analyzing E001 with Disk images v0.8.0 (static: the file is read, never run)...
+
+Disk image: MBR, 3 partitions.
+Size: 2,684,354,560 bytes (5,242,880 sectors of 512 bytes).
+MBR boot signature: present; disk signature fe4f4f8e
+Partitions:
+  MBR 1: sectors 2048 to 1230847 (600.0 MiB), type 0x0C (FAT32 (LBA))
+  MBR 2: sectors 1230848 to 2869247 (800.0 MiB), type 0x07 (NTFS / exFAT / HPFS)
+  MBR 3: sectors 2869248 to 4507647 (800.0 MiB), type 0x83 (Linux)
+Unpartitioned space of 1 MiB or more:
+  sectors 4507648 to 5242879 (359.0 MiB)
+Carving: 8 possible files in 5 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 1: FAT32, label "DEMOFAT", serial 3F0A-5C79; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (151740 free in the FAT that was read).
+  Files 7, folders 7, deleted entries 3, extracted 7; FAT copies: same.
+NTFS volume in partition MBR 2: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 087586A62889A3B7.
+  MFT records read: 92 (the first 92 only); MFT data runs: 1; not in use with a name 3; fixup errors 0.
+  Folder paths (from $FILE_NAME parent references): 32 of 32 named records have a full path; the others list the reason in the work file (parent not read, reused or not a folder).
+  File contents ($DATA): 19 of 19 files read and hashed (deleted 3, with holes or uninitialized parts read as zeros 0); not read: compressed 0, encrypted 0, other 0; named streams not read 3; extracted 16.
+ext4 volume in partition MBR 3: block size 4096, 7 groups (7 read), 51296 inodes, label "DEMOEXT", UUID d70154376aaf4e83ad733ad9f0bced0f, state cleanly unmounted.
+  Features: has_journal, ext_attr, resize_inode, dir_index, orphan_file, filetype, extent, 64bit, flex_bg, metadata_csum_seed, sparse_super, large_file, huge_file, dir_nlink, extra_isize, metadata_csum.
+  Entries read: 16 (files 7, folders 9, symbolic links 0); extracted 7; files with holes or unwritten parts read as zeros 0; leftover folder entries 0.
+  Checksums: superblock matches; group descriptors 7 match, 0 do not; inodes 16 match, 0 do not.
+Exfiltration-traces check (extracted files, deleted names, carved files): 0 log or script files read; no signs found (this does not mean nothing was taken).
+Encrypted-file check (extracted files only): 16 checked, 14 under 512 bytes, 0 not extracted; high entropy without a known file header 3 (most common extension '.bin': 3); known formats with high entropy 1; possible ransom notes 0; signs not enough for a finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: low
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007
+Full report:    D:\ForensicsRE\cases\DEMO3-20261214-233435\work\E001-disk-001.json
+(exit 0, 17.2 s)
+
+$ run.py finding list --case DEMO3-20261214-233435 --min-severity low
+F0005  low      disk       $STANDARD_INFORMATION and $FILE_NAME times disagree: 13 records (partition MBR 2)
+(exit 0, 0.2 s)
+
+$ run.py ask --case DEMO3-20261214-233435 what should I do next?
+Case DEMO3-20261214-233435: answer from the rule table and the guides (no AI).
+No guide matches the findings of this case.
+Already run in this case, so not suggested again: add-on disk (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007).
+Finding ids used: none
+(exit 0, 0.2 s)
+
+$ run.py timeline --case DEMO3-20261214-233435
+367 times from 4 work files, sorted; full list in work/timeline-001.csv.
+Sources: FAT folder entry 51; NTFS $FILE_NAME 128; NTFS $STANDARD_INFORMATION 124; ext inode 64.
+Zones: UTC 316; local, no zone stored 51.
+Times marked "local, no zone stored" are sorted by their stored value; they may be hours away from the UTC times around them.
+First 40 lines:
+  2026-12-14 00:00:00  accessed      /Docs  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Docs/archive.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Docs/big.bin  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Docs/report.pdf  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures/anim.gif  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures/diagram.png  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures/photo.jpg  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024/Q4  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024/Q4/budget.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024/Q4/plan.txt  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/notes with spaces.txt  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/[U+0627][U+0631][U+062F][U+0648]  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/[U+0627][U+0631][U+062F][U+0648]/[U+0641][U+0627][U+0626][U+0644].txt  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:22:40  accessed      /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  modified      /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  created       /  [ext inode, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  modified      /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  created       /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  modified      /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  modified      /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  created       /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  modified      /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$Bitmap  [NTFS $FILE_NAME, UTC, E001]
+Finding saved: F0008
+Timeline: D:\ForensicsRE\cases\DEMO3-20261214-233435\work\timeline-001.csv
+(exit 0, 0.2 s)
+
+$ run.py score --case DEMO3-20261214-233435 --evidence E001 --truth D:\ForensicsRE\lab\demo\truth\scenario3.json --compare Sleuth Kit=D:\ForensicsRE\lab\demo\truth\scenario3-tsk.json
+ForensicsRE found 33 of 36 planted items. files: 21 of 21 found; 21 of 21 hashes equal; deleted files: 6 of 9 found; 3 of 3 hashes equal; carved files: 6 of 6 found; 6 of 6 hashes equal.
+Against Sleuth Kit: 30 of 30 files with the same path, 30 of 30 compared hashes equal; folders 23 of 23; deleted 6 of 6.
+Comparison sheet: work/E001-accuracy-001.md.
+Findings saved: F0009
+Comparison sheet: D:\ForensicsRE\cases\DEMO3-20261214-233435\work\E001-accuracy-001.md
+(exit 0, 0.2 s)
+
+$ run.py evidence verify --case DEMO3-20261214-233435
+E001  OK        fingerprints match
+(exit 0, 8.0 s)
+
+$ run.py custody verify --case DEMO3-20261214-233435
+OK: chain intact (9 entries)
+Final fingerprint of the log: 2d2f6bd5041801cbf32eda646a5c4651d80060dcba91c181b9026018492291f6
+(exit 0, 0.2 s)
+
+$ run.py report --case DEMO3-20261214-233435 --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO3-20261214-233435\reports\R0001
+  report.html  33515 bytes  sha256 a9223433b85bc6b5faa0b644f4e5707f0bafd4f248c3ab71c54139afb1d380a3
+  report.pdf  84421 bytes  sha256 1b0a657f4fdbaf1248c0f396bb711495c8a0add6645ff13bda4ac1424602e735
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 10).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+(exit 0, 7.8 s)
+

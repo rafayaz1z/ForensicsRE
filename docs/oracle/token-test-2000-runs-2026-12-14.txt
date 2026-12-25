@@ -1,0 +1,50 @@
+Near-token test, 2,000 seeded runs each, branch fix-token-test, 2026-12-14, Windows 11, py -3.14.
+Script: lab/token/token_runs.py (seed s -> token = base64url of 32 bytes from random.Random(s), same shape as
+secrets.token_urlsafe(32); the real server and the real test method run each time).
+
+Old test (copy of tests/test_stage3_closing.py at main d713277, lab/token/test_stage3_closing_OLD.py):
+file=test_stage3_closing_OLD.py seeds=0..1999 runs=2000 failures=35 tokens_starting_with_A=35
+Every failure is AssertionError 200 != 404 on the second near token ("A" + t[1:]); failing seeds:
+  seed=16 first='A' last='s'
+  seed=88 first='A' last='Q'
+  seed=105 first='A' last='s'
+  seed=188 first='A' last='Q'
+  seed=254 first='A' last='U'
+  seed=267 first='A' last='Y'
+  seed=483 first='A' last='o'
+  seed=536 first='A' last='w'
+  seed=622 first='A' last='Y'
+  seed=632 first='A' last='Q'
+  seed=633 first='A' last='8'
+  seed=666 first='A' last='c'
+  seed=866 first='A' last='Y'
+  seed=909 first='A' last='Y'
+  seed=1059 first='A' last='c'
+  seed=1105 first='A' last='I'
+  seed=1164 first='A' last='8'
+  seed=1175 first='A' last='k'
+  seed=1269 first='A' last='k'
+  seed=1304 first='A' last='s'
+  seed=1319 first='A' last='0'
+  seed=1332 first='A' last='A'
+  seed=1383 first='A' last='4'
+  seed=1422 first='A' last='4'
+  seed=1444 first='A' last='Q'
+  seed=1484 first='A' last='4'
+  seed=1544 first='A' last='4'
+  seed=1547 first='A' last='Q'
+  seed=1647 first='A' last='E'
+  seed=1692 first='A' last='k'
+  seed=1778 first='A' last='Y'
+  seed=1793 first='A' last='k'
+  seed=1817 first='A' last='k'
+  seed=1873 first='A' last='A'
+  seed=1936 first='A' last='Q'
+The 35 failing seeds are exactly the 35 seeds whose token starts with A (checked as sets).
+
+Fixed test (near_tokens()):
+file=test_stage3_closing.py seeds=0..1999 runs=2000 failures=0 tokens_starting_with_A=35
+
+Cause: tests/test_stage3_closing.py line 74 (old): near = [t[:-1] + ("A" if t[-1] != "A" else "B"), "A" + t[1:], ...]
+For a token starting with A, "A" + t[1:] == t, so the server correctly answers 200.
+Server comparison: forensicsre/web/server.py:458  if not hmac.compare_digest(m.group(1).encode("ascii"), secret):

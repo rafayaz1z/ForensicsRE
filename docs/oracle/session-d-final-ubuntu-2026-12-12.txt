@@ -1,0 +1,64 @@
+Session 2026-12-12d final run on Ubuntu 26.04.1 after the title fix: zip of 068e579 (git archive, core.autocrlf=false), 347 files, 0 files with CR bytes, SHA-256 e9f45c56dfcc07c40894c309c58656ef2611a3415c4b3f803251ec84e83c1b92 checked in the VM; folder ~/forensicsre-6e3/src-final-d2; over ssh, no sudo, no install. (The earlier final run of ac4db2b, 797 OK, is kept below.)
+
+== checksum
+e9f45c56dfcc07c40894c309c58656ef2611a3415c4b3f803251ec84e83c1b92  src-final-d2.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 798 tests in 48.214s
+
+OK (skipped=2)
+== 2a proof
+proof exit 0
+15
+== 2b proof
+proof exit 0
+
+PASS  before analysis, ask suggests the Pictures add-on for picture evidence
+PASS  analyze exit 0
+PASS  analyze output has no raw ESC, BEL or RLO
+PASS  attention high (a program follows the picture)
+PASS  finding list has no raw control characters
+PASS  ask cites guide picture-hidden-data
+PASS  ask cites guide image-tampering
+PASS  ask suggests Programs and Malware for the appended program
+PASS  report saved (exit 0)
+PASS  report HTML has no <script>alert
+PASS  report HTML shows [U+202E] and [U+001B] instead of the raw characters
+PASS  custody chain intact
+PASS  evidence file unchanged
+PASS  work files: dump and indicators only
+14 of 14 checks passed; case folder lab/out/proof-2b
+
+----- earlier run (ac4db2b) -----
+Session 2026-12-12d final run on Ubuntu 26.04.1: zip of ac4db2b (git archive, core.autocrlf=false), 345 files, 0 files with CR bytes, SHA-256 23d053190d986b57e824c0ef5ec4b9b89502c893148498045c8f8edbdb1309bd checked in the VM; folder ~/forensicsre-6e3/src-final-d; over ssh, no sudo, no install.
+
+== checksum
+23d053190d986b57e824c0ef5ec4b9b89502c893148498045c8f8edbdb1309bd  src-final-d.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 797 tests in 49.093s
+
+OK (skipped=2)
+== 2a proof
+proof exit 0
+15
+== 2b proof
+proof exit 0
+
+PASS  before analysis, ask suggests the Pictures add-on for picture evidence
+PASS  analyze exit 0
+PASS  analyze output has no raw ESC, BEL or RLO
+PASS  attention high (a program follows the picture)
+PASS  finding list has no raw control characters
+PASS  ask cites guide picture-hidden-data
+PASS  ask cites guide image-tampering
+PASS  ask suggests Programs and Malware for the appended program
+PASS  report saved (exit 0)
+PASS  report HTML has no <script>alert
+PASS  report HTML shows [U+202E] and [U+001B] instead of the raw characters
+PASS  custody chain intact
+PASS  evidence file unchanged
+PASS  work files: dump and indicators only
+14 of 14 checks passed; case folder lab/out/proof-2b

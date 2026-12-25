@@ -1,0 +1,92 @@
+Tests first for carving opt-in (owner item 4, 2026-12-14, branch fs-ext4), run on Windows 11 on the code of ac1f8b4 with the new tests/test_carve_optin.py and tests/test_carve.py edited to pass carve=True.
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+EEEE............FFE...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.............................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_fat_free_clusters_are_carved (test_carve.AddonCarveTests.test_fat_free_clusters_are_carved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_carve.py", line 239, in test_fat_free_clusters_are_carved
+    self.run_disk(b.build())
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_carve.py", line 194, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, carve=True)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'carve'. Did you mean 'case'?
+
+======================================================================
+ERROR: test_nothing_found_says_so_honestly (test_carve.AddonCarveTests.test_nothing_found_says_so_honestly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_carve.py", line 247, in test_nothing_found_says_so_honestly
+    self.run_disk(img)
+    ~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_carve.py", line 194, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, carve=True)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'carve'. Did you mean 'case'?
+
+======================================================================
+ERROR: test_raw_image_without_filesystem_is_carved_whole (test_carve.AddonCarveTests.test_raw_image_without_filesystem_is_carved_whole)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_carve.py", line 228, in test_raw_image_without_filesystem_is_carved_whole
+    self.run_disk(img)
+    ~~~~~~~~~~~~~^^^^^
+  File "D:\ForensicsRE\tests\test_carve.py", line 194, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, carve=True)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'carve'. Did you mean 'case'?
+
+======================================================================
+ERROR: test_unpartitioned_space_is_carved (test_carve.AddonCarveTests.test_unpartitioned_space_is_carved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_carve.py", line 209, in test_unpartitioned_space_is_carved
+    r = self.run_disk(bytes(img))
+  File "D:\ForensicsRE\tests\test_carve.py", line 194, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, carve=True)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'carve'. Did you mean 'case'?
+
+======================================================================
+ERROR: test_on_when_asked (test_carve_optin.CarveOptInTests.test_on_when_asked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_carve_optin.py", line 77, in test_on_when_asked
+    r = self.run_disk(carve=True)
+  File "D:\ForensicsRE\tests\test_carve_optin.py", line 46, in run_disk
+    return module.run(self.case, "E001", root=self.base, manifest=manifest, **kw)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'carve'. Did you mean 'case'?
+
+======================================================================
+FAIL: test_cli_flag_and_report_text (test_carve_optin.CarveOptInTests.test_cli_flag_and_report_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_carve_optin.py", line 89, in test_cli_flag_and_report_text
+    self.assertIn("Carving: not run", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Carving: not run' not found in 'Analyzing E001 with Disk images v0.4.0 (static: the file is read, never run)...\n\nDisk image: MBR, 1 partition.\nSize: 4,194,304 bytes (8,192 sectors of 512 bytes).\nMBR boot signature: present; disk signature 12345678\nPartitions:\n  MBR 1: sectors 2048 to 4095 (1.0 MiB), type 0x83 (Linux)\nUnpartitioned space of 1 MiB or more:\n  sectors 4096 to 8191 (2.0 MiB)\nCarving: 1 possible file in 1 region searched (unpartitioned space, raw image, FAT free clusters).\nVolume in partition MBR 1: not read (the partition does not start with a FAT or NTFS boot sector or an ext superblock).\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)\n\nFindings saved: F0001, F0002, F0003\nFull report:    C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpeszjwccl\\cases\\T3B\\work\\E001-disk-001.json\n'
+
+======================================================================
+FAIL: test_off_by_default (test_carve_optin.CarveOptInTests.test_off_by_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_carve_optin.py", line 60, in test_off_by_default
+    self.assertEqual([f for f in findings if "carving" in f.tags], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [Finding(id='F0003', title='Possible files[1501 chars]one)] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+Finding(id='F0003', title='Possible files found by carving: 1', detail="Searched: 1 region: unpartitioned space, sectors 4096 to 8191.\nCarving looks for files by their own structure in space that no listed file uses. Each line is a possible file, found where it starts and ends; the volume does not list it, and its name and times are not known:\n  png at byte 3072000, 78 bytes, confidence high (every chunk CRC32 matches, up to IEND), SHA-256 8f2ca1d4132645025ddc264f2152c7e8521d02f6bb33b7beb43f452e69e47c5a, stored as E001-disk-001-carved/C0001.png, in unpartitioned space, sectors 4096 to 8191\nConfidence high means the format's own checksums match end to end (PNG chunk CRCs, ZIP member CRCs); medium means the structure reaches its end marker but has no checksum; low means only a start and an end marker were found.", severity='info', source='disk', created='2026-12-12T09:00:00+00:00', evidence_id='E001', location='C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpladaq569\\evidence-files\\d.img', event_time=None, confidence='medium', tags=['disk', 'carving', 'carved_files'], not_checked=['fragmented files are not handled: a file stored in pieces that are not next to each other is not joined', 'only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched', 'the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved', 'carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)'], corrects=None)
+
+Diff is 2189 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 998 tests in 172.834s
+
+FAILED (failures=2, errors=5, skipped=2)

@@ -1,0 +1,26 @@
+Tests first for the session d task 3 fixes (found by the real-file scan and the screenshot review).
+Run on Windows 11, Python 3.14, on a copy of the committed code (git archive of HEAD e12a931) in lab/out/old-3a/, with the edited tests/test_stage2a_images.py (new ReasonTests) and tests/test_stage2b_pictures.py (new test_no_c2pa_claim_without_a_c2pa_block) copied in. Command: py -3.14 -m unittest discover -s tests -p "test_stage2*.py".
+
+............F............F.................
+======================================================================
+FAIL: test_damaged_gif_comment_has_a_reason (test_stage2a_images.ReasonTests.test_damaged_gif_comment_has_a_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-3a\tests\test_stage2a_images.py", line 294, in test_damaged_gif_comment_has_a_reason
+    self.assertTrue(r["error"], r)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: None is not true : {'format': 'gif', 'ok': False, 'error': None, 'width': 1, 'height': 1, 'warnings': ['could not parse GIF blocks: read of 30 bytes at offset 22 is outside the data (51 bytes)', 'no trailer (3B): the file is cut off or damaged'], 'incomplete_steps': [{'step': 'GIF blocks', 'reason': 'damaged data (Damaged)'}], 'exif': [], 'xmp': [], 'comments': [], 'texts': [], 'appended': None, 'items': [], 'items_truncated': False, 'version': '89a', 'frames': 0, 'applications': [], 'trailer_offset': None, 'detected': 'gif', 'category': 'image', 'name_check': None, 'size': 51}
+
+======================================================================
+FAIL: test_no_c2pa_claim_without_a_c2pa_block (test_stage2b_pictures.AIEstimateTests.test_no_c2pa_claim_without_a_c2pa_block)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-3a\tests\test_stage2b_pictures.py", line 233, in test_no_c2pa_claim_without_a_c2pa_block
+    self.assertFalse(any("were found" in n for n in f.not_checked), f.not_checked)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : ['C2PA manifests were found but not verified or read in full', 'no learned detector was used (planned as a model pack)', 'pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)', 'metadata can be copied, edited or removed; it was not compared with any outside source', 'the file was not opened or displayed by a picture program']
+
+----------------------------------------------------------------------
+Ran 43 tests in 9.484s
+
+FAILED (failures=2)

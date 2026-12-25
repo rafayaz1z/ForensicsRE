@@ -1,0 +1,628 @@
+{
+  "format": "forensicsre-rules/1",
+  "rules": [
+    {
+      "id": "win.inject.remote_thread",
+      "title": "Can inject code into another running program",
+      "description": "Reserves memory inside another process, writes into it and starts a thread there. This is the classic injection pattern. Debuggers and some security tools also do this.",
+      "severity": "high", "confidence": "medium", "attack": ["T1055"], "scope": ["pe"],
+      "condition": "import(\"VirtualAllocEx\") and import(\"WriteProcessMemory\") and (import(\"CreateRemoteThread*\") or import(\"NtCreateThreadEx\") or import(\"RtlCreateUserThread\"))"
+    },
+    {
+      "id": "win.inject.apc",
+      "title": "Can inject code by queuing it to another program's thread (APC)",
+      "severity": "high", "confidence": "medium", "attack": ["T1055.004"], "scope": ["pe"],
+      "condition": "import(\"WriteProcessMemory\") and (import(\"QueueUserAPC\") or import(\"NtQueueApcThread*\"))"
+    },
+    {
+      "id": "win.inject.hollowing",
+      "title": "Can replace the code of another program while it starts (process hollowing)",
+      "severity": "high", "confidence": "medium", "attack": ["T1055.012"], "scope": ["pe"],
+      "condition": "(import(\"NtUnmapViewOfSection\") or import(\"ZwUnmapViewOfSection\")) and import(\"*SetThreadContext\") and import(\"WriteProcessMemory\")"
+    },
+    {
+      "id": "win.persist.run_key",
+      "title": "Can start itself automatically at log-on (Run key or Startup folder)",
+      "description": "Mentions the Run registry key together with registry-writing functions, or the Startup folder. Installers and updaters do this legitimately.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1547.001"], "scope": ["pe"],
+      "strings": {
+        "$run": {"text": "Software\\Microsoft\\Windows\\CurrentVersion\\Run", "nocase": true, "wide": true},
+        "$regadd": {"text": "reg add", "nocase": true, "wide": true},
+        "$startup": {"text": "\\Start Menu\\Programs\\Startup", "nocase": true, "wide": true}
+      },
+      "condition": "($run and (import(\"RegSetValueEx*\") or import(\"RegCreateKey*\") or $regadd)) or $startup"
+    },
+    {
+      "id": "win.persist.service",
+      "title": "Contains a command that creates a Windows service (sc create)",
+      "description": "The command line sc create appears in the file. A program that only imports CreateService is reported by win.persist.service_api.",
+      "notes": "Description until 0.6.0: Changed in 0.2.0 (G6 P2): only the command line stays medium. The import alone is the separate low rule win.persist.service_api.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1543.003"], "scope": ["pe"],
+      "strings": {"$sc": {"text": "sc create", "nocase": true, "wide": true}},
+      "condition": "$sc"
+    },
+    {
+      "id": "win.persist.service_api",
+      "title": "Can create a Windows service",
+      "description": "Imports CreateService. Service managers, installers and driver helpers do this.",
+      "notes": "Description until 0.6.0: Imports CreateService. Service managers, installers and driver helpers do this. Added in 0.2.0 (G6 P2), split from win.persist.service.",
+      "severity": "low", "confidence": "medium", "attack": ["T1543.003"], "scope": ["pe"],
+      "condition": "import(\"CreateService*\")"
+    },
+    {
+      "id": "win.persist.scheduled_task",
+      "title": "Can create a scheduled task",
+      "severity": "medium", "confidence": "medium", "attack": ["T1053.005"], "scope": ["pe"],
+      "strings": {
+        "$schtasks": {"text": "schtasks", "nocase": true, "wide": true},
+        "$create": {"text": "/create", "nocase": true, "wide": true},
+        "$com": {"text": "Schedule.Service", "nocase": true, "wide": true}
+      },
+      "condition": "($schtasks and $create) or $com"
+    },
+    {
+      "id": "win.net.http",
+      "title": "Can talk to web servers (HTTP)",
+      "severity": "info", "confidence": "high", "attack": ["T1071.001"], "scope": ["pe"],
+      "condition": "import(\"InternetOpen*\") or import(\"InternetConnect*\") or import(\"HttpSendRequest*\") or import(\"WinHttpOpen\") or import(\"WinHttpSendRequest\")"
+    },
+    {
+      "id": "win.net.sockets",
+      "title": "Can make network connections",
+      "description": "Uses the Windows sockets library (ws2_32 or wsock32), or imports two named socket functions. Many programs import socket functions by number only, so the library itself is the better sign.",
+      "notes": "Description until 0.6.0: Uses the Windows sockets library (ws2_32 or wsock32), or imports two named socket functions. Added in 0.2.0 (G6 P6, Windows part), replacing any.net.sockets for Windows: many programs import socket functions by number only (gap G2), so the library itself is the better sign.",
+      "severity": "info", "confidence": "high", "scope": ["pe"],
+      "condition": "library(\"ws2_32\") or library(\"wsock32\") or 2 of (import(\"socket\"), import(\"connect\"), import(\"WSAStartup\"), import(\"WSASocket*\"), import(\"WSAConnect*\"), import(\"send\"), import(\"recv\"), import(\"getaddrinfo\"), import(\"GetAddrInfoW\"), import(\"gethostbyname\"), import(\"bind\"), import(\"listen\"))"
+    },
+    {
+      "id": "win.net.download",
+      "title": "Can download files from the internet",
+      "severity": "medium", "confidence": "medium", "attack": ["T1105"], "scope": ["pe"],
+      "strings": {
+        "$urlcache": {"text": "-urlcache", "nocase": true, "wide": true},
+        "$bits": {"text": "bitsadmin", "nocase": true, "wide": true},
+        "$transfer": {"text": "/transfer", "nocase": true, "wide": true},
+        "$iwr": {"text": "Invoke-WebRequest", "nocase": true, "wide": true},
+        "$dlfile": {"text": "DownloadFile(", "nocase": true, "wide": true}
+      },
+      "condition": "import(\"URLDownloadToFile*\") or $urlcache or ($bits and $transfer) or $iwr or $dlfile"
+    },
+    {
+      "id": "win.crypto.api",
+      "title": "Uses Windows encryption functions",
+      "description": "Common in normal software (HTTPS, passwords). It matters together with other signs, see the ransomware rule.",
+      "severity": "info", "confidence": "high", "scope": ["pe"],
+      "condition": "import(\"CryptEncrypt\") or import(\"CryptGenKey\") or import(\"CryptImportKey\") or import(\"CryptAcquireContext*\") or import(\"BCryptEncrypt\") or import(\"BCryptGenerateSymmetricKey\")"
+    },
+    {
+      "id": "win.discovery.files",
+      "title": "Can list files and folders",
+      "severity": "info", "confidence": "high", "attack": ["T1083"], "scope": ["pe"],
+      "condition": "import(\"FindFirstFile*\") and import(\"FindNextFile*\")"
+    },
+    {
+      "id": "win.impact.ransomware_pattern",
+      "title": "Has the building blocks of ransomware (encrypt + list files + delete backups or ransom note)",
+      "description": "Encryption functions, file listing, and either shadow-copy deletion commands or ransom-note words in one program. The Tor clue is a full onion address (16 or 56 address characters before .onion), not the bare word .onion.",
+      "notes": "Description until 0.6.0: Encryption functions, file listing, and either shadow-copy deletion commands or ransom-note words in one program. 0.3.0 (G6 6d-2, Q2): the Tor clue is a real onion address (16 or 56 address characters before .onion), not the bare word .onion.",
+      "severity": "high", "confidence": "medium", "attack": ["T1486", "T1490"], "scope": ["pe"],
+      "alone_is_enough": true,
+      "strings": {
+        "$vss": {"text": "vssadmin", "nocase": true, "wide": true},
+        "$del": {"text": "delete shadows", "nocase": true, "wide": true},
+        "$wmic": {"text": "shadowcopy delete", "nocase": true, "wide": true},
+        "$note": {"text": "your files have been encrypted", "nocase": true, "wide": true},
+        "$decrypt": {"text": "decrypt", "nocase": true, "wide": true},
+        "$btc": {"text": "bitcoin", "nocase": true, "wide": true},
+        "$onion": {"regex": "(?<![a-z2-7])(?:[a-z2-7]{56}|[a-z2-7]{16})\\.onion", "nocase": true, "wide": true, "required": ".onion"}
+      },
+      "not_checked": ["a ransom note whose only clues are 'decrypt' and the bare word .onion (without a full onion address, bitcoin or the note sentence) does not count"],
+      "condition": "(import(\"CryptEncrypt\") or import(\"BCryptEncrypt\") or import(\"CryptGenKey\") or import(\"CryptImportKey\") or import(\"BCryptGenerateSymmetricKey\")) and import(\"FindFirstFile*\") and import(\"FindNextFile*\") and (($vss and $del) or $wmic or $note or 2 of ($decrypt, $btc, $onion))"
+    },
+    {
+      "id": "win.anti.debug",
+      "title": "Checks whether it is being debugged",
+      "description": "IsDebuggerPresent alone is ignored because compilers add it to almost every program.",
+      "severity": "low", "confidence": "low", "attack": ["T1622"], "scope": ["pe"],
+      "condition": "import(\"CheckRemoteDebuggerPresent\") or import(\"NtSetInformationThread\") or (import(\"IsDebuggerPresent\") and import(\"NtQueryInformationProcess\"))"
+    },
+    {
+      "id": "win.anti.vm",
+      "title": "Looks for signs of a virtual machine or sandbox",
+      "severity": "medium", "confidence": "low", "attack": ["T1497.001"], "scope": ["pe"],
+      "strings": {
+        "$v1": {"text": "VBoxService", "nocase": true, "wide": true},
+        "$v2": {"text": "VBoxTray", "nocase": true, "wide": true},
+        "$v3": {"text": "vmtoolsd", "nocase": true, "wide": true},
+        "$v4": {"text": "SbieDll.dll", "nocase": true, "wide": true},
+        "$v5": {"text": "wine_get_unix_file_name", "nocase": true, "wide": true},
+        "$v6": {"text": "VBOX HARDDISK", "nocase": true, "wide": true},
+        "$v7": {"text": "VMware Virtual", "nocase": true, "wide": true},
+        "$v8": {"text": "QEMU", "wide": true}
+      },
+      "condition": "2 of them"
+    },
+    {
+      "id": "win.collect.keylogger",
+      "title": "Can record key presses",
+      "description": "A keyboard hook plus a key-state call plus a key-to-text call, or polling the key state together with reading the active window title. Games, input methods and accessibility tools do this too. GetKeyState (mostly a Shift or Ctrl check) does not count.",
+      "notes": "Description until 0.6.0: A keyboard hook plus a key-state call plus a key-to-text call, or polling the key state together with reading the active window title. Games, input methods and accessibility tools do this too. Changed in 0.2.0 (G6 P2): GetKeyState (mostly a Shift/Ctrl check) no longer counts, and the hook branch needs a key-to-text call.",
+      "severity": "medium", "confidence": "low", "attack": ["T1056.001"], "scope": ["pe"],
+      "condition": "(import(\"SetWindowsHookEx*\") and (import(\"GetAsyncKeyState\") or import(\"GetKeyboardState\")) and (import(\"MapVirtualKey*\") or import(\"ToUnicode*\") or import(\"ToAscii*\"))) or (import(\"GetAsyncKeyState\") and import(\"GetForegroundWindow\") and import(\"GetWindowText*\"))"
+    },
+    {
+      "id": "win.collect.screen",
+      "title": "Can take screenshots",
+      "severity": "low", "confidence": "low", "attack": ["T1113"], "scope": ["pe"],
+      "condition": "import(\"BitBlt\") and import(\"GetDesktopWindow\") and (import(\"CreateCompatibleBitmap\") or import(\"GetDIBits\"))"
+    },
+    {
+      "id": "win.collect.clipboard",
+      "title": "Can read the clipboard",
+      "description": "Normal for editors and any program with Paste.",
+      "severity": "info", "confidence": "high", "attack": ["T1115"], "scope": ["pe"],
+      "condition": "import(\"OpenClipboard\") and import(\"GetClipboardData\")"
+    },
+    {
+      "id": "win.discovery.processes",
+      "title": "Can list running programs",
+      "severity": "info", "confidence": "high", "attack": ["T1057"], "scope": ["pe"],
+      "condition": "(import(\"CreateToolhelp32Snapshot\") and import(\"Process32First*\")) or import(\"EnumProcesses\") or import(\"K32EnumProcesses\")"
+    },
+    {
+      "id": "win.privilege.debug",
+      "title": "Can give itself the debug privilege (access to other programs' memory)",
+      "description": "Common in admin and diagnostic tools; on its own it shows power, not intent.",
+      "notes": "Description until 0.6.0: Common in admin and diagnostic tools; on its own it shows power, not intent. Severity lowered from medium to low in 0.2.0 (G6 P2).",
+      "severity": "low", "confidence": "medium", "attack": ["T1134"], "scope": ["pe"],
+      "strings": {"$se": {"text": "SeDebugPrivilege", "nocase": true, "wide": true}},
+      "condition": "$se and import(\"AdjustTokenPrivileges\")"
+    },
+    {
+      "id": "win.credentials.lsass_dump",
+      "title": "Can copy the memory of LSASS (where Windows keeps log-on secrets)",
+      "description": "Mentions lsass and either imports MiniDumpWriteDump or holds the full rundll32 comsvcs.dll MiniDump command. Task Manager also has this ability (it can save a dump of any process).",
+      "notes": "Description until 0.6.0: Mentions lsass and either imports MiniDumpWriteDump or holds the full rundll32 comsvcs.dll MiniDump command. Tightened in 0.2.0 (G6 P2) and strong enough on its own for HIGH (P5, owner decision 2026-12-11). Task Manager also has this ability (it can save a dump of any process).",
+      "severity": "high", "confidence": "medium", "attack": ["T1003.001"], "scope": ["pe"],
+      "alone_is_enough": true,
+      "strings": {
+        "$lsass": {"text": "lsass", "nocase": true, "wide": true},
+        "$comsvcs": {"text": "comsvcs.dll", "nocase": true, "wide": true},
+        "$minidump": {"text": "MiniDump", "nocase": true, "wide": true},
+        "$rundll32": {"text": "rundll32", "nocase": true, "wide": true}
+      },
+      "condition": "$lsass and (import(\"MiniDumpWriteDump\") or ($rundll32 and $comsvcs and $minidump))"
+    },
+    {
+      "id": "win.credentials.dump_names_mention",
+      "title": "Only mentions credential-dump names (lsass with MiniDumpWriteDump or comsvcs.dll)",
+      "description": "The names appear as text, but the file neither imports MiniDumpWriteDump nor holds the full rundll32 comsvcs.dll MiniDump command. A dumper that looks the function up while running would look like this; so do Windows files that name these on purpose (for example KernelBase.dll). Fires only when win.credentials.lsass_dump does not. Medium: it never raises the attention level to HIGH.",
+      "notes": "Description until 0.6.0: The names appear as text, but the file neither imports MiniDumpWriteDump nor holds the full rundll32 comsvcs.dll MiniDump command. A dumper that looks the function up while running would look like this; so do Windows files that name these on purpose (for example KernelBase.dll). Added in 0.2.0 (G6 P2): this is the old loose branch of win.credentials.lsass_dump, kept so such a dumper is not invisible. Fires only when win.credentials.lsass_dump does not. Medium: it never raises the attention level to HIGH.",
+      "severity": "medium", "confidence": "low", "attack": ["T1003.001"], "scope": ["pe"],
+      "not_checked": ["whether the program looks up MiniDumpWriteDump while running (GetProcAddress)"],
+      "strings": {
+        "$lsass": {"text": "lsass", "nocase": true, "wide": true},
+        "$mdw": {"text": "MiniDumpWriteDump"},
+        "$comsvcs": {"text": "comsvcs.dll", "nocase": true, "wide": true},
+        "$minidump": {"text": "MiniDump", "nocase": true, "wide": true},
+        "$rundll32": {"text": "rundll32", "nocase": true, "wide": true}
+      },
+      "condition": "$lsass and ($mdw or $comsvcs) and not import(\"MiniDumpWriteDump\") and not ($rundll32 and $comsvcs and $minidump)"
+    },
+    {
+      "id": "win.evasion.dynamic_api",
+      "title": "Can look up Windows functions while running, and lists few of them",
+      "description": "Seen: it imports GetProcAddress and LoadLibrary, the functions that find other functions by name while the program runs, and its import list has fewer than 15 functions. So the import list may not show everything it uses. Packed programs look like this, and so do many small ordinary programs. The import list does not show why.",
+      "severity": "low", "confidence": "low", "attack": ["T1027.007"], "scope": ["pe"],
+      "condition": "import(\"GetProcAddress\") and import(\"LoadLibrary*\") and import_count < 15"
+    },
+    {
+      "id": "win.evasion.packed",
+      "title": "Looks packed or compressed (real code hidden until it runs)",
+      "description": "A packer section name, or very high entropy with few imports, or an empty section that is writable and executable. A file with no imports at all counts only when the high entropy is in an executable section, so DLLs that only hold resources (compressed pictures) are not reported.",
+      "notes": "Description until 0.6.0: A packer section name, or very high entropy with few imports, or an empty section that is writable and executable. Changed in 0.2.0 (G6 P2): a file with no imports at all counts only when the high entropy is in an executable section, so resource-only DLLs (compressed pictures) no longer fire.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1027.002"], "scope": ["pe"],
+      "condition": "anomaly(\"packer_section_name\") or (import_count < 15 and (max_code_section_entropy >= 7.2 or (max_section_entropy >= 7.2 and import_count > 0))) or (anomaly(\"raw_size_zero\") and anomaly(\"writable_executable_section\"))"
+    },
+    {
+      "id": "win.exec.powershell",
+      "title": "Runs PowerShell with options that hide it or bypass policy",
+      "description": "Mentions PowerShell together with an encoded command, a policy bypass, a hidden window, no profile, or Invoke-Expression. A plain mention is reported by win.exec.powershell_mention.",
+      "notes": "Description until 0.6.0: Mentions PowerShell together with an encoded command, a policy bypass, a hidden window, no profile, or Invoke-Expression. Changed in 0.2.0 (G6 P2): the plain mention with a process-starting function is now the info rule win.exec.powershell_mention.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1059.001"], "scope": ["pe"],
+      "strings": {
+        "$ps": {"text": "powershell", "nocase": true, "wide": true},
+        "$opt1": {"text": "-encodedcommand", "nocase": true, "wide": true},
+        "$opt2": {"text": "-executionpolicy bypass", "nocase": true, "wide": true},
+        "$opt3": {"text": "-windowstyle hidden", "nocase": true, "wide": true},
+        "$opt4": {"text": "Invoke-Expression", "nocase": true, "wide": true},
+        "$opt5": {"text": " -nop ", "nocase": true, "wide": true}
+      },
+      "condition": "$ps and any of ($opt*)"
+    },
+    {
+      "id": "win.exec.powershell_mention",
+      "title": "Mentions PowerShell and can start programs",
+      "description": "The word PowerShell plus a process-starting function, without any hiding or bypass option. Many Windows components do this.",
+      "notes": "Description until 0.6.0: Added in 0.2.0 (G6 P2), split from win.exec.powershell: the word PowerShell plus a process-starting function, without any hiding or bypass option. Many Windows components do this.",
+      "severity": "info", "confidence": "low", "attack": ["T1059.001"], "scope": ["pe"],
+      "strings": {
+        "$ps": {"text": "powershell", "nocase": true, "wide": true},
+        "$opt1": {"text": "-encodedcommand", "nocase": true, "wide": true},
+        "$opt2": {"text": "-executionpolicy bypass", "nocase": true, "wide": true},
+        "$opt3": {"text": "-windowstyle hidden", "nocase": true, "wide": true},
+        "$opt4": {"text": "Invoke-Expression", "nocase": true, "wide": true},
+        "$opt5": {"text": " -nop ", "nocase": true, "wide": true}
+      },
+      "condition": "$ps and not any of ($opt*) and (import(\"CreateProcess*\") or import(\"ShellExecute*\") or import(\"WinExec\"))"
+    },
+    {
+      "id": "win.exec.cmd",
+      "title": "Runs Windows command-shell (cmd.exe) commands",
+      "severity": "medium", "confidence": "medium", "attack": ["T1059.003"], "scope": ["pe"],
+      "strings": {
+        "$c1": {"text": "cmd.exe /c", "nocase": true, "wide": true},
+        "$c2": {"text": "cmd /c", "nocase": true, "wide": true},
+        "$c3": {"text": "cmd.exe /k", "nocase": true, "wide": true}
+      },
+      "condition": "any of them and (import(\"CreateProcess*\") or import(\"ShellExecute*\") or import(\"WinExec\") or import(\"system\") or import(\"_wsystem\"))"
+    },
+    {
+      "id": "win.evasion.disable_defender",
+      "title": "Mentions settings or commands that switch off Microsoft Defender",
+      "description": "Text only. Windows' own security components name these settings too.",
+      "notes": "Description until 0.6.0: Text only. Windows' own security components name these settings too. Severity lowered from high to medium in 0.2.0 (G6 P2).",
+      "severity": "medium", "confidence": "low", "attack": ["T1562.001"], "scope": ["pe"],
+      "strings": {
+        "$d1": {"text": "DisableAntiSpyware", "nocase": true, "wide": true},
+        "$d2": {"text": "DisableRealtimeMonitoring", "nocase": true, "wide": true},
+        "$d3": {"text": "Set-MpPreference", "nocase": true, "wide": true},
+        "$d4": {"text": "Add-MpPreference", "nocase": true, "wide": true}
+      },
+      "condition": "any of them"
+    },
+    {
+      "id": "win.evasion.clear_event_logs",
+      "title": "Contains commands that clear Windows event logs",
+      "description": "wevtutil cl or Clear-EventLog: how attackers usually wipe logs. A program that only imports ClearEventLog is reported by win.evasion.clear_event_logs_api.",
+      "notes": "Description until 0.6.0: wevtutil cl or Clear-EventLog: how attackers usually wipe logs. Changed in 0.2.0 (G6 P2): the import alone is the separate medium rule win.evasion.clear_event_logs_api.",
+      "severity": "high", "confidence": "medium", "attack": ["T1070.001"], "scope": ["pe"],
+      "strings": {
+        "$w": {"text": "wevtutil cl", "nocase": true, "wide": true},
+        "$ps": {"text": "Clear-EventLog", "nocase": true, "wide": true}
+      },
+      "condition": "$w or $ps"
+    },
+    {
+      "id": "win.evasion.clear_event_logs_api",
+      "title": "Can clear Windows event logs",
+      "description": "Imports ClearEventLog. Event Viewer and admin tools do this.",
+      "notes": "Description until 0.6.0: Imports ClearEventLog. Event Viewer and admin tools do this. Added in 0.2.0 (G6 P2), split from win.evasion.clear_event_logs.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1070.001"], "scope": ["pe"],
+      "condition": "import(\"ClearEventLog*\")"
+    },
+    {
+      "id": "win.evasion.self_delete",
+      "title": "Can delete itself after running",
+      "severity": "medium", "confidence": "low", "attack": ["T1070.004"], "scope": ["pe"],
+      "strings": {
+        "$del1": {"text": "/c del ", "nocase": true, "wide": true},
+        "$del2": {"text": "& del ", "nocase": true, "wide": true},
+        "$del3": {"text": "&& del ", "nocase": true, "wide": true},
+        "$ping": {"text": "ping 127.0.0.1", "nocase": true, "wide": true},
+        "$timeout": {"text": "timeout /t", "nocase": true, "wide": true},
+        "$choice": {"text": "choice /c y /n /d y /t", "nocase": true, "wide": true}
+      },
+      "condition": "any of ($del*) and ($ping or $timeout or $choice)"
+    },
+    {
+      "id": "win.privilege.uac_bypass",
+      "title": "Contains a known trick to skip the Windows UAC prompt",
+      "description": "The command key is named under the per-user hijack path Software\\Classes\\. The key name alone (a program's own file association) does not count. Not checked: a path built from pieces while running.",
+      "notes": "Description until 0.6.0: The command key is named under the per-user hijack path Software\\Classes\\. Changed in 0.2.0 (G6 P2): the key name alone (a program's own file association) no longer fires. Not checked: a path built from pieces while running.",
+      "severity": "high", "confidence": "medium", "attack": ["T1548.002"], "scope": ["pe"],
+      "strings": {
+        "$k1": {"text": "Software\\Classes\\ms-settings\\shell\\open\\command", "nocase": true, "wide": true},
+        "$k2": {"text": "Software\\Classes\\mscfile\\shell\\open\\command", "nocase": true, "wide": true},
+        "$k3": {"text": "Software\\Classes\\exefile\\shell\\runas\\command", "nocase": true, "wide": true}
+      },
+      "condition": "any of them"
+    },
+    {
+      "id": "win.persist.wmi_event",
+      "title": "Can start something through a WMI event subscription",
+      "description": "Names an event filter together with a consumer that starts a command or a script. Management software does this too.",
+      "severity": "medium",
+      "confidence": "medium",
+      "attack": [
+        "T1546.003"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$f": {
+          "text": "__EventFilter",
+          "nocase": true,
+          "wide": true
+        },
+        "$c": {
+          "text": "CommandLineEventConsumer",
+          "nocase": true,
+          "wide": true
+        },
+        "$s": {
+          "text": "ActiveScriptEventConsumer",
+          "nocase": true,
+          "wide": true
+        }
+      },
+      "condition": "$f and ($c or $s)"
+    },
+    {
+      "id": "win.persist.winlogon",
+      "title": "Can change what Windows starts at log-on (Winlogon key)",
+      "description": "Names the Winlogon key and its Userinit value, and can write to the registry. Kiosk and log-on software does this too.",
+      "severity": "medium",
+      "confidence": "low",
+      "attack": [
+        "T1547.004"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$k": {
+          "text": "Windows NT\\CurrentVersion\\Winlogon",
+          "nocase": true,
+          "wide": true
+        },
+        "$u": {
+          "text": "Userinit",
+          "fullword": true,
+          "wide": true
+        }
+      },
+      "condition": "$k and $u and (import(\"RegSetValueEx*\") or import(\"RegSetKeyValue*\"))"
+    },
+    {
+      "id": "win.persist.image_options",
+      "title": "Can put another program in front of a program (Image File Execution Options)",
+      "description": "Names the Image File Execution Options key and its Debugger value, and can write to the registry. Debugging tools and installers do this too.",
+      "severity": "low",
+      "confidence": "low",
+      "attack": [
+        "T1546.012"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$k": {
+          "text": "Image File Execution Options",
+          "nocase": true,
+          "wide": true
+        },
+        "$d": {
+          "text": "Debugger",
+          "fullword": true,
+          "wide": true
+        }
+      },
+      "condition": "$k and $d and (import(\"RegSetValueEx*\") or import(\"RegSetKeyValue*\"))"
+    },
+    {
+      "id": "win.persist.appinit",
+      "title": "Names the setting that loads a library into many programs (AppInit_DLLs)",
+      "description": "Names the value AppInit_DLLs and can write to the registry. Old input and graphics software used it too.",
+      "severity": "medium",
+      "confidence": "low",
+      "attack": [
+        "T1546.010"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$a": {
+          "text": "AppInit_DLLs",
+          "nocase": true,
+          "wide": true
+        }
+      },
+      "condition": "$a and (import(\"RegSetValueEx*\") or import(\"RegSetKeyValue*\"))"
+    },
+    {
+      "id": "win.credentials.browser",
+      "title": "Can read passwords saved by a browser",
+      "description": "Names the password files of a browser, and for Chrome and Edge can also decrypt data of the current user. Browsers and password managers do this too.",
+      "severity": "medium",
+      "confidence": "medium",
+      "attack": [
+        "T1555.003"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$l": {
+          "text": "Login Data",
+          "wide": true
+        },
+        "$u": {
+          "text": "User Data",
+          "wide": true
+        },
+        "$e": {
+          "text": "encrypted_key",
+          "wide": true
+        },
+        "$j": {
+          "text": "logins.json",
+          "wide": true
+        },
+        "$k": {
+          "text": "key4.db",
+          "wide": true
+        }
+      },
+      "condition": "($l and ($u or $e) and import(\"CryptUnprotectData\")) or ($j and $k)"
+    },
+    {
+      "id": "win.credentials.manager",
+      "title": "Can read entries of the Windows Credential Manager",
+      "description": "Uses CredEnumerate, which lists saved log-ins. Many ordinary network programs do this too.",
+      "severity": "low",
+      "confidence": "medium",
+      "attack": [
+        "T1555.004"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "condition": "import(\"CredEnumerate*\")"
+    },
+    {
+      "id": "win.evasion.firewall",
+      "title": "Contains commands that change the Windows firewall",
+      "description": "Names netsh and its firewall part together with add, set or delete. Installers of network software do this too.",
+      "severity": "medium",
+      "confidence": "medium",
+      "attack": [
+        "T1562.004"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$n": {
+          "text": "netsh",
+          "fullword": true,
+          "nocase": true,
+          "wide": true
+        },
+        "$a": {
+          "text": "advfirewall ",
+          "nocase": true,
+          "wide": true
+        },
+        "$o": {
+          "text": "firewall set ",
+          "nocase": true,
+          "wide": true
+        },
+        "$add": {
+          "text": "add rule",
+          "nocase": true,
+          "wide": true
+        },
+        "$set": {
+          "text": "set ",
+          "nocase": true,
+          "wide": true
+        },
+        "$del": {
+          "text": "delete rule",
+          "nocase": true,
+          "wide": true
+        }
+      },
+      "condition": "$n and ($a or $o) and ($add or $set or $del)"
+    },
+    {
+      "id": "win.evasion.amsi",
+      "title": "Names the script scanning function of Windows and can change memory protection",
+      "description": "Names AmsiScanBuffer as text without importing it. Programs that switch the scan off do this; security software does it too.",
+      "severity": "medium",
+      "confidence": "low",
+      "attack": [
+        "T1562.001"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$a": {
+          "text": "AmsiScanBuffer",
+          "wide": true
+        }
+      },
+      "condition": "$a and import(\"VirtualProtect*\") and not import(\"AmsiScanBuffer\") and not export(\"AmsiScanBuffer\")"
+    },
+    {
+      "id": "win.impact.raw_disk",
+      "title": "Can open a disk directly and write files",
+      "description": "Names a physical disk as a file and can write files. Disk, backup and system tools do this too. Whether it writes to the disk or only reads it is not known.",
+      "severity": "medium",
+      "confidence": "low",
+      "attack": [
+        "T1561"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "strings": {
+        "$p": {
+          "text": "\\\\.\\PhysicalDrive",
+          "nocase": true,
+          "wide": true
+        }
+      },
+      "condition": "$p and import(\"WriteFile\") and import(\"CreateFile*\")"
+    },
+    {
+      "id": "win.privilege.token_theft",
+      "title": "Can start programs with the rights of another program or user",
+      "description": "Opens the token of a process, copies it and starts a program with it. Services and installers do this too.",
+      "severity": "medium",
+      "confidence": "low",
+      "attack": [
+        "T1134.002"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "condition": "import(\"OpenProcess\") and import(\"OpenProcessToken\") and import(\"DuplicateTokenEx\") and import(\"CreateProcessWithTokenW\")"
+    },
+    {
+      "id": "win.discovery.shares",
+      "title": "Can list shared folders in the network",
+      "description": "Normal for file managers and backup software.",
+      "severity": "low",
+      "confidence": "medium",
+      "attack": [
+        "T1135"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "condition": "import(\"NetShareEnum\") or (import(\"WNetOpenEnum*\") and import(\"WNetEnumResource*\"))"
+    },
+    {
+      "id": "win.collect.microphone",
+      "title": "Can record sound",
+      "description": "Uses the old Windows functions for recording. Normal for audio and call software.",
+      "severity": "low",
+      "confidence": "medium",
+      "attack": [
+        "T1123"
+      ],
+      "scope": [
+        "pe"
+      ],
+      "notes": "Added in 0.7.0 (G10, re-11).",
+      "condition": "import(\"waveInOpen\") and import(\"waveInStart\")"
+    }
+  ]
+}

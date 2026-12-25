@@ -1,0 +1,87 @@
+Task 1a tests first: new tests/test_safe_run_box_mapping.py on a copy of 547f7bd (stage4a-done)
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+...................................................................................................................................................................FFFFFFF..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.....................................................................................................................................................................
+======================================================================
+FAIL: test_attention_alone_does_not (test_safe_run_box_mapping.SafeRunBoxMappingTests.test_attention_alone_does_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-13b-1\tests\test_safe_run_box_mapping.py", line 47, in test_attention_alone_does_not
+    self.assertNotIn("safe_run_box", got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe_run_box' unexpectedly found in {'safe_run_box'}
+
+======================================================================
+FAIL: test_disk_image_with_attention_does_not (test_safe_run_box_mapping.SafeRunBoxMappingTests.test_disk_image_with_attention_does_not) (level='high')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-13b-1\tests\test_safe_run_box_mapping.py", line 37, in test_disk_image_with_attention_does_not
+    self.assertNotIn("safe_run_box", got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe_run_box' unexpectedly found in {'safe_run_box'}
+
+======================================================================
+FAIL: test_disk_image_with_attention_does_not (test_safe_run_box_mapping.SafeRunBoxMappingTests.test_disk_image_with_attention_does_not) (level='medium')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-13b-1\tests\test_safe_run_box_mapping.py", line 37, in test_disk_image_with_attention_does_not
+    self.assertNotIn("safe_run_box", got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe_run_box' unexpectedly found in {'safe_run_box'}
+
+======================================================================
+FAIL: test_low_attention_program_does_not (test_safe_run_box_mapping.SafeRunBoxMappingTests.test_low_attention_program_does_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-13b-1\tests\test_safe_run_box_mapping.py", line 56, in test_low_attention_program_does_not
+    self.assertNotIn("safe_run_box", got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe_run_box' unexpectedly found in {'safe_run_box'}
+
+======================================================================
+FAIL: test_picture_with_attention_does_not (test_safe_run_box_mapping.SafeRunBoxMappingTests.test_picture_with_attention_does_not) (level='high')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-13b-1\tests\test_safe_run_box_mapping.py", line 43, in test_picture_with_attention_does_not
+    self.assertNotIn("safe_run_box", got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe_run_box' unexpectedly found in {'safe_run_box', 'text_from_images'}
+
+======================================================================
+FAIL: test_picture_with_attention_does_not (test_safe_run_box_mapping.SafeRunBoxMappingTests.test_picture_with_attention_does_not) (level='medium')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-13b-1\tests\test_safe_run_box_mapping.py", line 43, in test_picture_with_attention_does_not
+    self.assertNotIn("safe_run_box", got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe_run_box' unexpectedly found in {'safe_run_box', 'text_from_images'}
+
+======================================================================
+FAIL: test_program_tag_on_another_finding_is_not_enough (test_safe_run_box_mapping.SafeRunBoxMappingTests.test_program_tag_on_another_finding_is_not_enough)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-13b-1\tests\test_safe_run_box_mapping.py", line 52, in test_program_tag_on_another_finding_is_not_enough
+    self.assertNotIn("safe_run_box", got)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe_run_box' unexpectedly found in {'safe_run_box', 'programs_malware', 'text_from_images'}
+
+----------------------------------------------------------------------
+Ran 870 tests in 133.799s
+
+FAILED (failures=7, skipped=2)
+
+== Second run (same old code), after correcting two of my own test expectations
+The first run above had 2 wrong expectations: the Safe Run Box manifest lists pe_program and elf_program, so a
+program finding suggests it through its own type at any attention level. test_low_attention_program_does_not was
+replaced by test_attention_on_a_program_is_a_valid_trigger, and test_program_tag_on_another_finding_is_not_enough
+now checks that the trigger is the program finding F0002, not the picture F0001.
+FAIL: test_attention_alone_does_not (tests.test_safe_run_box_mapping.SafeRunBoxMappingTests.test_attention_alone_does_not)
+FAIL: test_disk_image_with_attention_does_not (tests.test_safe_run_box_mapping.SafeRunBoxMappingTests.test_disk_image_with_attention_does_not) (level='high')
+FAIL: test_disk_image_with_attention_does_not (tests.test_safe_run_box_mapping.SafeRunBoxMappingTests.test_disk_image_with_attention_does_not) (level='medium')
+FAIL: test_picture_with_attention_does_not (tests.test_safe_run_box_mapping.SafeRunBoxMappingTests.test_picture_with_attention_does_not) (level='high')
+FAIL: test_picture_with_attention_does_not (tests.test_safe_run_box_mapping.SafeRunBoxMappingTests.test_picture_with_attention_does_not) (level='medium')
+FAIL: test_program_tag_on_another_finding_is_not_enough (tests.test_safe_run_box_mapping.SafeRunBoxMappingTests.test_program_tag_on_another_finding_is_not_enough)
+Ran 6 tests in 0.027s
+FAILED (failures=6)

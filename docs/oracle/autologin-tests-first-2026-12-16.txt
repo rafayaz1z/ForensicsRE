@@ -1,0 +1,87 @@
+FFEFEEEE
+======================================================================
+ERROR: test_keys_for_the_screen_dump_command (tests.test_autologin.BootTestModeTests.test_keys_for_the_screen_dump_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 44, in test_keys_for_the_screen_dump_command
+    self.assertEqual(qemu_keys.key_names("a|b>"), ["a", "shift-backslash", "b", "shift-dot"])
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\ForensicsRE\liveusb\qemu_keys.py", line 29, in key_names
+    raise SystemExit(f"qemu_keys: no key for {ch!r}")
+SystemExit: qemu_keys: no key for '|'
+
+======================================================================
+ERROR: test_each_part_is_needed (tests.test_autologin.ScreenTests.test_each_part_is_needed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 76, in test_each_part_is_needed
+    r = self.check(self.GOOD.replace(part, "x"))
+  File "D:\ForensicsRE\tests\test_autologin.py", line 60, in check
+    return parse_selftest.tty1_screen(log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'parse_selftest' has no attribute 'tty1_screen'
+
+======================================================================
+ERROR: test_login_errors_fail (tests.test_autologin.ScreenTests.test_login_errors_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 81, in test_login_errors_fail
+    r = self.check(err + "\n" + self.GOOD)
+  File "D:\ForensicsRE\tests\test_autologin.py", line 60, in check
+    return parse_selftest.tty1_screen(log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'parse_selftest' has no attribute 'tty1_screen'
+
+======================================================================
+ERROR: test_menu_reached (tests.test_autologin.ScreenTests.test_menu_reached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 63, in test_menu_reached
+    r = self.check(self.GOOD)
+  File "D:\ForensicsRE\tests\test_autologin.py", line 60, in check
+    return parse_selftest.tty1_screen(log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'parse_selftest' has no attribute 'tty1_screen'
+
+======================================================================
+ERROR: test_serial_login_prompt_alone_is_not_enough (tests.test_autologin.ScreenTests.test_serial_login_prompt_alone_is_not_enough)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 69, in test_serial_login_prompt_alone_is_not_enough
+    r = self.check("Reached target getty.target - Login Prompts.\nforensicsre login: \n")
+  File "D:\ForensicsRE\tests\test_autologin.py", line 60, in check
+    return parse_selftest.tty1_screen(log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'parse_selftest' has no attribute 'tty1_screen'
+
+======================================================================
+FAIL: test_the_build_stops_when_the_account_cannot_be_made (tests.test_autologin.AccountTests.test_the_build_stops_when_the_account_cannot_be_made)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 32, in test_the_build_stops_when_the_account_cannot_be_made
+    self.assertRegex(hook, r"(?m)^test -x /usr/lib/user-setup/user-setup-apply$")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: '(?m)^test -x /usr/lib/user-setup/user-setup-apply$' not found in "#!/bin/sh\n# Runs inside the live system's chroot during lb build.\nset -e\nchmod 0755 /usr/local/sbin/forensicsre-selftest /usr/local/bin/forensicsre-menu /usr/sbin/forensicsre-setro \\\n    /etc/initramfs-tools/scripts/init-top/forensicsre-guard /etc/initramfs-tools/hooks/forensicsre\nchmod 0644 /usr/lib/live/boot/9999-forensicsre-label\nchmod 0644 /etc/udev/rules.d/90-forensicsre-readonly.rules /etc/systemd/system/forensicsre-selftest.service\nsystemctl enable forensicsre-selftest.service\n# No automounting helpers, no swap units from the build host.\nsystemctl mask udisks2.service 2>/dev/null || true\n# Put the floppy blacklist and the early write guard (init-top script, hook, label-only medium search) into the\n# initramfs (it loads drivers and mounts the live medium before the root system starts).\nupdate-initramfs -u\n"
+
+======================================================================
+FAIL: test_the_package_that_makes_the_account_is_installed (tests.test_autologin.AccountTests.test_the_package_that_makes_the_account_is_installed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 26, in test_the_package_that_makes_the_account_is_installed
+    self.assertIn(must, pkgs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 'user-setup' not found in {'udev', 'hdparm', 'sudo', 'util-linux', 'less', 'kbd', 'coreutils', 'procps', 'e2fsprogs', 'pv', 'live-boot', 'python3', 'live-config-systemd', 'live-config', 'systemd-sysv'}
+
+======================================================================
+FAIL: test_tty1_modes (tests.test_autologin.BootTestModeTests.test_tty1_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_autologin.py", line 40, in test_tty1_modes
+    self.assertIn(must, q)
+    ~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 'tty1-password' not found in '#!/bin/bash\n# Boot-test the live ISO in QEMU, headless, serial console only (runs in the Ubuntu lab VM; no KVM needed).\n#\n#   liveusb/qemu_boot_test.sh ISO OUTDIR [kernel|cdrom|real]\n#\n# kernel (default): the kernel and initrd are taken out of the ISO and started by QEMU with the ISO\'s own boot\n#   options plus forensicsre.selftest=1; the ISO is attached as a removable USB disk after the suspects (as from a\n#   real stick). This tests the live system, not the bootloader menu.\n# real: as kernel, plus forensicsre.selftest.mode=real (the real-hardware mode of the self-test, branch\n#   selftest-realhw): the QEMU-only checks must say "skipped (not in QEMU)" and the machine must still be running\n#   60 seconds after the result (no power-off); then QEMU is stopped through its monitor.\n# cdrom: the ISO\'s own bootloader; isolinux waits for a key (timeout 0), so Enter is pressed through the QEMU\n#   monitor; then the boot options and a login prompt must appear on the serial console (no self-test).\n# Disks (liveusb/make_test_disk.sh): two virtio test disks, and three suspects attached as REMOVABLE USB disks\n# (live-boot probes removable devices when it looks for the live medium): ext4 whose journal needs recovery, FAT32,\n# NTFS. The SHA-256 of every disk must be the same after the boot, and the serial log must show the FRE-GUARD\n# read-only lines before live-boot\'s first mount of a suspect.\nset -euo pipefail\nISO=$(readlink -f "$1")\nOUT=$(readlink -f "$2")\nMODE=${3:-kernel}\nHERE=$(cd "$(dirname "$0")" && pwd)\nmkdir -p "$OUT"\nbash "$HERE/make_test_disk.sh" "$OUT"\nLOG=$OUT/serial-$MODE.log\nMON=$OUT/monitor.sock\n: > "$LOG"\n# shellcheck disable=SC2054  # the commas belong to QEMU option values, not to the array\nARGS=(-m 2048 -smp 2 -display none -monitor "unix:$MON,server,nowait" -no-reboot -serial "file:$LOG"\n      -drive "file=$OUT/disk1.img,format=raw,if=virtio" -drive "file=$OUT/disk2.img,format=raw,if=virtio"\n      -device qemu-xhci,id=xhci)\nn=0\nfor s in suspect-ext4 suspect-fat suspect-ntfs; do\n    n=$((n + 1))\n    ARGS+=(-drive "if=none,id=usb$n,format=raw,file=$OUT/$s.img" -device "usb-storage,bus=xhci.0,drive=usb$n,removable=on")\ndone\nsend() { python3 -c \'import socket,sys,time; s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); time.sleep(0.5); s.sendall((sys.argv[2]+"\\n").encode()); time.sleep(0.5)\' "$MON" "$1"; }\n\nif [ "$MODE" = "kernel" ] || [ "$MODE" = "real" ]; then\n    xorriso -osirrox on -indev "$ISO" -extract /live/vmlinuz "$OUT/vmlinuz" -extract /live/initrd.img "$OUT/initrd.img" 2>/dev/null\n    APPEND="$(cat "$HERE/bootappend.txt") forensicsre.selftest=1"\n    [ "$MODE" = "real" ] && APPEND="$APPEND forensicsre.selftest.mode=real"\n    echo "== boot options: $APPEND"\n    # The ISO is attached like a real stick: a removable USB disk on the port AFTER the three suspects, so live-boot\n    # meets the suspects first while it looks for the live medium (read-only snapshot, the ISO file is not changed).\n    timeout 2400 qemu-system-x86_64 "${ARGS[@]}" -kernel "$OUT/vmlinuz" -initrd "$OUT/initrd.img" -append "$APPEND" \\\n        -drive "if=none,id=usbiso,format=raw,readonly=on,file=$ISO" -device "usb-storage,bus=xhci.0,drive=usbiso,removable=on" &\n    QPID=$!\n    if [ "$MODE" = "real" ]; then\n        for _ in $(seq 1 400); do grep -q "FRE-SELFTEST RESULT" "$LOG" && break; kill -0 "$QPID" 2>/dev/null || break; sleep 5; done\n        sleep 60\n        if kill -0 "$QPID" 2>/dev/null && ! grep -q "reboot: Power down" "$LOG"; then\n            echo "HOST-CHECK no-poweroff ok (still running 60 s after the result)"\n        else\n            echo "HOST-CHECK no-poweroff FAIL (the machine powered off or QEMU ended)"\n        fi\n        send "quit" || true\n    fi\n    wait "$QPID" || echo "== qemu exit $?"\nelse\n    qemu-system-x86_64 "${ARGS[@]}" -cdrom "$ISO" -boot d &\n    QPID=$!\n    sleep 40\n    send "sendkey ret"\n    for _ in $(seq 1 120); do grep -q "login:" "$LOG" && break; sleep 5; done\n    send "quit" || true\n    wait "$QPID" || true\n    if grep -q "Command line:.*live-media=/dev/disk/by-label/FRE-" "$LOG" && grep -q "login:" "$LOG"; then\n        echo "HOST-CHECK cdrom-boot ok ($(grep -m1 -o \'Command line:.*\' "$LOG" | cut -c1-160))"\n    else\n        echo "HOST-CHECK cdrom-boot FAIL (boot options or login prompt not seen on the serial console)"\n    fi\nfi\n(cd "$OUT" && sha256sum disk1.img disk2.img suspect-ext4.img suspect-fat.img suspect-ntfs.img > disks-after.sha256)\nif cmp -s <(head -2 "$OUT/disks-before.sha256") <(head -2 "$OUT/disks-after.sha256"); then\n    echo "HOST-CHECK disks-unchanged ok"\nelse\n    echo "HOST-CHECK disks-unchanged FAIL"\nfi\nfor s in suspect-ext4 suspect-fat suspect-ntfs; do\n    b=$(grep " $s.img" "$OUT/disks-before.sha256" | cut -d\' \' -f1); a=$(grep " $s.img" "$OUT/disks-after.sha256" | cut -d\' \' -f1)\n    if [ "$a" = "$b" ]; then st=ok; else st=FAIL; fi\n    echo "HOST-CHECK suspects-unchanged $st $s before=$b after=$a"\ndone\npython3 "$HERE/parse_selftest.py" --guard "$LOG" || true\nif [ "$MODE" = "kernel" ] || [ "$MODE" = "real" ]; then python3 "$HERE/parse_selftest.py" "$LOG"; fi\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+FAILED (failures=3, errors=5)

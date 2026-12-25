@@ -1,0 +1,7 @@
+{
+  "id": "cloud_connectors",
+  "name": "Cloud connectors",
+  "description": "Archive import first, then authorized collection through official connections. Only with permission.",
+  "status": "reserved",
+  "stage": 11
+}

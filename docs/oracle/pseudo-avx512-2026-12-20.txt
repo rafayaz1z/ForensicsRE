@@ -1,0 +1,7 @@
+re-39, 2026-12-20, Ubuntu VM, gcc 15: is the pseudo-C of AVX-512 code right?
+The VM and the host have no AVX-512, so the program itself can not run there. Method: lab/pseudo_floats.c is compiled with AVX-512, pseudo-C is made from that machine code and compiled
+as ordinary C; the judge is the same source compiled without AVX-512 (-ffp-contract=off on both sides). 2,000 random inputs per function.
+python3 lab/oracle_pseudo_float.py FOLDER 512   191 of 191 equal (5 ways to compile; 40 functions each); with ASM lines: v_dot, v_less, v_both in some builds
+The older comparisons with six more test functions:
+  32    544 of 544      x87   200 of 200      64    359 of 359      whole numbers   372 of 372
+All 256 rules of vpternlog are checked by calculation in tests/test_wide.py.

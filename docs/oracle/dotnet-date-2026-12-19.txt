@@ -1,0 +1,16 @@
+re-22 (2026-12-19), question Q4 (gap G20): is a date after 2038 in a .NET file without a REPRO entry a hash or a false date?
+
+Method (lab/dotnet_date_hash.py): the .NET compiler fills the date and the module id from a hash of the file with those fields set to zero. If the
+hash of the file gives exactly the stored date AND the first 6 bytes of the module id, the date is shown to be a hash, from the file itself.
+
+Known answers (files WITH a REPRO entry, 952 of C:\Program Files, stopped by the time limit of the script):
+  725 reproduce date and module id exactly (604 with SHA-256, 121 with SHA-1); 227 do not (changed after the compiler, for example by crossgen).
+  1 file without REPRO and with an ordinary date: does not reproduce, as expected; 11 files of other shapes could not be tried.
+
+The two held files, Microsoft.HostIntegration.Connectors.dll (2097) and Microsoft.MashupEngine.dll (2059):
+  neither reproduces. Both have PDB paths with a folder "ILRepack-<numbers>": they were put together from several files by the tool ILRepack.
+  A likely reading is that the date was carried over from one of the input files. That cannot be shown from the file alone.
+
+Result: Q4 stays HELD. The PDBCHECKSUM entry is not enough (8 of 10 files with it have an ordinary date), the calculation does not fit these two
+files, and a path text can be written by anyone. The finding timestamp_future stays as it is for them.
+What would settle it: the owner decides that "merged by ILRepack, read from the PDB path" may lower the finding to low with that explanation.

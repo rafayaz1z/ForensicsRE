@@ -1,0 +1,71 @@
+Stage 4a proof: real run.py processes on a hostile hand-built GPT image (lab/out/proof-4a)
+
+$ run.py init --case-id P4A --examiner Lab Examiner --title Stage 4a proof --authorized
+exit 0
+Case P4A created at /home/labuser/forensicsre-6e3/src-1213b/tree/lab/out/proof-4a/cases/P4A
+Authorization recorded in the custody log.
+
+$ run.py evidence add /home/labuser/forensicsre-6e3/src-1213b/tree/lab/out/proof-4a/hostile.dd --case P4A
+exit 0
+E001 added: /home/labuser/forensicsre-6e3/src-1213b/tree/lab/out/proof-4a/hostile.dd
+  size   8388608 bytes
+  sha256 541e77edeac2d2ce3c722bdd1d3ec9321c2e431229593caa8562832a5b85b730
+  md5    49d73059e6198ebbe1e149f52d863cd5
+
+$ run.py analyze --case P4A --evidence E001 --addon disk
+exit 0
+Analyzing E001 with Disk images v0.1.0 (static: the file is read, never run)...
+
+Disk image: GPT, 2 partitions.
+Size: 8,388,608 bytes (16,384 sectors of 512 bytes).
+MBR boot signature: present; disk signature 12345678
+GPT: disk GUID 12345678-1234-5678-9abc-def012345678, usable sectors 34 to 16350, 128 entry slots; header CRC matches; entries CRC does NOT match; backup not found
+Partitions:
+  GPT 1: sectors 2048 to 5000 (1.4 MiB), type 0fc63daf-8483-4772-8e79-3d69d8477de4 (Linux filesystem data), name "[U+001B][2J[U+0007][U+202E]evil<script>alert(1)</script> "
+  GPT 2: sectors 4000 to 6000 (1.0 MiB), type ebd0a0a2-b9e5-4433-87c0-68b6b72699c7 (Microsoft basic data), name "data"
+Unpartitioned space of 1 MiB or more:
+  sectors 6001 to 16350 (5.1 MiB)
+Not finished: GPT backup header (no GPT signature at sector 16383); checks that need it were not evaluated.
+Attention: medium
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006
+Full report:    /home/labuser/forensicsre-6e3/src-1213b/tree/lab/out/proof-4a/cases/P4A/work/E001-disk-001.json
+
+$ run.py finding list --case P4A
+exit 0
+F0001  info     disk       Disk image summary: GPT, 2 partitions
+F0002  info     disk       Could not read the partition tables completely
+F0003  medium   disk       Partitions overlap: GPT 1 and GPT 2
+F0004  medium   disk       GPT partition entries checksum (CRC32) does not match
+F0005  low      disk       No backup GPT header found
+F0006  info     disk       Unpartitioned space: 5.1 MiB at sectors 6001 to 16350
+
+$ run.py report --case P4A --format both
+exit 0
+Report R0001 saved in /home/labuser/forensicsre-6e3/src-1213b/tree/lab/out/proof-4a/cases/P4A/reports/R0001
+  report.html  11146 bytes  sha256 48c075c19359dde903e9325cad9ad1ff44271360e9094f87aadf73445b126bc2
+  report.pdf  25694 bytes  sha256 23cf4fa0add8a949c650fa698c3a9be464de6135b99f7903c80c26577b0d2ffd
+  honesty-notes.json  226 bytes  sha256 e1c204b9983045da496bc29237eb74eb330d7179f53ff740c7ff183e6d114c26
+Custody entry report_created added (seq 6).
+Honesty notes (1): wording from modules or the examiner that uses a listed word; review it:
+  - examiner text in section case uses proof: 'Case name: Stage 4a proof' (shown as written; review it)
+
+$ run.py custody verify --case P4A
+exit 0
+OK: chain intact (6 entries)
+Final fingerprint of the log: addd1e847fb5dbcf487cba3efc5222b46e765d76b5723c52062c2f62e6d08514
+
+
+PASS  init exit 0
+PASS  evidence add exit 0
+PASS  analyze exit 0
+PASS  analyze output has no raw ESC, BEL or RLO
+PASS  attention medium
+PASS  finding list has no raw control characters
+PASS  report saved (exit 0)
+PASS  report HTML has no <script>alert
+PASS  report HTML shows [U+001B] and [U+202E]
+PASS  custody chain intact
+PASS  evidence file unchanged
+PASS  work files: E001-disk-001.json only
+12 of 12 checks passed

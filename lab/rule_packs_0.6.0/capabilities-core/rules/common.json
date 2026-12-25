@@ -1,0 +1,98 @@
+{
+  "format": "forensicsre-rules/1",
+  "rules": [
+    {
+      "id": "any.net.sockets",
+      "title": "Uses socket functions (local or network; not decided)",
+      "description": "Linux only since 0.2.0 (G6 P6): Windows programs use win.net.sockets. 0.5.0 (G6 6e-5, N1): same condition, honest title: 2 of these imports do not show whether the socket is local or a network connection. The clearer statements are elf.net.connect and elf.net.accept. The id keeps its old name so results stay comparable. 0.6.0 (G23): a statically linked program that keeps its symbol names is checked by the library functions linked into it (fact linked), not only by its imports.",
+      "severity": "info", "confidence": "high", "scope": ["elf"],
+      "condition": "2 of (import(\"socket\"), import(\"connect\"), import(\"WSAStartup\"), import(\"WSASocket*\"), import(\"send\"), import(\"recv\"), import(\"getaddrinfo\"), import(\"gethostbyname\"), import(\"bind\"), import(\"listen\")) or 2 of (linked(\"socket\"), linked(\"connect\"), linked(\"WSAStartup\"), linked(\"WSASocket*\"), linked(\"send\"), linked(\"recv\"), linked(\"getaddrinfo\"), linked(\"gethostbyname\"), linked(\"bind\"), linked(\"listen\"))"
+    },
+    {
+      "id": "any.indicators.network",
+      "title": "Contains web addresses or IP addresses",
+      "description": "Listed as indicators for later threat-intelligence lookups. Many normal programs contain addresses (for example certificate or help links).",
+      "severity": "info", "confidence": "high", "scope": ["any"],
+      "condition": "urls > 0 or ips > 0"
+    },
+    {
+      "id": "any.net.tor",
+      "title": "Mentions a Tor hidden-service (.onion) address",
+      "description": "An onion address: exactly 16 (old v2) or 56 (v3) address characters before .onion, not part of a longer run of such characters. 0.3.0 (G6 6d-2): before, any 16 to 56 of them anywhere in a longer word counted (Tailscale's Go string tables fired), and only the ASCII form was searched; now the UTF-16 form is searched too.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1090.003"], "scope": ["any"],
+      "strings": {"$onion": {"regex": "(?<![a-z2-7])(?:[a-z2-7]{56}|[a-z2-7]{16})\\.onion", "nocase": true, "wide": true, "required": ".onion"}},
+      "condition": "$onion"
+    },
+    {
+      "id": "any.impact.ransom_note",
+      "title": "Contains words typical of a ransom note",
+      "severity": "medium", "confidence": "low", "attack": ["T1486"], "scope": ["any"],
+      "strings": {
+        "$n1": {"text": "your files have been encrypted", "nocase": true, "wide": true},
+        "$n2": {"text": "bitcoin", "nocase": true, "wide": true},
+        "$n3": {"text": "decrypt", "nocase": true, "wide": true},
+        "$n4": {"text": "ransom", "nocase": true, "wide": true},
+        "$n5": {"text": "private key", "nocase": true, "wide": true}
+      },
+      "condition": "$n1 or 3 of them"
+    },
+    {
+      "id": "any.impact.delete_backups",
+      "title": "Contains commands that delete backups or switch off Windows recovery",
+      "severity": "high", "confidence": "high", "attack": ["T1490"], "scope": ["any"],
+      "alone_is_enough": true,
+      "strings": {
+        "$vss": {"text": "vssadmin", "nocase": true, "wide": true},
+        "$del": {"text": "delete shadows", "nocase": true, "wide": true},
+        "$wmic": {"text": "shadowcopy delete", "nocase": true, "wide": true},
+        "$wbadmin": {"text": "wbadmin delete", "nocase": true, "wide": true},
+        "$bcd": {"text": "recoveryenabled no", "nocase": true, "wide": true}
+      },
+      "condition": "($vss and $del) or $wmic or $wbadmin or $bcd"
+    },
+    {
+      "id": "any.obfuscation.base64",
+      "title": "Holds many base64-looking text blocks (possibly hidden data)",
+      "severity": "low", "confidence": "low", "attack": ["T1027"], "scope": ["any"],
+      "condition": "base64_blobs >= 5"
+    },
+    {
+      "id": "any.impact.cryptominer",
+      "title": "Contains signs of a cryptocurrency miner",
+      "description": "A mining pool address (stratum+tcp:// or stratum+ssl://), or two miner clues together: the XMRig name and the CryptoNight algorithm as whole words, and XMRig's --donate-level option. 0.3.0 (G6 6d-2, Q1): a single name no longer counts here (see any.impact.cryptominer_mention).",
+      "severity": "high", "confidence": "medium", "attack": ["T1496"], "scope": ["any"],
+      "alone_is_enough": true,
+      "strings": {
+        "$s1": {"text": "stratum+tcp://", "nocase": true},
+        "$s2": {"text": "stratum+ssl://", "nocase": true},
+        "$s3": {"text": "xmrig", "nocase": true, "fullword": true},
+        "$s4": {"text": "--donate-level"},
+        "$s5": {"text": "cryptonight", "nocase": true, "fullword": true}
+      },
+      "condition": "$s1 or $s2 or 2 of ($s3, $s4, $s5)",
+      "not_checked": ["a miner that names only XMRig or CryptoNight, without a pool address or a second clue, is reported by the medium rule any.impact.cryptominer_mention instead"]
+    },
+    {
+      "id": "any.impact.cryptominer_mention",
+      "title": "Mentions crypto-mining software (XMRig or CryptoNight)",
+      "description": "The name XMRig or CryptoNight appears as a whole word, without a mining pool address. Miner droppers do this; so do security products and documentation that list miners. Added in 0.3.0 (G6 6d-2, Q1).",
+      "severity": "medium", "confidence": "low", "attack": ["T1496"], "scope": ["any"],
+      "strings": {
+        "$m1": {"text": "xmrig", "nocase": true, "fullword": true},
+        "$m2": {"text": "cryptonight", "nocase": true, "fullword": true}
+      },
+      "condition": "$m1 or $m2"
+    },
+    {
+      "id": "any.embedded.windows_program",
+      "title": "Contains another Windows program inside it",
+      "description": "The DOS stub text of a Windows program appears more than once, or appears inside a file that is not itself a Windows program. Installers and archives do this too.",
+      "severity": "medium", "confidence": "medium", "attack": ["T1027.009"], "scope": ["any"],
+      "strings": {
+        "$dos": {"text": "This program cannot be run in DOS mode"},
+        "$mz": {"hex": "4D 5A"}
+      },
+      "condition": "#dos > 1 or ($dos and not $mz at 0)"
+    }
+  ]
+}

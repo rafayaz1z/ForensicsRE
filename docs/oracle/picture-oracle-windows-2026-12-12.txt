@@ -1,0 +1,26 @@
+Windows 11 picture oracle (session d task 3b): System.Drawing (GDI+, .NET Framework, Windows PowerShell 5.1) via lab/oracle_drawing.ps1 (read-only streams) on 300 files picked by lab/oracle_picture_check.py pick (seed 20261212; bmp 3, gif 66, jpeg 104, png 127) from the read-only scan records. Fields: width, height, and EXIF 0x010F Make, 0x0110 Model, 0x0132 DateTime, 0x9003 DateTimeOriginal where either side has them. None of the 300 files carries EXIF Make, Model or DateTimeOriginal, so those fields were not compared (a weak point of this check).
+
+Oracle: System.Drawing (GDI+) on 300 files
+  DateTime compared: 16
+  DateTime equal: 10
+  height compared: 300
+  height equal: 300
+  width compared: 300
+  width equal: 300
+
+Differences (6):
+  DateTime: ours None oracle '2002:10:16 18:03:54': C:\Program Files\Microsoft Office\root\vfs\ProgramFilesCommonX64\Microsoft Shared\THEMES16\STUDIO\THMBNAIL.PNG
+  DateTime: ours None oracle '2016:02:17 15:22:54': C:\Windows\SystemApps\Microsoft.Windows.SecureAssessmentBrowser_cw5n1h2txyewy\Assets\Wide310x150Logo.contrast-white_scale-200.png
+  DateTime: ours None oracle '2019:12:06 14:29:05': C:\Windows\SystemApps\MicrosoftWindows.Client.Photon_cw5n1h2txyewy\Assets\StoreLogo.scale-100.png
+  DateTime: ours None oracle '2020:10:07 14:05:45': C:\Windows\SystemApps\microsoft.windows.narratorquickstart_8wekyb3d8bbwe\assets\NarratorStoreLogo.scale-100_contrast-white.png
+  DateTime: ours None oracle '2020:10:07 14:05:45': C:\Windows\SystemApps\microsoft.windows.narratorquickstart_8wekyb3d8bbwe\assets\NarratorAppList.targetsize-80_contrast-white.png
+  DateTime: ours None oracle '2022:08:29 22:05:32': C:\Program Files\Microsoft OneDrive\26.213.1101.0009\Bundle\Assets\common\assets\images\syncIcon.png
+
+Check of the 6 DateTime differences (all PNG): GDI+ reports the PNG tIME chunk as property 0x0132 DateTime;
+our PNG reader keeps tIME in the result field "time" (ISO form), not as EXIF IFD0.DateTime:
+  same: tIME 2002-10-16T18:03:54 / GDI+ 2002:10:16 18:03:54: fs\ProgramFilesCommonX64\Microsoft Shared\THEMES16\STUDIO\THMBNAIL.PNG
+  same: tIME 2016-02-17T15:22:54 / GDI+ 2016:02:17 15:22:54: wser_cw5n1h2txyewy\Assets\Wide310x150Logo.contrast-white_scale-200.png
+  same: tIME 2019-12-06T14:29:05 / GDI+ 2019:12:06 14:29:05: softWindows.Client.Photon_cw5n1h2txyewy\Assets\StoreLogo.scale-100.png
+  same: tIME 2020-10-07T14:05:45 / GDI+ 2020:10:07 14:05:45: rt_8wekyb3d8bbwe\assets\NarratorStoreLogo.scale-100_contrast-white.png
+  same: tIME 2020-10-07T14:05:45 / GDI+ 2020:10:07 14:05:45: _8wekyb3d8bbwe\assets\NarratorAppList.targetsize-80_contrast-white.png
+  same: tIME 2022-08-29T22:05:32 / GDI+ 2022:08:29 22:05:32: Drive\26.213.1101.0009\Bundle\Assets\common\assets\images\syncIcon.png

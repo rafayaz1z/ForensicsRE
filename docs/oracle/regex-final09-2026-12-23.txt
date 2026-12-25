@@ -1,0 +1,14 @@
+Patterns of rule packs: own reader, own matcher, a time limit that holds (reva-final-09, gaps G11, G18, G22), 2026-12-23
+Code: forensicsre/engines/rules/regex.py, engine.py. Lab: regex_fuzz.py, time_limit_check.py.
+
+1. The same matches as Python's re (lab/regex_fuzz.py): random patterns on random data.
+   seed 77: 60,000 made, 46,110 compared (23,419 of them with our own matcher), 215,169 matches the same, 0 different.
+   seed 1: 4,584 patterns, 22,081 matches the same, 0 different.
+   13,890 patterns of seed 77 were refused by us only, with a reason: mostly patterns that can match nothing at all.
+2. Patterns on which Python's re hangs, on 3 MB of data: (?:a|aa)+b, \s+x, (?:.{0,300}a){3}b. Each stops at the time limit of 2.0 s.
+3. Speed with the 74 rules: shell32.dll 0.90 s (before: 0.99 s), mshtml.dll 2.97 s (before: 3.26 s).
+4. The time limit of the file readers (lab/time_limit_check.py), 14 large Windows files, limit 0.05 s: at most 0.04 s over it.
+
+NOT part of the time limit: counting the bytes of a file for its randomness (about 0.1 s for each MiB on a busy PC; 22 s for the 226 MiB of MRT.exe).
+No faster exact way was found in the standard library.
+Refused in patterns: back references, inline flags, named and atomic groups, possessive repeats, and look-around, ^ $ \b in a pattern whose cost is not known.

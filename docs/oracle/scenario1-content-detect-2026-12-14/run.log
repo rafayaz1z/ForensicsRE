@@ -1,0 +1,131 @@
+== commit: a510c48; Python 3.14.4; The Sleuth Kit ver 4.12.1; OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+== build log
+V1 NTFS: 40 documents + photo, 2 deleted, 8 retimed, photo edited
+V2 FAT32: 40 copies, 10 deleted, 5 renamed
+image scenario1.img 2147483648 bytes sha256 1f1324a45084d9564d2c3292053a2aa769437489fa72721e850212f81f511584; 92 ground-truth items
+== Sleuth Kit
+Sleuth Kit 4.12.1: 97 entries {'file': 78, 'folder': 5, 'deleted file': 14}; image sha256 1f1324a45084d9564d2c3292053a2aa769437489fa72721e850212f81f511584
+left out at sector 2048: {'virtual or orphan': 9, 'volume label': 0, 'named stream': 9}
+left out at sector 2869248: {'virtual or orphan': 4, 'volume label': 1, 'named stream': 0}
+== ForensicsRE
+Case DEMO-A created at ~/forensicsre-6e3/src-cd-a510c48/cases/DEMO-A
+Authorization recorded in the custody log.
+E001 added: ~/forensicsre-6e3/demo-a-a510c48/scenario1.img
+  size   2147483648 bytes
+  sha256 1f1324a45084d9564d2c3292053a2aa769437489fa72721e850212f81f511584
+  md5    c111d238dd0b6d69bb98fefe566c7595
+Analyzing E001 with Disk images v0.7.0 (static: the file is read, never run)...
+
+Disk image: MBR, 2 partitions.
+Size: 2,147,483,648 bytes (4,194,304 sectors of 512 bytes).
+MBR boot signature: present; disk signature f639dbef
+Partitions:
+  MBR 1: sectors 2048 to 2869247 (1,400.0 MiB), type 0x07 (NTFS / exFAT / HPFS)
+  MBR 2: sectors 2869248 to 4098047 (600.0 MiB), type 0x0C (FAT32 (LBA))
+Unpartitioned space of 1 MiB or more:
+  sectors 4098048 to 4194303 (47.0 MiB)
+Carving: 6 possible files in 12 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 2: FAT32, label "USBSTICK", serial 0902-C142; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (153258 free in the FAT that was read).
+  Files 30, folders 1, deleted entries 12, extracted 30; FAT copies: same.
+NTFS volume in partition MBR 1: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 7666A5307588B121.
+  MFT records read: 108 (the first 108 only); MFT data runs: 1; not in use with a name 2; fixup errors 0.
+  Folder paths (from $FILE_NAME parent references): 59 of 59 named records have a full path; the others list the reason in the work file (parent not read, reused or not a folder).
+  File contents ($DATA): 50 of 50 files read and hashed (deleted 2, with holes or uninitialized parts read as zeros 0); not read: compressed 0, encrypted 0, other 0; named streams not read 3; extracted 48.
+Encrypted-file check (extracted files only): 59 checked, 19 under 512 bytes, 0 not extracted; high entropy without a known file header 0; known formats with high entropy 1; possible ransom notes 0; signs not enough for a finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: low
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008
+Full report:    ~/forensicsre-6e3/src-cd-a510c48/cases/DEMO-A/work/E001-disk-001.json
+
+real	0m7.117s
+user	0m6.650s
+sys	0m0.450s
+== the photo extracted from the data disk, checked as its own evidence
+photo: cases/DEMO-A/work/E001-disk-001-files/V1-0048.bin
+E002 added: ~/forensicsre-6e3/src-cd-a510c48/cases/DEMO-A/work/E001-disk-001-files/V1-0048.bin
+  size   431 bytes
+  sha256 67717fccee87a1a37e10e5b56b6aa5d756d2b470facb1e4dcbf15e8ffd3a374b
+  md5    f0276be3783e89935b338263ed2f9756
+Add-on chosen by content (first bytes, not the file name): pictures (the content is a picture). Content type: jpeg.
+Analyzing E002 with Pictures v0.1.0 (static: the file is read, never run)...
+
+Picture summary: JPEG picture, 96x72.
+Metadata: 1 EXIF block(s), 0 XMP packet(s), 1 comment(s), 0 text chunk(s).
+Indicators: 4 (0 medium or high).
+AI-image likelihood estimate: no indicators found (an estimate from metadata, not proof).
+Attention: low. These are signs in the metadata and structure to review, not proof of what happened to the picture.
+
+Findings saved: F0009, F0010, F0011, F0012, F0013, F0014, F0015
+Full report:    ~/forensicsre-6e3/src-cd-a510c48/cases/DEMO-A/work/E002-pictures-001.json
+F0004  low      disk       Unusual time stamps: 42 entries (partition MBR 2)
+F0006  low      disk       $STANDARD_INFORMATION and $FILE_NAME times disagree: 21 records (partition MBR 1)
+F0011  low      pictures   Editing software named in the metadata: GIMP 2.10.38
+F0012  low      pictures   The metadata's modified date is later than the original date
+Case DEMO-A: answer from the rule table and the guides (no AI).
+Guide image-tampering (pack starter-guides 0.3.1): "A picture may have been edited or generated"
+  Why this guide: finding tag "image_edited" in finding F0011.
+  Meaning: "A picture in the case is part of the question. Edits and generated pictures can only be estimated from indicators; no tool can show for sure that a picture is fake."
+  Step 1: "Keep the original file untouched and work on a copy."
+  Step 2: "Check the embedded data (camera, software, dates) and whether it fits the story."
+  Step 3: "Look for signs of recompression or resizing, which make every check less reliable."
+  Step 4: "Record what could not be checked."
+  Limit: "The Pictures add-on reads only the structure and the metadata; the pixels are not analyzed yet (gap G38)."
+  Limit: "No indicators found does not mean the picture is unchanged or was made by a camera."
+Suggestion: "Text from Images" (add-on text_from_images)
+  Reason: finding tag "picture" in finding F0009 (suggests_for picture).
+  What it would do: "OCR for pictures and scans"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Already run in this case, so not suggested again: add-on pictures (findings F0009, F0010, F0011, F0012, F0013, F0014, F0015).
+Already run in this case, so not suggested again: add-on disk (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008).
+Findings used:
+F0011 (low, confidence medium): "Editing software named in the metadata: GIMP 2.10.38"
+    not checked: "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)"
+    not checked: "metadata can be copied, edited or removed; it was not compared with any outside source"
+    not checked: "the file was not opened or displayed by a picture program"
+F0009 (info, confidence medium): "Picture summary: JPEG picture, 96x72"
+    not checked: "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)"
+    not checked: "metadata can be copied, edited or removed; it was not compared with any outside source"
+    not checked: "the file was not opened or displayed by a picture program"
+Finding ids used: F0011, F0009
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_37.csv  [FAT folder entry, local, no zone stored, E001]
+Finding saved: F0016
+Timeline: ~/forensicsre-6e3/src-cd-a510c48/cases/DEMO-A/work/timeline-001.csv
+
+TOTAL: equal 573, only Sleuth Kit 4, only ours 24; differences by reason: {'no time of this kind for this path in our list (ours: not set)': 4, 'root folder: fls -m does not list it': 8, 'Sleuth Kit lists this file only as named streams (left out above)': 16}
+  ONLY OURS /$Extend/$Quota B 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Quota C 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Quota M 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse A 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse B 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse C 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Extend/$Reparse M 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure A 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure B 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure C 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+  ONLY OURS /$Secure M 2026-12-14 18:08:16  [Sleuth Kit lists this file only as named streams (left out above)]
+
+== volume at byte 1469054976: equal 129, only Sleuth Kit 0, only ours 0
+
+TOTAL: equal 573, only Sleuth Kit 4, only ours 24; differences by reason: {'no time of this kind for this path in our list (ours: not set)': 4, 'root folder: fls -m does not list it': 8, 'Sleuth Kit lists this file only as named streams (left out above)': 16}
+ForensicsRE found 79 of 81 planted items. files: 69 of 69 found; 69 of 69 hashes equal; deleted files: 10 of 12 found; 2 of 2 hashes equal; carved files: 0 of 0 found; no hashes compared.
+Against Sleuth Kit: 78 of 78 files with the same path, 78 of 78 compared hashes equal; folders 5 of 5; deleted 14 of 14.
+Planted actions (indicators): 11 found, 0 missed, 0 wrong, of 11.
+Comparison sheet: work/E001-accuracy-001.md.
+Findings saved: F0017
+Comparison sheet: ~/forensicsre-6e3/src-cd-a510c48/cases/DEMO-A/work/E001-accuracy-001.md
+E001  OK        fingerprints match
+E002  OK        fingerprints match
+OK: chain intact (13 entries)
+Final fingerprint of the log: d8b7677f1fcc3ef7afef6510f15fbc3022d08791eb54ce257241427624e63a7e
+Report R0001 saved in ~/forensicsre-6e3/src-cd-a510c48/cases/DEMO-A/reports/R0001
+  report.html  51924 bytes  sha256 f9d4c7ae23c76d48d18a866cf7a590f62af89f752459b198c926d39dad4d8676
+  report.pdf  129601 bytes  sha256 5677623a8224af8f9c33ab26f8af3a210813bda5762e7ed139cc29797a79423f
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 14).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+1f1324a45084d9564d2c3292053a2aa769437489fa72721e850212f81f511584  ~/forensicsre-6e3/demo-a-a510c48/scenario1.img

@@ -1,0 +1,26 @@
+va-08 (2026-12-19): run.py vuln services --udp against nmap 7.98 -sU -sV in the lab VM (lab/udp_services.sh). dnsmasq unpacked only; snmpd installed; a second chronyd with its own settings; both servers stopped afterwards.
+== 127.0.0.1, nmap:
+<port protocol="udp" portid="53"><state state="open" reason="udp-response" reason_ttl="64"/><service name="domain" product="dnsmasq" version="2.92" method="probed" conf="10"><cpe>cpe:/a:thekelleys:dnsmasq:2.92</cpe></service></port>
+<port protocol="udp" portid="123"><state state="open" reason="udp-response" reason_ttl="64"/><service name="ntp" product="NTP" version="v4" extrainfo="secondary server" method="probed" conf="10"/></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="SNMPv1 server" extrainfo="public" hostname="labhost" method="probed" conf="10"/></port>
+<port protocol="udp" portid="5353"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="zeroconf" method="table" conf="3"/></port>
+<port protocol="udp" portid="9999"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="distinct" method="table" conf="3"/></port>
+== 192.168.10.137, nmap:
+<port protocol="udp" portid="53"><state state="open" reason="udp-response" reason_ttl="64"/><service name="domain" product="dnsmasq" version="2.92" method="probed" conf="10"><cpe>cpe:/a:thekelleys:dnsmasq:2.92</cpe></service></port>
+<port protocol="udp" portid="123"><state state="open" reason="udp-response" reason_ttl="64"/><service name="ntp" product="NTP" version="v4" extrainfo="secondary server" method="probed" conf="10"/></port>
+<port protocol="udp" portid="161"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="snmp" method="table" conf="3"/></port>
+<port protocol="udp" portid="5353"><state state="open|filtered" reason="no-response" reason_ttl="0"/><service name="zeroconf" method="table" conf="3"/></port>
+<port protocol="udp" portid="9999"><state state="closed" reason="port-unreach" reason_ttl="64"/><service name="distinct" method="table" conf="3"/></port>
+== ours 192.168.10.137
+53 open domain dnsmasq 2.92 
+123 open ntp NTP v4  stratum 5
+161 closed    
+5353 no answer    
+9999 closed    
+== ours 127.0.0.1
+53 open domain dnsmasq 2.92 
+123 open ntp NTP v4  stratum 5
+161 open snmp net-snmp  SNMP version 3, engine id 80001f88802a08663e7887266b00000000 (maker number 8072)
+5353 no answer    
+9999 closed    
+Intended differences: nmap also asks SNMP version 1 with the community name 'public'; this tool sends no name or password.

@@ -1,0 +1,26 @@
+rx-23: Python functions whose rebuilt source did something else (the "0.4 %" of rx-12), 2026-12-22
+
+Answer key: Python's own compiler of each version (cpython builds 3.8.20 to 3.14.11 in the Ubuntu VM, ~/pys) and the story check
+lab/oracle_python_story.py: random functions (try, with, loops, finally nested up to 5 deep), the original and our rebuilt source both run,
+every call, value handed over and ending written down, 60 sets of answers; "different" = another story.
+New lab tool lab/python_story_shrink.py: removes statements from a different function as long as it stays different (small examples).
+
+Baseline (code of rx-22), seed 7, 3,000 functions per version:
+  3.8  1,869 rebuilt, 1 different    3.9 2,160 / 12    3.10 1,909 / 12    3.11 1,951 / 13    3.12 1,932 / 13    3.13 1,900 / 6    3.14 1,866 / 10
+  together 67 of 13,587 rebuilt (0.49 %); 76 more differ only in the earlier error named inside an error (G69 point 5).
+Causes seen in the shrunk examples (3.14):
+  A  a while loop inside try/finally is written as "while True: try: if test: ... continue / finally" (the finally then runs every round)
+  B  a finally part holding a try of its own, ended through that try's except part: its copy on the normal way was not recognised and was
+     written a second time behind the try statement                                            -> FIXED (pyflow._behind_handlers, 3.11 to 3.14)
+  C  code behind a try whose else part returns is moved into the except part: a bare raise there re-raises the inner error
+  D  a return behind a try/finally is moved inside it (the value is worked out before the finally part instead of after it)
+After rx-23 (only 3.11 to 3.14 changed):
+  seed 7:   3.11 1,954 / 9   3.12 1,934 / 9   3.13 1,902 / 2   3.14 1,868 / 6     (before: 13, 13, 6, 10)  -> 42 to 26
+  seed 11:  3.11 1,968 / 9   3.12 1,965 / 10  3.13 1,937 / 6   3.14 1,883 / 5     (before: 1,964/13, 1,961/14, 1,933/10, 1,878/9) -> 46 to 30
+  more functions rebuilt in every version, fewer different ones; 3.8 to 3.10 unchanged (the new path is used from 3.11 on).
+Standard library top folder, compiled again function by function (lab/oracle_pysource.py), before and after: the same numbers in 3.11 to
+3.14 (3.11: 8,091 same, 452 same ways, 12 tidying, 19 different, 16 not rebuilt; 3.12: 7,667/318/13/10/19; 3.13: 6,452/1,184/12/28/24;
+3.14: 6,723/1,259/17/26/32).
+NOT done: causes A, C and D, and the differences of 3.9 and 3.10 (not shrunk yet); about 0.3 % of these random functions still do
+something else. The first version of the fix took the inner try's handler for the finally part's own one and helped only with the VM's
+3.14.11; the test on Windows (3.14.4) showed it; repaired before the numbers above.

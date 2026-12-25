@@ -1,0 +1,47 @@
+vx-09 web-apps: our walk (run.py vuln web) against nikto and nmap's safe http scripts
+Date: 2026-12-21. Target: Metasploitable2 at 192.168.20.128 port 80 (host-only VMnet2), the only web target used.
+
+Our command (from Windows, 5 requests per second, at most 300 pages):
+  run.py vuln web --target 192.168.20.128 --port 80 --rate 5 --pages 300 --minutes 15 [--probe] --authorized
+  without --probe: 57 s, 204 requests; with --probe: 99 s. Only GET (and one TRACE). No POST, no login, no form with a password
+  field gets a marker, no value named like a password gets a marker. Doors with "delete", "reset", "log out", "edit" ... in their
+  address are named in the work file and not opened (255 of them on this site).
+
+Oracles (lab only, in the Ubuntu VM):
+  nikto 1:2.1.5-3.1build1 (Ubuntu package, GPL-2), run 2026-12-20 20:49 on /, /dvwa/, /mutillidae/, /twiki/, /phpMyAdmin/
+  nmap 7.98 with http-enum, http-headers, http-methods, http-title, http-cookie-flags, http-comments-displayer, http-trace,
+  http-php-version, http-server-header (all in the "safe" or "default" category), 2026-12-21 01:36, 25 s.
+
+Seen by all three (or by us and one of them):
+  TRACE switched on                          nikto, nmap, ours
+  /phpinfo.php shows all PHP settings        nikto, nmap, ours (also /phpinfo)
+  file lists /doc/, /test/, /icons/          nikto, nmap, ours (ours also /dav/)
+  /icons/README (Apache's own file)          nikto, ours
+  phpMyAdmin open, its /setup/ page open     nikto, nmap (phpMyAdmin), ours (with version 3.1.1)
+  /tikiwiki/                                 nmap, ours
+  Apache 2.2.8 and PHP 5.2.4 named           nikto, nmap, ours
+  X-Frame-Options missing                    nikto, ours (with three more protecting headers)
+  PHPSESSID cookies without HttpOnly         nikto, ours (7 cookies)
+  include error on mutillidae "page"         nikto (with ../../boot.ini), ours (with a made-up word; finding "possible file inclusion")
+
+Different, explained:
+  - nikto says the cookie "phpMyAdmin" has no HttpOnly. The raw answer of /phpMyAdmin/ (read 2026-12-21) is
+    "phpMyAdmin=...; path=/phpMyAdmin/; HttpOnly". Ours follows the answer; we only name SameSite as missing there.
+  - nikto finds file lists in folders it guesses from its list of 6,000+ names (/mutillidae/passwords/, /includes/,
+    /dvwa/config/, /phpMyAdmin/scripts/ ...). We open only places that a page links to, robots.txt names, and our
+    list of 45 well-known places. Guessing thousands of names is left out on purpose (pace and noise).
+  - nikto sends attack strings (../../etc/passwd, remote file includes from cirt.net, ?-s source requests, the PHP
+    easter-egg values, DEBUG and TRACK verbs). We send none of these: one harmless made-up word per value only.
+  - nikto names ETag inode values; not built here.
+  - "Apache 2.2.8 appears to be outdated": we name the version; with --data the offline CVE list is compared.
+
+Seen only by ours (nikto 2.1.5 and these nmap scripts do not look for them):
+  - a made-up word with < > and quotes comes back unchanged: mutillidae "page", "username", "forwardurl"; TWiki oops
+    "template", "param1", "param2" (7 places)
+  - open redirect: mutillidae "forwardurl" sends to http://forensicsre.invalid/ (a name that cannot exist)
+  - password fields on pages without encryption (10), POST forms without a visible token (13), a form for files (1),
+    remarks with telling words (47), inner addresses (5).
+  Without the password rule, a GET form of mutillidae (user-info, with a password field) also gave a MySQL syntax
+  error for a quote; that form is now skipped, so this sign is not shown any more.
+
+Every finding says "sign, not confirmed". Nothing was exploited, no data was taken, nothing was written.

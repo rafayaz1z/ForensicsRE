@@ -1,0 +1,52 @@
+rx-05 (G68): own readers for ARM64, ARM/Thumb and MIPS32/64 machine code, and functions and simple pseudo-C from it, 2026-12-20
+
+1. Instructions, line by line against GNU objdump 2.45.90 (lab/oracle_arm_disasm.py; code sections of real libraries)
+   ARM64     libc, libm, libstdc++                                830,577 of 830,819 the same (99.971 %); the other 242 are not known to us (SVE, SME,
+                                                                  guarded stack, memory copy instructions), none is read differently
+   ARM/Thumb libc, libm, libstdc++, 2 vector samples of our own   757,585 of 758,487 the same (99.881 %); 766 not known, 136 other: data that stands
+                                                                  between the code, read there as instructions, and two ways of writing the same
+   MIPS      22 files: Debian 10 mips (big-endian), Debian 12 mipsel and mips64el   2,350,927 of 2,350,927 the same
+2. What an instruction does (lab/oracle_risc_lift.py): every form found in these libraries, run alone under qemu-user 10.2.1 with 60 sets of random
+   registers; registers, vector registers and all conditions compared with our translation
+   ARM64 1,470 of 1,470 words (127 instructions); Thumb 475 of 475 (116); ARM 485 of 491 (148): 4 differ only for numbers so small that the vector part
+   counts them as 0, 2 were refused by the processor; mipsel 260 of 265 (82) and mips64el 329 of 332 (106): the others stopped the program (traps)
+3. Pseudo-C (lab/oracle_risc_pseudo.py): lab/pseudo_shapes.c (33 functions, 27 for 32 bit) and lab/pseudo_floats.c (40), compiled for ARM64 (gcc -O0 to
+   -O3, clang -O2), ARM and Thumb (gcc -O0 to -O3, also for Cortex-A15), mips, mipsel and mips64el (clang -O0, -O1, -O2, -Os): 58 builds, 2,003
+   functions. 2,000 were rebuilt completely; compiled again for the same processor, all 2,000 give the same results as the original for 3,000 (2,000 for
+   numbers with a point) random inputs each. The 3 others (f_state of mips64el) have a jump that is not followed, and say so.
+4. Real programs (not compared, only counted): ARM libm 419 functions: 305 rebuilt, 114 with ASM lines; ARM64 libm 712: 472, 239, 1 not; mipsel libm 366:
+   303, 54, 9; ARM libc 3,321: 1,985, 1,236, 100; busybox mips (static, stripped) 3,190: 2,434, 518, 238; a Windows ARM64 program (apphost.exe of .NET
+   10.0.12) 539: 460, 56, 23.
+
+Two faults of the lab itself, found on the way: pseudo_floats.c shifted a 32-bit number by 40 (undefined; the original differed from itself on MIPS), and the
+first call of pow on MIPS through the late lookup of the C library gave another number; the builds look up everything at the start now.
+
+Not done: results of 8 bytes in two 32-bit registers, functions with alloca, SVE, SME, saturating and rounding vector instructions, loads of 2 to 4 mixed
+registers, ARM tables (vtbl), MIPS MSA, release 6, microMIPS, MIPS16; Windows programs only for ARM64; jumps without a bound are followed as long as the rows of
+the table fit, so a switch can show ways too many.
+
+Packages (Ubuntu VM, 2026-12-20): gcc-aarch64-linux-gnu, gcc-arm-linux-gnueabihf, clang and lld 21.1, binutils for mips, mipsel, mips64 and mips64el
+(2.45.90.20260125-1ubuntu1cross1), qemu-user 1:10.2.1+ds-1ubuntu3.4.
+Downloads (2026-12-20, lab only, only unpacked): Debian packages, free licences (GPL, LGPL and others; see the copyright file in each), mips64el and mipsel
+from deb.debian.org (bookworm), mips from archive.debian.org (buster). SHA-256, each equal to the one in the package list of Debian:
+  mips64el b/busybox/busybox-static_1.35.0-4+deb12u1+b1_mips64el.deb dccccdabb87cf616c950b72987116c0c5a4f3781e95dac4759899126ac7a285b
+  mips64el g/gcc-12/libstdc++6_12.2.0-14+deb12u1_mips64el.deb 4150ac3ed907e39e57970ac1e96af062e09b66cf71f5ad79e8fd31b98c051f01
+  mips64el g/glibc/libc6_2.36-9+deb12u14_mips64el.deb 316a6904b4775e6e0e82545c92ae7b955896ab5412125f873f27467d52e91046
+  mipsel b/busybox/busybox-static_1.35.0-4+deb12u1+b1_mipsel.deb 3d154a0681a75938b7c27f2bd40625852d37471fb768c98ea3c98019111d1352
+  mipsel g/gcc-12/libstdc++6_12.2.0-14+deb12u1_mipsel.deb 71d9fddc165ae23ba9861fc57c87e6f450ba457044345a7ab4804a56c32046c9
+  mipsel g/glibc/libc6_2.36-9+deb12u14_mipsel.deb c1857cd91fd59d63c8fbd75b7a64397af81153d5a9972dfd2872e6764fbbb6a1
+  mips b/busybox/busybox-static_1.30.1-4_mips.deb 7dcb0c063198fe3e2651f3bf72a6cd9c3668317b913b65fbdc4702deac0c354f
+  mips g/gcc-8/libstdc++6_8.3.0-6_mips.deb 8ae516ba106415955043822b81716d491d82bd1e9b19a173c283e91be7b14300
+  mips g/glibc/libc6_2.28-10+deb10u1_mips.deb 62a8f6bbf6fe3df37b184486a64fa05047f7b812ed9da4c68086512f7f99ae66
+  mips64el g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_mips64el.deb 94aba9432214387ab343a723ad12835cc9d4bb851da80c077df8c3d41353c791
+  mips64el g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_mips64el.deb b7eae32a2617f29a602052f143fce4e0769011acf3dbe2f0945d500e8fd12923
+  mips64el g/glibc/libc6-dev_2.36-9+deb12u14_mips64el.deb f0d0ea27a4e5eef72010df0330ca3299b70b702a685c8ad197f2fc421f33f425
+  mips64el l/linux/linux-libc-dev_6.1.176-1_mips64el.deb 9adac891c466734abea603f2b2d46a393d7dcd35ce357c5101202692f169ab1b
+  mipsel g/gcc-12/libgcc-12-dev_12.2.0-14+deb12u1_mipsel.deb 3255a03db0fda8ff201c949de2dc48dc9a0cb2b138216e00c1db5293db9fe054
+  mipsel g/gcc-12/libgcc-s1_12.2.0-14+deb12u1_mipsel.deb 7f37e54a4d555eaf1bc7752b83768fcda526032755ffada77cd1ad79be181afc
+  mipsel g/glibc/libc6-dev_2.36-9+deb12u14_mipsel.deb 97f8f0ba46d20f4ea4cdd4b182032ce37c0a23c0de8408fc08299b4fe23f2edd
+  mipsel l/linux/linux-libc-dev_6.1.176-1_mipsel.deb 4a4ebf3edddd011aea4e628edba7707a0966de0ae264e5de7351a8a63cce0ea9
+  mips g/gcc-8/libgcc-8-dev_8.3.0-6_mips.deb 61954ff289fcc7eabeb21f1c525f9ceb4d3c9d98e62fab365b4c8c3c1a852764
+  mips g/gcc-8/libgcc1_8.3.0-6_mips.deb 0e13f74ed81949bf62a6ac14391da73f2d95370fcad25a9ee9c48ddfd975b912
+  mips g/glibc/libc6-dev_2.28-10+deb10u1_mips.deb 62ad33a973f1c7eefdac8ecc4b94a9d2f768b32e90933b8da61853bcbe5404e6
+  mips l/linux/linux-libc-dev_4.19.249-2_mips.deb 66b5d28d8e8645f605af5ab5b47afe2f13f95c8c134a1bba3eabd8c3e5bd3b9c

@@ -1,0 +1,11 @@
+{
+  "id": "report_styles",
+  "name": "Report Styles",
+  "description": "Extra report formats such as the university format",
+  "level": "2",
+  "status": "planned",
+  "stage": 3,
+  "version": "0.0.0",
+  "suggests_for": [],
+  "note": "Not in Stage 3 (owner decision Q2): the university format comes later. The core report maker (run.py report, HTML and PDF) is part of the core, not this add-on."
+}

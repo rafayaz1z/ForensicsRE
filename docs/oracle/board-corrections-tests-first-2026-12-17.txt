@@ -1,0 +1,74 @@
+FFF.FEEF
+======================================================================
+ERROR: test_threat_intelligence_adds_no_chat_suggestion (tests.test_board_corrections.BoardCorrectionTests.test_threat_intelligence_adds_no_chat_suggestion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_corrections.py", line 28, in test_threat_intelligence_adds_no_chat_suggestion
+    m = json.loads((ROOT / "addons" / "threat_intelligence" / "addon.json").read_text(encoding="utf-8"))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\addons\\threat_intelligence\\addon.json'
+
+======================================================================
+ERROR: test_threat_intelligence_is_planned_and_not_runnable (tests.test_board_corrections.BoardCorrectionTests.test_threat_intelligence_is_planned_and_not_runnable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_corrections.py", line 20, in test_threat_intelligence_is_planned_and_not_runnable
+    row = self.rows["Threat Intelligence"]
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'Threat Intelligence'
+
+======================================================================
+FAIL: test_guide_count_and_version_are_those_of_the_pack (tests.test_board_corrections.BoardCorrectionTests.test_guide_count_and_version_are_those_of_the_pack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_corrections.py", line 55, in test_guide_count_and_version_are_those_of_the_pack
+    self.assertIn(f"{count} guides (starter-guides {version})", self.note("Chat helper"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '8 guides (starter-guides 0.3.1)' not found in 'run.py ask: rule table, 7 guides (starter-guides 0.2.0) and add-on suggestions as text, answers cite finding ids; local web page run.py serve (127.0.0.1 only, random key, read-only apart from questions); optional AI wording run.py ask --ai, off by default, facts stay rule-made; English keywords only, web page not opened in a browser, AI tested only with a fake server (G33, G34, G36, G37)'
+
+======================================================================
+FAIL: test_ntfs_paths_and_contents_are_not_called_missing (tests.test_board_corrections.BoardCorrectionTests.test_ntfs_paths_and_contents_are_not_called_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_corrections.py", line 33, in test_ntfs_paths_and_contents_are_not_called_missing
+    self.assertNotIn("not yet NTFS folders", note)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not yet NTFS folders' unexpectedly found in 'Disk images add-on (run.py analyze --addon disk): raw/dd images read only, MBR and GPT partition tables (4a); FAT12/16/32 volumes: files, folders, long names, deleted entries with a low-confidence recovery guess, chain and FAT-copy checks, allocated files extracted with SHA-256 (4b); NTFS boot sector and the first 200 MFT records (fixups, attributes, $STANDARD_INFORMATION and $FILE_NAME times compared, records not in use); ext2/3/4 volumes (2026-12-14b): superblock, descriptor and inode checksums, extents, block maps, inline data, sparse files, folders, links, files hashed and extracted, leftover folder entries listed only, journal not replayed; carving of JPEG, PNG, GIF, PDF and ZIP in unpartitioned space, raw images and FAT free clusters (possible files, no fragmented files, G48); checked against sfdisk, dosfstools, blkid, ntfs-3g and e2fsprogs (mke2fs, debugfs, dumpe2fs) on Ubuntu with made images only; not yet NTFS folders and file contents, exFAT, carving of NTFS/ext free space, E01 or VMDK (G39, G40, G41, G47, G48)'
+
+======================================================================
+FAIL: test_pictures_note_names_carving (tests.test_board_corrections.BoardCorrectionTests.test_pictures_note_names_carving)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_corrections.py", line 58, in test_pictures_note_names_carving
+    self.assertNotIn("deleted picture recovery", self.note("Pictures"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deleted picture recovery' unexpectedly found in 'Own readers for JPEG, PNG, GIF, BMP, WebP and TIFF/EXIF (structure and metadata only), indicators with severity, AI-image likelihood estimate from metadata (not proof). Not yet: pixel checks (ELA, noise), HEIF/AVIF, deleted picture recovery, GPS map; see docs/GAPS.md G38'
+
+======================================================================
+FAIL: test_scoring_note_ntfs_hashes (tests.test_board_corrections.BoardCorrectionTests.test_scoring_note_ntfs_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_corrections.py", line 42, in test_scoring_note_ntfs_hashes
+    self.assertNotIn("NTFS and deleted-file contents not hashed", note)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NTFS and deleted-file contents not hashed' unexpectedly found in 'Demo build item 3 (2026-12-14): run.py score; disk images only (FAT, NTFS paths, ext, carving); runs no other tool (Sleuth Kit results come from lab/tsk_compare.py); NTFS and deleted-file contents not hashed by ForensicsRE; formats in docs/GROUND_TRUTH_FORMAT.md; 0.2.0 (demo scenarios 1 and 2, 2026-12-14): ground-truth kind "indicator" (planted actions: a finding with a tag that names given texts) scored found / missed / wrong against the case\'s findings; for files, wrong = found with another hash'
+
+======================================================================
+FAIL: test_web_page_was_opened_in_a_browser (tests.test_board_corrections.BoardCorrectionTests.test_web_page_was_opened_in_a_browser)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_board_corrections.py", line 46, in test_web_page_was_opened_in_a_browser
+    self.assertNotIn("not opened in a browser", self.note("Chat helper"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'not opened in a browser' unexpectedly found in 'run.py ask: rule table, 7 guides (starter-guides 0.2.0) and add-on suggestions as text, answers cite finding ids; local web page run.py serve (127.0.0.1 only, random key, read-only apart from questions); optional AI wording run.py ask --ai, off by default, facts stay rule-made; English keywords only, web page not opened in a browser, AI tested only with a fake server (G33, G34, G36, G37)'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.041s
+
+FAILED (failures=5, errors=2)

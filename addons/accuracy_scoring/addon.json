@@ -1,0 +1,13 @@
+{
+  "id": "accuracy_scoring",
+  "name": "Accuracy Scoring",
+  "description": "Planted versus found scoring for demos: a ground truth (forensicsre-groundtruth/1) against ForensicsRE's disk analysis and other tools' found lists (forensicsre-found/1), with a comparison sheet",
+  "short": "Compares what was found with what was planted on a test image, also for other tools",
+  "level": "2",
+  "status": "partial",
+  "stage": 10,
+  "version": "0.2.1",
+  "suggests_for": [],
+  "entry": "analyze.py",
+  "note": "Demo build item 3 (2026-12-14): run.py score; disk images only (FAT, NTFS paths, ext, carving); runs no other tool (Sleuth Kit results come from lab/tsk_compare.py); deleted FAT and ext files by path only (their content is not read); NTFS contents hashed since disk add-on 0.6.0, except compressed and encrypted files; formats in docs/GROUND_TRUTH_FORMAT.md; 0.2.0 (demo scenarios 1 and 2, 2026-12-14): ground-truth kind \"indicator\" (planted actions: a finding with a tag that names given texts) scored found / missed / wrong against the case's findings; for files, wrong = found with another hash"
+}

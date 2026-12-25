@@ -1,0 +1,101 @@
+rx-07 (G8, G63): encrypted archives, Quantum cabinets, Inno Setup before 6, 2026-12-20
+
+NOT DONE: formulas of Excel 4 (XLM) macro sheets. The step was refused by the permission check and was not tried another way.
+
+1. Encrypted archives with a known test password. Own archives made with zip, 7z 26.00 and rar (lab/locked_samples.sh), and test files of libarchive 3.8.11
+   (BSD). Answer key: what 7z and unrar take out. python3 lab/oracle_locked.py FOLDER
+   144 archives, 652 files: 636 the same, 0 different, 0 opened with a wrong password, 16 not opened; 2 more files opened only by us, with a fitting checksum.
+   Not opened: 13 files in 4 archives and one .zipx are packed with PPMd inside a ZIP (not read), 2 files (d.txt) carry another password (unrar does not open them either).
+2. Quantum. cabextract 1.11 is the answer key. Its own test file mixed.cab: the same. Too little to prove much, so 40 cabinets were packed by our own packer
+   (tests/quantum_builder.py, all windows 2^10 to 2^21, 1 byte to 200,000 bytes, text, program code, zeros, noise): cabextract unpacks all 40 to the same files, we too.
+   cabextract's deliberately damaged Quantum files: not opened by us, with a reason; cabextract reports errors for two of the three.
+3. Inno Setup, official old releases (each release is itself an Inno Setup installer). innoextract 1.9 is the answer key. py -3.14 lab/oracle_inno_old.py FOLDER
+   Last line: [files with the same content, files of innoextract, files with the same name too]. Every file also fits the check value inside the installer.
+isetup-2.0.19 Inno Setup Setup Data (2.0.18); 27 of 27 packed files opened | theirs 27 same content 27 same name too 26 ours 27 | 
+isetup-3.0.0-beta Inno Setup Setup Data (3.0.0a); 25 of 25 packed files opened | theirs 25 same content 25 same name too 24 ours 25 | 
+isetup-3.0.3-beta Inno Setup Setup Data (3.0.3); 25 of 25 packed files opened, | theirs 25 same content 25 same name too 24 ours 25 | 
+isetup-3.0.7 Inno Setup Setup Data (3.0.5); 25 of 25 packed files opened, | theirs 25 same content 25 same name too 24 ours 25 | 
+isetup-4.0.0-pre1 Inno Setup Setup Data (4.0.0a); 37 of 37 packed files opened | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.0.1-beta Inno Setup Setup Data (4.0.1); 37 of 37 packed files opened, | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.0.11 Inno Setup Setup Data (4.0.11); 37 of 37 packed files opened | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.0.3-beta Inno Setup Setup Data (4.0.3); 37 of 37 packed files opened, | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.0.5-beta Inno Setup Setup Data (4.0.5); 37 of 37 packed files opened, | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.0.8 Inno Setup Setup Data (4.0.5); 37 of 37 packed files opened, | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.0.9 Inno Setup Setup Data (4.0.9); 37 of 37 packed files opened, | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.1.0 Inno Setup Setup Data (4.1.0); 37 of 37 packed files opened, | theirs 37 same content 37 same name too 36 ours 37 | 
+isetup-4.1.4 Inno Setup Setup Data (4.1.4); 38 of 38 packed files opened, | theirs 39 same content 39 same name too 37 ours 38 | 
+isetup-4.1.6 Inno Setup Setup Data (4.1.6); 39 of 39 packed files opened, | theirs 40 same content 40 same name too 38 ours 39 | 
+isetup-4.1.8 Inno Setup Setup Data (4.1.8); 39 of 39 packed files opened, | theirs 40 same content 40 same name too 38 ours 39 | 
+isetup-4.2.0 Inno Setup Setup Data (4.2.0); 44 of 44 packed files opened, | theirs 45 same content 45 same name too 43 ours 44 | 
+isetup-4.2.1 Inno Setup Setup Data (4.2.1); 48 of 48 packed files opened, | theirs 49 same content 49 same name too 47 ours 48 | 
+isetup-4.2.2 Inno Setup Setup Data (4.2.2); 51 of 51 packed files opened, | theirs 52 same content 52 same name too 50 ours 51 | 
+isetup-4.2.3 Inno Setup Setup Data (4.2.3); 52 of 52 packed files opened, | theirs 53 same content 53 same name too 51 ours 52 | 
+isetup-4.2.5 Inno Setup Setup Data (4.2.5); 52 of 52 packed files opened, | theirs 53 same content 53 same name too 51 ours 52 | 
+isetup-4.2.7 Inno Setup Setup Data (4.2.6); 54 of 54 packed files opened, | theirs 55 same content 55 same name too 53 ours 54 | 
+isetup-5.0.0-beta Inno Setup Setup Data (5.0.0); 53 of 53 packed files opened, | theirs 54 same content 54 same name too 52 ours 53 | 
+isetup-5.0.3-beta Inno Setup Setup Data (5.0.3); 51 of 51 packed files opened, | theirs 52 same content 52 same name too 50 ours 51 | 
+isetup-5.0.8 Inno Setup Setup Data (5.0.4); 54 of 54 packed files opened, | theirs 55 same content 55 same name too 53 ours 54 | 
+isetup-5.1.14 Inno Setup Setup Data (5.1.13); 67 of 67 packed files opened | theirs 68 same content 68 same name too 66 ours 67 | 
+isetup-5.1.4 Inno Setup Setup Data (5.1.2); 63 of 63 packed files opened, | theirs 64 same content 64 same name too 62 ours 63 | 
+isetup-5.1.5 Inno Setup Setup Data (5.1.2); 64 of 64 packed files opened, | theirs 65 same content 65 same name too 63 ours 64 | 
+isetup-5.1.7 Inno Setup Setup Data (5.1.7); 67 of 67 packed files opened, | theirs 68 same content 68 same name too 66 ours 67 | 
+isetup-5.2.3 Inno Setup Setup Data (5.2.3); 66 of 66 packed files opened, | theirs 67 same content 67 same name too 65 ours 66 | 
+isetup-5.3.11-unicode Inno Setup Setup Data (5.3.10) (u); 71 of 71 packed files op | theirs 71 same content 71 same name too 71 ours 71 | 
+isetup-5.3.3-unicode Inno Setup Setup Data (5.3.3) (u); 66 of 66 packed files ope | theirs 67 same content 67 same name too 66 ours 66 | 
+isetup-5.3.3 Inno Setup Setup Data (5.3.3); 66 of 66 packed files opened, | theirs 67 same content 67 same name too 66 ours 66 | 
+isetup-5.3.8 Inno Setup Setup Data (5.3.8); 69 of 69 packed files opened, | theirs 70 same content 70 same name too 69 ours 69 | 
+isetup-5.4.3 Inno Setup Setup Data (5.4.2); 80 of 80 packed files opened, | theirs 79 same content 79 same name too 79 ours 80 | 
+isetup-5.5.0-unicode Inno Setup Setup Data (5.5.0) (u); 80 of 80 packed files ope | theirs 79 same content 79 same name too 78 ours 80 | 
+isetup-5.5.8 Inno Setup Setup Data (5.5.7); 84 of 84 packed files opened, | theirs 84 same content 84 same name too 84 ours 84 | 
+innosetup-5.6.1-unicode Inno Setup Setup Data (5.5.7) (u); 87 of 87 packed files ope | theirs 87 same content 87 same name too 87 ours 87 | 
+innosetup-5.6.1 Inno Setup Setup Data (5.5.7); 84 of 84 packed files opened, | theirs 84 same content 84 same name too 84 ours 84 | 
+[2005, 2005, 1955]
+
+4. Inno Setup with .bin files: 44 own installers built by the old compilers 2.0.19 to 5.6.1 under wine in the VM (lab/inno_samples.sh; not run).
+   py -3.14 lab/oracle_inno_bins.py FOLDER : 206 of 206 files of innoextract the same; 14 files more from us (each with a fitting check value).
+   Version 6 with .bin files was not tried: its compiler was not at hand there.
+5. 1,558 ordinary Windows programs: 0 taken for Inno Setup.
+
+Downloads 2026-12-20:
+  https://www.cabextract.org.uk/cabextract-1.11.tar.gz (GPL) b5546db1155e4c718ff3d4b278573604f30dd64c3c5bfd4657cd089b823a3ac6
+  files.jrsoftware.org/is/VERSION/NAME (Inno Setup licence, free use); name, bytes, SHA-256:
+isetup-2.0.19.exe 1125846 3ecf561c3100694df4ffe48a5fd2a28c72cb40f4b251bdb8e591ee80d931765a
+isetup-3.0.0-beta.exe 932689 2597cbf141ff1d2a165b16c7d0a5ff3da8cf2ff4119abc1c71c4c27444b3936d
+isetup-3.0.3-beta.exe 939036 12cbe4e09b2bc6b6033158f9e5b3dd42bc6155067aa190cb72497b9f24e63593
+isetup-3.0.7.exe 943005 a572866b311a9646b980c1965f5660b9eb13feb57cd4f99a907876786c632695
+isetup-4.0.0-pre1.exe 1227715 f3455502ce7c778555d455b69b64c77df5687d8c3751ab4d6f199893865606ab
+isetup-4.0.1-beta.exe 1176687 a85c574e9ed70ab3242e8b52ef9a9147e1406b8a8518eec81ddeaed3c9fcf081
+isetup-4.0.3-beta.exe 1161249 608628b895762759cbbf4c98999a90fc6897fbd3a451d54eb0a17968c67b748c
+isetup-4.0.5-beta.exe 1163014 3f393f621ba530d8ba440d6c41014180ef9bcf7bb22bb307757874b273f8315f
+isetup-4.0.8.exe 1168691 67a82dced645ac18a66416c5c16d4a1a0ac08d5d64e6da052b1c2120ddce98ca
+isetup-4.0.9.exe 1170501 bdc9cdb8e8c80ba494faad054f2ce24938bf3b7f5e53009c94ab3eda9f4758f5
+isetup-4.0.11.exe 1193101 e755cbf811eda3c0db71aeaa178d1000c46ca0fee8f6fa249f96f519e219d94f
+isetup-4.1.0.exe 1209197 a97c8a261702afc8e05ebb3e2b1e522b0ad59b71e9e3c855f82b0bce181ee75a
+isetup-4.1.4.exe 1218415 490b6df8a81d731fb08f4e2f2acb9f4eb349f856764b1760537928d178902aba
+isetup-4.1.6.exe 970724 3c737364dd9bcb452f9c615b804183cfdde652bc7f1214e9807c93fda4aa017f
+isetup-4.1.8.exe 920333 b1b140090a29c047d98e603d0821e5dc4524bd35bb8e96e53b57468a962981f1
+isetup-4.2.0.exe 939897 86f44751b4f2af310d2858e6963fdca81501e8ef473f731782f59269bb6e0d9f
+isetup-4.2.1.exe 978256 f3f7db530fb8fc2aa42dea140e9085fe69d22159273b8348be95eb3fd9475214
+isetup-4.2.2.exe 1005710 72c6ebfd1b1a9015dd072caee86298f1e0e68ed3425a01a8ee3371d2c9c07b6f
+isetup-4.2.3.exe 1013088 4966c4f34ea78747b5b5bc2693321af7eebbe4a8527f1c2b900a4afce25658a2
+isetup-4.2.5.exe 998001 37e7dd108868bd99d038484bfddcc6eb7b6bceb9c1c21080c8c792da631e4ec0
+isetup-4.2.7.exe 1011323 43f5154b1300c7547f482762c604ae286b345e3974ec294232f609d2f9139d7e
+isetup-5.0.0-beta.exe 1009392 d714893308c1f607e87d698f6b26834901564e30542e7b07f7b3030ec02d2594
+isetup-5.0.3-beta.exe 1016907 51ccf601f077dd29667c4c218ffaf0d9151a2c8ed3b80b43bad59b2e467fb8c1
+isetup-5.0.8.exe 1107080 6c70677b291595431071a7cefc52b35e42ddb8ec29f62362601cb3cc5379deaa
+isetup-5.1.4.exe 1163880 38301e41aa439618edcaab9a3def7fd354c2992b20831d8256ff2670a612ee7b
+isetup-5.1.5.exe 1172280 2915507726c9f6e3968372ce1d320e501194bd94b640116252ebf60bca88e3dd
+isetup-5.1.7.exe 1198840 4be741ceafa896c6becba1a07e128424ff356fc24931a627c5fe9285917a61d0
+isetup-5.1.14.exe 1411792 0241c4fa5fae606c3db00981764224f622dc8e1d7c90cee05be68294839b0615
+isetup-5.2.3.exe 1417400 1224f1e4fd2d525b2181c1c052307abe983f62d75fa50df944aba7ed99442777
+isetup-5.3.3.exe 1460480 256dc7bf66ae9f8fc5a8e2a2b512e8b2df9c2bac6de83dbc653e163a29a5eabc
+isetup-5.3.3-unicode.exe 1901392 adf64d224b991d81ebb260832de9d1ac2d332c98527bec6c45552db9857ca827
+isetup-5.3.8.exe 1488048 f56a904561f93758098ee9ea0270b89fd5f96eed190d2b85b6715b94d8b3ebdf
+isetup-5.3.11-unicode.exe 1990288 c8180d6c4f87ff6c66bbf299bebfd69c808b3e67a793e38d7ba05c5cc4057069
+isetup-5.4.3.exe 1775816 16cc5bf9543674002c35e1fdd1b98e902be07f4e703c6c90ce156fe7f0268b72
+isetup-5.5.0-unicode.exe 2303376 61649fe3a45e26fe6b9e32b6e60304125f1f7abdb23f49dfc75a656925916607
+isetup-5.5.8.exe 1952296 add9392201295675f95145bcda686990023210444e6dbb29a40873eaa6742664
+innosetup-5.6.1.exe 1963136 96fd6a5eaab473c61a19affff89618764b940ee3f15837c2944a5595aed5fde6
+innosetup-5.6.1-unicode.exe 2359768 27d49e9bc769e9d1b214c153011978db90dc01c2acd1ddcd9ed7b3fe3b96b538
+  pypi.org (not used in the end, see "not done"): pyxlsb2 0.0.9 d5e652e7...2b22f2, XLMMacroDeobfuscator 0.2.7 b73d6448...966caa, xlrd2 1.3.4 88147c56...d8dd05, xlwt 1.3.0 a0822605...628b2e
+  learn.microsoft.com [MS-XLS] pages Ftab and Cetab (not used in the end)

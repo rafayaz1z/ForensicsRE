@@ -1,0 +1,52 @@
+# Keep PDF bytes exactly as written (byte offsets inside a PDF break if line endings change).
+*.pdf binary
+# Golden files are compared byte for byte by the tests: always LF, also in a Windows working copy.
+tests/data/golden_* text eol=lf
+liveusb/** text eol=lf
+# shell scripts run on Linux: always LF, also in a Windows checkout (tour step 89 failed on b34bb3c with CR LF)
+*.sh text eol=lf
+lab/demo/images.sha256 text eol=lf
+lab/demo/programs.sha256 text eol=lf
+lab/demo/dotnet/*.cs text eol=lf
+lab/demo_files/** text eol=lf
+lab/demo8/* text eol=lf
+lab/demo8/*.E01 binary
+lab/demo8/*.pcap binary
+lab/demo_files/**/*.bin binary
+lab/demo_files/**/*.zip binary
+lab/demo_files/**/*.doc binary
+lab/demo_files/**/*.pdf binary
+lab/demo_files/**/*.class binary
+lab/demo_files/**/*.dex binary
+lab/demo_files/**/*.pyc binary
+lab/demo_files/**/*.apk binary
+lab/demo_files/tour/calc_arm binary
+lab/demo_files/tour/calc_mips binary
+lab/demo_files/tour/calc_msa binary
+lab/demo_files/**/*.xls binary
+lab/demo_files/**/*.xlsm binary
+lab/demo_files/**/*.xlsb binary
+# RPM test databases are read byte for byte.
+tests/data/rpmdb/** binary
+lab/demo_files/mips16/m16prog binary
+lab/demo_files/mips16/mmprog binary
+lab/demo_files/tour/sve_demo binary
+lab/demo_files/tour/adx_xop.exe binary
+lab/demo_files/tour/musl_mips_stripped binary
+lab/demo_files/tour/inno_locked.exe binary
+lab/demo_files/tour/attrs.dll binary
+lab/demo_files/tour/upx_lib32.so binary
+lab/demo_files/tour/linux_copy2/**/deploy binary
+# rx-19: stripped test programs are read byte for byte.
+tests/data/rx19/** binary
+# rx-20: test archives are read byte for byte.
+tests/data/rx20/** binary
+tests/data/rx21/** binary
+tests/data/rx22/** binary
+tests/data/vx14/** binary
+tests/data/vx15/** binary
+forensicsre/data/debian_weak_keys.bin binary
+tests/data/vx16/** binary
+# 1.0: packed test files with own wrapper lines, read byte for byte
+tests/data/packages/*.gzexe binary
+tests/data/packages/*.run binary

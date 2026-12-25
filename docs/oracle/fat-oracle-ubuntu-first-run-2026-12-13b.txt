@@ -1,0 +1,226 @@
+First run (zip of ef454a8, folder ~/forensicsre-6e3/src-1213d): 181 of 185. The 4 differences were in the oracle
+script (singular 'reserved sector'; fsck.fat -l lists the FAT32 root '/'); it also showed our reader calling a
+valid mkfs.fat FAT32 volume with 4,096-byte sectors a boot-sector problem (fixed in 8ff6d59). Second run:
+fat-oracle-ubuntu-2026-12-13b.txt (185 of 185).
+
+Tools: mkfs.fat found, fsck.fat found, blkid found, mcopy MISSING (skipped), mdir MISSING (skipped)
+mkfs.fat 4.2 (2021-01-31)
+
+A. mkfs.fat images: our boot-sector numbers against fsck.fat -v -n and blkid -p
+  fat12-floppy (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 512, ours 512
+    reserved_sectors: fsck.fat None, ours 1  <-- DIFFERENT
+    first_fat_byte: fsck.fat 512, ours 512
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 12, ours 12
+    bytes_per_fat: fsck.fat 4608, ours 4608
+    root_dir_byte: fsck.fat 9728, ours 9728
+    root_entries: fsck.fat 224, ours 224
+    data_byte: fsck.fat 16896, ours 16896
+    clusters: fsck.fat 2847, ours 2847
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 2880, ours 2880
+    label: blkid FAT12FLOPP, ours FAT12FLOPP
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT12, ours FAT12
+    free clusters: fsck.fat 2847, ours 2847
+  fat12-4k-cluster (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 4096, ours 4096
+    reserved_sectors: fsck.fat None, ours 1  <-- DIFFERENT
+    first_fat_byte: fsck.fat 512, ours 512
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 12, ours 12
+    bytes_per_fat: fsck.fat 1536, ours 1536
+    root_dir_byte: fsck.fat 3584, ours 3584
+    root_entries: fsck.fat 512, ours 512
+    data_byte: fsck.fat 19968, ours 19968
+    clusters: fsck.fat 1019, ours 1019
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 8192, ours 8192
+    label: blkid FAT124KCL, ours FAT124KCL
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT12, ours FAT12
+    free clusters: fsck.fat 1019, ours 1019
+  fat16-16m (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 2048, ours 2048
+    reserved_sectors: fsck.fat 4, ours 4
+    first_fat_byte: fsck.fat 2048, ours 2048
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 16, ours 16
+    bytes_per_fat: fsck.fat 16384, ours 16384
+    root_dir_byte: fsck.fat 34816, ours 34816
+    root_entries: fsck.fat 512, ours 512
+    data_byte: fsck.fat 51200, ours 51200
+    clusters: fsck.fat 8167, ours 8167
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 32768, ours 32768
+    label: blkid FAT1616M, ours FAT1616M
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT16, ours FAT16
+    free clusters: fsck.fat 8167, ours 8167
+  fat16-64m-s8-r1024 (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 4096, ours 4096
+    reserved_sectors: fsck.fat 8, ours 8
+    first_fat_byte: fsck.fat 4096, ours 4096
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 16, ours 16
+    bytes_per_fat: fsck.fat 32768, ours 32768
+    root_dir_byte: fsck.fat 69632, ours 69632
+    root_entries: fsck.fat 1024, ours 1024
+    data_byte: fsck.fat 102400, ours 102400
+    clusters: fsck.fat 16359, ours 16359
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 131072, ours 131072
+    label: blkid FAT1664MS, ours FAT1664MS
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT16, ours FAT16
+    free clusters: fsck.fat 16359, ours 16359
+  fat16-hidden-2048 (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 2048, ours 2048
+    reserved_sectors: fsck.fat 4, ours 4
+    first_fat_byte: fsck.fat 2048, ours 2048
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 16, ours 16
+    bytes_per_fat: fsck.fat 32768, ours 32768
+    root_dir_byte: fsck.fat 67584, ours 67584
+    root_entries: fsck.fat 512, ours 512
+    data_byte: fsck.fat 83968, ours 83968
+    clusters: fsck.fat 16343, ours 16343
+    hidden_sectors: fsck.fat 2048, ours 2048
+    total_sectors: fsck.fat 65536, ours 65536
+    label: blkid FAT16HIDDE, ours FAT16HIDDE
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT16, ours FAT16
+    free clusters: fsck.fat 16343, ours 16343
+  fat32-64m (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 512, ours 512
+    reserved_sectors: fsck.fat 32, ours 32
+    first_fat_byte: fsck.fat 16384, ours 16384
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 32, ours 32
+    bytes_per_fat: fsck.fat 516608, ours 516608
+    data_byte: fsck.fat 1049600, ours 1049600
+    clusters: fsck.fat 129022, ours 129022
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 131072, ours 131072
+    root_cluster: fsck.fat 2, ours 2
+    label: blkid FAT3264M, ours FAT3264M
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT32, ours FAT32
+    free clusters: fsck.fat 129021, ours 129021
+  fat32-256m-s1 (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 512, ours 512
+    reserved_sectors: fsck.fat 32, ours 32
+    first_fat_byte: fsck.fat 16384, ours 16384
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 32, ours 32
+    bytes_per_fat: fsck.fat 2064896, ours 2064896
+    data_byte: fsck.fat 4146176, ours 4146176
+    clusters: fsck.fat 516190, ours 516190
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 524288, ours 524288
+    root_cluster: fsck.fat 2, ours 2
+    label: blkid FAT32256M, ours FAT32256M
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT32, ours FAT32
+    free clusters: fsck.fat 516189, ours 516189
+  fat32-128m-S4096 (fsck.fat exit 0; our reader ok=True, problems=['the boot sector has the FAT32 layout but its 32672 clusters make it FAT16; read as FAT32 (the layout the sector uses)']):
+    bytes_per_sector: fsck.fat 4096, ours 4096
+    bytes_per_cluster: fsck.fat 4096, ours 4096
+    reserved_sectors: fsck.fat 32, ours 32
+    first_fat_byte: fsck.fat 131072, ours 131072
+    fats: fsck.fat 2, ours 2
+    fat_bits: fsck.fat 32, ours 32
+    bytes_per_fat: fsck.fat 131072, ours 131072
+    data_byte: fsck.fat 393216, ours 393216
+    clusters: fsck.fat 32672, ours 32672
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 32768, ours 32768
+    root_cluster: fsck.fat 2, ours 2
+    label: blkid FAT32128M, ours FAT32128M
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT32, ours FAT32
+    free clusters: fsck.fat 32671, ours 32671
+  fat32-one-fat (fsck.fat exit 0; our reader ok=True, problems=[]):
+    bytes_per_sector: fsck.fat 512, ours 512
+    bytes_per_cluster: fsck.fat 512, ours 512
+    reserved_sectors: fsck.fat 32, ours 32
+    first_fat_byte: fsck.fat 16384, ours 16384
+    fats: fsck.fat 1, ours 1
+    fat_bits: fsck.fat 32, ours 32
+    bytes_per_fat: fsck.fat 520192, ours 520192
+    data_byte: fsck.fat 536576, ours 536576
+    clusters: fsck.fat 130024, ours 130024
+    hidden_sectors: fsck.fat 0, ours 0
+    total_sectors: fsck.fat 131072, ours 131072
+    root_cluster: fsck.fat 2, ours 2
+    label: blkid FAT32ONEF, ours FAT32ONEF
+    serial: blkid 1234-ABCD, ours 1234-ABCD
+    version: blkid FAT32, ours FAT32
+    free clusters: fsck.fat 130023, ours 130023
+
+B. Images from our builder checked by fsck.fat -n -l (an independent check of the builder)
+  sample-fat12: fsck.fat exit 0 (PASS); paths 4 vs ours 4 (equal); used clusters 14 vs ours 14 (equal)
+  names-fat12: fsck.fat exit 0 (PASS); paths 7 vs ours 7 (equal); used clusters 28 vs ours 28 (equal)
+  loop-fat12: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: /DOCS/frag.bin
+    fsck.fat:   Circular cluster chain. Truncating to 6 clusters.
+    fsck.fat: 
+    fsck.fat: Leaving filesystem unchanged.
+  crosslink-fat12: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: /README.TXT
+    fsck.fat:   File size is 8 bytes, cluster chain length is > 512 bytes.
+    fsck.fat:   Truncating file to 8 bytes.
+    fsck.fat: /DOCS/frag.bin
+  fat2-fat12: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: FATs differ but appear to be intact.
+    fsck.fat:   Using first FAT.
+    fsck.fat: 
+    fsck.fat: Leaving filesystem unchanged.
+  sample-fat16: fsck.fat exit 0 (PASS); paths 4 vs ours 4 (equal); used clusters 14 vs ours 14 (equal)
+  names-fat16: fsck.fat exit 0 (PASS); paths 7 vs ours 7 (equal); used clusters 28 vs ours 28 (equal)
+  loop-fat16: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: /DOCS/frag.bin
+    fsck.fat:   Circular cluster chain. Truncating to 6 clusters.
+    fsck.fat: 
+    fsck.fat: Leaving filesystem unchanged.
+  crosslink-fat16: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: /README.TXT
+    fsck.fat:   File size is 8 bytes, cluster chain length is > 512 bytes.
+    fsck.fat:   Truncating file to 8 bytes.
+    fsck.fat: /DOCS/frag.bin
+  fat2-fat16: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: FATs differ but appear to be intact.
+    fsck.fat:   Using first FAT.
+    fsck.fat: 
+    fsck.fat: Leaving filesystem unchanged.
+  sample-fat32: fsck.fat exit 0 (PASS); paths 5 vs ours 4 (DIFFERENT); used clusters 15 vs ours 15 (equal)
+    only fsck.fat: ['/']; only ours: []
+  names-fat32: fsck.fat exit 0 (PASS); paths 8 vs ours 7 (DIFFERENT); used clusters 31 vs ours 31 (equal)
+    only fsck.fat: ['/']; only ours: []
+  loop-fat32: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: /DOCS/frag.bin
+    fsck.fat:   Circular cluster chain. Truncating to 6 clusters.
+    fsck.fat: Free cluster summary uninitialized (should be 68875)
+    fsck.fat: 
+  crosslink-fat32: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: /README.TXT
+    fsck.fat:   File size is 8 bytes, cluster chain length is > 512 bytes.
+    fsck.fat:   Truncating file to 8 bytes.
+    fsck.fat: /DOCS/frag.bin
+  fat2-fat32: fsck.fat exit 1 (reports a problem); our reader reports it: True
+    fsck.fat: FATs differ but appear to be intact.
+    fsck.fat:   Using first FAT.
+    fsck.fat: Free cluster summary uninitialized (should be 68875)
+    fsck.fat: 
+
+C. mtools: mcopy/mdir MISSING: skipped (no installing allowed)
+
+Total: 181 of 185 compared values equal or expected

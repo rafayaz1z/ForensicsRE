@@ -1,0 +1,17 @@
+CMD.EXE-0BD30981.pf: 8 of 8 fields equal
+MICROSOFT.PHOTOS.EXE-05E31754.pf: 8 of 8 fields equal
+MSEDGE.EXE-37D25F9A.pf: 8 of 8 fields equal
+MSEDGE.EXE-37D25F9B.pf: 8 of 8 fields equal
+MSEDGE.EXE-37D25F9C.pf: 8 of 8 fields equal
+MSEDGE.EXE-37D25F9D.pf: 8 of 8 fields equal
+MSEDGE.EXE-37D25FA1.pf: 8 of 8 fields equal
+MSEDGE.EXE-37D25FA2.pf: 8 of 8 fields equal
+NOTEPAD.EXE-C5670914.pf: 8 of 8 fields equal
+Downloads.lnk: 11 of 11 fields equal
+GAPS.md.lnk: 11 of 11 fields equal
+Paro_Taktsang,_Bhutan_(edited).lnk: 11 of 11 fields equal
+Test.lnk: 11 of 11 fields equal
+The Internet.lnk: 11 of 11 fields equal
+docs.lnk: 11 of 11 fields equal
+ms-gamingoverlay--kglcheck-.lnk: 11 of 11 fields equal
+fields equal 149, different 0

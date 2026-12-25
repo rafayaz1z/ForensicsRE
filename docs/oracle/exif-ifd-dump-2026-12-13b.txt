@@ -1,0 +1,32 @@
+Raw IFD0 entries (lab/exif_ifd_dump.py)
+
+exif-18.jpg: TIFF header at file offset 30, byte order MM (big-endian), IFD0 has 6 entries
+  entry 0 at file offset 40: tag 0x010F (Make), type 2 (ASCII), count 4, value field 44 4a 49 00; value inline (inside the entry): 44 4a 49 00 = b'DJI\x00'
+  entry 1 at file offset 52: tag 0x0110 (Model), type 2 (ASCII), count 7, value field 00 00 00 56; value TIFF offset 86 (file offset 116): 46 43 33 35 38 32 00 = b'FC3582\x00'
+  entry 4 at file offset 88: tag 0x0132 (DateTime), type 2 (ASCII), count 20, value field 00 00 00 6a; value TIFF offset 106 (file offset 136): 32 30 31 38 3a 30 36 3a 32 34 20 31 37 3a 35 39 3a 30 37 00 = b'2018:06:24 17:59:07\x00'
+exif-01.jpg: TIFF header at file offset 30, byte order MM (big-endian), IFD0 has 7 entries
+  entry 0 at file offset 40: tag 0x010F (Make), type 2 (ASCII), count 6, value field 00 00 00 62; value TIFF offset 98 (file offset 128): 43 61 6e 6f 6e 00 = b'Canon\x00'
+  entry 1 at file offset 52: tag 0x0110 (Model), type 2 (ASCII), count 13, value field 00 00 00 68; value TIFF offset 104 (file offset 134): 43 61 6e 6f 6e 20 45 4f 53 20 52 35 00 = b'Canon EOS R5\x00'
+  entry 4 at file offset 88: tag 0x0132 (DateTime), type 2 (ASCII), count 20, value field 00 00 00 84; value TIFF offset 132 (file offset 162): 32 30 30 31 3a 30 31 3a 30 31 20 30 30 3a 30 30 3a 30 30 00 = b'2001:01:01 00:00:00\x00'
+
+Variants (one change each):
+exif-18-make-out-of-line.jpg: from exif-18.jpg; Make entry now count 7 pointing to the Model string (out of line)
+exif-01-make-inline.jpg: from exif-01.jpg; Make entry now count 4, value 'ABC\0' stored inline
+exif-01-make-inline.jpg: TIFF header at file offset 30, byte order MM (big-endian), IFD0 has 7 entries
+  entry 0 at file offset 40: tag 0x010F (Make), type 2 (ASCII), count 4, value field 41 42 43 00; value inline (inside the entry): 41 42 43 00 = b'ABC\x00'
+  entry 1 at file offset 52: tag 0x0110 (Model), type 2 (ASCII), count 13, value field 00 00 00 68; value TIFF offset 104 (file offset 134): 43 61 6e 6f 6e 20 45 4f 53 20 52 35 00 = b'Canon EOS R5\x00'
+  entry 4 at file offset 88: tag 0x0132 (DateTime), type 2 (ASCII), count 20, value field 00 00 00 84; value TIFF offset 132 (file offset 162): 32 30 30 31 3a 30 31 3a 30 31 20 30 30 3a 30 30 3a 30 30 00 = b'2001:01:01 00:00:00\x00'
+exif-18-make-out-of-line.jpg: TIFF header at file offset 30, byte order MM (big-endian), IFD0 has 6 entries
+  entry 0 at file offset 40: tag 0x010F (Make), type 2 (ASCII), count 7, value field 00 00 00 56; value TIFF offset 86 (file offset 116): 46 43 33 35 38 32 00 = b'FC3582\x00'
+  entry 1 at file offset 52: tag 0x0110 (Model), type 2 (ASCII), count 7, value field 00 00 00 56; value TIFF offset 86 (file offset 116): 46 43 33 35 38 32 00 = b'FC3582\x00'
+  entry 4 at file offset 88: tag 0x0132 (DateTime), type 2 (ASCII), count 20, value field 00 00 00 6a; value TIFF offset 106 (file offset 136): 32 30 31 38 3a 30 36 3a 32 34 20 31 37 3a 35 39 3a 30 37 00 = b'2018:06:24 17:59:07\x00'
+
+== file 5.46 on Ubuntu 26.04.1 (files copied to ~/forensicsre-6e3/exif-variants-1213b)
+exif-18.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=6], baseline, precision 8, 64x48, components 3
+exif-18-make-out-of-line.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=6, manufacturer=FC3582, model=FC3582, orientation=[*2*], software=10.00.0002, datetime=2018:06:24 17:59:07], baseline, precision 8, 64x48, components 3
+exif-01.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=7, manufacturer=Canon, model=Canon EOS R5, orientation=upper-left, software=GIMP 2.10.36, datetime=2001:01:01 00:00:00, GPS-Data], baseline, precision 8, 64x48, components 3
+exif-01-make-inline.jpg: JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, Exif Standard: [TIFF image data, big-endian, direntries=7], baseline, precision 8, 64x48, components 3
+
+== Our parser on the same files (Make, Model, DateTime)
+exif-01-make-inline.jpg 'ABC' 'Canon EOS R5' '2001:01:01 00:00:00'
+exif-18-make-out-of-line.jpg 'FC3582' 'FC3582' '2018:06:24 17:59:07'

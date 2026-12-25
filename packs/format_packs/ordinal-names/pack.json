@@ -1,0 +1,7 @@
+{
+  "id": "ordinal-names",
+  "type": "format",
+  "name": "Names of functions imported by number",
+  "version": "0.1.0",
+  "description": "Gap G2. Some programs import functions of ws2_32.dll, wsock32.dll and oleaut32.dll by number (ordinal) instead of by name. This table gives the name back, so the capability rules can see it and the import hash is computed like pefile's. Made by lab/make_ordinal_pack.py with our own PE reader from the export tables of the Windows 11 system DLLs (System32 and SysWOW64; file hashes inside ordinals.json). A number is kept only when both copies agree; for ws2_32 only the classic Winsock numbers, because its higher numbers differ between Windows builds. Checked against pefile's table: docs/oracle/ordinal-names-2026-12-18.txt."
+}

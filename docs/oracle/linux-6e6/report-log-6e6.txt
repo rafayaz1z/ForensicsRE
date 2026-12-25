@@ -1,0 +1,4 @@
+Wrote /home/labuser/forensicsre-6e3/out-6e6/FALSE_ALARMS_linux-0.5.0.md
+Analyzed 4233 of 4234; could not open 1; too large 0; crashed 0; not parsed 0
+Attention: HIGH 0 (0.0%), MEDIUM 67 (1.6%), LOW 257 (6.1%), NONE FOUND 3909 (92.3%)
+Most frequent rules: any.indicators.network (info) 761 = 18.0%; any.net.sockets (info) 344 = 8.1%; elf.net.connect (info) 149 = 3.5%; elf.net.accept (info) 95 = 2.2%; any.obfuscation.base64 (low) 52 = 1.2%; elf.credentials.shadow (medium) 28 = 0.7%; elf.exec.reverse_shell (high) 16 = 0.4%; elf.anti.debug (low) 16 = 0.4%; elf.exec.bind_shell (high) 11 = 0.3%; any.embedded.windows_program (medium) 11 = 0.3%

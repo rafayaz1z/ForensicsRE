@@ -1,0 +1,10 @@
+rx-14 oracle run, 2026-12-21: our MIPS reader (forensicsre/engines/binary/mips.py, MSA part) against GNU objdump 2.45.90 -M msa (Ubuntu VM).
+30,000 random words with major opcode 30 (MSA), seed 15, made by the generator in the lab notes of lab/oracle_msa.py; the same words written little-end and big-end.
+Command: py -3.14 lab/oracle_msa.py lab/out/msa-el.txt 32 little lab/out/msa-eb.txt 32 big lab/out/msa-64.txt 64 big
+
+
+
+64 bits: every difference is the name of the base register. objdump names registers the 32-bit way for raw bytes (it has no ELF header to read the ABI from; -M gpr-names=n64 was not honoured for -b binary). With those names:
+
+
+Result: every MSA word we read is spelled as objdump spells it (0 different, 0 read by ours only). Words read by objdump only (about 1,300 of 30,000): floating point (3RF), ELM, 2R, 2RF and the MSA branches; they stay numbers.

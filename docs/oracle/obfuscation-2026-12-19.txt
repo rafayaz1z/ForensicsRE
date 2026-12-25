@@ -1,0 +1,28 @@
+Planted programs (lab/obfuscation_samples.sh, 56 files) and ordinary files (lab/re_falsealarm.py), 2026-12-19.
+FINDING = a finding is written: one sign of medium confidence, or two signs.
+xor-O2-elf32               nothing
+{'planted found': 27, 'plain silent': 28, 'PLANTED MISSED': 1}
+obfuscation on linux: 4219 files read (of 4234 in the list), {'ok': 4219, 'not readable': 11, 'too large': 4}, 73 s
+  decryption_loop/low                         205 files   4.86%  e.g. 9x libperl.so.5.40.1; 9x libavfilter.so.11.4.100; 8x perl; 7x libz3.so.4
+  flattened_flow/low                           77 files   1.83%  e.g. 2x tc; 2x rsyslogd; 2x ethtool; 2x dhcpcd
+  FINDING                                      74 files   1.75%  e.g. 2x dhcpcd; 2x libsystemd-shared-259.so; 2x re.so; 2x re.so
+  flattened_flow/medium                        39 files   0.92%  e.g. 9x openssl; 6x libgallium-26.2.4-1ubuntu1~26.04.1.so; 4x strace; 4x crash
+  decryption_loop/medium                        9 files   0.21%  e.g. 64x libclang-21.so.21; 62x libclang-cpp.so.21.1; 27x snapd; 22x snap-bootstrap
+  slowest: [(8.497, 'libgallium-26.2.4-1ubuntu1~26.04.1.so'), (8.263, 'libdnnl.so.3.9'), (7.238, 'libclang-cpp.so.21.1')]
+obfuscation on windows: 890 files read (of 9469 in the list), {'ok': 890, 'too large': 2, 'not readable': 8}, 70 s
+  decryption_loop/low                          70 files   7.87%  e.g. 9x RtkWiFiManServ.exe; 7x shell32.dll; 6x mfc140.dll; 6x BCMWL63AL.SYS
+  flattened_flow/low                           32 files   3.60%  e.g. 2x shell32.dll; 2x ResetEngine.dll; 2x enctools32.dll; 2x fcon.dll
+  FINDING                                      16 files   1.80%  e.g. 2x vbscript.dll; 2x shell32.dll; 2x mfcore.dll; 2x mfc140.dll
+  flattened_flow/medium                         5 files   0.56%  e.g. 2x vbscript.dll; 2x netr28ux.sys; 1x vhdmp.sys; 1x BCMWL63AL.SYS
+  api_hashing/low                               1 files   0.11%  e.g. 2x mfcore.dll
+  high_entropy_code/medium                      1 files   0.11%  e.g. 1x sppsvc.exe
+  slowest: [(19.571, 'mfxplugin64_hw.dll'), (19.328, 'FaceRecognitionEngineAdapterResources_v5.dll'), (16.924, 'igd9dxva32.dll')]
+obfuscation on programfiles: 840 files read (of 11790 in the list), {'ok': 840, 'not readable': 60}, 88 s
+  decryption_loop/low                          23 files   2.74%  e.g. 9x widevinecdm.dll; 9x widevinecdm.dll; 8x EmbeddedBrowserWebView.dll; 7x Mso98win32client.dll
+  FINDING                                      17 files   2.02%  e.g. 2x msmdlocal.dll; 2x Mso98win32client.dll; 2x Mso30win32client.dll; 2x onnxruntime.dll
+  decryption_loop/medium                        8 files   0.95%  e.g. 51x protocolhandler.exe; 28x OfficeC2RClient.exe; 26x msmdlocal.dll; 20x PPCORE.DLL
+  flattened_flow/medium                         6 files   0.71%  e.g. 31x widevinecdm.dll; 31x widevinecdm.dll; 8x Mso98win32client.dll; 2x msmdlocal.dll
+  flattened_flow/low                            4 files   0.48%  e.g. 1x Mso30win32client.dll; 1x RTC.DLL; 1x PPCORE.DLL; 1x tiptsf.dll
+  api_hashing/low                               1 files   0.12%  e.g. 1x onnxruntime.dll
+  opaque_jumps/medium                           1 files   0.12%  e.g. 10x api-ms-win-crt-private-l1-1-0.dll
+  slowest: [(30.03, 'msmdlocal.dll'), (28.896, 'PPCORE.DLL'), (23.186, 'OfficeC2RClient.exe')]

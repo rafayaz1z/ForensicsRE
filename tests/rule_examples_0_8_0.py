@@ -1,0 +1,47 @@
+"""One known-positive example for each rule added in capabilities-core 0.8.0 (G10, reva-final-10): rule id -> (scope, data, features). Texts only; nothing here is run."""
+
+REG = {"import": ["RegSetValueExW"]}
+EXAMPLES = {
+    "win.persist.startup_folder": ("pe", b"Microsoft\\Windows\\Start Menu\\Programs\\Startup\\a.lnk", {"import": ["CopyFileW"]}),
+    "win.persist.logon_script": ("pe", b"UserInitMprLogonScript", {}),
+    "win.persist.active_setup": ("pe", b"Software\\Microsoft\\Active Setup\\Installed Components\\x\0StubPath\0", REG),
+    "win.persist.screensaver": ("pe", b"Control Panel\\Desktop\0SCRNSAVE.EXE\0", REG),
+    "win.persist.bits": ("pe", b"bitsadmin /create a & bitsadmin /addfile a http://x/a b", {}),
+    "win.evasion.system_tools": ("pe", b"certutil -decode a.txt a.bin", {}),
+    "win.evasion.etw": ("pe", b"EtwEventWrite", {"import": ["VirtualProtect"], "export": []}),
+    "win.evasion.direct_syscalls": ("pe", bytes.fromhex("4C8BD1B8180000000F05C3" * 3), {"export": []}),
+    "win.evasion.hide_files": ("pe", b"attrib +h +s a.txt", {}),
+    "win.evasion.download_mark": ("pe", b"%s:Zone.Identifier", {"import": ["DeleteFileW"]}),
+    "win.credentials.account_database": ("pe", b"ntds.dit ntdsutil", {}),
+    "win.credentials.wifi": ("pe", b"netsh wlan show profile name=x key=clear", {}),
+    "win.credentials.other_programs": ("pe", b"FileZilla\\recentservers.xml\0Software\\SimonTatham\\PuTTY\\Sessions", {}),
+    "win.discovery.system_commands": ("pe", b"whoami & ipconfig /all & net user & systeminfo", {}),
+    "win.discovery.security_software": ("pe", b"root\\SecurityCenter2\0SELECT * FROM AntiVirusProduct", {}),
+    "win.collect.webcam": ("pe", b"capCreateCaptureWindowA", {}),
+    "win.lateral.remote_service": ("pe", b"\\\\%s\\ADMIN$\\a.exe", {"import": ["OpenSCManagerW", "CreateServiceW"]}),
+    "win.impact.stop_programs": ("pe", b"taskkill /f /im sqlservr.exe & net stop veeam & net stop sophos", {}),
+    "win.impact.wallpaper": ("pe", b"Control Panel\\Desktop\0WallpaperStyle\0", {"import": ["RegSetValueExW", "SystemParametersInfoW"]}),
+    "elf.persist.shell_profile": ("elf", b"echo /tmp/a >> ~/.bashrc", {}),
+    "elf.persist.boot_scripts": ("elf", b"/etc/init.d/a\0update-rc.d a defaults", {}),
+    "elf.persist.udev": ("elf", b'/etc/udev/rules.d/99-a.rules\0RUN+="/tmp/a"', {}),
+    "elf.evasion.immutable": ("elf", b"chattr +i /tmp/a", {}),
+    "elf.evasion.login_records": ("elf", b"/var/log/wtmp\0/var/log/btmp\0/var/run/utmp", {"import": ["ftruncate"]}),
+    "elf.inject.process_memory": ("elf", b"/proc/%d/mem", {"import": ["ptrace"]}),
+    "elf.net.sniffer": ("elf", b"", {"import": ["pcap_open_live"]}),
+    "elf.exec.terminal_upgrade": ("elf", b"import pty; pty.spawn('/bin/sh')", {}),
+    "elf.impact.virtual_machines": ("elf", b"vim-cmd vmsvc/getallvms", {}),
+    "elf.impact.wipe_disk": ("elf", b"dd if=/dev/zero of=/dev/sda", {}),
+    "elf.evasion.container_escape": ("elf", b"/sys/fs/cgroup/x/release_agent notify_on_release", {}),
+    "any.net.own_address": ("file", b"https://api.ipify.org/", {}),
+    "any.net.tunnel_service": ("file", b"tcp://0.tcp.ngrok.io:1234 http://x.ngrok.io", {}),
+    "any.net.paste_service": ("file", b"https://pastebin.com/raw/abc", {}),
+    "any.credentials.wallets": ("file", b"\\Electrum\\wallets\0wallet.dat", {}),
+    "any.credentials.cloud": ("file", b".aws/credentials\0.kube/config", {}),
+}
+# one clue alone must not be enough
+NOT_ENOUGH = [
+    ("pe", b"\\Programs\\Startup", {}), ("pe", b"StubPath", REG), ("pe", b"bitsadmin", {}), ("pe", b"certutil -hashfile a", {}), ("pe", b"EtwEventWrite", {"import": ["VirtualProtect", "EtwEventWrite"], "export": []}),
+    ("pe", bytes.fromhex("4C8BD1B8180000000F05C3" * 3), {"export": ["NtClose"]}), ("pe", bytes.fromhex("4C8BD1B8180000000F05C3"), {"export": []}), ("pe", b"ntds.dit", {}), ("pe", b"WinSCP 2\\Sessions", {}),
+    ("pe", b"whoami net user systeminfo", {}), ("pe", b"AntiVirusProduct", {}), ("pe", b"\\ADMIN$", {}), ("pe", b"taskkill /f /im mine.exe", {}), ("pe", b"wallet.dat", {}),
+    ("elf", b"/etc/init.d/x", {}), ("elf", b"RUN+=", {}), ("elf", b"/var/log/wtmp", {"import": ["unlink"]}), ("elf", b"release_agent", {}), ("elf", b".kube/config", {}),
+]

@@ -1,0 +1,28 @@
+The last functions of Python's standard library (reva-more-01, G69). Ubuntu 26.04.1 and Windows 11, 2026-12-23.
+
+1. How many functions of the library's top folder stay instructions (lab/oracle_pysource.py compile, lab/python_reasons.py):
+   version   functions   before   now
+   3.8        7,784        4       0
+   3.9        8,032        5       0
+   3.10       8,061        8       0
+   3.11       8,110        6       0
+   3.12       7,853        4       0
+   3.13       7,521        4       0
+   3.14       7,963        4       0
+   together  55,324       35       0
+   (3.10 and 3.11 count 2 functions more than before: they stood inside a file that was not rebuilt.)
+
+2. Random functions, the original against our source, compared by what they do (lab/oracle_python_story.py, seeds 4001 to 4004, all seven versions,
+   3,500 functions per version for 3.8, 3.10, 3.12 and 3.14, 3,000 for the others):
+   21,000 of seeds 4002 to 4004: 17,950 rebuilt, 0 of them told another story. 2,000 of seed 4001: 1,637 rebuilt, 0 different.
+   (Up to 2 of 1,000 differ only in the remark which earlier error an error names.)
+   Seed 4002, version 3.12: 901 of 1,000 rebuilt, 895 with the code before this branch.
+
+3. Python's own tests, once with the original modules and once with ours in front (lab/oracle_python_modules.py): cgi, graphlib, os (the walk tests), _osx_support,
+   signal, sre_parse, threading (two classes), traceback, warnings; all seven versions.
+   The number of tests and the result were the same for every module of every version (3.8: 8 modules, 3.9 to 3.12 and 3.14: 9; 3.13: 8).
+   Some tests fail in this small set-up with the original modules too (threading, signal, traceback); the numbers of failures were compared, not the names of the tests.
+   The tests of _osx_support are skipped on Linux (16 of 16), and the traceback tests of 3.11 to 3.13 do not start here: these two modules are checked by part 2 and the shapes only.
+
+Not checked: programs of other people; sub-folders of the library (asyncio, email and so on) were not counted again.
+Random functions that nest try, finally, with and loops in ways nobody writes still stay instructions in about one of ten cases (3.8: three of ten), each with its reason.

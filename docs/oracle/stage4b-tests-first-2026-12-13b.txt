@@ -1,0 +1,460 @@
+Stage 4b tests-first: new tests/test_stage4b_fat.py and tests/fat_builders.py on a copy of a9afc55 (no fat.py)
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.....................................................................................................................................................................FFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_bad_values_refused_not_guessed (test_stage4b_fat.BootSectorTests.test_bad_values_refused_not_guessed) (over={'bytes_per_sector': 500})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 84, in test_bad_values_refused_not_guessed
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_values_refused_not_guessed (test_stage4b_fat.BootSectorTests.test_bad_values_refused_not_guessed) (over={'sectors_per_cluster': 3})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 84, in test_bad_values_refused_not_guessed
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_values_refused_not_guessed (test_stage4b_fat.BootSectorTests.test_bad_values_refused_not_guessed) (over={'fats': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 84, in test_bad_values_refused_not_guessed
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_values_refused_not_guessed (test_stage4b_fat.BootSectorTests.test_bad_values_refused_not_guessed) (over={'reserved_sectors': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 84, in test_bad_values_refused_not_guessed
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_claimed_clusters_beyond_image (test_stage4b_fat.BootSectorTests.test_claimed_clusters_beyond_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 99, in test_claimed_clusters_beyond_image
+    res = read(img)
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_huge_claimed_size (test_stage4b_fat.BootSectorTests.test_huge_claimed_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 92, in test_huge_claimed_size
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_no_jump_is_a_problem (test_stage4b_fat.BootSectorTests.test_no_jump_is_a_problem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 105, in test_no_jump_is_a_problem
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_types_by_cluster_count (test_stage4b_fat.BootSectorTests.test_types_by_cluster_count) (fat='12')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 68, in test_types_by_cluster_count
+    res = read(F.sample(t).build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_types_by_cluster_count (test_stage4b_fat.BootSectorTests.test_types_by_cluster_count) (fat='16')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 68, in test_types_by_cluster_count
+    res = read(F.sample(t).build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_types_by_cluster_count (test_stage4b_fat.BootSectorTests.test_types_by_cluster_count) (fat='32')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 68, in test_types_by_cluster_count
+    res = read(F.sample(t).build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_cross_link (test_stage4b_fat.ChainTests.test_cross_link)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 209, in test_cross_link
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_damaged_chain_not_extracted (test_stage4b_fat.ChainTests.test_damaged_chain_not_extracted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 233, in test_damaged_chain_not_extracted
+    res = read(b.build(), extract=True)
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_extraction_and_hashes (test_stage4b_fat.ChainTests.test_extraction_and_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 222, in test_extraction_and_hashes
+    res = read(F.sample("32").build(), extract=True)
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_fat_copies_differ (test_stage4b_fat.ChainTests.test_fat_copies_differ)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 216, in test_fat_copies_differ
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_loop (test_stage4b_fat.ChainTests.test_loop) (fat='12')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 203, in test_loop
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_loop (test_stage4b_fat.ChainTests.test_loop) (fat='16')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 203, in test_loop
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_loop (test_stage4b_fat.ChainTests.test_loop) (fat='32')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 203, in test_loop
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_deleted_clusters_reused_not_possible (test_stage4b_fat.DirectoryTests.test_deleted_clusters_reused_not_possible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 157, in test_deleted_clusters_reused_not_possible
+    res0 = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_deleted_entry_and_recovery_guess (test_stage4b_fat.DirectoryTests.test_deleted_entry_and_recovery_guess)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 145, in test_deleted_entry_and_recovery_guess
+    res = read(F.sample("16").build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_deleted_size_zero (test_stage4b_fat.DirectoryTests.test_deleted_size_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 172, in test_deleted_size_zero
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_directory_loop (test_stage4b_fat.DirectoryTests.test_directory_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 180, in test_directory_loop
+    res0 = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_lfn_checksum_error (test_stage4b_fat.DirectoryTests.test_lfn_checksum_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 140, in test_lfn_checksum_error
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_listing_names_sizes_and_fragments (test_stage4b_fat.DirectoryTests.test_listing_names_sizes_and_fragments) (fat='12')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 114, in test_listing_names_sizes_and_fragments
+    res = read(F.sample(t).build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_listing_names_sizes_and_fragments (test_stage4b_fat.DirectoryTests.test_listing_names_sizes_and_fragments) (fat='16')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 114, in test_listing_names_sizes_and_fragments
+    res = read(F.sample(t).build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_listing_names_sizes_and_fragments (test_stage4b_fat.DirectoryTests.test_listing_names_sizes_and_fragments) (fat='32')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 114, in test_listing_names_sizes_and_fragments
+    res = read(F.sample(t).build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_long_names_in_several_scripts_and_255_chars (test_stage4b_fat.DirectoryTests.test_long_names_in_several_scripts_and_255_chars)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 131, in test_long_names_in_several_scripts_and_255_chars
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_random_and_mutated (test_stage4b_fat.HostileTests.test_random_and_mutated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 288, in test_random_and_mutated
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_time_and_read_budgets (test_stage4b_fat.HostileTests.test_time_and_read_budgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 298, in test_time_and_read_budgets
+    res = read(F.sample("16").build(), seconds=-1)
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_tiny_image_reads (test_stage4b_fat.HostileTests.test_tiny_image_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 271, in test_tiny_image_reads
+    res = read(self.tiny())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_truncated_at_every_position (test_stage4b_fat.HostileTests.test_truncated_at_every_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 278, in test_truncated_at_every_position
+    read(img[:n])
+    ~~~~^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_anomalies (test_stage4b_fat.TimeTests.test_anomalies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 245, in test_anomalies
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 48, in read
+    res = fatmod().read_volume(r, extract_to=keep if extract else None, now=NOW)
+          ~~~~~~^^
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_decode (test_stage4b_fat.TimeTests.test_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 253, in test_decode
+    fat = fatmod()
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 35, in fatmod
+    from forensicsre.engines.disk import fat
+ImportError: cannot import name 'fat' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\old-4b\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+FAIL: test_cli_and_report_code_hostile_names (test_stage4b_fat.AddonTests.test_cli_and_report_code_hostile_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 387, in test_cli_and_report_code_hostile_names
+    self.assertIn("[U+202E]", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '[U+202E]' not found in 'Analyzing E001 with Disk images v0.1.0 (static: the file is read, never run)...\n\nDisk image: no partition table; sector 0 is a FAT16 boot sector (a volume image).\nSize: 4,300,800 bytes (8,400 sectors of 512 bytes).\nMBR boot signature: present; disk signature 00000000\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)\n\nFindings saved: F0001\nFull report:    C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp4rw89dpf\\cases\\T3B\\work\\E001-disk-001.json\nF0001  info     disk       Disk image summary: no partition table; sector 0 is a FAT16 boot sector (a volume image)\nId:           F0001\nTitle:        Disk image summary: no partition table; sector 0 is a FAT16 boot sector (a volume image)\nSeverity:     info\nConfidence:   medium\nSource:       disk\nEvidence:     E001\nLocation:     C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp4rw89dpf\\evidence-files\\h.img\nEvent time:   not known\nRecorded:     2026-12-13T14:14:58+00:00\nTags:         summary, disk_image, disk, attention:none found\n\nDetail:\nDisk image: no partition table; sector 0 is a FAT16 boot sector (a volume image).\nSize: 4,300,800 bytes (8,400 sectors of 512 bytes).\nMBR boot signature: present; disk signature 00000000\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)\n\nNot checked:\n  - the filesystems inside the partitions were not read (FAT reader: Stage 4b; NTFS, ext4 and others later)\n  - gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)\n  - only 512-byte sectors are read; 4,096-byte-sector tables are only noticed\n  - the image was not compared with the original disk (only the image file was read)\n'
+
+======================================================================
+FAIL: test_fat_partitions_in_mbr_and_gpt (test_stage4b_fat.AddonTests.test_fat_partitions_in_mbr_and_gpt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 356, in test_fat_partitions_in_mbr_and_gpt
+    self.assertIn("partition MBR 1", " ".join(f.title for f in self.findings()))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partition MBR 1' not found in 'Disk image summary: MBR, 2 partitions'
+
+======================================================================
+FAIL: test_gpt_basic_data_without_fat_is_not_read (test_stage4b_fat.AddonTests.test_gpt_basic_data_without_fat_is_not_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 367, in test_gpt_basic_data_without_fat_is_not_read
+    self.assertIn("does not start with a FAT boot sector", summary.detail)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'does not start with a FAT boot sector' not found in 'Disk image: GPT, 1 partition.\nSize: 4,194,304 bytes (8,192 sectors of 512 bytes).\nMBR boot signature: present; disk signature 12345678\nGPT: disk GUID 12345678-1234-5678-9abc-def012345678, usable sectors 34 to 8158, 128 entry slots; header CRC matches; entries CRC matches; backup found, 0 difference(s)\nPartitions:\n  GPT 1: sectors 2048 to 4095 (1.0 MiB), type ebd0a0a2-b9e5-4433-87c0-68b6b72699c7 (Microsoft basic data), name "data"\nUnpartitioned space of 1 MiB or more:\n  sectors 4096 to 8158 (2.0 MiB)\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)'
+
+======================================================================
+FAIL: test_volume_image (test_stage4b_fat.AddonTests.test_volume_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b\tests\test_stage4b_fat.py", line 331, in test_volume_image
+    self.assertTrue({"fat_deleted", "fat_chain_loop", "fat_extracted"} <= tags)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 897 tests in 150.282s
+
+FAILED (failures=4, errors=32, skipped=2)

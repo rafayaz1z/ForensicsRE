@@ -1,0 +1,4 @@
+Ubuntu 26.04.1 run of task 1 (session 2026-12-13), commit f4d5114, zip sha256 f7df9122f6004da471af420f94d44103ba02769ee66b91024c98e4c6aeff4584, 355 files, no CR bytes, folder ~/forensicsre-6e3/src-1213a
+Full tests: Ran 820 tests ... OK (skipped=2)
+2a proof exit 0; 2b proof 14 of 14 checks passed
+Picture re-scan: docs/oracle/picture-scan-ubuntu-2026-12-13.txt (16,977 pictures, 0 crashes, AI estimate no indicators found 16,977; before: weak 16,976, no indicators found 1; attention unchanged none found 16,950, low 27)

@@ -1,0 +1,715 @@
+{
+ "1": {
+  "case_id": "DEMO-P1",
+  "evidence": [
+   {
+    "id": "E001",
+    "type": "disk_image"
+   },
+   {
+    "id": "E002",
+    "type": "picture"
+   }
+  ],
+  "findings": [
+   {
+    "id": "F0001",
+    "title": "Disk image summary: MBR, 2 partitions",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "summary",
+     "disk_image",
+     "disk",
+     "attention:low",
+     "limits-changed"
+    ],
+    "not_checked": [
+     "gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)",
+     "only 512-byte sectors are read; 4,096-byte-sector tables are only noticed",
+     "the image was not compared with the original disk (only the image file was read)",
+     "filesystems other than FAT, NTFS and ext2/3/4 were not read (exFAT and others later)",
+     "file contents were not analyzed (extracted files can be given to other add-ons)",
+     "unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)",
+     "times are FAT local times without a time zone; they were not compared with any other source",
+     "only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap",
+     "file contents: compressed and encrypted $DATA were not read, alternate data streams (named streams) were counted, not read; files whose $DATA continues in MFT records that were not read have no hash",
+     "deleted files were hashed from the clusters their record still names; those clusters may have been reused, and free space was not compared with $Bitmap",
+     "NTFS times are UTC; they were not compared with any other source"
+    ]
+   },
+   {
+    "id": "F0002",
+    "title": "Unpartitioned space: 47.0 MiB at sectors 4098048 to 4194303",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "disk",
+     "unallocated_gap"
+    ],
+    "not_checked": [
+     "the contents of this space",
+     "the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)"
+    ]
+   },
+   {
+    "id": "F0003",
+    "title": "Deleted directory entries: 12 (8 with a recovery guess) (partition MBR 2)",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "disk",
+     "fat",
+     "fat_deleted",
+     "deleted_files"
+    ],
+    "not_checked": [
+     "the content of deleted files (only the entries and the guess were read)",
+     "file contents were not analyzed (extracted files can be given to other add-ons)"
+    ]
+   },
+   {
+    "id": "F0004",
+    "title": "Unusual time stamps: 42 entries (partition MBR 2)",
+    "detail": "",
+    "severity": "low",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "disk",
+     "fat",
+     "fat_time_anomaly",
+     "timestamps"
+    ],
+    "not_checked": [
+     "the clock of the computer that wrote them",
+     "file contents were not analyzed (extracted files can be given to other add-ons)"
+    ]
+   },
+   {
+    "id": "F0005",
+    "title": "Files extracted to the case work folder: 30 (partition MBR 2)",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "disk",
+     "fat",
+     "fat_extracted"
+    ],
+    "not_checked": [
+     "the extracted files were not analyzed",
+     "file contents were not analyzed (extracted files can be given to other add-ons)"
+    ]
+   },
+   {
+    "id": "F0006",
+    "title": "$STANDARD_INFORMATION and $FILE_NAME times disagree: 21 records (partition MBR 1)",
+    "detail": "",
+    "severity": "low",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "disk",
+     "ntfs",
+     "ntfs_si_fn_times",
+     "timestamps"
+    ],
+    "not_checked": [
+     "$UsnJrnl and $LogFile entries that would show when the times were written",
+     "only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap"
+    ]
+   },
+   {
+    "id": "F0007",
+    "title": "MFT records marked not in use that still hold a name: 2 (partition MBR 1)",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "disk",
+     "ntfs",
+     "ntfs_deleted",
+     "deleted_files"
+    ],
+    "not_checked": [
+     "whether the clusters of deleted files were reused ($Bitmap not read)",
+     "only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap"
+    ]
+   },
+   {
+    "id": "F0008",
+    "title": "Possible exfiltration traces: 5 archives in a staging place, deleted or carved",
+    "detail": "",
+    "severity": "low",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "low",
+    "tags": [
+     "disk",
+     "exfiltration",
+     "possible_exfiltration"
+    ],
+    "not_checked": [
+     "only files whose content was extracted were read for lines, and only their first 64 KiB",
+     "deleted archives are judged by their name only; their content was not read",
+     "the tool list is fixed (curl, rclone, scp, sftp, ftp, the word upload); other tools, cloud sync clients, browsers and e-mail are not checked",
+     "whether anything actually left the computer (no network recording, no logs of the receiving side)",
+     "archives in ordinary folders are not listed, even if they were copied away",
+     "the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)"
+    ]
+   },
+   {
+    "id": "F0009",
+    "title": "Possible files found by carving: 6",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-16T22:59:33+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "disk",
+     "carving",
+     "carved_files"
+    ],
+    "not_checked": [
+     "fragmented files are not handled: a file stored in pieces that are not next to each other is not joined",
+     "only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched",
+     "the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved",
+     "carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)"
+    ]
+   },
+   {
+    "id": "F0010",
+    "title": "Picture summary: JPEG picture, 96x72",
+    "detail": "",
+    "severity": "info",
+    "source": "pictures",
+    "created": "2026-12-16T23:00:50+00:00",
+    "evidence_id": "E002",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "summary",
+     "picture",
+     "jpeg",
+     "attention:low"
+    ],
+    "not_checked": [
+     "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)",
+     "metadata can be copied, edited or removed; it was not compared with any outside source",
+     "the file was not opened or displayed by a picture program"
+    ]
+   },
+   {
+    "id": "F0011",
+    "title": "Camera named in the metadata: DemoCam DC-100",
+    "detail": "",
+    "severity": "info",
+    "source": "pictures",
+    "created": "2026-12-16T23:00:50+00:00",
+    "evidence_id": "E002",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "picture-indicator",
+     "camera",
+     "camera"
+    ],
+    "not_checked": [
+     "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)",
+     "metadata can be copied, edited or removed; it was not compared with any outside source",
+     "the file was not opened or displayed by a picture program"
+    ]
+   },
+   {
+    "id": "F0012",
+    "title": "Editing software named in the metadata: GIMP 2.10.38",
+    "detail": "",
+    "severity": "low",
+    "source": "pictures",
+    "created": "2026-12-16T23:00:50+00:00",
+    "evidence_id": "E002",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "picture-indicator",
+     "editing_software",
+     "image_edited",
+     "editing-software"
+    ],
+    "not_checked": [
+     "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)",
+     "metadata can be copied, edited or removed; it was not compared with any outside source",
+     "the file was not opened or displayed by a picture program"
+    ]
+   },
+   {
+    "id": "F0013",
+    "title": "The metadata's modified date is later than the original date",
+    "detail": "",
+    "severity": "low",
+    "source": "pictures",
+    "created": "2026-12-16T23:00:50+00:00",
+    "evidence_id": "E002",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "picture-indicator",
+     "dates_modified_later",
+     "dates"
+    ],
+    "not_checked": [
+     "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)",
+     "metadata can be copied, edited or removed; it was not compared with any outside source",
+     "the file was not opened or displayed by a picture program"
+    ]
+   },
+   {
+    "id": "F0014",
+    "title": "JPEG quantization: standard table at quality 50",
+    "detail": "",
+    "severity": "info",
+    "source": "pictures",
+    "created": "2026-12-16T23:00:50+00:00",
+    "evidence_id": "E002",
+    "event_time": null,
+    "confidence": "low",
+    "tags": [
+     "picture-indicator",
+     "jpeg_quality",
+     "jpeg-quality"
+    ],
+    "not_checked": [
+     "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)",
+     "metadata can be copied, edited or removed; it was not compared with any outside source",
+     "the file was not opened or displayed by a picture program"
+    ]
+   },
+   {
+    "id": "F0015",
+    "title": "AI-image likelihood estimate: no indicators found (from metadata, not proof)",
+    "detail": "",
+    "severity": "info",
+    "source": "pictures",
+    "created": "2026-12-16T23:00:50+00:00",
+    "evidence_id": "E002",
+    "event_time": null,
+    "confidence": "low",
+    "tags": [
+     "ai-likelihood",
+     "ai-likelihood:no-indicators-found"
+    ],
+    "not_checked": [
+     "a C2PA / JUMBF block, where present, was not verified or read in full",
+     "no learned detector was used (planned as a model pack)",
+     "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)",
+     "metadata can be copied, edited or removed; it was not compared with any outside source",
+     "the file was not opened or displayed by a picture program"
+    ]
+   },
+   {
+    "id": "F0016",
+    "title": "Indicators extracted: 0 URLs, 0 e-mail addresses, 0 IPs, plus file hashes",
+    "detail": "",
+    "severity": "info",
+    "source": "pictures",
+    "created": "2026-12-16T23:00:50+00:00",
+    "evidence_id": "E002",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "indicators"
+    ],
+    "not_checked": [
+     "indicators were not checked against any threat-intelligence source",
+     "addresses are pattern matches in text and can be wrong"
+    ]
+   },
+   {
+    "id": "F0017",
+    "title": "Timeline: 600 times from 4 work files",
+    "detail": "",
+    "severity": "info",
+    "source": "timeline",
+    "created": "2026-12-16T23:03:34+00:00",
+    "evidence_id": null,
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "timeline",
+     "timestamps"
+    ],
+    "not_checked": [
+     "times were copied from the work files of the analyses named in custody; the evidence was not read again",
+     "local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount",
+     "the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times",
+     "only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl",
+     "NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)"
+    ]
+   },
+   {
+    "id": "F0018",
+    "title": "Accuracy against planted truth: ForensicsRE found 79 of 81 planted items",
+    "detail": "",
+    "severity": "info",
+    "source": "accuracy_scoring",
+    "created": "2026-12-16T23:04:27+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "accuracy_scoring",
+     "lab_comparison"
+    ],
+    "not_checked": [
+     "only items listed in the ground truth were scored; other items a tool found were counted, not judged",
+     "the other tools' results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name",
+     "NTFS compressed or encrypted files are not read by ForensicsRE (gap G41), so their hashes are not compared",
+     "deleted files on FAT and ext are not recovered by ForensicsRE (gaps G40, G47) and are matched by path only; deleted NTFS files are hashed from the clusters their record still names, which may have been reused"
+    ]
+   }
+  ],
+  "answer": [
+   "Case DEMO-P1: answer from the rule table and the guides (no AI).",
+   "Guide image-tampering (pack starter-guides 0.3.1): \"A picture may have been edited or generated\"",
+   "  Why this guide: finding tag \"image_edited\" in finding F0012.",
+   "  Meaning: \"A picture in the case is part of the question. Edits and generated pictures can only be estimated from indicators; no tool can show for sure that a picture is fake.\"",
+   "  Step 1: \"Keep the original file untouched and work on a copy.\"",
+   "  Step 2: \"Check the embedded data (camera, software, dates) and whether it fits the story.\"",
+   "  Step 3: \"Look for signs of recompression or resizing, which make every check less reliable.\"",
+   "  Step 4: \"Record what could not be checked.\"",
+   "  Limit: \"The Pictures add-on reads only the structure and the metadata; the pixels are not analyzed yet (gap G38).\"",
+   "  Limit: \"No indicators found does not mean the picture is unchanged or was made by a camera.\"",
+   "Suggestion: \"Text from Images\" (add-on text_from_images)",
+   "  Reason: finding tag \"picture\" in finding F0010 (suggests_for picture).",
+   "  What it would do: \"OCR for pictures and scans\"",
+   "  Risk: Reads copies of the evidence only; it does not change the evidence.",
+   "  Status: planned (not built yet, so Run it and Install it first are not possible yet)",
+   "  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now",
+   "Already run in this case, so not suggested again: add-on pictures (findings F0010, F0011, F0012, F0013, F0014, F0015, F0016).",
+   "Already run in this case, so not suggested again: add-on disk (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008, F0009).",
+   "Findings used:",
+   "F0012 (low, confidence medium): \"Editing software named in the metadata: GIMP 2.10.38\"",
+   "    not checked: \"pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)\"",
+   "    not checked: \"metadata can be copied, edited or removed; it was not compared with any outside source\"",
+   "    not checked: \"the file was not opened or displayed by a picture program\"",
+   "F0010 (info, confidence medium): \"Picture summary: JPEG picture, 96x72\"",
+   "    not checked: \"pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)\"",
+   "    not checked: \"metadata can be copied, edited or removed; it was not compared with any outside source\"",
+   "    not checked: \"the file was not opened or displayed by a picture program\"",
+   "Finding ids used: F0012, F0010"
+  ],
+  "sha256": "1ff69b9aed89ae5eb05bdf70f191ba61e6e82ce7fee2de455d7d70b658b9a389"
+ },
+ "2": {
+  "case_id": "DEMO-P2",
+  "evidence": [
+   {
+    "id": "E001",
+    "type": "disk_image"
+   }
+  ],
+  "findings": [
+   {
+    "id": "F0001",
+    "title": "Disk image summary: MBR, 2 partitions",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "summary",
+     "disk_image",
+     "disk",
+     "attention:medium",
+     "limits-changed"
+    ],
+    "not_checked": [
+     "filesystems: read: ext4 in partition MBR 1, FAT32 in partition MBR 2; only FAT12/16/32, NTFS and ext2/3/4 can be read (exFAT and others cannot)",
+     "unpartitioned space: carving searched the one listed gap for possible JPEG, PNG, GIF, PDF and ZIP files only; deleted partitions and other data were not looked for; gaps under 1 MiB are not listed and were not searched",
+     "only 512-byte sectors are read; 4,096-byte-sector tables are only noticed",
+     "the image was not compared with the original disk (only the image file was read)",
+     "file contents: only the first 64 KiB of 67 of 67 files in use (the extracted ones) was looked at, for signs of encryption, archives and upload lines; nothing else in them was analyzed (extracted files can be given to other add-ons)",
+     "FAT free clusters: carving searched the one free area for possible JPEG, PNG, GIF, PDF and ZIP files only; other deleted data in them was not looked for",
+     "FAT times are local times without a time zone; they were not compared with any other source",
+     "the ext journal was not replayed: changes still waiting in the journal are not in what was read",
+     "ext extended attributes (other than inline data), ACLs and encrypted names or contents were not read",
+     "ext block and inode bitmaps were not read or compared with the files found",
+     "ext extent tree and folder block checksums were not checked (only the superblock, group descriptor and inode checksums)",
+     "ext free space: not searched (carving does not cover it: the block bitmaps are not read); ext4 clears the block map of a deleted file, so the content of deleted files was not read",
+     "ext times are UTC as stored; they were not compared with any other source"
+    ]
+   },
+   {
+    "id": "F0002",
+    "title": "Unpartitioned space: 47.0 MiB at sectors 4098048 to 4194303",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "disk",
+     "unallocated_gap"
+    ],
+    "not_checked": [
+     "the contents of this space other than possible JPEG, PNG, GIF, PDF and ZIP files (deleted partitions, other file types and fragmented files were not looked for)",
+     "filesystems: read: ext4 in partition MBR 1, FAT32 in partition MBR 2; only FAT12/16/32, NTFS and ext2/3/4 can be read (exFAT and others cannot)"
+    ]
+   },
+   {
+    "id": "F0003",
+    "title": "Deleted directory entries: 1 (1 with a recovery guess) (partition MBR 2)",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "disk",
+     "fat",
+     "fat_deleted",
+     "deleted_files"
+    ],
+    "not_checked": [
+     "the content of deleted files (only the entries and the guess were read); carving searched free clusters of this volume, but a carved file is not tied to an entry listed here",
+     "file contents: only the first 64 KiB of 67 of 67 files in use (the extracted ones) was looked at, for signs of encryption, archives and upload lines; nothing else in them was analyzed (extracted files can be given to other add-ons)"
+    ]
+   },
+   {
+    "id": "F0004",
+    "title": "Unusual time stamps: 2 entries (partition MBR 2)",
+    "detail": "",
+    "severity": "low",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "disk",
+     "fat",
+     "fat_time_anomaly",
+     "timestamps"
+    ],
+    "not_checked": [
+     "the clock of the computer that wrote them",
+     "file contents: only the first 64 KiB of 67 of 67 files in use (the extracted ones) was looked at, for signs of encryption, archives and upload lines; nothing else in them was analyzed (extracted files can be given to other add-ons)"
+    ]
+   },
+   {
+    "id": "F0005",
+    "title": "Files extracted to the case work folder: 1 (partition MBR 2)",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "disk",
+     "fat",
+     "fat_extracted"
+    ],
+    "not_checked": [
+     "this run gave the extracted files to no other add-on (programs, pictures)",
+     "file contents: only the first 64 KiB of 67 of 67 files in use (the extracted ones) was looked at, for signs of encryption, archives and upload lines; nothing else in them was analyzed (extracted files can be given to other add-ons)"
+    ]
+   },
+   {
+    "id": "F0006",
+    "title": "Possible exfiltration traces: 1 archive in a staging place, deleted or carved; 1 log or script line naming an upload tool",
+    "detail": "",
+    "severity": "medium",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "disk",
+     "exfiltration",
+     "possible_exfiltration"
+    ],
+    "not_checked": [
+     "only files whose content was extracted were read for lines, and only their first 64 KiB",
+     "deleted archives are judged by their name (carving also found 1 of them); the files inside them were not listed",
+     "unused space: only ZIP archives were looked for (not 7z, RAR or tar), and only in the space that carving can search",
+     "the tool list is fixed (curl, rclone, scp, sftp, ftp, the word upload); other tools, cloud sync clients, browsers and e-mail are not checked",
+     "whether anything actually left the computer (no network recording, no logs of the receiving side)",
+     "archives in ordinary folders are not listed, even if they were copied away",
+     "filesystems: read: ext4 in partition MBR 1, FAT32 in partition MBR 2; only FAT12/16/32, NTFS and ext2/3/4 can be read (exFAT and others cannot)"
+    ]
+   },
+   {
+    "id": "F0007",
+    "title": "Possible encrypted files: 60 high-entropy files without a known header, 60 ending in .locked, 3 possible ransom notes",
+    "detail": "",
+    "severity": "medium",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "disk",
+     "encrypted_files",
+     "ransomware_pattern"
+    ],
+    "not_checked": [
+     "only files in use that the disk analysis extracted were checked; files in use that were not extracted (size or count limits, content not readable): 0; deleted and carved files were not checked",
+     "entropy was measured on the first 64 KiB only; files encrypted only in part, or whose header was kept, may not be seen",
+     "file headers were compared with a fixed list; a format not on the list with high entropy is counted as \"no known header\"",
+     "encrypted containers, password-protected archives and backups made on purpose by a user look the same; the check does not say who encrypted the files or when",
+     "filesystems: read: ext4 in partition MBR 1, FAT32 in partition MBR 2; only FAT12/16/32, NTFS and ext2/3/4 can be read (exFAT and others cannot)"
+    ]
+   },
+   {
+    "id": "F0008",
+    "title": "Possible files found by carving: 1",
+    "detail": "",
+    "severity": "info",
+    "source": "disk",
+    "created": "2026-12-17T04:55:45+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "medium",
+    "tags": [
+     "disk",
+     "carving",
+     "carved_files"
+    ],
+    "not_checked": [
+     "fragmented files are not handled: a file stored in pieces that are not next to each other is not joined",
+     "only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched",
+     "the free space of ext volumes was not carved (their allocation bitmaps are not read)",
+     "slack space at the end of files was not carved",
+     "this run gave no carved file to another add-on (they can be added as evidence and analyzed)"
+    ]
+   },
+   {
+    "id": "F0009",
+    "title": "Timeline: 298 times from 3 work files",
+    "detail": "",
+    "severity": "info",
+    "source": "timeline",
+    "created": "2026-12-17T04:56:12+00:00",
+    "evidence_id": null,
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "timeline",
+     "timestamps"
+    ],
+    "not_checked": [
+     "times were copied from the work files of the analyses named in custody; the evidence was not read again",
+     "local times without a zone (FAT, most EXIF) were not converted, because no offset was given",
+     "the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times",
+     "only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl"
+    ]
+   },
+   {
+    "id": "F0010",
+    "title": "Accuracy against planted truth: ForensicsRE found 66 of 126 planted items",
+    "detail": "",
+    "severity": "info",
+    "source": "accuracy_scoring",
+    "created": "2026-12-17T04:56:19+00:00",
+    "evidence_id": "E001",
+    "event_time": null,
+    "confidence": "high",
+    "tags": [
+     "accuracy_scoring",
+     "lab_comparison"
+    ],
+    "not_checked": [
+     "only items listed in the ground truth were scored; other items a tool found were counted, not judged",
+     "the other tools' results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name",
+     "deleted files on FAT and ext are matched by path only; their content is not read from the folder entry (gaps G40, G47)"
+    ]
+   }
+  ],
+  "answer": [
+   "Case DEMO-P2: answer from the rule table and the guides (no AI).",
+   "Guide ransomware (pack starter-guides 0.3.1): \"Signs that point to ransomware\"",
+   "  Why this guide: words in the finding title \"ransom\" in finding F0007.",
+   "  Meaning: \"Something in the case looks like part of a ransomware attack: a ransom note, deleting backups or shadow copies, or a pattern of encrypting many files. One sign alone does not show that an attack happened.\"",
+   "  Step 1: \"Keep the evidence untouched and record what was found first; do not try to decrypt files on the original disk.\"",
+   "  Step 2: \"Look for the note, the list of changed files and their dates, and the program that ran first.\"",
+   "  Step 3: \"Check memory and network recordings if they exist (data theft often happens before encryption).\"",
+   "  Step 4: \"Write down which signs were seen and which were only expected but not found.\"",
+   "  Limit: \"Backup tools and administrators also delete shadow copies.\"",
+   "  Limit: \"A note-like text inside a program is a string match, not a seen attack.\"",
+   "Suggestion: \"Ransomware Investigator\" (add-on ransomware)",
+   "  Reason: words in the finding title \"ransom\" in finding F0007 (guide ransomware).",
+   "  What it would do: \"Joins disk, memory and network clues about a ransomware attack\"",
+   "  Risk: Reads copies of the evidence only; it does not change the evidence.",
+   "  Status: planned (not built yet, so Run it and Install it first are not possible yet)",
+   "  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now",
+   "Suggestion: \"Memory\" (add-on memory)",
+   "  Reason: words in the finding title \"ransom\" in finding F0007 (guide ransomware).",
+   "  What it would do: \"Looks inside RAM copies (limited, grows with Version Packs)\"",
+   "  Risk: Reads copies of the evidence only; it does not change the evidence. Memory copies can be very large.",
+   "  Status: planned (not built yet, so Run it and Install it first are not possible yet)",
+   "  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now",
+   "Suggestion: \"Network\" (add-on network)",
+   "  Reason: words in the finding title \"ransom\" in finding F0007 (guide ransomware).",
+   "  What it would do: \"Reads recorded traffic: connections, names and times\"",
+   "  Risk: Reads copies of the evidence only; it does not change the evidence.",
+   "  Status: partial (built, with the limits listed in docs/GAPS.md)",
+   "  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now",
+   "Already run in this case, so not suggested again: add-on disk (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008).",
+   "Findings used:",
+   "F0007 (medium, confidence medium): \"Possible encrypted files: 60 high-entropy files without a known header, 60 ending in .locked, 3 possible ransom notes\"",
+   "    not checked: \"only files in use that the disk analysis extracted were checked; files in use that were not extracted (size or count limits, content not readable): 0; deleted and carved files were not checked\"",
+   "    not checked: \"entropy was measured on the first 64 KiB only; files encrypted only in part, or whose header was kept, may not be seen\"",
+   "    not checked: \"file headers were compared with a fixed list; a format not on the list with high entropy is counted as [U+0022]no known header[U+0022]\"",
+   "    not checked: \"encrypted containers, password-protected archives and backups made on purpose by a user look the same; the check does not say who encrypted the files or when\"",
+   "    not checked: \"filesystems: read: ext4 in partition MBR 1, FAT32 in partition MBR 2; only FAT12/16/32, NTFS and ext2/3/4 can be read (exFAT and others cannot)\"",
+   "Finding ids used: F0007"
+  ],
+  "sha256": "b0c36cfad18a7bc4d65a8b978a0042d4d2682e0d069eb6ef60ef9cea28ba9462"
+ }
+}

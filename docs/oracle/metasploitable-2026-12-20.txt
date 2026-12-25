@@ -1,0 +1,30 @@
+va-25 Metasploitable 2 (the owner's practice VM on VMnet2, 192.168.20.128), 2026-12-20
+
+run.py vuln run --target 192.168.20.128 --data INDEX (profile normal, safe checks only, no logins, no exploits), vulnerability_check 0.22.2
+  22 open TCP ports of the 160 usual ones and 53/udp; 6 medium, 11 low, 4 info; 25 seconds
+  four scans in a row: the same ports and the same findings. A scan made while the VM was still starting saw 18 ports.
+  CVE entries by version, all "possible, based on the version; not tested on the target":
+  vsftpd 2.3.4: 3, OpenSSH 4.7p1: 65, Apache 2.2.8: 87, BIND 9.4.2: 51
+
+Found and repaired here: one page without an answer (/server-status, 10 seconds) lost every other web result.
+Limit seen here: Telnet, Postfix and MySQL greet after 10 seconds, ProFTPD after 20 (measured with plain connections; the VM waits for
+a name lookup that fails). The tool waits about 3 seconds, so they stay "service not recognised".
+Ports that the usual list does not hold: 1524 (it answers at once on this VM) and 3632.
+
+SECOND TOOL (added 04:00, after the Ubuntu VM got a network card on VMnet2): nmap 7.98, 258 seconds, only this address:
+  nmap -n -sT -sV -p- -T3 --script "default and safe and not (external or broadcast or brute or exploit or dos or intrusive or
+  vuln or ftp-bounce or dns-recursion)" -oX metasploitable-nmap.xml 192.168.20.128
+  ftp-bounce and dns-recursion were left out because they name computers on the internet. ftp-anon logged in to FTP as "anonymous".
+  File: lab/demo_files/metasploitable-nmap.xml, 15,215 bytes, SHA-256 eb8f6b70de84274a00a7eeb71a3b30d08d95ae391822b09593d46fadadf7a705
+  Ports: nmap 30, our tool 22 of its 160. All 22 are in the list of nmap. Only nmap: 1524, 3632, 6697, 8787, 35628, 36936, 37400, 47204
+  (not in our list of usual ports).
+  Versions: equal where both tools read one on TCP (21 vsftpd 2.3.4, 22 OpenSSH 4.7p1, 80 Apache 2.2.8). nmap also names Telnet, Postfix,
+  BIND on TCP, Samba 3.0.20-Debian, ProFTPD 1.3.1, PostgreSQL 8.3, Tomcat and others that our scan shows as "not recognised".
+  nmap did not recognise 513 and 3306 either.
+Limit found with this file: vuln match uses the product name (CPE) of nmap. For Samba the version is only in nmap's text
+("3.0.20-Debian"), so the result is "samba without a version" and the entries for 3.0.20 are missing. Not repaired before the demo.
+
+Only for comparison, not in the repository (no licence is given): a public scan of another copy of Metasploitable 2
+  source  github.com/MoHi5h24/metasploitable2-vulnerability-assessment, file scans/nmap/full-services.xml, downloaded 2026-12-20
+  SHA-256 85ed259be991df63b9f14b6e635ba04e6b1f657ae4bcbd6fb1f0b4247d232f21   (nmap -sV -p-, 30 open ports)
+It is not used in the demo.

@@ -1,0 +1,527 @@
+$ run.py init --case-id DEMOtour-20261220-020050 --examiner Your name --title Capabilities tour --authorized
+Case DEMOtour-20261220-020050 created at D:\ForensicsRE\cases\DEMOtour-20261220-020050
+Authorization recorded in the custody log.
+
+$ run.py evidence add lab/demo_files/tour/shapes.class --case DEMOtour-20261220-020050
+E001 added: D:\ForensicsRE\lab\demo_files\tour\shapes.class
+  size   5541 bytes
+  sha256 beba1dd59dafb17d5385c6b0ea2debf798b3f5f917cab487481ccb3ddb42d55e
+  md5    167ca2ccb7b7a1ea95d12f6bfce29edc
+
+$ run.py analyze --case DEMOtour-20261220-020050 --evidence E001 --addon code_viewer
+Analyzing E001 with Code Viewer v0.11.0 (static: the file is read, never run)...
+
+Java code listing: 1 classes, 14 methods, 282 instructions (bytecode, not source code)
+Listing: D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E001-code_viewer-001.txt
+Rebuilt Java-like source (not the original): D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E001-code_viewer-001-source.txt
+
+public class lab.shapes.JavaShapes extends java.util.ArrayList implements java.lang.Comparable    // version 69.0
+  static final long BIG
+  static final double PI2
+  static final java.lang.String WORD
+  private int count
+  protected volatile boolean on
+  float f
+  public lab.shapes.JavaShapes(int)
+    0: aload_0
+    1: invokespecial #1    // Method java/util/ArrayList.<init>:()V
+    4: aload_0
+    5: ldc #7    // float 1.5
+    7: putfield #8    // Field lab/shapes/JavaShapes.f:F
+    10: aload_0
+    11: iload_1
+    12: putfield #14    // Field lab/shapes/JavaShapes.count:I
+    15: return
+  public int compareTo(lab.shapes.JavaShapes)
+    0: aload_0
+    1: getfield #14    // Field lab/shapes/JavaShapes.count:I
+    4: aload_1
+    5: getfield #14    // Field lab/shapes/JavaShapes.count:I
+    8: invokestatic #18    // Method java/lang/Integer.compare:(II)I
+    11: ireturn
+  static int gcd(int, int)
+    0: iload_1
+    1: ifeq 15
+    4: iload_0
+    5: iload_1
+    6: irem
+    7: istore_2
+    8: iload_1
+    9: istore_0
+    10: iload_2
+    11: istore_1
+    12: goto 0
+    15: iload_0
+    16: ireturn
+  static java.lang.String pick(int)
+    0: iload_0
+    1: lookupswitch { 0: 44; 1: 47; 2: 47; 1000: 50; default: 53 }
+    44: ldc #24    // String zero
+    46: areturn
+    47: ldc #26    // String few
+    49: areturn
+    50: ldc #28    // String many
+    52: areturn
+    53: iload_0
+    54: invokedynamic #30    // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+    59: areturn
+  static int words(java.lang.String)
+    0: aload_0
+    1: astore_1
+    2: iconst_m1
+    3: istore_2
+    4: aload_1
+    5: invokevirtual #34    // Method java/lang/String.hashCode:()I
+    8: lookupswitch { 112785: 36; 3027034: 50; default: 61 }
+    36: aload_1
+    37: ldc #40    // String red
+    39: invokevirtual #42    // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    42: ifeq 61
+    45: iconst_0
+    46: istore_2
+    47: goto 61
+    50: aload_1
+    51: ldc #46    // String blue
+    53: invokevirtual #42    // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+    56: ifeq 61
+    59: iconst_1
+... 239 more lines in the listing file
+
+Findings saved: F0001
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E001-code_viewer-001.json
+
+$ run.py powershell (Get-Content cases\DEMOtour-20261220-020050\work\E001-code_viewer-001-source.txt)[22..35]
+    static int gcd(int a, int b) {
+        int t = 0;
+        while (true)
+        {
+            if (b == 0)
+            {
+                break;
+            }
+            t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
+    }
+
+$ run.py evidence add lab/demo_files/tour/round.dex --case DEMOtour-20261220-020050
+E002 added: D:\ForensicsRE\lab\demo_files\tour\round.dex
+  size   12008 bytes
+  sha256 36369912b602ad136d9cff6da19907cb746cd445f7709e8442ca010ff8d4b1c7
+  md5    72a5e9020306edf6473061821693d7e7
+
+$ run.py analyze --case DEMOtour-20261220-020050 --evidence E002 --addon code_viewer
+Analyzing E002 with Code Viewer v0.11.0 (static: the file is read, never run)...
+
+Android code listing: 2 classes, 41 methods, 1099 instructions (Dalvik, not source code)
+Listing: D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E002-code_viewer-001.txt
+
+// DEX file, version 039
+
+public class JavaRound2 implements java.lang.Comparable    // source file JavaRound2.java
+  static java.lang.StringBuilder log
+  java.lang.Comparable best
+  int count
+  final java.util.List items
+  private final java.lang.Object lock
+  static void <clinit>()
+    0000: new-instance v0, Ljava/lang/StringBuilder; // type@0016
+    0002: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // method@003f
+    0005: sput-object v0, LJavaRound2;.log:Ljava/lang/StringBuilder; // field@0004
+    0007: return-void
+  public void <init>()
+    0000: invoke-direct {v1}, Ljava/lang/Object;.<init>:()V // method@0038
+    0003: new-instance v0, Ljava/util/ArrayList; // type@001e
+    0005: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@004b
+    0008: iput-object v0, v1, LJavaRound2;.items:Ljava/util/List; // field@0002
+    000a: new-instance v0, Ljava/lang/Object; // type@0013
+    000c: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@0038
+    000f: iput-object v0, v1, LJavaRound2;.lock:Ljava/lang/Object; // field@0003
+    0011: return-void
+  static void attempt(int, java.lang.String)
+    0000: if-nez v2, 000e // +000e
+    0002: invoke-static {v3}, LJavaRound2;.plain:(Ljava/lang/String;)I // method@0011
+    0005: move-result v1
+    0006: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+    0009: move-result-object v1
+    000a: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+    000d: return-void
+    000e: const/4 v1, #int 1 // #1
+    000f: if-ne v2, v1, 001a // +000b
+    0011: invoke-static {v3}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+    0014: move-result v1
+    0015: invoke-static {v1}, LJavaRound2;.early:(I)I // method@000a
+    0018: move-result v1
+    0019: goto 0006 // -0013
+    001a: const/4 v1, #int 2 // #2
+    001b: if-ne v2, v1, 0022 // +0007
+    001d: invoke-static {v3}, LJavaRound2;.both:(Ljava/lang/String;)I // method@0005
+    0020: move-result v1
+    0021: goto 0006 // -001b
+    0022: invoke-static {v3}, LJavaRound2;.three:(Ljava/lang/String;)I // method@0013
+    0025: move-result v1
+    0026: goto 0006 // -0020
+    0027: move-exception v0
+    0028: invoke-virtual {v0}, Ljava/lang/RuntimeException;.getMessage:()Ljava/lang/String; // method@003a
+    002b: move-result-object v1
+    002c: invoke-static {v1}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+    002f: goto 000d // -0022
+    // try 0002 to 0025, catch java.lang.RuntimeException at 0027
+  static int both(java.lang.String)
+    0000: const/4 v1, #int 5 // #5
+    0001: invoke-static {v5}, Ljava/lang/Integer;.parseInt:(Ljava/lang/String;)I // method@0032
+    0004: move-result v1
+    0005: const/16 v3, #int 100 // #64
+    0007: if-le v1, v3, 0014 // +000d
+    0009: add-int/lit16 v2, v1, #int 1000 // #03e8
+    000b: invoke-static {v2}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+    000e: move-result-object v3
+    000f: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+    0012: move v3, v1
+    0013: return v3
+    0014: add-int/lit16 v1, v1, #int 1000 // #03e8
+    0016: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@0033
+    0019: move-result-object v3
+    001a: invoke-static {v3}, LJavaRound2;.say:(Ljava/lang/Object;)V // method@0012
+    001d: move v2, v1
+    001e: move v3, v1
+    001f: goto 0013 // -000c
+... 1118 more lines in the listing file
+
+Findings saved: F0002
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E002-code_viewer-001.json
+
+$ run.py evidence add lab/demo/dotnet/DemoLogin.bin --case DEMOtour-20261220-020050
+E003 added: D:\ForensicsRE\lab\demo\dotnet\DemoLogin.bin
+  size   4608 bytes
+  sha256 cd01b80c11c8044893e9af3a5fa8968e894ffb96820340d2f94b931b065c5598
+  md5    5730f6f87b6fdc4df63a82e8845522c1
+
+$ run.py analyze --case DEMOtour-20261220-020050 --evidence E003 --addon code_viewer
+Analyzing E003 with Code Viewer v0.11.0 (static: the file is read, never run)...
+
+.NET code listing: 4 types, 11 methods, 85 instructions (IL instructions, not source code)
+Listing: D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E003-code_viewer-001.txt
+Rebuilt C#-like source (not the original): D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E003-code_viewer-001-source.txt
+
+class Demo.Login    // token 0x02000002
+  private static extern uint GetTickCount()    // token 0x06000001
+    // no IL: calls GetTickCount in kernel32.dll
+  public static bool CheckPassword(string password)    // token 0x06000002
+    IL_0000: ldarg.0    // password
+    IL_0001: ldstr "falcon-2026"
+    IL_0006: call bool System.String::op_Equality(string, string)
+    IL_000B: ret
+  public static int Sum(int[] marks)    // token 0x06000003
+    IL_0000: ldc.i4.0
+    IL_0001: stloc.0
+    IL_0002: ldarg.0    // marks
+    IL_0003: stloc.2
+    IL_0004: ldc.i4.0
+    IL_0005: stloc.3
+    IL_0006: br.s IL_0014
+    IL_0008: ldloc.2
+    IL_0009: ldloc.3
+    IL_000A: ldelem.i4
+    IL_000B: stloc.1
+    IL_000C: ldloc.0
+    IL_000D: ldloc.1
+    IL_000E: add
+    IL_000F: stloc.0
+    IL_0010: ldloc.3
+    IL_0011: ldc.i4.1
+    IL_0012: add
+    IL_0013: stloc.3
+    IL_0014: ldloc.3
+    IL_0015: ldloc.2
+    IL_0016: ldlen
+    IL_0017: conv.i4
+    IL_0018: blt.s IL_0008
+    IL_001A: ldloc.0
+    IL_001B: ret
+  public static string Describe(int kind)    // token 0x06000004
+    IL_0000: ldarg.0    // kind
+    IL_0001: stloc.0
+    IL_0002: ldloc.0
+    IL_0003: switch (IL_001A, IL_0020, IL_0026, IL_002C)
+    IL_0018: br.s IL_0032
+    IL_001A: ldstr "guest"
+    IL_001F: ret
+    IL_0020: ldstr "student"
+    IL_0025: ret
+    IL_0026: ldstr "teacher"
+    IL_002B: ret
+    IL_002C: ldstr "admin"
+    IL_0031: ret
+    IL_0032: ldstr "unknown � [U+0627][U+0631][U+062F][U+0648]"
+    IL_0037: ret
+  private static int Main(string[] args)    // token 0x06000005
+    IL_0000: ldarg.0    // args
+    IL_0001: ldc.i4.0
+    IL_0002: ldelem.ref
+    IL_0003: call bool Demo.Login::CheckPassword(string)
+    IL_0008: brtrue.s IL_0011
+    IL_000A: ldstr "Wrong password"
+    IL_000F: br.s IL_0016
+    IL_0011: ldstr "Welcome"
+    IL_0016: call void System.Console::WriteLine(string)
+    IL_001B: call uint Demo.Login::GetTickCount()
+    IL_0020: ldc.i4.2
+    IL_0021: rem.un
+    IL_0022: stloc.0
+    IL_0023: leave.s IL_0034
+    IL_0025: pop
+    IL_0026: ldstr "Usage: login PASSWORD"
+    IL_002B: call void System.Console::WriteLine(string)
+    IL_0030: ldc.i4.2
+... 37 more lines in the listing file
+
+Findings saved: F0003
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E003-code_viewer-001.json
+
+$ run.py powershell (Get-Content cases\DEMOtour-20261220-020050\work\E003-code_viewer-001-source.txt)[10..13]
+    public static bool CheckPassword(string password)
+    {
+        return password == "falcon-2026";
+    }
+
+$ run.py evidence add lab/demo_files/tour/bundle.zip --case DEMOtour-20261220-020050
+E004 added: D:\ForensicsRE\lab\demo_files\tour\bundle.zip
+  size   33832 bytes
+  sha256 65c1d56c2eb880fea2023bf72843272c9bdb400262d94662866210bf88c47b69
+  md5    3e3c22531777ccd0dcb5fa6259b67e08
+
+$ run.py analyze --case DEMOtour-20261220-020050 --evidence E004
+Add-on chosen by content (first bytes, not the file name): programs_malware (no picture or disk image found, the default).
+Analyzing E004 with Programs and Malware v0.33.0 (static: the file is read, never run)...
+
+Not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program). Attention: none found.
+
+What it is: not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program).
+Text inside mentions 1 web address, 1 domain name (kept as indicators for later threat-intelligence lookups).
+
+Abilities found:
+  - Contains web addresses or IP addresses [info]
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+  - the file could not be read as a Windows or Linux program, so only byte and text rules ran
+
+Findings saved: F0004, F0005, F0006, F0007, F0008, F0009, F0010
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E004-programs_malware-001.json
+
+$ run.py finding show --case DEMOtour-20261220-020050 F0010
+Id:           F0010
+Title:        Files inside this archive analyzed: 1 program, 1 document
+Severity:     medium
+Confidence:   medium
+Source:       programs_malware
+Evidence:     E004
+Location:     D:\ForensicsRE\lab\demo_files\tour\bundle.zip
+Event time:   not known
+Recorded:     2026-12-19T21:00:53+00:00
+Tags:         nested-file, embedded-file
+
+Detail:
+- hello_puzzle.bin: A 64-bit Linux/Unix shared library for x86-64, little-endian. Attention: medium. (30000 bytes, SHA-256 d0bc04f129e98722...)
+    ability: Looks packed or compressed (real code hidden until it runs) [medium] (elf.evasion.packed)
+    ability: Contains web addresses or IP addresses [info] (any.indicators.network)
+    warning sign: The section table is missing (removed with tools such as sstrip; common in malware and in some embedded builds).
+    warning sign: Loaded segment at 0x10000 has high entropy (7.65/8): packed?
+    warning sign: UPX packer marker 'UPX!' found: the real code is compressed.
+- letter_with_macro.doc: Word document with macros: 1 of 1 modules hold code (3584 bytes, SHA-256 095e1104180db378...)
+    ability: Macro Document_Open starts by itself when the document is opened: ThisDocument [low] (starts_by_itself)
+Installers and many ordinary programs carry other files. Indicators, not proof.
+
+Not checked:
+  - the files inside were read, not run; whether the outer program uses them is not known
+  - files that are encrypted, encoded, or start in the middle of a resource
+  - layers deeper than 4, files over 64 MiB
+
+$ run.py evidence add lab/demo_files/tour/form_with_script.pdf --case DEMOtour-20261220-020050
+E005 added: D:\ForensicsRE\lab\demo_files\tour\form_with_script.pdf
+  size   160 bytes
+  sha256 37f7a3f965382ad402a71a829f803373701f3ff30fcae85accbf4f864de18ec5
+  md5    373fa08f86c7e179f139c1a4fabe3b91
+
+$ run.py analyze --case DEMOtour-20261220-020050 --evidence E005
+Add-on chosen by content (first bytes, not the file name): programs_malware (no picture or disk image found, the default).
+Analyzing E005 with Programs and Malware v0.33.0 (static: the file is read, never run)...
+
+Not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program). Attention: none found.
+
+What it is: not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program).
+
+Abilities found: none matched the rules.
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+  - the file could not be read as a Windows or Linux program, so only byte and text rules ran
+
+Findings saved: F0011, F0012, F0013, F0014
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E005-programs_malware-001.json
+
+$ run.py finding show --case DEMOtour-20261220-020050 F0013
+Id:           F0013
+Title:        PDF document, version 1.7, 2 objects: 2 signs to look at
+Severity:     medium
+Confidence:   medium
+Source:       programs_malware
+Evidence:     E005
+Location:     D:\ForensicsRE\lab\demo_files\tour\form_with_script.pdf
+Event time:   not known
+Recorded:     2026-12-19T21:00:54+00:00
+Tags:         document, javascript, starts_by_itself
+
+Detail:
+- The PDF holds JavaScript [medium]: object 2
+- An action starts when the PDF or a page is opened [medium]: JavaScript
+
+JavaScript of object 2 (first lines):
+    app.alert("Hello from the demo")
+Many ordinary documents and scripts hold such signs. Indicators, not proof.
+
+Not checked:
+  - what the document or script does when it is opened: nothing was run
+  - text that is built while it runs, and names that are split or hidden
+  - the compiled form of macros beyond a comparison of names and texts with the source: changed numbers or steps are not noticed
+  - exploits against the program that opens the file; the visible text and pictures
+
+$ run.py evidence add lab/demo_files/tour/letter_with_macro.doc --case DEMOtour-20261220-020050
+E006 added: D:\ForensicsRE\lab\demo_files\tour\letter_with_macro.doc
+  size   3584 bytes
+  sha256 095e1104180db378207df6e027f34b451f982c2facd4c6d92f4965ff7e89c605
+  md5    46edc494181ce0dcabd1d40f64050bd7
+
+$ run.py analyze --case DEMOtour-20261220-020050 --evidence E006
+Add-on chosen by content (first bytes, not the file name): programs_malware (no picture or disk image found, the default).
+Analyzing E006 with Programs and Malware v0.33.0 (static: the file is read, never run)...
+
+Not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program). Attention: none found.
+
+What it is: not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program).
+
+Abilities found: none matched the rules.
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+  - the file could not be read as a Windows or Linux program, so only byte and text rules ran
+
+Findings saved: F0015, F0016, F0017, F0018
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\E006-programs_malware-001.json
+
+$ run.py finding show --case DEMOtour-20261220-020050 F0017
+Id:           F0017
+Title:        Word document with macros: 1 of 1 modules hold code: 1 sign to look at
+Severity:     low
+Confidence:   medium
+Source:       programs_malware
+Evidence:     E006
+Location:     D:\ForensicsRE\lab\demo_files\tour\letter_with_macro.doc
+Event time:   not known
+Recorded:     2026-12-19T21:00:55+00:00
+Tags:         document, starts_by_itself
+
+Detail:
+- Macro Document_Open starts by itself when the document is opened [low]: ThisDocument
+
+ThisDocument (first lines):
+    Sub Document_Open()
+      ' starts by itself when the document is opened; it only shows a text
+      MsgBox "Hello from the demo macro"
+    End Sub
+    '===============================================================================================================================================================
+Note: the compiled form of some macros was not read: the project stream is missing.
+Many ordinary documents and scripts hold such signs. Indicators, not proof.
+
+Not checked:
+  - what the document or script does when it is opened: nothing was run
+  - text that is built while it runs, and names that are split or hidden
+  - the compiled form of macros beyond a comparison of names and texts with the source: changed numbers or steps are not noticed
+  - exploits against the program that opens the file; the visible text and pictures
+
+$ run.py vuln scan --case DEMOtour-20261220-020050 --target 127.0.0.1 --ports 8443 --authorized
+1 open port; reading facts
+Scope: 127.0.0.1 (1 address, 1 TCP port). Answering: 1.
+127.0.0.1: open 1, closed 0, no answer 0
+  8443/tcp http, BaseHTTP/0.6 Python/3.14.6 (inside TLSv1.3)
+Checks asked: 36; seen: 6, not seen: 28, not checked: 2.
+  medium   127.0.0.1:8443/tcp  The certificate has run out
+  low      127.0.0.1:8443/tcp  The certificate is signed by itself
+  low      127.0.0.1:8443/tcp  The certificate has no list of names (only a subject)
+  info     127.0.0.1:8443/tcp  The answer names the exact version of a program
+  info     127.0.0.1:8443/tcp  Protective headers are missing on the start page
+  info     127.0.0.1:8443/tcp  The https server does not ask browsers to stay with https (HSTS)
+
+Findings saved: F0019, F0020, F0021, F0022, F0023, F0024, F0025
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\vuln-scan-001.json
+
+$ run.py vuln ssh --case DEMOtour-20261220-020050 --target 192.168.10.137 --authorized
+SSH server at 192.168.10.137 port 22: SSH-2.0-OpenSSH_10.2p1 Ubuntu-2ubuntu3.8. Names that a source advises against: 4.
+  macs: umac-64-etm@openssh.com: a check value of only 64 bits [CIS 5.1.15]
+  macs: hmac-sha1-etm@openssh.com: SHA-1 is being retired [CIS 5.1.15]
+  macs: umac-64@openssh.com: a check value of only 64 bits [CIS 5.1.15]
+  macs: hmac-sha1: SHA-1 is being retired [CIS 5.1.15]
+
+Findings saved: F0026
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\vuln-ssh-001.json
+
+$ run.py vuln packages --case DEMOtour-20261220-020050 --system lab/demo_files/tour/linux_copy --list lab/out/va-data/com.ubuntu.resolute.usn.oval.xml.bz2
+Ubuntu 26.04 LTS: 3 installed packages compared with 850 entries of the distribution's list as of 2026-12-18.
+A repaired version exists, but an older one is installed: 12 entries in 2 source packages. No repaired version yet: 0 entries. Not decided: 50.
+The running kernel is not known for this folder, so entries for the kernel were not decided.
+  curl: 8 entries; curl: installed 8.18.0-1ubuntu2, repaired in 8.18.0-1ubuntu2.9; - USN-8227-1, Ubuntu priority low, highest CVSS score 7.5: It was discovered that curl incorrectly reused non-TLS connections when TLS was required in some STARTTLS configurations. A remote attacker could possibly use t...
+  openssh: 4 entries; openssh-server: installed 1:10.2p1-2ubuntu3, repaired in 1:10.2p1-2ubuntu3.8; - USN-8222-1, Ubuntu priority medium, highest CVSS score 7.5: Christos Papakonstantinou discovered that the OpenSSH scp tool incorrectly handled the legacy scp protocol (-O) option. This could result in certain files being...
+
+Findings saved: F0027, F0028, F0029
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\vuln-packages-001.json
+
+$ run.py vuln settings --case DEMOtour-20261220-020050 --system lab/demo_files/tour/linux_copy
+26 points compared with the CIS Ubuntu Linux 24.04 LTS Benchmark: 12 as recommended, 12 differ, 2 not known.
+SSH server, for information: port 22, passwordauthentication yes, x11forwarding no.
+  SSH server settings: who may log in is limited (AllowUsers, AllowGroups, DenyUsers or DenyGroups): none of the four is written [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.4]
+  SSH server settings: a warning text before the login: banner none (not written, default of OpenSSH) [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.5]
+  SSH server settings: ClientAliveInterval above 0 (silent connections end): clientaliveinterval 0 (not written, default of OpenSSH) [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.7]
+  SSH server settings: LoginGraceTime 1 to 60 seconds: logingracetime 120 (not written, default of OpenSSH) [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.13]
+  SSH server settings: MaxAuthTries 4 or less: maxauthtries 6 (not written, default of OpenSSH) [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.16]
+  SSH server settings: MaxStartups 10:30:60 or less: maxstartups 10:30:100 (not written, default of OpenSSH) [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.18]
+  SSH server settings: PermitRootLogin no: permitrootlogin yes (/etc/ssh/sshd_config:2) [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.20]
+  SSH server settings: UsePAM yes: usepam no (not written, default of OpenSSH) [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.22]
+  SSH server settings: no weak ciphers: weak: 3des-cbc [CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.6]
+  Accounts and groups: only root has the user number 0: others with 0: second [CIS Ubuntu Linux 24.04 LTS Benchmark 5.4.2.1]
+  Accounts and groups: every user number is used once: more than once: 0 [CIS Ubuntu Linux 24.04 LTS Benchmark 7.2.5]
+  Accounts and groups: every group of an account exists: missing: ann (1000) [CIS Ubuntu Linux 24.04 LTS Benchmark 7.2.3]
+  Note: rights and owners of files were not checked: this computer does not keep Linux rights.
+  Note: open ports were not read: there is no proc/net under this folder (a copy of a disk has none).
+  Note: no sysctl files and no proc/sys: kernel network values were not checked.
+
+Findings saved: F0030, F0031, F0032
+Full report:    D:\ForensicsRE\cases\DEMOtour-20261220-020050\work\vuln-settings-001.json
+
+$ run.py custody verify --case DEMOtour-20261220-020050
+OK: chain intact (26 entries)
+Final fingerprint of the log: 65a3e8785022dca3b95128f292c0fc33541626f59ba4ec4d6acdfa766db8929f
+

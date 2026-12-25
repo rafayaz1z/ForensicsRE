@@ -1,0 +1,7 @@
+Ubuntu 26.04.1 picture oracle (session d task 3b): our width/height against file-5.46 (file -b) on 300 files picked by lab/oracle_picture_check.py pick (seed 20261212) from the read-only scan records; run inside ~/forensicsre-6e3/src-2b (code of e12a931 plus the lab scripts). First comparison: 263 of 300 equal, all 37 differences were MY parsing of file's text (it took the JPEG 'density 72x72' as the size and missed WebP's '3839+1x2159+1'); after fixing the lab parser:
+
+Oracle: file(1) on 300 files
+  size compared: 300
+  size equal: 300
+
+Differences (0):

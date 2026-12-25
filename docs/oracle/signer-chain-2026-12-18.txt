@@ -1,0 +1,23 @@
+Signer chain (gap G3, piece 7), branch signer-chain, 2026-12-18, Windows 11. lab/oracle_signer_chain.py and .ps1.
+600 random programs with an embedded signature (System32, SysWOW64, Program Files, seed 4). Windows side: the EMBEDDED signer certificate (X509Certificate.CreateFromSignedFile; Get-AuthenticodeSignature prefers a catalog signature when there is one), Get-AuthenticodeSignature status, and an X509Chain built from that certificate with revocation off and downloads cut to 1 ms.
+
+chain compared: 598
+chain different: 16
+chain equal as far as the file goes: 582
+file stops before Windows' root (Windows took the rest from its store): 576
+files: 600
+our link: issuer not in the file: 592
+our link: verified: 617
+our link: verified (self-signed): 6
+our signer signature: verified: 598
+signer compared: 598
+signer thumbprint equal: 598
+windows gave no signer: 2
+windows status Valid: 600
+
+The 16 chain differences, sorted (lab one-liner in the session log):
+  11: same up to the last certificate: the file carries another certificate for the same issuer (a cross-signed copy); Windows used its own copy from its store. Both are real certificates of that issuer; our link verifies with the copy in the file.
+  5: Windows' chain has only the signer: without downloads Windows could not find the issuer; we found it in the file and the link verifies.
+Our link results never failed where Windows says Valid (0 files). 'issuer not in the file' (592) is normal: most files do not carry the root; Windows takes it from its store.
+
+First run (chain-report-1, -2, not kept as results): Get-AuthenticodeSignature's signer differed on 92 of 600 files because Windows reported the catalog signer, not the embedded one; fixed in the lab script, not in the product.

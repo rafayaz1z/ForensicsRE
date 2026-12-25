@@ -1,0 +1,25 @@
+Faster byte counting for the entropy of large files (reva-more-09, gap G9), 2026-12-23, Windows 11, i7-13620H (16 threads),
+while window 3 ran its suites and demos on the same PC (times are therefore noisy).
+
+1. Exact ways in one process (lab/count_ways.py, 1 MiB blocks of random, code-like and text bytes, 8 rounds each):
+   collections.Counter 40 to 145 s a GiB; bytes.count for each of the 256 values 164 to 503; splitting by values with bytes.translate
+   60 to 114; counting byte pairs then folding 106 to 174. All exact; none faster than Counter on every kind. So no faster way in one
+   process was found, as rx-24 said.
+
+2. The change: from 128 MiB of blocks still to count, the blocks are counted by several processes (concurrent.futures and
+   multiprocessing.shared_memory of the standard library; half the processor threads, at most 4; FORENSICSRE_COUNT_WORKERS sets the
+   number, 1 keeps the old way). 256 MiB of the file are handed over at a time, so at most 256 MiB more memory is used. The counts are
+   exact; any failure of the processes (none allowed, no main guard, out of memory) falls back to counting here, with the same answer.
+
+3. Time before and after, the same 1 GiB file (notepad.exe, then 1,023 blocks of random, empty, text and code-like bytes):
+   counting only (lab/time_count.py): one process 58.8 s and 58.4 s; four processes 22.8 s and 24.0 s;
+   the same entropy (5.5233) and the same number of bytes (1,073,053,696) every time.
+   whole run.py analyze: one process 292 s, four processes 257 s (one run each); the two findings are the same word for word.
+   What differs between the two work files are searches with their own time limits (XOR texts reached 1,023 MiB in one run and
+   1,000 MiB in the other), as before this change on a busy PC.
+   An earlier try of the timing script without a main guard on Windows: every new process ran the script again and the count fell back
+   to one process (162 s, 99 s; the answer the same). A program that imports the tool without that guard gets one process; run.py has it.
+
+4. Linux (Ubuntu VM, Python 3.14.4): tests/test_more09_counting.py 5 of 5.
+
+Still open: counting in one process is not faster; the rule search (about 46 s a GiB) is the other large cost.

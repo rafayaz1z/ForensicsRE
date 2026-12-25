@@ -1,0 +1,12 @@
+{
+  "id": "phone",
+  "name": "Phone",
+  "description": "Android and iPhone data",
+  "level": "3",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": [
+    "phone_backup"
+  ]
+}

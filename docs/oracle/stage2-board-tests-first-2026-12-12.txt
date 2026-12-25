@@ -1,0 +1,40 @@
+Tests first for session d task 4 (Stage 2 board and format document).
+Run on Windows 11, Python 3.14, on a copy of the committed code (git archive of HEAD b26ba6d) in lab/out/old-4/, with the new tests/test_stage2_board.py copied in. Command: py -3.14 -m unittest discover -s tests -p "test_stage2_board.py". test_pictures_partial_on_the_board passes already: the manifest became partial in task 2.
+
+F.FE
+======================================================================
+ERROR: test_pictures_format_doc (test_stage2_board.FormatDocTests.test_pictures_format_doc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4\tests\test_stage2_board.py", line 33, in test_pictures_format_doc
+    text = (ROOT / "docs" / "PICTURES_FORMAT.md").read_text(encoding="utf-8")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\lab\\out\\old-4\\docs\\PICTURES_FORMAT.md'
+
+======================================================================
+FAIL: test_evidence_identifier_note_names_the_picture_readers (test_stage2_board.BoardTests.test_evidence_identifier_note_names_the_picture_readers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4\tests\test_stage2_board.py", line 27, in test_evidence_identifier_note_names_the_picture_readers
+    self.assertIn("picture", row["note"].lower())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'picture' not found in 'file type and hex reader; the stage 1 program analyzer already tells pe and elf apart'
+
+======================================================================
+FAIL: test_saved_board_file_is_current (test_stage2_board.BoardTests.test_saved_board_file_is_current)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4\tests\test_stage2_board.py", line 21, in test_saved_board_file_is_current
+    self.assertIn("Partial", line)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 'Partial' not found in '| Add-on | Pictures | Planned | Level 1-2, Stage 2 |  |'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.055s
+
+FAILED (failures=2, errors=1)

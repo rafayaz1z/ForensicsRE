@@ -1,0 +1,73 @@
+== commit: f5b4c1f; Python 3.14.4; The Sleuth Kit ver 4.12.1
+== build log
+V1 FAT32: 10 files written, 3 deleted
+V2 NTFS: 10 files written, 3 deleted
+V3 ext4: 10 files written, 3 deleted
+6 carving targets written after byte 2307915776
+== Sleuth Kit
+Sleuth Kit 4.12.1: 59 entries {'folder': 23, 'file': 30, 'deleted file': 6}; image sha256 1868cf0220e7ff9ed7e5e4c9456f2288cfb6f71ec23a352b23f5cd914bf2083e
+left out at sector 2048: {'virtual or orphan': 4, 'volume label': 1, 'named stream': 0}
+left out at sector 1230848: {'virtual or orphan': 9, 'volume label': 0, 'named stream': 9}
+left out at sector 2869248: {'virtual or orphan': 4, 'volume label': 0, 'named stream': 0}
+== ForensicsRE
+Case DEMO-C created at ~/forensicsre-6e3/src-ex-f5b4c1f/cases/DEMO-C
+Authorization recorded in the custody log.
+E001 added: ~/forensicsre-6e3/demo-c-f5b4c1f/compare.img
+  size   2684354560 bytes
+  sha256 1868cf0220e7ff9ed7e5e4c9456f2288cfb6f71ec23a352b23f5cd914bf2083e
+  md5    4c1435eb3be3783140295b9c52b211ec
+Analyzing E001 with Disk images v0.8.0 (static: the file is read, never run)...
+
+Disk image: MBR, 3 partitions.
+Size: 2,684,354,560 bytes (5,242,880 sectors of 512 bytes).
+MBR boot signature: present; disk signature fe4f4f8e
+Partitions:
+  MBR 1: sectors 2048 to 1230847 (600.0 MiB), type 0x0C (FAT32 (LBA))
+  MBR 2: sectors 1230848 to 2869247 (800.0 MiB), type 0x07 (NTFS / exFAT / HPFS)
+  MBR 3: sectors 2869248 to 4507647 (800.0 MiB), type 0x83 (Linux)
+Unpartitioned space of 1 MiB or more:
+  sectors 4507648 to 5242879 (359.0 MiB)
+Carving: 8 possible files in 5 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 1: FAT32, label "DEMOFAT", serial 3F0A-5C79; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (151740 free in the FAT that was read).
+  Files 7, folders 7, deleted entries 3, extracted 7; FAT copies: same.
+NTFS volume in partition MBR 2: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 087586A62889A3B7.
+  MFT records read: 92 (the first 92 only); MFT data runs: 1; not in use with a name 3; fixup errors 0.
+  Folder paths (from $FILE_NAME parent references): 32 of 32 named records have a full path; the others list the reason in the work file (parent not read, reused or not a folder).
+  File contents ($DATA): 19 of 19 files read and hashed (deleted 3, with holes or uninitialized parts read as zeros 0); not read: compressed 0, encrypted 0, other 0; named streams not read 3; extracted 16.
+ext4 volume in partition MBR 3: block size 4096, 7 groups (7 read), 51296 inodes, label "DEMOEXT", UUID d70154376aaf4e83ad733ad9f0bced0f, state cleanly unmounted.
+  Features: has_journal, ext_attr, resize_inode, dir_index, orphan_file, filetype, extent, 64bit, flex_bg, metadata_csum_seed, sparse_super, large_file, huge_file, dir_nlink, extra_isize, metadata_csum.
+  Entries read: 16 (files 7, folders 9, symbolic links 0); extracted 7; files with holes or unwritten parts read as zeros 0; leftover folder entries 0.
+  Checksums: superblock matches; group descriptors 7 match, 0 do not; inodes 16 match, 0 do not.
+Exfiltration-traces check (extracted files, deleted names, carved files): 0 log or script files read; no signs found (this does not mean nothing was taken).
+Encrypted-file check (extracted files only): 16 checked, 14 under 512 bytes, 0 not extracted; high entropy without a known file header 3 (most common extension '.bin': 3); known formats with high entropy 1; possible ransom notes 0; signs not enough for a finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: low
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007
+Full report:    ~/forensicsre-6e3/src-ex-f5b4c1f/cases/DEMO-C/work/E001-disk-001.json
+
+real	0m9.856s
+user	0m8.755s
+sys	0m1.071s
+ForensicsRE found 33 of 36 planted items. files: 21 of 21 found; 21 of 21 hashes equal; deleted files: 6 of 9 found; 3 of 3 hashes equal; carved files: 6 of 6 found; 6 of 6 hashes equal.
+Against Sleuth Kit: 30 of 30 files with the same path, 30 of 30 compared hashes equal; folders 23 of 23; deleted 6 of 6.
+Comparison sheet: work/E001-accuracy-001.md.
+Findings saved: F0008
+Comparison sheet: ~/forensicsre-6e3/src-ex-f5b4c1f/cases/DEMO-C/work/E001-accuracy-001.md
+  2026-12-14 18:22:40  accessed      /$Bitmap  [NTFS $FILE_NAME, UTC, E001]
+Finding saved: F0009
+Timeline: ~/forensicsre-6e3/src-ex-f5b4c1f/cases/DEMO-C/work/timeline-001.csv
+
+TOTAL: equal 339, only Sleuth Kit 4, only ours 28; differences by reason: {'no time of this kind for this path in our list (ours: not set)': 4, 'root folder: fls -m does not list it': 12, 'Sleuth Kit lists this file only as named streams (left out above)': 16}
+E001  OK        fingerprints match
+OK: chain intact (8 entries)
+Final fingerprint of the log: 83e9461c966abfc43cb929b0ba1b35c02ab1677f2fc4e5e7599d5075e95fca5f
+Report R0001 saved in ~/forensicsre-6e3/src-ex-f5b4c1f/cases/DEMO-C/reports/R0001
+  report.html  33503 bytes  sha256 d4b08cbdfa7611cf79025dd87ba7a5cbd32a4a79ab12fab7ed72c3a1dae5e5d6
+  report.pdf  84397 bytes  sha256 07d286feaaa655f46ab992443cbbc9049f25596e3f0907f774bd629a92a2b0bb
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 9).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+1868cf0220e7ff9ed7e5e4c9456f2288cfb6f71ec23a352b23f5cd914bf2083e  ~/forensicsre-6e3/demo-c-f5b4c1f/compare.img

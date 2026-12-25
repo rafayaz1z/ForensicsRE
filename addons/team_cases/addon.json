@@ -1,0 +1,10 @@
+{
+  "id": "team_cases",
+  "name": "Team Cases",
+  "description": "Several examiners and cross-case matching",
+  "level": "3",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": []
+}

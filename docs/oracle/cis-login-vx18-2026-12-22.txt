@@ -1,0 +1,49 @@
+vx-18: CIS Ubuntu Linux 24.04 Level 2 over a login, and the audit rules running now (auditctl -l), 2026-12-22
+
+What was built: run.py vuln login --level 2 (and vuln run --level 2 with --ssh); vuln settings --level 2 --auditctl FILE.
+Over a login the Level 2 files are copied (audit settings and rules, AIDE, nsswitch.conf, pam.conf; /etc/gshadow and
+/etc/security/opasswd only by their rights), the programs with special rights are listed there with find (-xdev, -perm /6000, the same
+folders as on the computer itself; read only), the boot menu's kernel lines are taken from grub.cfg (only those and the password
+lines), and with --sudo auditctl -l and auditctl -s are read. The running rules are judged point by point like the files, and
+6.2.3.21 compares them with the files (keys left aside, one spelling for both). Also: the AppArmor profile list read with root rights is
+used over a login for 1.3.1.3 and 1.3.1.4 (was: not judged), and the shadow fields read over a login now carry the least days
+(field 4), so 5.4.1.2 judges each account (was: every account with a password counted as below 1).
+Also found and changed: the check on the computer itself followed /bin -> usr/bin and listed each program twice (/bin/sudo and
+/usr/bin/sudo); find / -xdev of the CIS audit does not follow it, and neither do we now.
+
+1. Login against OpenSCAP 1.4.3 (SCAP Security Guide, profile cis_level2_server, the lab copy of vx-06 in the VM), on the lab VM
+   (Ubuntu 26.04.1, no audit system installed): 212 of 239 numbers equal (lab/oracle_cis_login.py, answers by lab/oscap_answers.py
+   from oscap's printed results: it could not save its XML file because /tmp of the VM is full, which is not ours).
+   The 27 differences:
+   explained before (docs/oracle/settings-check-2026-12-19.txt, cis-more-2026-12-20.txt, cis-level2-vx13-2026-12-22.txt), 16:
+     5.1.6, 5.1.9, 5.1.10, 5.1.11, 5.1.12, 5.1.14, 5.1.17, 5.1.19, 5.1.21 (OpenSCAP wants the SSH option written; we take sshd -T or
+     OpenSSH's default), 1.1.2.2.2, 1.1.2.2.3, 2.1.13, 2.3.1.1, 2.3.3.1, 5.2.6, 6.2.3.6 (OpenSCAP: a fixed list of 20 programs).
+   the same kind of reading, new numbers, 6:
+     5.3.3.1.1, 5.3.3.2.6, 5.3.3.2.7, 1.7.10: not written, the built-in default meets the benchmark (deny 3, dictcheck 1, enforcing 1,
+     XDMCP not switched on); OpenSCAP wants the line written.
+     2.1.14, 2.1.15: the service is not started; OpenSCAP also wants the package removed (as 2.1.13).
+   other, 5:
+     4.2.3, 4.2.4, 4.2.6, 4.2.7: ufw is switched off in /etc/ufw/ufw.conf (ENABLED=no) while its systemd unit is enabled; OpenSCAP's
+       rules pass (they look at the unit and the rule files); the CIS audit asks ufw status, which says inactive; we follow the file.
+     1.3.1.4: the running profile list (read with root rights) has 78 profiles that are not in enforce mode, 77 of them "unconfined"
+       (Ubuntu's mode for programs that may use user namespaces) and /usr/sbin/sssd in complain mode; OpenSCAP's rule passed. Which
+       reading the benchmark means for "unconfined" profiles was not settled here.
+2. Login against the same check on the computer itself (the same code, sudo python3 run.py vuln settings --system / --level 2 in
+   the VM): 258 of 263 rows equal. The 5 others: 5.1.6, 5.1.12, 5.1.15 the login has sshd -T (root rights) and judges them, the
+   computer itself without --sshd-t says "not known"; 3.1.2 (wireless cards, read from /sys) is not read over a login; 6.1.4.1 the
+   login sees the rights of log files two folders deep (98 files), the computer itself all (108). These two are left as they were
+   (Level 1, recorded in G58).
+3. The running audit rules. The lab VM has no audit system, and installing one would change the lab computer for good (and the
+   rehearsed demo numbers), so auditctl 4.1.2 and libauparse were unpacked from Ubuntu's packages (apt-get download, dpkg -x; not
+   installed, no daemon started) and the rules of lab/vx18/50-cis.rules (CIS 24.04's remediation, 53 rules) were loaded into the
+   kernel for a moment and removed again (auditctl -D; the -e line was never loaded; lab/vx18/running.sh). Answer key: what auditctl
+   itself printed (auditctl -l) for (a) the same rules as the file and (b) the file without the 3 time rules and with one more watch.
+     (a) every point 6.2.3.1 to 6.2.3.19 the same state on the running rules as on the file (all as recommended), 6.2.3.21 "the same
+         rules"; 6.2.3.20 running: enabled 0 (no audit at boot) differs, the file's -e 2 as recommended.
+     (b) 6.2.3.4 differs on the running rules only; 6.2.3.21 differs: only in the files 3 (the two time-change call rules and the
+         watch of /etc/localtime), only running 1 (-w /etc/motd -p wa). Exactly what was planted.
+   auditctl writes rules in its own spelling: -C uid!=euid for -C euid!=uid, auid!=-1 for auid!=unset, -F key= for -k, and -S all
+   for a rule on one program; all four are read as the same rule (tests/test_vx18_cis_login.py, the two lists in tests/data/vx18).
+   After the run the kernel held no rules again ("No rules").
+Not compared: OpenSCAP has no check of the running rules (its OVAL reads files); a real audit daemon with rules loaded at boot
+(augenrules) was not tried; a login to a computer other than the lab VM.

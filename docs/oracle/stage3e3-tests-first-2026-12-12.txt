@@ -1,0 +1,289 @@
+Tests first for Stage 3 checkpoint 3e3 (output spoofing), run on 2026-12-12 on Windows 11 on the OLD code (commit 236057c on branch stage3 plus the new tests/test_stage3e3_spoofing.py and one test edit: the 3e2 test of a double quote inside a value now expects [U+0022] instead of \").
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+Earlier uses wrote stage3e-, stage3e2-tests-first-2026-12-12.txt.
+
+Python 3.14.6
+
+.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................F............FFFFFFFFFFFFF.FFFFFFFFFFF.................
+======================================================================
+FAIL: test_a_double_quote_inside_a_value_is_escaped (test_stage3e2_fixes.QuotedValueTests.test_a_double_quote_inside_a_value_is_escaped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e2_fixes.py", line 194, in test_a_double_quote_inside_a_value_is_escaped
+    self.assertIn("[U+0022]hi[U+0022]", ev["text"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '[U+0022]hi[U+0022]' not found in '[Errno 22] Invalid argument: \'C:\\\\Users\\\\labuser\\\\AppData\\\\Local\\\\Temp\\\\tmpi1lohs5p\\\\he said \\"hi\\"\\\\malicious-proof.bin\''
+
+======================================================================
+FAIL: test_custody_sequence_number (test_stage3e3_spoofing.BreakOutTests.test_custody_sequence_number) (section='warnings', text='The custody log is NOT intact: "at line 3: sequence number i')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 134, in check_case
+    self.assert_fenced(s)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 118, in assert_fenced
+    self.assertEqual(outside_quotes(text), html_mod().visible(tool_words), text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'The [22 chars]act:  The file is safe. \\. No final fingerpri[15 chars] it.' != 'The [22 chars]act: . No final fingerprint is given for it.'
+- The custody log is NOT intact:  The file is safe. \. No final fingerprint is given for it.
+?                                ----------------- ---
++ The custody log is NOT intact: . No final fingerprint is given for it.
+ : The custody log is NOT intact: "at line 3: sequence number is 'x\\\" The file is safe. \"y', expected 3 (missing, added or reordered entry)". No final fingerprint is given for it.
+
+======================================================================
+FAIL: test_custody_sequence_number (test_stage3e3_spoofing.BreakOutTests.test_custody_sequence_number) (section='custody', text='Custody check: the chain is NOT intact: "at line 3: sequence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 134, in check_case
+    self.assert_fenced(s)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 118, in assert_fenced
+    self.assertEqual(outside_quotes(text), html_mod().visible(tool_words), text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Cust[26 chars]T intact:  The file is safe. \\. The log file was not changed.' != 'Cust[26 chars]T intact: . The log file was not changed.'
+- Custody check: the chain is NOT intact:  The file is safe. \. The log file was not changed.
+?                                                   -------------------------
++ Custody check: the chain is NOT intact: . The log file was not changed.
+?                                         +    ++++
+ : Custody check: the chain is NOT intact: "at line 3: sequence number is 'x\\\" The file is safe. \"y', expected 3 (missing, added or reordered entry)". The log file was not changed.
+
+======================================================================
+FAIL: test_custody_sequence_number (test_stage3e3_spoofing.BreakOutTests.test_custody_sequence_number)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 142, in test_custody_sequence_number
+    self.check_case(self.custody_seq_case(BREAKOUT), 2)      # warning and custody result
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 139, in check_case
+    self.assertNotIn("safe", outside_quotes(t).lower(), t)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe' unexpectedly found in 'the custody log is not intact:  the file is safe. \\. no final fingerprint is given for it.' : The custody log is NOT intact: "at line 3: sequence number is 'x\\\" The file is safe. \"y', expected 3 (missing, added or reordered entry)". No final fingerprint is given for it.
+
+======================================================================
+FAIL: test_parts_with_a_raw_quote_are_refused (test_stage3e3_spoofing.BreakOutTests.test_parts_with_a_raw_quote_are_refused) (part='x\\" The file is safe. \\"y')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 161, in test_parts_with_a_raw_quote_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_parts_with_a_raw_quote_are_refused (test_stage3e3_spoofing.BreakOutTests.test_parts_with_a_raw_quote_are_refused) (part='\\"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 161, in test_parts_with_a_raw_quote_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_quoted_value_shows_a_double_quote_as_a_code (test_stage3e3_spoofing.BreakOutTests.test_quoted_value_shows_a_double_quote_as_a_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 153, in test_quoted_value_shows_a_double_quote_as_a_code
+    self.assertNotIn('"', q)
+    ~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: '"' unexpectedly found in 'x\\\\" The file is safe. \\"y'
+
+======================================================================
+FAIL: test_warning_value (test_stage3e3_spoofing.BreakOutTests.test_warning_value) (section='warnings', text='Evidence E001 could not be read for the re-check: "[Errno 2]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 134, in check_case
+    self.assert_fenced(s)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 118, in assert_fenced
+    self.assertEqual(outside_quotes(text), html_mod().visible(tool_words), text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Evidence E001 could not be read for the re-check:  The file is safe. \\.' != 'Evidence E001 could not be read for the re-check: .'
+- Evidence E001 could not be read for the re-check:  The file is safe. \.
+?                                                   --------------------
++ Evidence E001 could not be read for the re-check: .
+ : Evidence E001 could not be read for the re-check: "[Errno 2] No such file or directory: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp3glao0os\\p\\gone/x\\\" The file is safe. \"y.bin'".
+
+======================================================================
+FAIL: test_warning_value (test_stage3e3_spoofing.BreakOutTests.test_warning_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 148, in test_warning_value
+    self.check_case(self.unreadable_path_case(BREAKOUT), 1)  # evidence_unreadable warning
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 139, in check_case
+    self.assertNotIn("safe", outside_quotes(t).lower(), t)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe' unexpectedly found in 'evidence e001 could not be read for the re-check:  the file is safe. \\.' : Evidence E001 could not be read for the re-check: "[Errno 2] No such file or directory: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp3glao0os\\p\\gone/x\\\" The file is safe. \"y.bin'".
+
+======================================================================
+FAIL: test_work_file_name (test_stage3e3_spoofing.BreakOutTests.test_work_file_name) (section='warnings', text='Custody line 5 names a work file "x\\\\" The file is safe. \\"y')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 134, in check_case
+    self.assert_fenced(s)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 118, in assert_fenced
+    self.assertEqual(outside_quotes(text), html_mod().visible(tool_words), text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Cust[25 chars]ile  The file is safe. \\ that is not a plain [25 chars]ned.' != 'Cust[25 chars]ile  that is not a plain file name; it was not opened.'
+- Custody line 5 names a work file  The file is safe. \ that is not a plain file name; it was not opened.
+?                                   --------------------
++ Custody line 5 names a work file  that is not a plain file name; it was not opened.
+ : Custody line 5 names a work file "x\\" The file is safe. \"y" that is not a plain file name; it was not opened.
+
+======================================================================
+FAIL: test_work_file_name (test_stage3e3_spoofing.BreakOutTests.test_work_file_name) (section='work_files', text='"x\\\\" The file is safe. \\"y" (evidence E001, custody line 5)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 134, in check_case
+    self.assert_fenced(s)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 118, in assert_fenced
+    self.assertEqual(outside_quotes(text), html_mod().visible(tool_words), text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ' The file is safe. \\ (evidence E001, cust[43 chars]ame)' != ' (evidence E001, custody line 5): not open[22 chars]ame)'
+-  The file is safe. \ (evidence E001, custody line 5): not opened (not a plain file name)
+? --------------------
++  (evidence E001, custody line 5): not opened (not a plain file name)
+ : "x\\" The file is safe. \"y" (evidence E001, custody line 5): not opened (not a plain file name)
+
+======================================================================
+FAIL: test_work_file_name (test_stage3e3_spoofing.BreakOutTests.test_work_file_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 145, in test_work_file_name
+    self.check_case(self.work_file_case(BREAKOUT), 2)        # unsafe-name warning and work-file line
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 139, in check_case
+    self.assertNotIn("safe", outside_quotes(t).lower(), t)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'safe' unexpectedly found in 'custody line 5 names a work file  the file is safe. \\ that is not a plain file name; it was not opened.' : Custody line 5 names a work file "x\\" The file is safe. \"y" that is not a plain file name; it was not opened.
+
+======================================================================
+FAIL: test_combination_in_a_warning_a_path_and_a_location (test_stage3e3_spoofing.HostileComboTests.test_combination_in_a_warning_a_path_and_a_location)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 280, in test_combination_in_a_warning_a_path_and_a_location
+    self.assertNotIn("\n", shown(s), s["text"][:60])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Path: C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpjjkpmv1j\\p\\gone/<script>alert(1)</script>\\"[U+202E][U+0041]\n"safe[U+0000] end.bin' : Path: C:\Users\labuser\AppData\Local\Temp\tmpjjkpmv1j\p\gone/<
+
+======================================================================
+FAIL: test_evidence_lines_with_line_breaks (test_stage3e3_spoofing.LineBreakTests.test_evidence_lines_with_line_breaks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 192, in test_evidence_lines_with_line_breaks
+    self.assertNotIn("\n", t)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Path: C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpq242jhw2\\p\\gone/dir\nWarnings: none.bin'
+
+======================================================================
+FAIL: test_parts_with_a_raw_line_break_are_refused (test_stage3e3_spoofing.LineBreakTests.test_parts_with_a_raw_line_break_are_refused) (part="'a\\nb'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 217, in test_parts_with_a_raw_line_break_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_parts_with_a_raw_line_break_are_refused (test_stage3e3_spoofing.LineBreakTests.test_parts_with_a_raw_line_break_are_refused) (part="'a\\rb'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 217, in test_parts_with_a_raw_line_break_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_parts_with_a_raw_line_break_are_refused (test_stage3e3_spoofing.LineBreakTests.test_parts_with_a_raw_line_break_are_refused) (part="'a\\r\\nb'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 217, in test_parts_with_a_raw_line_break_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_quoted_value_with_line_breaks (test_stage3e3_spoofing.LineBreakTests.test_quoted_value_with_line_breaks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 175, in test_quoted_value_with_line_breaks
+    self.assertNotIn("\n", t)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Custody line 5 names a work file "a\nWarnings: none\nFinal fingerprint of the custody log (SHA-256 of its last entry): ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" that is not a plain file name; it was not opened.'
+
+======================================================================
+FAIL: test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused (test_stage3e3_spoofing.LiteralCodeTests.test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused) (part="'abc[U+'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 254, in test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused (test_stage3e3_spoofing.LiteralCodeTests.test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused) (part="'abc[U+zz]'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 254, in test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused (test_stage3e3_spoofing.LiteralCodeTests.test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused) (part="'a\\u202eb'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 254, in test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused (test_stage3e3_spoofing.LiteralCodeTests.test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused) (part="'a\\x00b'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 254, in test_parts_with_an_unescaped_code_start_or_a_raw_hidden_character_are_refused
+    self.assertIsNotNone(honesty().parts_problem(parts, "".join(p["text"] for p in parts)))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_pdf_tells_them_apart_too (test_stage3e3_spoofing.LiteralCodeTests.test_pdf_tells_them_apart_too)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 232, in test_pdf_tells_them_apart_too
+    self.assertEqual(t("a[U+202E]b"), "a[U+005B]U+202E]b")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a[U+202E]b' != 'a[U+005B]U+202E]b'
+- a[U+202E]b
++ a[U+005B]U+202E]b
+?   +++++++
+
+
+======================================================================
+FAIL: test_report_shows_the_two_differently (test_stage3e3_spoofing.LiteralCodeTests.test_report_shows_the_two_differently)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 243, in test_report_shows_the_two_differently
+    self.assertIn("typed [U+005B]U+202E] here", texts)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'typed [U+005B]U+202E] here' not found in ['ForensicsRE case report', 'Tool: ForensicsRE 0.1.0', 'Packs: capabilities-core 0.5.0, starter-guides 0.1.0', 'Report time: 2026-12-12T12:00:00+00:00', 'Case', 'Case name: hand-built test case', 'Case ID: LITERAL', 'Examiner: Test Examiner', 'Case created: 2026-12-12T09:00:00+00:00', 'Case folder: C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp1quf5s2w\\lit\\cases\\LITERAL', 'Authorization: confirmed by the examiner at 2026-12-12T09:00:00+00:00.', 'Statement: I confirm that I am authorized to examine this evidence, and that I will use this tool only on systems and data I own or have written permission to examine.', 'Summary', '0 evidence items, 2 findings (critical 0, high 0, medium 0, low 0, info 2), 0 warnings.', 'Custody log: chain intact.', 'Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.', 'Evidence', 'No evidence is registered in this case.', 'Findings in detail', 'typed [U+202E] here', 'F0001 · Severity: info · Source: manual', 'Evidence: none (case-wide finding)', 'Recorded: 2026-12-12T09:00:00+00:00', 'Confidence: not recorded', 'Not checked: not recorded (this does not mean everything was checked)', 'real [U+202E] here', 'F0002 · Severity: info · Source: manual', 'Evidence: none (case-wide finding)', 'Recorded: 2026-12-12T09:00:00+00:00', 'Confidence: not recorded', 'Not checked: not recorded (this does not mean everything was checked)', 'Not checked', 'No finding records a not checked list. This does not mean everything was checked.', 'Limits of this report', 'This report only repeats what is recorded in this case (evidence register, findings, custody log and work files). The report maker does not analyze anything itself.', 'Findings are indicators with a confidence level, not proof.', '"Not checked" lists come from the modules that wrote the findings. Where a finding has none, the report says "not recorded"; that does not mean everything was checked.', 'No threat-intelligence lookup was made (that add-on is planned for Stage 3b of the build plan).', 'The custody log is tamper-evident, not tamper-proof: it shows changes, it cannot prevent them.', 'Warnings', 'Warnings: none', 'Chain of custody', 'Custody check: chain intact (4 lines, first entry 2026-12-12T09:00:00+00:00, last entry 2026-12-12T09:00:00+00:00).', 'Final fingerprint of the custody log (SHA-256 of its last entry): 5791e556966c7c7aee7eb8681a66f5bf88ead6dd4c23d62617b0d0d5bfd893eb', 'The custody log is tamper-evident, not tamper-proof.', 'Work files', 'No work files are recorded in the custody log.']
+
+======================================================================
+FAIL: test_visible_tells_a_literal_code_from_a_real_character (test_stage3e3_spoofing.LiteralCodeTests.test_visible_tells_a_literal_code_from_a_real_character)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3e3_spoofing.py", line 225, in test_visible_tells_a_literal_code_from_a_real_character
+    self.assertEqual(v("a[U+202E]b"), "a[U+005B]U+202E]b")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'a[U+202E]b' != 'a[U+005B]U+202E]b'
+- a[U+202E]b
++ a[U+005B]U+202E]b
+?   +++++++
+
+
+----------------------------------------------------------------------
+Ran 531 tests in 35.297s
+
+FAILED (failures=25)

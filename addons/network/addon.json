@@ -1,0 +1,15 @@
+{
+  "id": "network",
+  "name": "Network",
+  "description": "Recorded network traffic (pcap and pcapng files, read only, no live capture): who talked to whom, when and how much (IPv4, IPv6, TCP, UDP), DNS names, HTTP hosts and paths, TLS server names, login data sent without encryption (never shown)",
+  "short": "Reads recorded traffic: connections, names and times",
+  "level": "2",
+  "status": "partial",
+  "stage": 6,
+  "version": "0.1.0",
+  "entry": "analyze.py",
+  "note": "0.1.0 (2026-12-22): own readers for pcap and pcapng. Not read: encrypted content, HTTP/2 and QUIC, HTTP answers and files, IP fragments beyond the first, tunnels, Wi-Fi frames; checksums are not checked; no pattern rules yet. See docs/NETWORK_FORMAT.md",
+  "suggests_for": [
+    "pcap"
+  ]
+}

@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: test_upx_header (unittest.loader._FailedTest.test_upx_header)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_upx_header
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "D:\ForensicsRE\tests\test_upx_header.py", line 7, in <module>
+    from forensicsre.engines.binary import upx
+ImportError: cannot import name 'upx' from 'forensicsre.engines.binary' (D:\ForensicsRE\forensicsre\engines\binary\__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

@@ -1,0 +1,15 @@
+{
+  "id": "live_response",
+  "name": "Live Response Collector",
+  "description": "Lists what is running on this computer: processes, connections, services, logon sessions, volumes, network neighbours, autostart (run.py collect)",
+  "short": "Volatile data from a running PC (later: process memory capture, memory capture slot)",
+  "level": "2",
+  "status": "partial",
+  "stage": 5,
+  "version": "0.1.0",
+  "entry": "collect.py",
+  "note": "0.1.0 (2026-12-22): run.py collect on Windows and Linux; reads and lists only, starts no other program. Not built: capture of process memory and of RAM (the memory capture slot is still empty). Memory analysis stays at Stage 9 (Memory add-on)",
+  "suggests_for": [
+    "running_pc"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "team_processing",
+  "name": "Team Processing",
+  "description": "Extra computers take processing jobs",
+  "level": "3",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": []
+}

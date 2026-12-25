@@ -1,0 +1,77 @@
+Stage 3f2 (report --share) on Ubuntu 26.04.1 (Python 3.14.4), session 2026-12-12b, over ssh (alias forensicsre-vm). Zip of commit ad8294b (git -c core.autocrlf=false archive, 273 files, 0 with CR bytes, SHA-256 7a9aafac9e2dc627919c4a777162d48aca4271bdf3f215f36be1d2bcaaea1b04, checked on the VM); written only inside ~/forensicsre-6e3/src-3f2; no sudo. /bin/ls only READ (it resolves to /usr/lib/cargo/bin/coreutils/ls), never run.
+
+== full tests (run_tests_vm.sh)
+Ran 680 tests in 14.628s
+
+OK (skipped=2)
+
+== case DC3F-LNX3: one normal report (R0001), then lab/stage3f2_proof.py (one real run.py report --share, R0002)
+== sha256 /bin/ls before
+f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02  /usr/lib/cargo/bin/coreutils/ls
+$ python3 run.py init --case-id DC3F-LNX3 ...
+Case DC3F-LNX3 created at /home/labuser/forensicsre-6e3/src-3f2/tree/cases/DC3F-LNX3
+Authorization recorded in the custody log.
+$ python3 run.py evidence add /bin/ls --case DC3F-LNX3
+  sha256 f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02
+  md5    56aced94aca2aeebb4ac0bf8f40a18f6
+$ python3 run.py analyze --case DC3F-LNX3 --evidence E001 (tail)
+
+Findings saved: F0001, F0002, F0003
+Full report:    /home/labuser/forensicsre-6e3/src-3f2/tree/cases/DC3F-LNX3/work/E001-programs_malware-001.json
+$ python3 run.py report --case DC3F-LNX3 --format both
+Report R0001 saved in /home/labuser/forensicsre-6e3/src-3f2/tree/cases/DC3F-LNX3/reports/R0001
+  report.html  9752 bytes  sha256 a2287d22b68ab8502e827996ab23bd4a4e685b96e2709b5d3ce29511d686627d
+  report.pdf  21919 bytes  sha256 5b4512df6b2e68bef78a9dcb72186c004f97c0de92ef6e3b0fc85c0642bae609
+  honesty-notes.json  236 bytes  sha256 d383fd52b527394edc1d1260461dd493d5da0a424377b504972cb9ae66caeaad
+Custody entry report_created added (seq 6).
+Honesty notes (1): wording from modules or the examiner that uses a listed word; review it:
+  - examiner text in section case uses proof: 'Case name: 3f2 share proof: /bin/ls' (shown as written; review it)
+$ python3 lab/stage3f2_proof.py --case DC3F-LNX3
+3f2 proof on case DC3F-LNX3, Python 3.14.4, linux
+evidence: E001 ls sha256 f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02
+$ run.py report --case DC3F-LNX3 --share
+Report R0002 saved in /home/labuser/forensicsre-6e3/src-3f2/tree/cases/DC3F-LNX3/reports/R0002
+  report.html  10063 bytes  sha256 aa73d43103d1c713753247e6148f6c1761176ceff02f790186f2c1e8e8bb0f0d
+  report.pdf  22743 bytes  sha256 12776a05908e36f65f630af8f48e8c87d99139c1633e456d85e57015385d1f00
+  honesty-notes.json  236 bytes  sha256 c3bae2a4091386dd154ca6d46c07f4c6708766bd112b1a8154984202c05495d2
+Custody entry report_created added (seq 7).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Honesty notes (1): wording from modules or the examiner that uses a listed word; review it:
+  - examiner text in section case uses proof: 'Case name: 3f2 share proof: /bin/ls' (shown as written; review it)
+(exit 0)
+newest normal report R0001: SHA-256 values only in it: 1 (the custody fingerprint changes with every new entry; evidence and work-file values must be shared)
+lines with a local path in R0001: 1; in the shared report: 0
+honesty notes in the shared report: 1
+  note: examiner text in section case uses proof: 'Case name: 3f2 share proof: /bin/ls' (shown as written; review it)
+report_created detail: {"custody_intact": true, "custody_lines_before": 6, "files": {"honesty-notes.json": {"sha256": "c3bae2a4091386dd154ca6d46c07f4c6708766bd112b1a8154984202c05495d2", "size": 236}, "report.html": {"sha256": "aa73d43103d1c713753247e6148f6c1761176ceff02f790186f2c1e8e8bb0f0d", "size": 10063}, "report.pdf": {"sha256": "12776a05908e36f65f630af8f48e8c87d99139c1633e456d85e57015385d1f00", "size": 22743}}, "fingerprint_mismatch": false, "fingerprint_shown": "992e56163e119a9fea16c50b3e3af09fb9ecff0ae01c436a15f473bc4f43ff93", "formats": ["html", "pdf"], "honesty_notes": 1, "honesty_ok": true, "rechecked": true, "report_id": "R0002", "report_time": "2026-12-12T12:43:17+00:00", "share": true}
+exit 0: yes
+report_created with share true: yes
+no drive-letter, UNC or home path in the shared HTML: yes
+case folder absent: yes
+evidence folders absent: yes
+evidence file names present: yes
+left-out line present: yes
+evidence SHA-256 present: yes
+same finding ids as the newest normal report: yes
+custody verify intact: yes
+evidence unchanged (SHA-256 before = after): yes
+custody verify: chain intact (7 lines)
+RESULT: all checks passed
+== pdftotext of the shared PDF vs its HTML text
+html tokens 1066 pdf tokens 1087 DIFFERENT
+path-like in pdf text: False
+== sha256 /bin/ls after
+f84e76ea4da1e0c4e92254bd0d7dccdabe2c8b3098e734f27997dae3ee5d8e02  /usr/lib/cargo/bin/coreutils/ls
+
+Note: the quick token comparison just above is a rough one-off check written in this run; it counts the 3 PDF furniture lines (page number and note lines) and the PDF line layout, so it says DIFFERENT. The established comparison (lab/out/compare_pdftotext_recheck.py, the same script as the 3f re-check, furniture lines removed) on both reports:
+
+== R0001
+== R0001/report: HTML tokens 6099, PDF tokens 6099, furniture lines 3
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+
+== R0002
+== R0002/report: HTML tokens 6322, PDF tokens 6322, furniture lines 3
+   placeholder differences: 0 (0 distinct characters)
+   other differences: 0
+

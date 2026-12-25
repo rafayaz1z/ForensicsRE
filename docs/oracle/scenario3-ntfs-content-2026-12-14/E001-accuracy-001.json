@@ -1,0 +1,154 @@
+{
+  "tool": {
+    "name": "ForensicsRE",
+    "version": "0.1.0"
+  },
+  "addon": {
+    "id": "accuracy_scoring",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "id": "E001",
+    "path": "~/forensicsre-6e3/demo-c-ntfs-d2310da/compare.img",
+    "size": 2684354560,
+    "sha256": "c5b0c4657e0e0e51ea69cad6017b3b290e0af47c6aa338fe5d316f875bbf7d80",
+    "md5": "56f57bdb0c976f16125366aafac29832",
+    "added": "2026-12-14T12:40:22+00:00",
+    "note": "scenario 3 image built by lab/demo/c_build.py",
+    "type": "unidentified"
+  },
+  "truth": {
+    "file": "E001-accuracy-001-truth.json",
+    "sha256": "40856018c2830b2616160f3f3e7aee22589f24d3ff36fe5a6ca50e008f458feb"
+  },
+  "inputs": [
+    {
+      "name": "Sleuth Kit",
+      "tool": {
+        "name": "The Sleuth Kit",
+        "version": "4.12.1"
+      },
+      "file": "E001-accuracy-001-compare-1.json",
+      "sha256": "6f2b98c1f10e51fd603141264c926d82f0eed457a2dc67e8d1d0f1b3310f8cc8"
+    }
+  ],
+  "ours": {
+    "disk_work_file": "E001-disk-001.json",
+    "files": {
+      "E001-disk-001-ext4-V3.json": "56ee3faf3f890f427e957ddfaa57005a3d75b9323ef7982e7800b606a3364b0a",
+      "E001-disk-001-fat-V1.json": "b4f40539c66258b5dee0cde94041ab0f1065d24db6f7be47c9181fcaf7ff70fd",
+      "E001-disk-001-ntfs-V2.json": "6e40755bb428e2001f0bb535b452dd1b66ef098fc3b5e5d392f10608dd92a325",
+      "E001-disk-001.json": "b3d07d68213cdcc7e703f5ff3d336722e5ea594b17e21189b7a22328169f7823"
+    },
+    "carving": "run"
+  },
+  "scores": {
+    "ForensicsRE": {
+      "file": {
+        "planted": 21,
+        "path_matched": 21,
+        "hash_compared": 21,
+        "hash_matched": 21,
+        "size_matched": 21,
+        "content_differs": [],
+        "missed": []
+      },
+      "deleted_file": {
+        "planted": 9,
+        "path_matched": 6,
+        "hash_compared": 3,
+        "hash_matched": 3,
+        "size_matched": 6,
+        "content_differs": [],
+        "missed": [
+          "V3-022",
+          "V3-025",
+          "V3-029"
+        ],
+        "first_character_lost": 0
+      },
+      "carve": {
+        "planted": 6,
+        "path_matched": 6,
+        "hash_compared": 6,
+        "hash_matched": 6,
+        "size_matched": 6,
+        "content_differs": [],
+        "missed": [],
+        "attempted": true
+      }
+    },
+    "Sleuth Kit": {
+      "file": {
+        "planted": 21,
+        "path_matched": 21,
+        "hash_compared": 21,
+        "hash_matched": 21,
+        "size_matched": 21,
+        "content_differs": [],
+        "missed": []
+      },
+      "deleted_file": {
+        "planted": 9,
+        "path_matched": 6,
+        "hash_compared": 6,
+        "hash_matched": 6,
+        "size_matched": 6,
+        "content_differs": [],
+        "missed": [
+          "V3-022",
+          "V3-025",
+          "V3-029"
+        ],
+        "first_character_lost": 0
+      },
+      "carve": {
+        "planted": 6,
+        "path_matched": 0,
+        "hash_compared": 0,
+        "hash_matched": 0,
+        "size_matched": 0,
+        "content_differs": [],
+        "missed": [
+          "C031",
+          "C032",
+          "C033",
+          "C034",
+          "C035",
+          "C036"
+        ],
+        "attempted": false
+      }
+    }
+  },
+  "agreement": {
+    "Sleuth Kit": {
+      "file": {
+        "reference": 30,
+        "path_matched": 30,
+        "hash_compared": 30,
+        "hash_matched": 30,
+        "not_matched": [],
+        "hash_differs": []
+      },
+      "folder": {
+        "reference": 23,
+        "path_matched": 23,
+        "hash_compared": 0,
+        "hash_matched": 0,
+        "not_matched": [],
+        "hash_differs": []
+      },
+      "deleted": {
+        "reference": 6,
+        "path_matched": 6,
+        "hash_compared": 3,
+        "hash_matched": 3,
+        "not_matched": [],
+        "hash_differs": [],
+        "first_character_lost": 0
+      },
+      "ours_only": 6
+    }
+  }
+}

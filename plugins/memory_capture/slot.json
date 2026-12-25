@@ -1,0 +1,8 @@
+{
+  "id": "memory_capture",
+  "name": "Memory capture slot",
+  "description": "Third-party capture plug-in now, our own capture built next to it. Always an official, unmodified release with a verified checksum, launched as a separate program and recorded in the custody log.",
+  "status": "open",
+  "stage": 5,
+  "note": "Plug-in capture works from Stage 5 (with Live Response Collector). Our own capture starts at Stage 9, next to memory analysis."
+}

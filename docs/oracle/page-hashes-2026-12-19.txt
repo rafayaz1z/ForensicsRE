@@ -1,0 +1,18 @@
+re-32: Authenticode page hashes, 2026-12-19
+1. Windows programs with tables made by Microsoft and others (lab/page_hashes.py, folders System32\drivers, Windows Defender, VMware): 631 files, 23 with page hashes, all 3,953 pages fit; 0 differ, 0 not read.
+2. osslsigncode 2.13 -ph (lab/page_hash_samples.sh): 14 programs (32 and 64 bit, SHA-1 and SHA-256, one with pages of 8 KiB): all pages fit, the same answer as osslsigncode verify.
+3. 42 copies with one changed byte: exactly one page differs, the one with that byte. osslsigncode prints no page result for changed files, so the key is the byte changed by us.
+95a428fd59b1f13c9fbe98b86fd79a815bd2fb5a09c92b266032a0670b4e640e  p-i686-O0-sha1.exe
+b99d3ff65b086c77e5c5c58a29061c74e4cd7971b110747cdcac738f38201606  p-i686-O0-sha256.exe
+d4045b8932880bcc30ccaad7bdb166e679fba20e0a0946573aa9962911204037  p-i686-O2-sha1.exe
+3cc066b56dae80c0f6772ebcae049053850dc5a9bfb595edf65bfc8f6fdc8c84  p-i686-O2-sha256.exe
+323985246a0c61ed374e06d192ee4dbf5642bb8d76c241455a6b464ff64c6448  p-i686-s-sha1.exe
+31c6e8ecf8df204093ef4138a84048f96c45fd7f96285ddba67c7f7a2e212c18  p-i686-s-sha256.exe
+dd3cdf0f770e0710a054be80355724cc7efd73e4bcfe6e2d7df6ca1e2222c9f8  p-x86_64-align8k-sha1.exe
+f72ffe9b0577949102c4a6d2152158874703b3feff3b8661cfee934cefe22c9a  p-x86_64-align8k-sha256.exe
+350a34817f2cf0319a7c52dd41356d63d4c23fe874cafc8f9dd983fb6c2c479b  p-x86_64-O0-sha1.exe
+9610202c9a9f686f46f8307ccb62f262153f7038d3df84168c7ec8ebcfdcf3f3  p-x86_64-O0-sha256.exe
+4f16b99a4e534d50bc0ce2cd6695f663bec67e828d10bdd49b362ec2ee88abb4  p-x86_64-O2-sha1.exe
+380e36355f20d0c88a93b969de3c5f84cd794c63a499b396177b9b0ad162f222  p-x86_64-O2-sha256.exe
+0e1022e9c7f0d2735a7f347b9b173636834cb3c6b5dccce67092a8d679978942  p-x86_64-s-sha1.exe
+70902239a414d6e528ebcf5b832cc995037a5a171324e063a8fb1325f851a6f6  p-x86_64-s-sha256.exe

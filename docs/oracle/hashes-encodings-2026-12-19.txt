@@ -1,0 +1,3 @@
+re-30: 64-bit function numbers and rarer encodings, 2026-12-19. No outside tool makes such tables; the hash functions are checked with published values (FNV authors: FNV-1 and FNV-1a of "a"; CRC catalogue: CRC-64/XZ 995dc9bbdf1939fa, CRC-64/ISO 46a5a9388a5beffe for 123456789), encodings with Python's own base64 and binascii modules and own text of each kind (tests/test_hashes_encodings.py).
+False alarms, ordinary Windows programs (lab/falsealarm_rare.py, seed 30, files under 3 MiB):
+500 programs; {} ; with 64-bit numbers: 0 ; 80 s

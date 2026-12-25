@@ -1,0 +1,602 @@
+{
+ "format": "forensicsre-found/1",
+ "tool": {
+  "name": "The Sleuth Kit",
+  "version": "4.12.1"
+ },
+ "image_sha256": "20a8f72a14df1cfbde33ec3b5839ee0843f3b640e4bde555620ed8be5983c635",
+ "items": [
+  {
+   "volume_start": 1048576,
+   "path": "/lost+found",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/FORENSICSRE-LAB-TARGET",
+   "type": "file",
+   "deleted": false,
+   "size": 85,
+   "sha256": "d0cf2dd8d8595cc0951661c8e911b65adfbb15e8f18878e5fa06f01424d5d611"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/FORENSICSRE-LAB-TARGET",
+   "type": "file",
+   "deleted": false,
+   "size": 85,
+   "sha256": "d0cf2dd8d8595cc0951661c8e911b65adfbb15e8f18878e5fa06f01424d5d611"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_10.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "e8432c91be2cce050b0ceebe7cf98a6e27ace60c90c724afb6d261668433b8b1"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_16.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "9c9bb5d2b462d191eb3c532205eda6960c914638483315d912b41fbf3457feed"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_22.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "e3d8d83ac66de8d0d680060e315e5e0c6d292c8f4cfafae02cf1e0b47b853e29"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_28.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "f6b797af2593e65d642ad4cdc98efe6b72740e7d4fd9d5ea50cefda1e6d21177"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_34.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "1239bba1433cb77e0c4d71d417b4e3c415648994f5030615b2a598a6568180bd"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_40.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "a1ee90c18d9d91ba8c72e026c0d7d8dc6e02856bac0c1eec6b60113bea7cba50"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_46.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "d931db6ee4e3b0ad3a48fa6bc0822e4ace007348b83328bf872d74141bbe55e0"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_52.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "2d059e04bec7b7683622ab3e975639d1372c0b704a3cc37dbd03de5880e4cdd6"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_58.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 704,
+   "sha256": "990f5059b5d3f04fab65f27dac4841afbb61f10202b71c79e6f9a6253583060c"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/README_RESTORE.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 332,
+   "sha256": "d54d72643ecdf71e61ca2f175022790705525bfe6eb0ef01fe98560fbdb67f24"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_01.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1568,
+   "sha256": "1d6f1df434c3c854183a8becff0da4400d65d5637e3ce9c002d623a9ca97e27c"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_07.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1568,
+   "sha256": "38cf4ba129844a183fb4fe19d84ce20a886df35487f5b4a40571278ead716e17"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_13.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "fb362f2848abbd7638aa45dbf0ee57a9faf0b4d37148ec9be2eb1631db3f94e3"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_19.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "beec619d48fbdc3e9c9e0b5f1f2cb273a28febbd19498a11c16636e990418b35"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_25.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "3ec0c836deb59e655cfb634ecd2853e46e9e3bcc37b46dec17d25a83ca875600"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_31.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "93a7b625ccef343824621e13f3ea549c5279373f226d2e3ba6957d6f64d5a274"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_37.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "ddaded0d2884f45fedf535a8f57362ae247fe4cd3bfc121b24c0ea6286407aa7"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_43.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "c0ca076df4705c9b858e024e4858232d105df4854ef5daa96eaa2b0048cadf06"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_49.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "06156752f150e43bccffe2e31e390b97737331fcd0027acbb3d7dec2da94d1b9"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/ledger_55.csv.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1584,
+   "sha256": "436089807fe618165df76bf9fa3ba900a4304a33403de491372d6065b2def056"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/hr/scan_04.jpg.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 640,
+   "sha256": "3dc4896de73658c877fc555a02a1e354e1d1b905ba5e55b58553f87f381aeb92"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_08.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1376,
+   "sha256": "97637de83586204d238d1259d27fb8f94c3c7b19ec6723e81443cda19f4c2864"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_14.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "d2823b08e0f0ae406bc197b1783f20da10f76c4cc684ff349c46a5c1750427ea"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_20.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "5b1abe3f722dfa764e0b4a54e0335f44d1b32bd5fdda05b12b83ed7c648ee58c"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_26.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "cf3c176f227b4143924ad6fe63ee81fcba6ef191bf65e4951113f2f52561a8c7"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_32.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "da5bdb6059bac7125516998a54af9e731377c9ac3a03d9a0e7b5c2b6f0625648"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_38.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "4addc45a962b27b915d265f45bc051ab197b2cafb4034fedf6da65eb6d019a7e"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_44.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "b437884d5ab14ce6d160b253071014601f98a058e5002f0840545f019e043742"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_50.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "64c6a5e31da63cca3f991ed6c9737c15dbe2e60bd83f6ab1230304ee84e0940a"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_56.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1392,
+   "sha256": "0b3ad445bd99aa9258ceea242990f390d78a4c7ab7d6ae51ba1948c3489ecf5d"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/README_RESTORE.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 332,
+   "sha256": "d54d72643ecdf71e61ca2f175022790705525bfe6eb0ef01fe98560fbdb67f24"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_05.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1200,
+   "sha256": "12a59b522bf1cc879d464f052db9d167360e84ee242ac90b29dcabfc5ef12f1d"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_11.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1248,
+   "sha256": "01f33070030248d16efcd41342d5083969f6f00e73a12b79e80eafe95da78b05"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_17.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1248,
+   "sha256": "53424220714b00e836ffd573d665cfcd2f42b70ecec583dc62faaa0dc26b8826"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_23.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1248,
+   "sha256": "9e0cf8930c85726387c352f9d69f1891140a32de6128f2edde2ada5ad8477570"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_29.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1248,
+   "sha256": "3d951abd69ca7045ec99654a0b072da9c94523631d65fc6f161e80bc3ef0064b"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_35.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1248,
+   "sha256": "25ceb09930e2cccfc07bfbd6426b54c03963bc523b2d21b8d403acf4b809ad1d"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_41.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1248,
+   "sha256": "76e4f0ca0e6a8aa637298e27fb470d0df062691fb48157917a109b1ee3147a9e"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_47.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1248,
+   "sha256": "32cfa833258f9bf14a4a40801c436713c392f219eaa9a73931a12df8c02b1249"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_53.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1264,
+   "sha256": "84ed2b9ce060d50cb4605fbd668e47015d9ae44a26440899e60a642785d906bb"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/chart_59.png.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1264,
+   "sha256": "b6859196525e343ea0da603c3e893d3adc33975f09aaab7cbc971f121fae7855"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/projects/contract_02.pdf.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 1376,
+   "sha256": "509ab10b59aec5497cf991031aa1c330bfc2d702f595f1c358f844a53514763c"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_12.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "4211399dbe460d4b8798778ab9145cddd60f44bea716e7dbefd31cc0875691af"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_18.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "03d5d87f64e81ef8cec8da5849b123e8885f5a816c5ae710ad6dee5a3cab5462"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_24.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "597e5eb278f0d4400588b502972922211d7820e630d3595f1f3703b20929f2d8"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_30.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "5bbf8d7a92b63860ec7215ef7222d7a2db4133a15a9dc38885d3470cc68c7c27"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_36.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "39fb0ec95b8b25ea5cc95166654a4f7bf56b615d97d6afb907b846cbb3e5ca06"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_42.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "2171852a7ac4a1ccd94bc6f41fb44acc4d9fc8a79a92f5d8ab4fe2ff4c6d6efd"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_48.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "d3e3b7093566430ad3c755675aa9eb7ee56c2ebd6de9f8e5e0a2cafb980c6430"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_54.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "ea21a4e657a4af7e1155d41a03e34768275f7739453dbc044dc479c4b97a7d63"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_60.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2272,
+   "sha256": "80a94d3b4ab0a7947bbb0ec5015ca8f63d52a3b62f02dc35eb97e2aa8f1d866c"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/README_RESTORE.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 332,
+   "sha256": "d54d72643ecdf71e61ca2f175022790705525bfe6eb0ef01fe98560fbdb67f24"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_03.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "862d7cee4f74a27c8d891884ffb542ed0d56aa0002fc6d54f8fb7cf9ce09c7c1"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_09.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "0786db8b5ad72dabb12ecfb2403eb213034ea46056cf4ac62f2640b7c738158a"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_15.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "15ebdcab741e1288d9a1bdee9747d5a7b75589e1b28a48efdf568c03bcf414fa"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_21.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "1d1835b77d09ef656cc1e1915313eb7c8fd83c17ef2e83e7fd93e0d42f92bcfb"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_27.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "98fd82a39c24bd4618fe1f8c408bc506b0fe99b47388361d5831d8862f7d2984"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_33.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "ae17b9ef5f6868a4f4399af16be052fdb926bf8c1fac90fa5ba611c7d9b8c8be"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_39.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "ff050b542d9d95ff42879160adbd60ac5a56bffe75a283407dacfac1fa3a86c1"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_45.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "5e55d19e437bace9f7bc31a24fc3b49cb5fb91e9877ddc57d04862b722d40c65"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_51.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "c0cad01f32d11983d785f2923a6afb4ffa8b4618f67d785f6f376d1909320bb6"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/bundle_57.zip.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 3184,
+   "sha256": "8982d8efd1463a9a26ef467f4cfb21fca192d9fd226878f0545e9c87eef4b923"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/docs/finance/memo_06.txt.locked",
+   "type": "file",
+   "deleted": false,
+   "size": 2224,
+   "sha256": "66d57a31864342bf88e45ca81e8206905403ebfd6ea6a716cb622896f7bae8a6"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/logs",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/logs/transfer.log",
+   "type": "file",
+   "deleted": false,
+   "size": 113,
+   "sha256": "b4296cfce5ae91ec2a1eb1d4f1174dcd016a9a2b5250e6256cc9dd8ca6490ae0"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/FORENSICSRE-LAB-TARGET",
+   "type": "file",
+   "deleted": false,
+   "size": 85,
+   "sha256": "d0cf2dd8d8595cc0951661c8e911b65adfbb15e8f18878e5fa06f01424d5d611"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/x.zip",
+   "type": "file",
+   "deleted": true,
+   "size": 21346,
+   "sha256": "6aeb488b7982284cc2fb11c997ecb207066e6e8c3e8e2244eba6053c5c43cdc9"
+  }
+ ]
+}

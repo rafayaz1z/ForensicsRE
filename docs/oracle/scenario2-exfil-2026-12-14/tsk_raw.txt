@@ -1,0 +1,101 @@
+Sleuth Kit 4.12.1
+$ mmls IMAGE
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
+
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000002047   0000002048   Unallocated
+002:  000:000   0000002048   0002869247   0002867200   Linux (0x83)
+003:  000:001   0002869248   0004098047   0001228800   Win95 FAT32 (0x0c)
+004:  -------   0004098048   0004194303   0000096256   Unallocated
+
+partition at sector 2048: fsstat exit 0, type Ext4
+$ fls -r -p -o 2048 IMAGE (exit 0)
+d/d 11:	lost+found
+r/r 13:	FORENSICSRE-LAB-TARGET
+d/d 8161:	docs
+r/r 14:	docs/FORENSICSRE-LAB-TARGET
+d/d 15:	docs/hr
+r/r 21:	docs/hr/scan_10.jpg.locked
+r/r 27:	docs/hr/scan_16.jpg.locked
+r/r 33:	docs/hr/scan_22.jpg.locked
+r/r 39:	docs/hr/scan_28.jpg.locked
+r/r 45:	docs/hr/scan_34.jpg.locked
+r/r 51:	docs/hr/scan_40.jpg.locked
+r/r 57:	docs/hr/scan_46.jpg.locked
+r/r 63:	docs/hr/scan_52.jpg.locked
+r/r 69:	docs/hr/scan_58.jpg.locked
+r/r 80:	docs/hr/README_RESTORE.txt
+r/r 77:	docs/hr/ledger_01.csv.locked
+r/r 16:	docs/hr/ledger_07.csv.locked
+r/r 24:	docs/hr/ledger_13.csv.locked
+r/r 30:	docs/hr/ledger_19.csv.locked
+r/r 36:	docs/hr/ledger_25.csv.locked
+r/r 42:	docs/hr/ledger_31.csv.locked
+r/r 48:	docs/hr/ledger_37.csv.locked
+r/r 54:	docs/hr/ledger_43.csv.locked
+r/r 60:	docs/hr/ledger_49.csv.locked
+r/r 66:	docs/hr/ledger_55.csv.locked
+r/r 72:	docs/hr/scan_04.jpg.locked
+d/d 17:	docs/projects
+r/r 18:	docs/projects/contract_08.pdf.locked
+r/r 25:	docs/projects/contract_14.pdf.locked
+r/r 31:	docs/projects/contract_20.pdf.locked
+r/r 37:	docs/projects/contract_26.pdf.locked
+r/r 43:	docs/projects/contract_32.pdf.locked
+r/r 49:	docs/projects/contract_38.pdf.locked
+r/r 55:	docs/projects/contract_44.pdf.locked
+r/r 61:	docs/projects/contract_50.pdf.locked
+r/r 67:	docs/projects/contract_56.pdf.locked
+r/r 81:	docs/projects/README_RESTORE.txt
+r/r 75:	docs/projects/chart_05.png.locked
+r/r 22:	docs/projects/chart_11.png.locked
+r/r 28:	docs/projects/chart_17.png.locked
+r/r 34:	docs/projects/chart_23.png.locked
+r/r 40:	docs/projects/chart_29.png.locked
+r/r 46:	docs/projects/chart_35.png.locked
+r/r 52:	docs/projects/chart_41.png.locked
+r/r 58:	docs/projects/chart_47.png.locked
+r/r 64:	docs/projects/chart_53.png.locked
+r/r 70:	docs/projects/chart_59.png.locked
+r/r 76:	docs/projects/contract_02.pdf.locked
+d/d 19:	docs/finance
+r/r 23:	docs/finance/memo_12.txt.locked
+r/r 29:	docs/finance/memo_18.txt.locked
+r/r 35:	docs/finance/memo_24.txt.locked
+r/r 41:	docs/finance/memo_30.txt.locked
+r/r 47:	docs/finance/memo_36.txt.locked
+r/r 53:	docs/finance/memo_42.txt.locked
+r/r 59:	docs/finance/memo_48.txt.locked
+r/r 65:	docs/finance/memo_54.txt.locked
+r/r 71:	docs/finance/memo_60.txt.locked
+r/r 73:	docs/finance/README_RESTORE.txt
+r/r 79:	docs/finance/bundle_03.zip.locked
+r/r 20:	docs/finance/bundle_09.zip.locked
+r/r 26:	docs/finance/bundle_15.zip.locked
+r/r 32:	docs/finance/bundle_21.zip.locked
+r/r 38:	docs/finance/bundle_27.zip.locked
+r/r 44:	docs/finance/bundle_33.zip.locked
+r/r 50:	docs/finance/bundle_39.zip.locked
+r/r 56:	docs/finance/bundle_45.zip.locked
+r/r 62:	docs/finance/bundle_51.zip.locked
+r/r 68:	docs/finance/bundle_57.zip.locked
+r/r 74:	docs/finance/memo_06.txt.locked
+d/d 8162:	logs
+r/r 78:	logs/transfer.log
+V/V 89761:	$OrphanFiles
+
+left out at sector 2048: {'virtual or orphan': 1, 'volume label': 0, 'named stream': 0}
+partition at sector 2869248: fsstat exit 0, type FAT32
+$ fls -r -p -o 2869248 IMAGE (exit 0)
+r/r 3:	STAGE       (Volume Label Entry)
+r/r 6:	FORENSICSRE-LAB-TARGET
+r/r * 8:	x.zip
+v/v 19621123:	$MBR
+v/v 19621124:	$FAT1
+v/v 19621125:	$FAT2
+V/V 19621126:	$OrphanFiles
+
+left out at sector 2869248: {'virtual or orphan': 4, 'volume label': 1, 'named stream': 0}

@@ -1,0 +1,15 @@
+vx-01: slow and silent services, 2026-12-20, only the owner's practice VM (Metasploitable 2, 192.168.20.128, VMnet2) and 127.0.0.1
+
+Time until the first byte, measured with plain connections: 21, 22, 1524: 1 s; 6667, 6697: 2 s; 23, 25, 512, 514, 3306: 10 to 11 s; 2121: 21 s;
+8180 (first HTTP answer): 10 s; 513, 3632: nothing in 60 s.
+
+lab/oracle_services.py against lab/demo_files/metasploitable-nmap.xml (nmap 7.98 -sV, same day):
+  26 ports open now: 25 named by us, the same service as nmap in all 25; versions equal wherever both read one (21, 22, 53, 80, 2121, 8180).
+  3306: we read 5.0.51a-3ubuntu5; nmap had no answer.
+  Only nmap: Samba 3.0.20-Debian, PostgreSQL 8.3.0 to 8.3.7, UnrealIRCd, GNU Classpath, netkit, distccd v1, login on 513.
+  4 ports of the port mapper changed with the restart of the VM (35628, 36936, 37400, 47204), so they were not compared.
+Before: 11 of these ports were named, and 8180 was called "Apache httpd", a wrong product, which would have led to the wrong CVE list.
+
+run.py vuln run: 48 seconds (before 25), 20 results, 1 high (Telnet without encryption).
+Sent to a silent port, each once on a new connection: HTTP HEAD, TLS greeting, DNS version.bind, RPC list, NFS empty call, SMB versions, PostgreSQL
+greeting with protocol 0.0, "JRMI", AJP ping, X11 greeting. No name, no password, no command.

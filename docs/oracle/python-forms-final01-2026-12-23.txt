@@ -1,0 +1,37 @@
+reva-final-01: rebuilt Python, the last forms (match, except*, type parameters, t-strings, *bases) and the last finally shapes (G69), 2026-12-23
+
+Answer keys (Ubuntu VM): Python's own compilers 3.8.20 to 3.14.11; Python's own test files (cpython, tag of each version);
+our story check lab/oracle_python_story.py (random functions; original and rebuilt source are both run, every call, value and ending is
+compared for 60 sets of answers). Seeds from 1000 on also make match statements, seeds from 2000 on also except*.
+
+1. Story check: 187,144 of 210,000 random functions were rebuilt (30,000 for each version; 12 seeds of 2,500), 0 of them behave differently (measured on the final code); 196 (about 1 of 1,000) name another earlier error in an error message.
+   Seeds 201 301 302 303 1005 1007 1301 1302 2005 2007 2301 2302. What was not rebuilt (22,856) stays instructions, with the reason.
+
+2. Python's own test files, compiled, rebuilt by us and run (lab/oracle_python_tests.py; final code): the same number of tests each time.
+   A function that stayed instructions raises an error here, so a test in it counts as another result (an empty function would count as "ok").
+     55 test files on 7 versions, 4,675 tests: 4,594 the same result, 81 another one = 41 functions that stayed instructions
+     + 24 TestTracing + 9 tracebacks and positions + 1 line number + 6 TestChdir
+     test_with, test_generators, test_asyncgen, test_grammar, test_contextlib (3.8 to 3.14); test_patma (3.10 on); test_except_star (3.11 on);
+     test_type_params (3.12 on); test_type_aliases (3.12, 3.13); test_tstring (3.14); test_named_expressions, test_exceptions, test_scope (some)
+     test_contextlib was not run on 3.11 and 3.13.
+   Every other result was looked at:
+     ERROR in test_grammar and test_except_star: the function itself stayed instructions (test_assert, test_try, test_genexps, g1, g2, ...)
+     TestTracing, traceback, testExceptionLocation, test_lineno: the test compares line or column numbers of its own text
+     TestChdir (test_contextlib 3.12 and 3.14): the test asks for the folder of its own file, which is another one here
+
+3. Standard library, top folder: functions that stay instructions
+     version      3.8    3.9    3.10   3.11   3.12   3.13   3.14   together (of 55,320)
+     before         6      9      18     15     23     27     36   134
+     after          4      5       8      6      4      4      4    35
+   They are named with the reason: _osx_support.compiler_fixup, os.walk, graphlib._find_cycle, sre_parse._parse ...
+
+What was repaired (tests/test_final01_python_forms.py, 53 shapes compiled by each version, lab/python_shapes.py):
+  - finally parts that return, break, or hold a with, a loop or a try of their own (3.8 to 3.14)
+  - calls that moved over a finally part or out of a with
+  - two lambdas or list comprehensions on one line were taken for one and the same (the choice between them was lost)
+  - "return a" that moved to the other side of a finally part that changes a
+  - with ... as x[f()] (a place that is worked out), and a break inside a with that has lines behind it
+  - a yield inside a finally part (3.12); a name that is asked for but never gets a value; (x := ...) inside a comprehension of 3.8/3.9
+
+Does NOT check: files of other people; the text of a line (names, brackets and line breaks may be written another way); line numbers;
+functions deeper nested than the random ones; code changed by an obfuscator.

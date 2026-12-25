@@ -1,0 +1,389 @@
+Tests first for the live USB build files (branch live-usb, 2026-12-14), run on Windows 11 on the code of 32e2945 plus the new tests/test_live_usb.py; liveusb/ does not exist yet.
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+......................................................................................................................................................................................................................FFFFFFFFFFFFEEEEEEFEEEEEEEEEE............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.............................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [build.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 43, in test_files_exist_with_unix_line_endings_and_strict_shell
+    first = text(p).splitlines()[0]
+            ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\build.sh'
+
+======================================================================
+ERROR: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [qemu_boot_test.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 43, in test_files_exist_with_unix_line_endings_and_strict_shell
+    first = text(p).splitlines()[0]
+            ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\qemu_boot_test.sh'
+
+======================================================================
+ERROR: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [make_test_disk.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 43, in test_files_exist_with_unix_line_endings_and_strict_shell
+    first = text(p).splitlines()[0]
+            ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\make_test_disk.sh'
+
+======================================================================
+ERROR: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [forensicsre-selftest]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 43, in test_files_exist_with_unix_line_endings_and_strict_shell
+    first = text(p).splitlines()[0]
+            ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\config\\includes.chroot\\usr\\local\\sbin\\forensicsre-selftest'
+
+======================================================================
+ERROR: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [forensicsre-menu]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 43, in test_files_exist_with_unix_line_endings_and_strict_shell
+    first = text(p).splitlines()[0]
+            ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\config\\includes.chroot\\usr\\local\\bin\\forensicsre-menu'
+
+======================================================================
+ERROR: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [9000-forensicsre.hook.chroot]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 43, in test_files_exist_with_unix_line_endings_and_strict_shell
+    first = text(p).splitlines()[0]
+            ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\config\\hooks\\normal\\9000-forensicsre.hook.chroot'
+
+======================================================================
+ERROR: test_any_failed_or_missing_check_fails (test_live_usb.ParserTests.test_any_failed_or_missing_check_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 145, in test_any_failed_or_missing_check_fails
+    r = self.parse(bad)
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 114, in parse
+    import parse_selftest
+ModuleNotFoundError: No module named 'parse_selftest'
+
+======================================================================
+ERROR: test_good_log_passes (test_live_usb.ParserTests.test_good_log_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 137, in test_good_log_passes
+    r = self.parse(self.GOOD)
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 114, in parse
+    import parse_selftest
+ModuleNotFoundError: No module named 'parse_selftest'
+
+======================================================================
+ERROR: test_noise_and_carriage_returns (test_live_usb.ParserTests.test_noise_and_carriage_returns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 163, in test_noise_and_carriage_returns
+    self.assertEqual(self.parse(noisy)["result"], "PASS")
+                     ~~~~~~~~~~^^^^^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 114, in parse
+    import parse_selftest
+ModuleNotFoundError: No module named 'parse_selftest'
+
+======================================================================
+ERROR: test_script_claim_alone_is_not_enough (test_live_usb.ParserTests.test_script_claim_alone_is_not_enough)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 153, in test_script_claim_alone_is_not_enough
+    r = self.parse("FRE-SELFTEST BEGIN\nFRE-SELFTEST RESULT PASS\n")
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 114, in parse
+    import parse_selftest
+ModuleNotFoundError: No module named 'parse_selftest'
+
+======================================================================
+ERROR: test_boot_options (test_live_usb.ReadOnlyTests.test_boot_options)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 63, in test_boot_options
+    opts = text(LIVE / "bootappend.txt").split()
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\bootappend.txt'
+
+======================================================================
+ERROR: test_build_script_has_no_delete_of_outside_paths (test_live_usb.ReadOnlyTests.test_build_script_has_no_delete_of_outside_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 107, in test_build_script_has_no_delete_of_outside_paths
+    body = "\n".join(code_lines(LIVE / "build.sh") + code_lines(LIVE / "qemu_boot_test.sh"))
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 29, in code_lines
+    return [ln for ln in text(p).splitlines() if not ln.lstrip().startswith("#")]
+                         ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\build.sh'
+
+======================================================================
+ERROR: test_no_desktop_no_automounter (test_live_usb.ReadOnlyTests.test_no_desktop_no_automounter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 71, in test_no_desktop_no_automounter
+    pkgs = {ln.strip() for ln in text(LIVE / "packages.list").splitlines()
+                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\packages.list'
+
+======================================================================
+ERROR: test_selftest_and_menu_never_write_a_suspect_disk (test_live_usb.ReadOnlyTests.test_selftest_and_menu_never_write_a_suspect_disk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 83, in test_selftest_and_menu_never_write_a_suspect_disk
+    body = "\n".join(code_lines(p))
+                     ~~~~~~~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 29, in code_lines
+    return [ln for ln in text(p).splitlines() if not ln.lstrip().startswith("#")]
+                         ~~~~^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\config\\includes.chroot\\usr\\local\\sbin\\forensicsre-selftest'
+
+======================================================================
+ERROR: test_selftest_service_runs_only_when_asked (test_live_usb.ReadOnlyTests.test_selftest_service_runs_only_when_asked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 99, in test_selftest_service_runs_only_when_asked
+    unit = text(INC / "etc/systemd/system/forensicsre-selftest.service")
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\config\\includes.chroot\\etc\\systemd\\system\\forensicsre-selftest.service'
+
+======================================================================
+ERROR: test_udev_rule_sets_every_new_disk_read_only (test_live_usb.ReadOnlyTests.test_udev_rule_sets_every_new_disk_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 53, in test_udev_rule_sets_every_new_disk_read_only
+    rule = "\n".join(ln for ln in text(INC / "etc/udev/rules.d/90-forensicsre-readonly.rules").splitlines()
+                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 24, in text
+    return p.read_text(encoding="utf-8")
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\liveusb\\config\\includes.chroot\\etc\\udev\\rules.d\\90-forensicsre-readonly.rules'
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [build.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\build.sh
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [qemu_boot_test.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\qemu_boot_test.sh
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [make_test_disk.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\make_test_disk.sh
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [forensicsre-selftest]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\config\includes.chroot\usr\local\sbin\forensicsre-selftest
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [forensicsre-menu]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\config\includes.chroot\usr\local\bin\forensicsre-menu
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [9000-forensicsre.hook.chroot]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\config\hooks\normal\9000-forensicsre.hook.chroot
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [bootappend.txt]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\bootappend.txt
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [packages.list]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\packages.list
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [parse_selftest.py]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\parse_selftest.py
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [90-forensicsre-readonly.rules]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\config\includes.chroot\etc\udev\rules.d\90-forensicsre-readonly.rules
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [forensicsre-selftest.service]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\config\includes.chroot\etc\systemd\system\forensicsre-selftest.service
+
+======================================================================
+FAIL: test_files_exist_with_unix_line_endings_and_strict_shell (test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) [forensicsre.sh]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 39, in test_files_exist_with_unix_line_endings_and_strict_shell
+    self.assertTrue(p.is_file(), p)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: False is not true : D:\ForensicsRE\liveusb\config\includes.chroot\etc\profile.d\forensicsre.sh
+
+======================================================================
+FAIL: test_gitattributes_keeps_lf (test_live_usb.FilesTests.test_gitattributes_keeps_lf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 48, in test_gitattributes_keeps_lf
+    self.assertIn("liveusb/** text eol=lf", text(ROOT / ".gitattributes"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'liveusb/** text eol=lf' not found in '# Keep PDF bytes exactly as written (byte offsets inside a PDF break if line endings change).\n*.pdf binary\n# Golden files are compared byte for byte by the tests: always LF, also in a Windows working copy.\ntests/data/golden_* text eol=lf\n'
+
+----------------------------------------------------------------------
+Ran 1010 tests in 171.864s
+
+FAILED (failures=13, errors=16, skipped=2)

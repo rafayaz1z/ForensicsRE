@@ -1,0 +1,72 @@
+.EEFFFF....F
+======================================================================
+ERROR: test_static_program_has_the_linked_fact (tests.test_g23_static.FactTests.test_static_program_has_the_linked_fact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g23_static.py", line 26, in test_static_program_has_the_linked_fact
+    self.assertEqual(f["linked"], {"dup2", "connect"})
+                     ~^^^^^^^^^^
+KeyError: 'linked'
+
+======================================================================
+ERROR: test_why_says_linked_in (tests.test_g23_static.FactTests.test_why_says_linked_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g23_static.py", line 37, in test_why_says_linked_in
+    why = next(c["why"] for c in caps if c["id"] == "any.net.sockets")
+StopIteration
+
+======================================================================
+FAIL: test_anti_debug (tests.test_g23_static.MustFire.test_anti_debug)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g23_static.py", line 52, in test_anti_debug
+    self.assertIn("elf.anti.debug", ids(static(["ptrace"], rodata=None)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.anti.debug' not found in set()
+
+======================================================================
+FAIL: test_bind_shell (tests.test_g23_static.MustFire.test_bind_shell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g23_static.py", line 46, in test_bind_shell
+    self.assertIn("elf.exec.bind_shell", ids(static(["bind", "listen", "accept", "dup2", "execve"])))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.bind_shell' not found in set()
+
+======================================================================
+FAIL: test_reverse_shell (tests.test_g23_static.MustFire.test_reverse_shell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g23_static.py", line 43, in test_reverse_shell
+    self.assertIn("elf.exec.reverse_shell", ids(static(["dup2", "connect", "execve"])))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'elf.exec.reverse_shell' not found in set()
+
+======================================================================
+FAIL: test_sockets (tests.test_g23_static.MustFire.test_sockets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g23_static.py", line 49, in test_sockets
+    self.assertIn("any.net.sockets", ids(static(["socket", "connect"], rodata=None)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'any.net.sockets' not found in set()
+
+======================================================================
+FAIL: test_pack_version (tests.test_g23_static.PackVersion.test_pack_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_g23_static.py", line 74, in test_pack_version
+    self.assertEqual(load_rule_packs(capabilities.project_root()).sources[0]["version"], "0.6.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.5.0' != '0.6.0'
+- 0.5.0
+?   ^
++ 0.6.0
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.158s
+
+FAILED (failures=5, errors=2)

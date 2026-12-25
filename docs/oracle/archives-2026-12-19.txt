@@ -1,0 +1,34 @@
+Archive readers (gap G8, re-09) against 7z (lab/archive_samples.sh, lab/make_rar4.py, lab/oracle_archives.py), 2026-12-19.
+The one difference left: 7z shows a CRC of 00000000 for a RAR 4 folder, we show none.
+a-rar5-pass.rar: 11 entries, 0 different; content read 0, equal to the original 0; not read: encrypted; 0.1 s 
+a-rar5-rr.rar: 11 entries, 0 different; content read 2, equal to the original 2; not read: RAR's own packing method is not unpacked; 0.0 s 
+a-rar5-solid.rar: 11 entries, 0 different; content read 0, equal to the original 0; not read: RAR's own packing method is not unpacked; 0.0 s 
+a-rar5-store.rar: 11 entries, 0 different; content read 8, equal to the original 8; 0.3 s 
+a-rar4-big.rar: 2 entries, 0 different; content read 2, equal to the original 0; 0.0 s 
+a-rar4-plain.rar: 3 entries, 1 different; content read 2, equal to the original 0; 0.0 s [('dir', (0, True, None, False), (0, True, '00000000', False))]
+a-rar4-wide.rar: 2 entries, 0 different; content read 2, equal to the original 0; 0.0 s 
+TOTAL 204 fields, entries that differ: 1
+a-max.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.5 s 
+a-notsolid.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.6 s 
+a-plainhead.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.6 s 
+a-ppmd.7z: 10 entries, 0 different; content read 1, equal to the original 1; not read: packing method PPMD is not read; 0.0 s 
+a-rar5-best.rar: 11 entries, 0 different; content read 2, equal to the original 2; not read: RAR's own packing method is not unpacked; 0.0 s 
+a-rar5-hpass.rar: not read: the table of contents is encrypted: not even the file names can be read without the password
+a-rar5-normal.rar: 11 entries, 0 different; content read 2, equal to the original 2; not read: RAR's own packing method is not unpacked; 0.0 s 
+TOTAL 248 fields, entries that differ: 0
+a-aes.7z: 10 entries, 0 different; content read 1, equal to the original 1; not read: encrypted; 0.0 s 
+a-aeshead.7z: not read: the table of contents is encrypted: not even the file names can be read without the password
+a-arm.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.9 s 
+a-arm64.7z: 10 entries, 0 different; content read 1, equal to the original 1; not read: packing method ARM64 is not read; 0.3 s 
+a-bcj.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.6 s 
+a-bcj2.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.4 s 
+a-bzip2.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.9 s 
+TOTAL 240 fields, entries that differ: 0
+a-copy.7z: 10 entries, 0 different; content read 8, equal to the original 8; 0.2 s 
+a-default.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.8 s 
+a-deflate.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.4 s 
+a-deflate64.7z: 10 entries, 0 different; content read 1, equal to the original 1; not read: packing method Deflate64 is not read; 0.0 s 
+a-delta.7z: 10 entries, 0 different; content read 8, equal to the original 8; 3.4 s 
+a-lzma.7z: 10 entries, 0 different; content read 8, equal to the original 8; 2.2 s 
+a-lzma2.7z: 10 entries, 0 different; content read 8, equal to the original 8; 1.9 s 
+TOTAL 280 fields, entries that differ: 0

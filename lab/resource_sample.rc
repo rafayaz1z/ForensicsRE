@@ -1,0 +1,10 @@
+// LAB ONLY (reva-final-10, G14): our own resources for tests/data/final10/resources.xz
+//   x86_64-w64-mingw32-windres -c 65001 resource_sample.rc r.o; x86_64-w64-mingw32-gcc -s -nostdlib -Wl,-e,start -o resources.exe s.c r.o
+#include <windows.h>
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+1 MENU { POPUP "&File" { MENUITEM "&Open...", 101  MENUITEM SEPARATOR  POPUP "&Recent" { MENUITEM "one", 102 } }  MENUITEM "&Help", 103 }
+2 MENUEX { POPUP "&Tools", 200 { MENUITEM "Search", 201, MFT_STRING, MFS_CHECKED  POPUP "More", 202 { MENUITEM "Deep", 203 } } MENUITEM "End", 204 }
+3 DIALOG 0, 0, 200, 100 STYLE WS_POPUP | WS_CAPTION CAPTION "Old form" FONT 8, "MS Shell Dlg" { LTEXT "Your name:", 301, 5, 5, 60, 10  EDITTEXT 302, 70, 5, 60, 12  PUSHBUTTON "OK", 1, 5, 50, 40, 14 }
+4 DIALOGEX 0, 0, 200, 100 STYLE WS_POPUP | WS_CAPTION | DS_SETFONT CAPTION "New form ä" FONT 9, "Segoe UI", 400, 0, 1 { CONTROL "Start now", 401, "BUTTON", BS_DEFPUSHBUTTON, 5, 5, 60, 14  ICON 9, 402, 5, 30, 20, 20 }
+5 ACCELERATORS { "O", 101, VIRTKEY, CONTROL  VK_F1, 103, VIRTKEY }
+STRINGTABLE { 1, "first text"  2, "second text"  17, "in the next table" }

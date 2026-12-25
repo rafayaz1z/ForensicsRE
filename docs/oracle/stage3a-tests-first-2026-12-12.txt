@@ -1,0 +1,432 @@
+Tests first for Stage 3 checkpoint 3a (findings notebook), run on 2026-12-12 on Windows 11, Python 3.14.6, on the OLD code (commit 127a7f4 plus the new test file and the old-format sample tests/data/findings_stage1_sample.jsonl). Command: py -3.14 -m unittest discover -s tests
+
+.......................................................................................................................................................................................................................................................................................................................................EEE.FEFEEFEEEEE.EEEEEEEEEEEEEEEEEEE..
+======================================================================
+ERROR: test_add_never_rewrites_existing_bytes (test_stage3a_findings.AddAfterDamageTests.test_add_never_rewrites_existing_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 137, in test_add_never_rewrites_existing_bytes
+    store.add("New")
+    ~~~~~~~~~^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\findings.py", line 58, in add
+    id=f"F{len(self.all()) + 1:04d}",
+               ~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\findings.py", line 46, in all
+    out.append(Finding(**json.loads(line)))
+                         ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_append_after_a_half_last_line_starts_a_new_line (test_stage3a_findings.AddAfterDamageTests.test_append_after_a_half_last_line_starts_a_new_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 128, in test_append_after_a_half_last_line_starts_a_new_line
+    new = store.add("After the power cut")
+  File "D:\ForensicsRE\forensicsre\core\findings.py", line 58, in add
+    id=f"F{len(self.all()) + 1:04d}",
+               ~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\findings.py", line 46, in all
+    out.append(Finding(**json.loads(line)))
+                         ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 26 (char 25)
+
+======================================================================
+ERROR: test_next_id_counts_unreadable_lines (test_stage3a_findings.AddAfterDamageTests.test_next_id_counts_unreadable_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 124, in test_next_id_counts_unreadable_lines
+    self.assertEqual(store.add("New").id, "F0004")
+                     ~~~~~~~~~^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\findings.py", line 58, in add
+    id=f"F{len(self.all()) + 1:04d}",
+               ~~~~~~~~^^
+  File "D:\ForensicsRE\forensicsre\core\findings.py", line 46, in all
+    out.append(Finding(**json.loads(line)))
+                         ~~~~~~~~~~^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\json\decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_finding_dataclass_keeps_old_positional_order (test_stage3a_findings.AddValidationTests.test_finding_dataclass_keeps_old_positional_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 250, in test_finding_dataclass_keeps_old_positional_order
+    self.assertIsNone(f.corrects)
+                      ^^^^^^^^^^
+AttributeError: 'Finding' object has no attribute 'corrects'
+
+======================================================================
+ERROR: test_add_with_tags_event_time_and_correction (test_stage3a_findings.CliTests.test_add_with_tags_event_time_and_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 272, in test_add_with_tags_event_time_and_correction
+    code, out, _ = self.run_cli("finding", "add", "--case", "C3A", "--title", "Fixed", "--corrects", "F0001",
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                "--tags", "manual", "usb", "--event-time", "2026-12-01T10:00:00+00:00")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 264, in run_cli
+    code = cli.main(["--root", str(self.root), *argv])
+  File "D:\ForensicsRE\forensicsre\cli.py", line 204, in main
+    args = build_parser().parse_args(argv)
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2009, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2782, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2769, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_bad_values_give_a_clear_error_and_save_nothing (test_stage3a_findings.CliTests.test_bad_values_give_a_clear_error_and_save_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 283, in test_bad_values_give_a_clear_error_and_save_nothing
+    code, _, err = self.run_cli("finding", "add", "--case", "C3A", "--title", "x", *extra)
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 264, in run_cli
+    code = cli.main(["--root", str(self.root), *argv])
+  File "D:\ForensicsRE\forensicsre\cli.py", line 204, in main
+    args = build_parser().parse_args(argv)
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2009, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2782, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2769, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_list_filters_and_marks_corrections (test_stage3a_findings.CliTests.test_list_filters_and_marks_corrections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 304, in test_list_filters_and_marks_corrections
+    self.run_cli("finding", "add", "--case", "C3A", "--title", "High one", "--severity", "high", "--tags", "x")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 264, in run_cli
+    code = cli.main(["--root", str(self.root), *argv])
+  File "D:\ForensicsRE\forensicsre\cli.py", line 204, in main
+    args = build_parser().parse_args(argv)
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2009, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2782, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2769, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_show (test_stage3a_findings.CliTests.test_show)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 290, in test_show
+    self.run_cli("finding", "add", "--case", "C3A", "--title", "Fixed", "--corrects", "F0001")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 264, in run_cli
+    code = cli.main(["--root", str(self.root), *argv])
+  File "D:\ForensicsRE\forensicsre\cli.py", line 204, in main
+    args = build_parser().parse_args(argv)
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2009, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2782, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\argparse.py", line 2769, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_correction_must_point_to_an_existing_readable_finding (test_stage3a_findings.CorrectionTests.test_correction_must_point_to_an_existing_readable_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 156, in test_correction_must_point_to_an_existing_readable_finding
+    store.add("Fix", corrects="F0099")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: FindingStore.add() got an unexpected keyword argument 'corrects'
+
+======================================================================
+ERROR: test_correction_points_to_the_old_finding (test_stage3a_findings.CorrectionTests.test_correction_points_to_the_old_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 145, in test_correction_points_to_the_old_finding
+    fix = store.add("Corrected: the right title", severity="low", corrects=old.id)
+TypeError: FindingStore.add() got an unexpected keyword argument 'corrects'
+
+======================================================================
+ERROR: test_corrects_must_be_text_or_absent_on_read (test_stage3a_findings.CorrectionTests.test_corrects_must_be_text_or_absent_on_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 174, in test_corrects_must_be_text_or_absent_on_read
+    _, problems = store.read()
+                  ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_the_old_finding_is_never_changed (test_stage3a_findings.CorrectionTests.test_the_old_finding_is_never_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 164, in test_the_old_finding_is_never_changed
+    store.add("Fix", corrects="F0001")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: FindingStore.add() got an unexpected keyword argument 'corrects'
+
+======================================================================
+ERROR: test_bad_id (test_stage3a_findings.DamagedLineTests.test_bad_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 101, in test_bad_id
+    self.check(line(id="X2"), "id")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_bad_utf8 (test_stage3a_findings.DamagedLineTests.test_bad_utf8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 82, in test_bad_utf8
+    self.check(b'{"id": "F0002", "title": "\xff\xfe"}', "not valid UTF-8")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_blank_lines_are_not_problems (test_stage3a_findings.DamagedLineTests.test_blank_lines_are_not_problems)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 105, in test_blank_lines_are_not_problems
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_half_line_from_a_power_cut (test_stage3a_findings.DamagedLineTests.test_half_line_from_a_power_cut)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 79, in test_half_line_from_a_power_cut
+    self.check(line(id="F0002")[:40], "not valid JSON")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_json_but_not_an_object (test_stage3a_findings.DamagedLineTests.test_json_but_not_an_object)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 76, in test_json_but_not_an_object
+    self.check("[1, 2, 3]", "not a JSON object")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_missing_file_is_empty (test_stage3a_findings.DamagedLineTests.test_missing_file_is_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 109, in test_missing_file_is_empty
+    self.assertEqual(FindingStore(self.tmp / "none.jsonl").read(), ([], []))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_missing_required_field (test_stage3a_findings.DamagedLineTests.test_missing_required_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 85, in test_missing_required_field
+    self.check(line(id="F0002", title=DROP), "missing field 'title'")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_not_json (test_stage3a_findings.DamagedLineTests.test_not_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 73, in test_not_json
+    self.check("this is not json {", "not valid JSON")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_problem_does_not_echo_the_whole_line (test_stage3a_findings.DamagedLineTests.test_problem_does_not_echo_the_whole_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 113, in test_problem_does_not_echo_the_whole_line
+    _, problems = store.read()
+                  ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_unknown_field (test_stage3a_findings.DamagedLineTests.test_unknown_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 88, in test_unknown_field
+    self.check(line(id="F0002", colour="red"), "unknown field 'colour'")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_wrong_confidence (test_stage3a_findings.DamagedLineTests.test_wrong_confidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 94, in test_wrong_confidence
+    self.check(line(id="F0002", confidence="sure"), "confidence")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_wrong_severity (test_stage3a_findings.DamagedLineTests.test_wrong_severity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 91, in test_wrong_severity
+    self.check(line(id="F0002", severity="severe"), "severity")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_wrong_type (test_stage3a_findings.DamagedLineTests.test_wrong_type)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 97, in test_wrong_type
+    self.check(line(id="F0002", tags="manual"), "'tags' must be a list of text")
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 65, in check
+    findings, problems = store.read()
+                         ^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+ERROR: test_bad_filter_values (test_stage3a_findings.FilterTests.test_bad_filter_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 225, in test_bad_filter_values
+    self.store.filter(severity="severe")
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'filter'
+
+======================================================================
+ERROR: test_filters (test_stage3a_findings.FilterTests.test_filters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 216, in test_filters
+    self.assertEqual(self.ids(), ["F0001", "F0002", "F0003"])
+                     ~~~~~~~~^^
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 213, in ids
+    return [f.id for f in self.store.filter(**kw)]
+                          ^^^^^^^^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'filter'
+
+======================================================================
+ERROR: test_get (test_stage3a_findings.FilterTests.test_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 230, in test_get
+    self.assertEqual(self.store.get("F0002").title, "b")
+                     ^^^^^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'get'
+
+======================================================================
+ERROR: test_manual_finding_with_non_latin_text (test_stage3a_findings.OldFileTests.test_manual_finding_with_non_latin_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 198, in test_manual_finding_with_non_latin_text
+    f = FindingStore(OLD_FILE).get("F0010")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'get'
+
+======================================================================
+ERROR: test_old_file_reads_completely (test_stage3a_findings.OldFileTests.test_old_file_reads_completely)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 182, in test_old_file_reads_completely
+    findings, problems = FindingStore(OLD_FILE).read()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FindingStore' object has no attribute 'read'
+
+======================================================================
+FAIL: test_event_time_must_be_iso_8601 (test_stage3a_findings.AddValidationTests.test_event_time_must_be_iso_8601)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 238, in test_event_time_must_be_iso_8601
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_tags_and_not_checked_must_be_text (test_stage3a_findings.AddValidationTests.test_tags_and_not_checked_must_be_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 243, in test_tags_and_not_checked_must_be_text
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_list_and_show_survive_a_damaged_line (test_stage3a_findings.CliTests.test_list_and_show_survive_a_damaged_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3a_findings.py", line 319, in test_list_and_show_survive_a_damaged_line
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 364 tests in 17.839s
+
+FAILED (failures=3, errors=30)

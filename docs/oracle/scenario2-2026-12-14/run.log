@@ -1,0 +1,119 @@
+== commit: 10fb72c; Python 3.14.4; The Sleuth Kit ver 4.12.1; OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+== build log
+V1 ext4: 60 documents encrypted to .locked, 3 notes, log line
+V2 FAT32: archive x.zip 21346 bytes written then deleted (zip header at byte 1470308352)
+image scenario2.img 2147483648 bytes sha256 20a8f72a14df1cfbde33ec3b5839ee0843f3b640e4bde555620ed8be5983c635; 129 ground-truth items
+== Sleuth Kit
+Sleuth Kit 4.12.1: 74 entries {'folder': 6, 'file': 67, 'deleted file': 1}; image sha256 20a8f72a14df1cfbde33ec3b5839ee0843f3b640e4bde555620ed8be5983c635
+left out at sector 2048: {'virtual or orphan': 1, 'volume label': 0, 'named stream': 0}
+left out at sector 2869248: {'virtual or orphan': 4, 'volume label': 1, 'named stream': 0}
+== ForensicsRE
+Case DEMO-B created at ~/forensicsre-6e3/src-demo-10fb72c/cases/DEMO-B
+Authorization recorded in the custody log.
+E001 added: ~/forensicsre-6e3/demo-b-10fb72c/scenario2.img
+  size   2147483648 bytes
+  sha256 20a8f72a14df1cfbde33ec3b5839ee0843f3b640e4bde555620ed8be5983c635
+  md5    9551730e8c195187a4d8c44a4872adad
+Analyzing E001 with Disk images v0.7.0 (static: the file is read, never run)...
+
+Disk image: MBR, 2 partitions.
+Size: 2,147,483,648 bytes (4,194,304 sectors of 512 bytes).
+MBR boot signature: present; disk signature c3a459b1
+Partitions:
+  MBR 1: sectors 2048 to 2869247 (1,400.0 MiB), type 0x83 (Linux)
+  MBR 2: sectors 2869248 to 4098047 (600.0 MiB), type 0x0C (FAT32 (LBA))
+Unpartitioned space of 1 MiB or more:
+  sectors 4098048 to 4194303 (47.0 MiB)
+Carving: 1 possible file in 2 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 2: FAT32, label "STAGE", serial 4D63-28FE; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (153288 free in the FAT that was read).
+  Files 1, folders 0, deleted entries 1, extracted 1; FAT copies: same.
+ext4 volume in partition MBR 1: block size 4096, 11 groups (11 read), 89760 inodes, label "SHARE", UUID 8e6809e6207949d487e6aa1ba8529a55, state cleanly unmounted.
+  Features: has_journal, ext_attr, resize_inode, dir_index, orphan_file, filetype, extent, 64bit, flex_bg, metadata_csum_seed, sparse_super, large_file, huge_file, dir_nlink, extra_isize, metadata_csum.
+  Entries read: 73 (files 66, folders 7, symbolic links 0); extracted 66; files with holes or unwritten parts read as zeros 0; leftover folder entries 0.
+  Checksums: superblock matches; group descriptors 11 match, 0 do not; inodes 73 match, 0 do not.
+Encrypted-file check (extracted files only): 60 checked, 7 under 512 bytes, 0 not extracted; high entropy without a known file header 60 (most common extension '.locked': 60); known formats with high entropy 0; possible ransom notes 3; see the encrypted-files finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: medium
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006
+Full report:    ~/forensicsre-6e3/src-demo-10fb72c/cases/DEMO-B/work/E001-disk-001.json
+
+real	0m6.502s
+user	0m5.981s
+sys	0m0.508s
+F0005  medium   disk       Possible encrypted files: 60 high-entropy files without a known header, 60 ending in .locked, 3 possible ransom notes
+Case DEMO-B: answer from the rule table and the guides (no AI).
+Guide ransomware (pack starter-guides 0.3.1): "Signs that point to ransomware"
+  Why this guide: words in the finding title "ransom" in finding F0005.
+  Meaning: "Something in the case looks like part of a ransomware attack: a ransom note, deleting backups or shadow copies, or a pattern of encrypting many files. One sign alone does not show that an attack happened."
+  Step 1: "Keep the evidence untouched and record what was found first; do not try to decrypt files on the original disk."
+  Step 2: "Look for the note, the list of changed files and their dates, and the program that ran first."
+  Step 3: "Check memory and network recordings if they exist (data theft often happens before encryption)."
+  Step 4: "Write down which signs were seen and which were only expected but not found."
+  Limit: "Backup tools and administrators also delete shadow copies."
+  Limit: "A note-like text inside a program is a string match, not a seen attack."
+Suggestion: "Ransomware Investigator" (add-on ransomware)
+  Reason: words in the finding title "ransom" in finding F0005 (guide ransomware).
+  What it would do: "Joins disk, memory and network clues about a ransomware attack"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Memory" (add-on memory)
+  Reason: words in the finding title "ransom" in finding F0005 (guide ransomware).
+  What it would do: "Looks inside RAM copies (limited, grows with Version Packs)"
+  Risk: Reads copies of the evidence only; it does not change the evidence. Memory copies can be very large.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Network" (add-on network)
+  Reason: words in the finding title "ransom" in finding F0005 (guide ransomware).
+  What it would do: "Reads recorded traffic and finds suspicious connections"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Already run in this case, so not suggested again: add-on disk (findings F0001, F0002, F0003, F0004, F0005, F0006).
+Findings used:
+F0005 (medium, confidence medium): "Possible encrypted files: 60 high-entropy files without a known header, 60 ending in .locked, 3 possible ransom notes"
+    not checked: "only files the disk analysis extracted were checked: files not extracted (size or count limits, NTFS compressed or encrypted $DATA, deleted files) were not checked"
+    not checked: "entropy was measured on the first 64 KiB only; files encrypted only in part, or whose header was kept, may not be seen"
+    not checked: "file headers were compared with a fixed list; a format not on the list with high entropy is counted as [U+0022]no known header[U+0022]"
+    not checked: "encrypted containers, password-protected archives and backups made on purpose by a user look the same; the check does not say who encrypted the files or when"
+    not checked: "the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)"
+Finding ids used: F0005
+  2026-12-14 13:53:26.330324  modified      /docs/finance/bundle_03.zip.locked  [ext inode, UTC, E001]
+Finding saved: F0007
+Timeline: ~/forensicsre-6e3/src-demo-10fb72c/cases/DEMO-B/work/timeline-001.csv
+
+TOTAL: equal 294, only Sleuth Kit 0, only ours 4; differences by reason: {'root folder: fls -m does not list it': 4}
+Timeline oracle: ours (cases/DEMO-B/work/timeline-001.csv) against Sleuth Kit The Sleuth Kit ver 4.12.1 fls -m and mactime
+Partitions read by Sleuth Kit: [1048576, 1469054976]; our volumes: {'partition MBR 1': 1048576, 'partition MBR 2': 1469054976}
+Sleuth Kit body times: 294 (left out: {'virtual or orphan': 5, 'volume label': 1}); mactime lines: 81
+Our times compared: 298 (FAT, NTFS, ext; ext 'deleted' and picture times have no body field)
+Deleted FAT short names whose lost first character we show as '?' (Sleuth Kit: '_'), compared with '_': 0 times
+
+== volume at byte 1048576: equal 288, only Sleuth Kit 0, only ours 4
+  ONLY OURS / A 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+  ONLY OURS / B 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+  ONLY OURS / C 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+  ONLY OURS / M 2026-12-14 13:53:26  [root folder: fls -m does not list it]
+
+== volume at byte 1469054976: equal 6, only Sleuth Kit 0, only ours 0
+
+TOTAL: equal 294, only Sleuth Kit 0, only ours 4; differences by reason: {'root folder: fls -m does not list it': 4}
+ForensicsRE found 66 of 126 planted items. files: 64 of 64 found; 64 of 64 hashes equal; deleted files: 1 of 61 found; no hashes compared; carved files: 1 of 1 found; 1 of 1 hashes equal.
+Against Sleuth Kit: 67 of 67 files with the same path, 67 of 67 compared hashes equal; folders 6 of 6; deleted 1 of 1.
+Planted actions (indicators): 2 found, 1 missed, 0 wrong, of 3.
+Comparison sheet: work/E001-accuracy-001.md.
+Findings saved: F0008
+Comparison sheet: ~/forensicsre-6e3/src-demo-10fb72c/cases/DEMO-B/work/E001-accuracy-001.md
+E001  OK        fingerprints match
+OK: chain intact (9 entries)
+Final fingerprint of the log: 34b3e34419e789363beeceee156df9fe727bdb1bdeb975e524c1c51e3926cfe2
+Report R0001 saved in ~/forensicsre-6e3/src-demo-10fb72c/cases/DEMO-B/reports/R0001
+  report.html  28919 bytes  sha256 ec3e322a84d772b4cd0c998cdb7e053f285a3bc1b2116da6639f97d090359bad
+  report.pdf  71704 bytes  sha256 d774cdfe5564fc4bfdc8740d3143c60d4d4a904a9fca7891709acf7561419e5d
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 10).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+20a8f72a14df1cfbde33ec3b5839ee0843f3b640e4bde555620ed8be5983c635  ~/forensicsre-6e3/demo-b-10fb72c/scenario2.img

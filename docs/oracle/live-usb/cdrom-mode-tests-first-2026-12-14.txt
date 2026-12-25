@@ -1,0 +1,30 @@
+Tests first for the cdrom boot mode (live-usb, 2026-12-14), Windows 11, py -3.14 -m unittest -v tests.test_live_usb, before qemu_boot_test.sh pressed Enter.
+
+test_files_exist_with_unix_line_endings_and_strict_shell (tests.test_live_usb.FilesTests.test_files_exist_with_unix_line_endings_and_strict_shell) ... ok
+test_gitattributes_keeps_lf (tests.test_live_usb.FilesTests.test_gitattributes_keeps_lf) ... ok
+test_any_failed_or_missing_check_fails (tests.test_live_usb.ParserTests.test_any_failed_or_missing_check_fails) ... ok
+test_good_log_passes (tests.test_live_usb.ParserTests.test_good_log_passes) ... ok
+test_noise_and_carriage_returns (tests.test_live_usb.ParserTests.test_noise_and_carriage_returns) ... ok
+test_script_claim_alone_is_not_enough (tests.test_live_usb.ParserTests.test_script_claim_alone_is_not_enough) ... ok
+test_boot_options (tests.test_live_usb.ReadOnlyTests.test_boot_options) ... ok
+test_build_script_has_no_delete_of_outside_paths (tests.test_live_usb.ReadOnlyTests.test_build_script_has_no_delete_of_outside_paths) ... ok
+test_cdrom_mode_presses_enter_and_checks_the_boot (tests.test_live_usb.ReadOnlyTests.test_cdrom_mode_presses_enter_and_checks_the_boot) ... FAIL
+test_legacy_floppy_driver_is_blacklisted (tests.test_live_usb.ReadOnlyTests.test_legacy_floppy_driver_is_blacklisted) ... ok
+test_no_desktop_no_automounter (tests.test_live_usb.ReadOnlyTests.test_no_desktop_no_automounter) ... ok
+test_selftest_and_menu_never_write_a_suspect_disk (tests.test_live_usb.ReadOnlyTests.test_selftest_and_menu_never_write_a_suspect_disk) ... ok
+test_selftest_service_runs_only_when_asked (tests.test_live_usb.ReadOnlyTests.test_selftest_service_runs_only_when_asked) ... ok
+test_udev_rule_sets_every_new_disk_read_only (tests.test_live_usb.ReadOnlyTests.test_udev_rule_sets_every_new_disk_read_only) ... ok
+
+======================================================================
+FAIL: test_cdrom_mode_presses_enter_and_checks_the_boot (tests.test_live_usb.ReadOnlyTests.test_cdrom_mode_presses_enter_and_checks_the_boot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_live_usb.py", line 119, in test_cdrom_mode_presses_enter_and_checks_the_boot
+    self.assertIn("sendkey ret", body)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sendkey ret' not found in '#!/bin/bash\n# Boot-test the live ISO in QEMU, headless, serial console only (runs in the Ubuntu lab VM; no KVM needed).\n#\n#   liveusb/qemu_boot_test.sh ISO OUTDIR [cdrom]\n#\n# Default mode: the kernel and initrd are taken out of the ISO and started by QEMU with the ISO\'s own boot options\n# plus forensicsre.selftest=1, and the ISO is attached as a CD-ROM (live-boot finds it as the removable live medium).\n# This tests the live system, not the bootloader menu. Mode "cdrom" boots the ISO\'s own bootloader instead.\n# Two raw test disks are attached (liveusb/make_test_disk.sh); their SHA-256 must be the same after the boot.\nset -euo pipefail\nISO=$(readlink -f "$1")\nOUT=$(readlink -f "$2")\nMODE=${3:-kernel}\nHERE=$(cd "$(dirname "$0")" && pwd)\nmkdir -p "$OUT"\nbash "$HERE/make_test_disk.sh" "$OUT"\nLOG=$OUT/serial-$MODE.log\n: > "$LOG"\nCOMMON=(-m 2048 -smp 2 -display none -monitor none -no-reboot -serial "file:$LOG"\n        -drive "file=$OUT/disk1.img,format=raw,if=virtio" -drive "file=$OUT/disk2.img,format=raw,if=virtio")\nif [ "$MODE" = "kernel" ]; then\n    xorriso -osirrox on -indev "$ISO" -extract /live/vmlinuz "$OUT/vmlinuz" -extract /live/initrd.img "$OUT/initrd.img" 2>/dev/null\n    APPEND="$(cat "$HERE/bootappend.txt") forensicsre.selftest=1"\n    echo "== boot options: $APPEND"\n    timeout 2400 qemu-system-x86_64 "${COMMON[@]}" -kernel "$OUT/vmlinuz" -initrd "$OUT/initrd.img" \\\n        -append "$APPEND" -cdrom "$ISO" || echo "== qemu exit $?"\nelse\n    timeout 900 qemu-system-x86_64 "${COMMON[@]}" -cdrom "$ISO" -boot d || echo "== qemu exit $?"\nfi\n(cd "$OUT" && sha256sum disk1.img disk2.img > disks-after.sha256)\nif cmp -s "$OUT/disks-before.sha256" "$OUT/disks-after.sha256"; then\n    echo "HOST-CHECK disks-unchanged ok"\nelse\n    echo "HOST-CHECK disks-unchanged FAIL"; diff "$OUT/disks-before.sha256" "$OUT/disks-after.sha256" || true\nfi\npython3 "$HERE/parse_selftest.py" "$LOG"\n'
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.006s
+
+FAILED (failures=1)

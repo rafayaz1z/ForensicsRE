@@ -1,0 +1,27 @@
+vx-12 oracle run, 2026-12-21: our own service check (forensicsre/engines/scan/services.look) against nmap 7.98 -sV (Ubuntu VM),
+target: the owner's practice VM Metasploitable 2, 192.168.20.128 (host-only network). Only greetings; no name, password or command sent.
+Lab check of the Java RMI rule: OpenJDK rmiregistry (Ubuntu VM, port 41099) answered b'N\x00\x0c192.168.10.1\x00\x00\xce\xb2' (the caller's address and port);
+Metasploitable answered b'N\x00\tlocalhost\x00\x00\x04K' (localhost and its own port 1099).
+
+Ours (port, service, product, version, extra | greeting | what was sent):
+23 'telnet' 'Linux telnetd' '' '' | "ÿý\x18ÿý ÿý#ÿý'" | nothing sent
+25 'smtp' 'Postfix smtpd' '' '' | '220 metasploitable.localdomain ESMTP Postfix (Ubuntu)\r\n' | nothing sent
+512 'exec' 'netkit-rsh rexecd' '' '' | '\x01Where are you?\n' | nothing sent
+513 '' '' '' 'not recognised; this port is usually login (rlogin)' | '' | HTTP HEAD request
+514 'shell' 'Netkit rshd' '' '' | '\x01getnameinfo: Temporary failure in name resolution\n' | nothing sent
+1099 'java-rmi' 'GNU Classpath grmiregistry' '' "it calls the caller localhost with its own port 1099; OpenJDK names the caller's real address" | 'N\x00\tlocalhost\x00\x00\x04K' | Java RMI greeting
+6667 '' '' '' '' | 'ERROR :Closing Link: [192.168.20.1] (Throttled: Reconnecting too fast) -Email admin@Metasploitable.LAN for more informat' | nothing sent
+6697 'irc' 'UnrealIRCd' '' 'named from its greeting text only; other IRC servers can greet the same way, and no version is said' | ':irc.Metasploitable.LAN NOTICE AUTH :*** Looking up your hostname...\r\n' | nothing sent
+
+nmap -sV:
+23/tcp   open  telnet   Linux telnetd
+25/tcp   open  smtp     Postfix smtpd
+512/tcp  open  exec     netkit-rsh rexecd
+513/tcp  open  login?
+514/tcp  open  shell    Netkit rshd
+1099/tcp open  java-rmi GNU Classpath grmiregistry
+6667/tcp open  irc      UnrealIRCd
+6697/tcp open  irc      UnrealIRCd
+Nmap done: 1 IP address (1 host up) scanned in 40.78 seconds
+
+Result: 8 of 8 ports name the same service and product (513: neither tool knows it; rlogin needs a user name to go on, which we never send). No versions: neither tool sees one in these greetings.

@@ -1,0 +1,7 @@
+{
+  "id": "capabilities-core",
+  "type": "rule",
+  "name": "Core capability rules",
+  "version": "0.1.0",
+  "description": "About 40 rules that turn imports, strings, sections and structure checks of Windows (PE) and Linux (ELF) programs into plain statements of what a program can do, with MITRE ATT&CK technique IDs. Capabilities, not verdicts: normal software has many of them too."
+}

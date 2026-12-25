@@ -1,0 +1,2 @@
+# Evidence copies: keep every byte, so the SHA-256 stays the same in every working copy.
+*.log -text

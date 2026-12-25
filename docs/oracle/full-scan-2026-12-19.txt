@@ -1,0 +1,16 @@
+va-24 scanner-report, real runs on the Ubuntu 26.04.1 lab VM (192.168.10.137), 2026-12-19
+
+run.py vuln run --profile quick --ssh NAME --sudo                              16 results (1 medium, 6 low, 9 info), 36 seconds
+run.py vuln run --profile normal --ssh NAME --sudo --list OVAL --data INDEX    40 results (1 medium, 26 low, 13 info)
+  medium: no rule of the firewall stops incoming connections
+  low:    weak MACs of the SSH server, four groups of CIS settings, 29 possible CVE entries for OpenSSH by version,
+          installed packages with a newer, repaired version
+  info:   what was counted and what differs without a severity
+The first try of the second command was stopped by a time limit of the lab shell (110 seconds) while other test runs were
+using the computer; the repeat ran to its end. Profile full was not run.
+
+There is no second tool here: the parts were compared one by one before (nmap, openssl, ssh-audit, OpenSCAP, the VM's own
+commands, rpm, dnf). A comparison of the whole result with OpenVAS is still missing (see va-23).
+
+2026-12-20: run.py vuln run --profile full --ssh NAME --sudo --list OVAL --data INDEX --rate 400   41 findings (1 medium, 26 low, 13 info, 1 summary)
+  All 65,535 TCP ports: 1 open (22); nmap -sT -p- on the VM's own address gives the same one. 18 minutes: Windows waits about two seconds on every closed port.

@@ -1,0 +1,62 @@
+{
+ "msoc_rc4cryptoapi_password.doc": {
+  "password": "Password1234_",
+  "file_sha256": "9c5217bea80fb1a7811ad7709dd9bb35f6c639bac7154580dd4c99d54e1fc0e0",
+  "lock": "RC4 with the CryptoAPI, 128 bits",
+  "streams": {
+   "worddocument": "3ef8bb8d977b760a6633fafef02300794129d9e4ea7140004d98d62268cb9284",
+   "1table": "c4e069806fc4e7f57245f700850fb2456311f1415128853fab123c1b606c7733"
+  }
+ },
+ "poi_password_password_cryptoapi.doc": {
+  "password": "password",
+  "file_sha256": "f2d0dc59ad7ec2356695ad5dc550057052a4017d5f1eb46e887297f5089896fb",
+  "lock": "RC4 with the CryptoAPI, 128 bits",
+  "streams": {
+   "worddocument": "a0e33239b0b67ae164d74278102961205d72937a9674d2325b58148faffc3272",
+   "1table": "6c4318b36c08fbd64c643bea07695b1be52af2f53d005298118bffe654da9764",
+   "data": "ce9062485860c877c5174155e759f5af64c3d8d8e7d109588cd48c8cf3b056ad"
+  }
+ },
+ "poi_password_tika_binaryrc4.doc": {
+  "password": "tika",
+  "file_sha256": "9231e724bb17a2e5f74815728d90b06e15684cf5fb2443a6fa24deebd33be952",
+  "lock": "RC4, 40 bits",
+  "streams": {
+   "worddocument": "21e2ddced1aa1427440eef5b58846481fb0aef8c3a132c6998af3da929f97399",
+   "1table": "4f52bfdc805fc68dc0c6e0383d93a952b436acc94a55088af586b44c072f3515"
+  }
+ },
+ "msoc_rc4cryptoapi_password.ppt": {
+  "password": "Password1234_",
+  "file_sha256": "17a57bcbe7cb517c088410fed763ccc58b9b10d23258571c1ab67830d2591a49",
+  "lock": "RC4 with the CryptoAPI, 128 bits",
+  "streams": {
+   "powerpoint document": "1c9460f8891ef6d736be54da4d43e530bd2c2410d1a196dfac0bfc1e82f9c6b3"
+  }
+ },
+ "poi_Password_Protected-hello.ppt": {
+  "password": "hello",
+  "file_sha256": "8d0dd9f53317a720687cf5234af0c021fab665194b09b9bb56a3f71b495bf45a",
+  "lock": "RC4 with the CryptoAPI, 40 bits",
+  "streams": {
+   "powerpoint document": "e645f2100ee7b3f8aa202d8e62587b818b2baa2d7d9dfeff20b15615ff5bcaf9"
+  }
+ },
+ "poi_Password_Protected-np-hello.ppt": {
+  "password": "hello",
+  "file_sha256": "c722abeb35a155040e49dd0963a360928050aca2419d46e3210e7fbd18f120d3",
+  "lock": "RC4 with the CryptoAPI, 40 bits",
+  "streams": {
+   "powerpoint document": "8822f3075a092c492f79ca0a120dfb649976b91a269855f9f8a9636deb224465"
+  }
+ },
+ "poi_Password_Protected-56-hello.ppt": {
+  "password": "hello",
+  "file_sha256": "b2f7f4881af9b3ac11a941b4496478ff4b219288774a268741785f88a29b6cb1",
+  "lock": "RC4 with the CryptoAPI, 56 bits",
+  "streams": {
+   "powerpoint document": "9644445d30788cb2cd8ed24f049400f575337724819b8be67e82d90181d388ad"
+  }
+ }
+}

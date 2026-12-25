@@ -1,0 +1,39 @@
+suspect-ext4.img: needs_recovery is set (Journal start: 1)
+WARNING: Number of clusters for 32 bit FAT is less then suggested minimum.
+/home/labuser/forensicsre-6e3/l935-kernel/suspect-ntfs.img is not a block device.
+mkntfs forced anyway.
+The sector size was not specified for /home/labuser/forensicsre-6e3/l935-kernel/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 512 bytes.
+The partition start sector was not specified for /home/labuser/forensicsre-6e3/l935-kernel/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of sectors per track was not specified for /home/labuser/forensicsre-6e3/l935-kernel/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of heads was not specified for /home/labuser/forensicsre-6e3/l935-kernel/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+To boot from a device, Windows needs the 'partition start sector', the 'sectors per track' and the 'number of heads' to be set.
+Windows will not be able to boot from this device.
+31d91d80e2a8f38f6437b2905c3128825ebf32b146fcaa1b16658f0ae1794cff  disk1.img
+55c4ab17661615162c366f084d75f7664a4611b9be6f00e985e4170a74d2bb33  disk2.img
+9208c4030f4be15386e1cb06b956923b8e7780259221be986282e8b5adf04fc7  suspect-ext4.img
+5ebd003daa725d91ea8b84cc79da062744e3195a1a3880b556283e251273f5d3  suspect-fat.img
+8b70c3f3e4e959af118b34c92f0c412c6a199447368bfa1f8627427e9b73a0f4  suspect-ntfs.img
+== boot options: boot=live components live-media=/dev/disk/by-label/@LABEL@ nopersistence username=examiner hostname=forensicsre locales=en_US.UTF-8 printk.devkmsg=on console=tty0 console=ttyS0,115200n8 forensicsre.selftest=1
+HOST-CHECK disks-unchanged ok
+HOST-CHECK suspects-unchanged ok suspect-ext4 before=9208c4030f4be15386e1cb06b956923b8e7780259221be986282e8b5adf04fc7 after=9208c4030f4be15386e1cb06b956923b8e7780259221be986282e8b5adf04fc7
+HOST-CHECK suspects-unchanged ok suspect-fat before=5ebd003daa725d91ea8b84cc79da062744e3195a1a3880b556283e251273f5d3 after=5ebd003daa725d91ea8b84cc79da062744e3195a1a3880b556283e251273f5d3
+HOST-CHECK suspects-unchanged ok suspect-ntfs before=8b70c3f3e4e959af118b34c92f0c412c6a199447368bfa1f8627427e9b73a0f4 after=8b70c3f3e4e959af118b34c92f0c412c6a199447368bfa1f8627427e9b73a0f4
+guard: first FRE-GUARD line at 8.868035 s, first mount of an sd/vd disk at 44.344429 s; disks mounted: ['vda']; mounted before the guard: none
+GUARD ORDER RESULT: PASS
+  release: ok commit=935dd72 sha256=4f83d54d8e000cf37b40e978ee979e658c39abd8ac929dff8f83fdd4b66bc3cf built=20261214-133138
+  ro: ok sda ro=1
+  ro: ok sdb ro=1
+  ro: ok sdd ro=1
+  ro: ok vda ro=1
+  ro: ok vdb ro=1
+  write-refused: ok vda (dd: error writing '/dev/vda': Operation not permitted )
+  mount-ro: ok vda options=ro,relatime,norecovery
+  touch-refused: ok vda
+  no-swap: ok
+  start: ok ForensicsRE 0.1.0; python 3.13.5
+  image-copy: ok vda sha256=31d91d80e2a8f38f6437b2905c3128825ebf32b146fcaa1b16658f0ae1794cff
+  analyze: ok findings=1
+  report: ok R0001
+  custody: ok Final fingerprint of the log: afecb13adb7d2314b12919d200b40ef9e18fb607ef2f15338ddb99d43634a2f5
+begin seen: True; script says: PASS; missing: none; failed: none; read-only disks: ['sda', 'sdb', 'sdd', 'vda', 'vdb']
+BOOT TEST RESULT: PASS

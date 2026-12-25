@@ -1,0 +1,27 @@
+Small FAT32 note: edited tests/test_stage4b_fat.py on a copy of ef454a8
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s.............................................................................................................................................................................F....................
+======================================================================
+FAIL: test_small_fat32_is_a_note_not_a_problem (test_stage4b_fat.BootSectorTests.test_small_fat32_is_a_note_not_a_problem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\old-4b2\tests\test_stage4b_fat.py", line 107, in test_small_fat32_is_a_note_not_a_problem
+    self.assertEqual(res["bpb"]["problems"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['the boot sector has the FAT32 layout but[74 chars]es)'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'the boot sector has the FAT32 layout but its 39352 clusters make it FAT16; read as FAT32 (the layout the sector uses)'
+
++ []
+- ['the boot sector has the FAT32 layout but its 39352 clusters make it FAT16; '
+-  'read as FAT32 (the layout the sector uses)']
+
+----------------------------------------------------------------------
+Ran 899 tests in 143.895s
+
+FAILED (failures=1, skipped=2)

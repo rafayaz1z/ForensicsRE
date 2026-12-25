@@ -1,0 +1,373 @@
+{
+ "format": "forensicsre-checks/1",
+ "checks": [
+  {
+   "id": "cert.expired",
+   "title": "The certificate has run out",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.days",
+    "below": 0
+   },
+   "show": [
+    "tlsinfo.certificate.subject",
+    "tlsinfo.certificate.issuer",
+    "tlsinfo.certificate.not_before",
+    "tlsinfo.certificate.not_after"
+   ],
+   "cwe": [
+    "CWE-298"
+   ],
+   "source": "RFC 5280 section 4.1.2.5",
+   "fix": "Renew the certificate.",
+   "not_checked": "whether the clock of this computer is right"
+  },
+  {
+   "id": "cert.expires-soon",
+   "title": "The certificate runs out within 30 days",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "fact": "tlsinfo.certificate.days",
+      "above": -1
+     },
+     {
+      "fact": "tlsinfo.certificate.days",
+      "below": 30
+     }
+    ]
+   },
+   "show": [
+    "tlsinfo.certificate.subject",
+    "tlsinfo.certificate.issuer",
+    "tlsinfo.certificate.not_before",
+    "tlsinfo.certificate.not_after"
+   ],
+   "source": "RFC 5280 section 4.1.2.5",
+   "fix": "Renew the certificate in time.",
+   "not_checked": "whether it is renewed automatically"
+  },
+  {
+   "id": "cert.not-yet",
+   "title": "The certificate is not valid yet",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.started",
+    "true": false
+   },
+   "show": [
+    "tlsinfo.certificate.subject",
+    "tlsinfo.certificate.issuer",
+    "tlsinfo.certificate.not_before",
+    "tlsinfo.certificate.not_after"
+   ],
+   "source": "RFC 5280 section 4.1.2.5",
+   "fix": "Check the clock of the server or the certificate.",
+   "not_checked": "whether the clock of this computer is right"
+  },
+  {
+   "id": "cert.self-signed",
+   "title": "The certificate is signed by itself",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.self_signed",
+    "true": true
+   },
+   "show": [
+    "tlsinfo.certificate.subject",
+    "tlsinfo.certificate.issuer",
+    "tlsinfo.certificate.not_before",
+    "tlsinfo.certificate.not_after"
+   ],
+   "cwe": [
+    "CWE-295"
+   ],
+   "source": "CWE-295",
+   "fix": "Use a certificate of an issuer that the clients know.",
+   "not_checked": "whether the clients know this certificate in another way"
+  },
+  {
+   "id": "cert.not-trusted",
+   "title": "The certificate does not lead to an issuer that this computer trusts",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "fact": "tlsinfo.certificate.self_signed",
+      "true": false
+     },
+     {
+      "fact": "tlsinfo.certificate.trusted",
+      "true": false
+     }
+    ]
+   },
+   "show": [
+    "tlsinfo.certificate.subject",
+    "tlsinfo.certificate.issuer",
+    "tlsinfo.certificate.chain"
+   ],
+   "cwe": [
+    "CWE-295"
+   ],
+   "source": "RFC 5280 section 6",
+   "fix": "Send the whole chain; use an issuer that the clients know.",
+   "not_checked": "whether the clients have another trust list; missing certificates are not fetched"
+  },
+  {
+   "id": "cert.chain-broken",
+   "title": "A certificate of the chain was not signed by the next one",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "medium",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.links_fit",
+    "true": false
+   },
+   "show": [
+    "tlsinfo.certificate.chain"
+   ],
+   "source": "RFC 5280 section 6",
+   "fix": "Send the right chain.",
+   "not_checked": "kinds of signatures that the tool does not know count as not fitting"
+  },
+  {
+   "id": "cert.rsa-small",
+   "title": "The RSA key of the certificate is shorter than 2,048 bits",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "fact": "tlsinfo.certificate.key_kind",
+      "equals": "RSA"
+     },
+     {
+      "fact": "tlsinfo.certificate.key_bits",
+      "below": 2048
+     }
+    ]
+   },
+   "show": [
+    "tlsinfo.certificate.key_kind",
+    "tlsinfo.certificate.key_bits"
+   ],
+   "cwe": [
+    "CWE-326"
+   ],
+   "source": "NIST SP 800-131A",
+   "fix": "Make a new key of 2,048 bits or more.",
+   "not_checked": "whether the key is used elsewhere"
+  },
+  {
+   "id": "cert.ec-small",
+   "title": "The EC key of the certificate is shorter than 224 bits",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "fact": "tlsinfo.certificate.key_kind",
+      "equals": "EC"
+     },
+     {
+      "fact": "tlsinfo.certificate.key_bits",
+      "below": 224
+     }
+    ]
+   },
+   "show": [
+    "tlsinfo.certificate.key_kind",
+    "tlsinfo.certificate.key_bits"
+   ],
+   "cwe": [
+    "CWE-326"
+   ],
+   "source": "NIST SP 800-131A",
+   "fix": "Make a new key, for example P-256.",
+   "not_checked": "whether the key is used elsewhere"
+  },
+  {
+   "id": "cert.old-hash",
+   "title": "The certificate is signed with MD5 or SHA-1",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.hash",
+    "in": [
+     "md2",
+     "md5",
+     "sha1"
+    ]
+   },
+   "show": [
+    "tlsinfo.certificate.hash",
+    "tlsinfo.certificate.issuer"
+   ],
+   "cwe": [
+    "CWE-328"
+   ],
+   "source": "RFC 9155; CWE-328",
+   "fix": "Get a new certificate with SHA-256.",
+   "not_checked": "a certificate that signs itself: its own signature protects nothing anyway"
+  },
+  {
+   "id": "cert.other-name",
+   "title": "The certificate is for another name",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.name_fits",
+    "true": false
+   },
+   "show": [
+    "tlsinfo.certificate.names"
+   ],
+   "cwe": [
+    "CWE-297"
+   ],
+   "source": "RFC 6125",
+   "fix": "Get a certificate with the name that clients use.",
+   "not_checked": "other names of the same server (only the name given with --name)"
+  },
+  {
+   "id": "cert.no-names",
+   "title": "The certificate has no list of names (only a subject)",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.names",
+    "empty": true
+   },
+   "show": [
+    "tlsinfo.certificate.subject"
+   ],
+   "source": "RFC 6125; browsers no longer read the subject",
+   "fix": "Get a certificate with subjectAltName.",
+   "not_checked": "nothing more"
+  },
+  {
+   "id": "cert.debian-weak-key",
+   "title": "The key of the certificate is one of Debian's weak OpenSSL keys of 2008",
+   "family": "cert",
+   "type": "active",
+   "scope": "service",
+   "severity": "high",
+   "confidence": "high",
+   "requires": {
+    "facts": [
+     "tlsinfo.certificate"
+    ]
+   },
+   "when": {
+    "fact": "tlsinfo.certificate.debian_weak",
+    "equals": "weak"
+   },
+   "show": [
+    "tlsinfo.certificate.subject",
+    "tlsinfo.certificate.key_kind",
+    "tlsinfo.certificate.key_bits",
+    "tlsinfo.certificate.sha256"
+   ],
+   "cwe": [
+    "CWE-338"
+   ],
+   "source": "CVE-2008-0166, DSA-1571; Debian openssl-blacklist 0.5-3",
+   "fix": "Make a new key and a new certificate for it, and revoke the old certificate if a public issuer signed it; anyone can make the old private key again.",
+   "not_checked": "RSA keys of other sizes than 512, 1024, 2048 and 4096 bits (the list holds only these); only 64 of the 80 bits that the list keeps are compared"
+  }
+ ]
+}

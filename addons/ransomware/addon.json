@@ -1,0 +1,12 @@
+{
+  "id": "ransomware",
+  "name": "Ransomware Investigator",
+  "description": "Joins disk, memory and network clues about a ransomware attack",
+  "level": "2",
+  "status": "planned",
+  "stage": 10,
+  "version": "0.0.0",
+  "suggests_for": [
+    "ransomware_signs"
+  ]
+}

@@ -1,0 +1,25 @@
+Analyzing E001 with Programs and Malware v0.1.0 (static: the file is read, never run)...
+
+A 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian. Attention: none found.
+
+What it is: a 64-bit Linux/Unix dynamically linked program (PIE) for x86-64, little-endian.
+Built-in protections: NX yes, PIE yes, RELRO full, stack canary yes, fortify yes.
+It needs 6 libraries (libsystemd.so.0, libselinux.so.1, libgcc_s.so.1, libm.so.6, libc.so.6 ...) and uses 305 functions from them.
+Symbol names were removed (stripped). This is normal for released programs.
+Loader: /lib64/ld-linux-x86-64.so.2.
+No signs of packing were found.
+
+Abilities found:
+  - Can make network connections [info]
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0001, F0002, F0003
+Full report:    /home/labuser/ForensicsRE/cases/UBU-LS-01/work/E001-programs_malware-001.json

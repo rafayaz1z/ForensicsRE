@@ -1,0 +1,12 @@
+{
+  "id": "apple_disks",
+  "name": "Apple Disks",
+  "description": "HFS+ and APFS file systems",
+  "level": "3",
+  "status": "planned",
+  "stage": 11,
+  "version": "0.0.0",
+  "suggests_for": [
+    "apple_disk"
+  ]
+}

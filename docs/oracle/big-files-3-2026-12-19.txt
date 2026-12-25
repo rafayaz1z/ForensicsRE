@@ -1,0 +1,19 @@
+re-33: deep steps for files over 512 MiB through a read-only memory map, 2026-12-19, owner's PC, Python 3.14
+1. Same results through the map as from the bytes: 50 ordinary programs, 9 steps each, 450 of 450 the same (lab/bigfile_steps.py same); whole analysis of 58 test files: all findings the same, only the two notes for large files added.
+2. Extra time of the deep steps on a 2,096 MiB program (lab/bigfile_steps.py time; another test suite was running at the same time): packages 18.7 s, hidden 16.8 s, hidden more 8.6 s, obfuscation 0.0 s, lookups 8.4 s, upx 1.4 s, resources and files inside 0.0 s; own memory 348 MiB at most.
+3. Whole analysis (lab/bigfile_whole.py):
+big.zip 562 MiB, registered in 2 s
+analyzed in 68 s, most own memory 289 MiB
+  info | Program summary: Not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program). Attention: none found.
+  info | Could not parse as a Windows or Linux program
+  low | ZIP archive: 2 entries, 1 program or script
+  info | Indicators extracted: 0 URLs, 0 IPs, 0 domains, 1 e-mail address, plus file hashes
+  info | Files inside this archive analyzed: 1 program
+big-700.bin 696 MiB, registered in 2 s
+analyzed in 144 s, most own memory 299 MiB
+  info | Program summary: A 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64). Attention: medium.
+  medium | 729809162 bytes of extra data after the program image (installers do this; so do droppers).
+  medium | Contains the address of a chat service for programs (Telegram bot or Discord webhook)
+  info | Contains web addresses or IP addresses
+  info | Indicators extracted: 5 URLs, 0 IPs, 4 domains, 0 e-mail addresses, plus file hashes
+Still skipped: joining the parts of a split archive over 512 MiB, because the joined data would have to stay in memory.

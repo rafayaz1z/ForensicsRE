@@ -1,0 +1,207 @@
+{
+  "format": "forensicsre-guides/1",
+  "guides": [
+    {
+      "id": "malware-triage",
+      "title": "First look at a program with warning signs",
+      "trigger": {
+        "finding_tags": ["attention:high", "attention:medium"],
+        "requires_tags": ["pe", "elf"]
+      },
+      "meaning": "The static reading of this program matched rules or structure checks that are often seen in harmful programs. These are indicators to look into, not a finding of harm.",
+      "next_steps": [
+        "Read each capability finding and the reason it gives (the imports, strings or sections that matched).",
+        "Check what was not checked: the program was not run and packed code was not unpacked.",
+        "Look up the file hash with threat intelligence sources once that add-on exists, and treat \"not found\" as no answer.",
+        "If behaviour must be seen, run it only in an isolated VM (Safe Run Box, planned), never on this computer."
+      ],
+      "suggests": ["programs_malware", "safe_run_box"],
+      "teaching": [
+        {"term": "attention level", "meaning": "A summary of how many and which warning signs matched. NONE FOUND, LOW, MEDIUM and HIGH describe the signs found, not the program itself."},
+        {"term": "static analysis", "meaning": "Reading a file without running it. It cannot see code that is packed, encrypted or downloaded later."}
+      ],
+      "limits": [
+        "Many ordinary programs use the same functions as harmful ones; a match is a reason to look, not a conclusion.",
+        "Signs that are hidden (packing, encryption, functions looked up while running) are not seen."
+      ],
+      "example": {"finding": {"tags": ["summary", "pe", "attention:high"], "title": "Program summary: a 64-bit Windows program", "severity": "info"}}
+    },
+    {
+      "id": "pe-analysis",
+      "title": "Windows program (PE file)",
+      "trigger": {
+        "finding_tags": ["pe"],
+        "evidence_types": ["pe_program"]
+      },
+      "meaning": "The evidence is a Windows program or library. Its headers, sections, imports and resources describe what it was built to do.",
+      "next_steps": [
+        "Read the program summary: 32 or 64 bit, GUI or console, protections (ASLR, DEP, CFG).",
+        "Look at the imported functions and libraries; they hint at what the program can do.",
+        "Check the structure notes (odd section names, high entropy, writable and executable sections).",
+        "Note that a digital signature is only detected, not verified."
+      ],
+      "suggests": ["programs_malware", "code_viewer"],
+      "teaching": [
+        {"term": "import", "meaning": "A function the program asks Windows for by name when it starts. Functions looked up later while running are not in this list."},
+        {"term": "entropy", "meaning": "A number from 0 to 8 that tells how random the bytes look. Packed or encrypted data is close to 8."},
+        {"term": "imphash", "meaning": "A fingerprint of the import list, used to find programs built in a similar way."}
+      ],
+      "limits": [
+        "Packed programs are not unpacked, so their real imports are hidden.",
+        "Resources are only listed, not opened.",
+        "Digital signatures are not verified."
+      ],
+      "example": {"finding": {"tags": ["summary", "pe", "attention:none"], "title": "Program summary: a 64-bit Windows program (EXE)", "severity": "info"}}
+    },
+    {
+      "id": "elf-analysis",
+      "title": "Linux or Unix program (ELF file)",
+      "trigger": {
+        "finding_tags": ["elf"],
+        "evidence_types": ["elf_program"]
+      },
+      "meaning": "The evidence is a Linux or Unix program, library or object file. Its headers, sections, needed libraries and symbols describe what it was built to do.",
+      "next_steps": [
+        "Read the program summary: 32 or 64 bit, machine, protections (NX, PIE, RELRO, stack canary, fortify).",
+        "Look at the imported functions; exec, socket and connect together can mean a remote shell.",
+        "Check whether symbols were removed (stripped); this is normal for released programs.",
+        "Compare the needed libraries and the loader path with what is normal on that system."
+      ],
+      "suggests": ["programs_malware"],
+      "teaching": [
+        {"term": "reverse shell", "meaning": "A program that connects out to another computer and hands it a command line on this one."},
+        {"term": "stripped", "meaning": "The symbol names were removed from the file. It makes reading harder and is common for released programs."},
+        {"term": "RELRO", "meaning": "A protection that makes parts of the program's tables read-only after it starts (partial or full)."}
+      ],
+      "limits": [
+        "Programs without imports (static programs) are invisible to the import-based rules.",
+        "Only x86 and x86-64 programs were checked against readelf on real files; other kinds were tested on hand-built samples."
+      ],
+      "example": {"finding": {"tags": ["summary", "elf", "attention:high"], "title": "Program summary: A 64-bit Linux/Unix dynamically linked program", "severity": "info"}}
+    },
+    {
+      "id": "ransomware",
+      "title": "Signs that point to ransomware",
+      "trigger": {
+        "finding_tags": ["ransomware", "ransomware_signs", "any.impact.ransom_note", "any.impact.delete_backups", "win.impact.ransomware_pattern"],
+        "title_words": ["ransom", "ransomware", "encrypted files", "shadow copies"]
+      },
+      "meaning": "Something in the case looks like part of a ransomware attack: a ransom note, deleting backups or shadow copies, or a pattern of encrypting many files. One sign alone does not show that an attack happened.",
+      "next_steps": [
+        "Keep the evidence untouched and record what was found first; do not try to decrypt files on the original disk.",
+        "Look for the note, the list of changed files and their dates, and the program that ran first.",
+        "Check memory and network recordings if they exist (data theft often happens before encryption).",
+        "Write down which signs were seen and which were only expected but not found."
+      ],
+      "suggests": ["ransomware", "memory", "network"],
+      "teaching": [
+        {"term": "double extortion", "meaning": "The attackers copy data out first and then encrypt it, so they can threaten to publish it as well."},
+        {"term": "shadow copy", "meaning": "A Windows backup snapshot of files. Ransomware often deletes them so files cannot be restored."}
+      ],
+      "limits": [
+        "Backup tools and administrators also delete shadow copies.",
+        "A note-like text inside a program is a string match, not a seen attack."
+      ],
+      "example": {"finding": {"tags": ["ransomware"], "title": "Manual note: ransom note found on the desktop", "severity": "high", "source": "manual"}}
+    },
+    {
+      "id": "anti-forensics",
+      "title": "Signs that someone hid or removed traces",
+      "trigger": {
+        "finding_tags": ["anti_forensics", "timestomp", "elf.evasion.clear_history", "win.evasion.self_delete", "win.evasion.disable_defender", "elf.evasion.preload_rootkit", "elf.evasion.libc_hooks"],
+        "title_words": ["timestomp", "wiped", "history cleared", "self-delete"]
+      },
+      "meaning": "The case shows a way to hide activity or remove traces: clearing shell history, deleting itself, hooking system functions or changing file dates.",
+      "next_steps": [
+        "List exactly which trace-hiding sign matched and where.",
+        "Compare file dates from more than one source (file system, logs, program records).",
+        "Look for traces that are harder to remove: other logs, backups, memory.",
+        "Keep in mind that missing traces are not themselves a record of what happened."
+      ],
+      "suggests": ["anti_cover_up", "windows_activity"],
+      "teaching": [
+        {"term": "anti-forensics", "meaning": "Actions taken to make an examination harder: deleting, hiding or changing traces."},
+        {"term": "timestomping", "meaning": "Changing a file's dates so it looks older or newer than it is."}
+      ],
+      "limits": [
+        "Some of these abilities are used by ordinary tools (installers delete themselves, debuggers hook functions).",
+        "An ability in a program does not show that it was used."
+      ],
+      "example": {"finding": {"tags": ["capability", "elf.evasion.clear_history"], "title": "Can clear the shell history", "severity": "medium"}}
+    },
+    {
+      "id": "log-tampering",
+      "title": "Event logs were cleared or changed",
+      "trigger": {
+        "finding_tags": ["cleared_logs", "event:1102", "event:104", "win.evasion.clear_event_logs", "win.evasion.clear_event_logs_api"],
+        "title_words": ["log cleared", "logs cleared", "event log"]
+      },
+      "meaning": "Someone may have removed the record of what happened on this computer, or a program can do so.",
+      "next_steps": [
+        "Record the time of the clearing event and the account that did it, if the log says.",
+        "Check for other signs of cleanup around the same time.",
+        "Compare file dates and look for copies of the logs elsewhere (backups, forwarding to a server)."
+      ],
+      "suggests": ["anti_cover_up", "windows_activity"],
+      "teaching": [
+        {"term": "event 1102", "meaning": "The Windows Security log entry written when the security log is cleared."}
+      ],
+      "limits": [
+        "Clearing logs is also done by normal maintenance.",
+        "Log analysis is not built yet (Windows Activity add-on, planned); today only program abilities and manual findings can trigger this guide."
+      ],
+      "example": {"finding": {"tags": ["capability", "win.evasion.clear_event_logs"], "title": "Can clear Windows event logs", "severity": "high"}}
+    },
+    {
+      "id": "image-tampering",
+      "title": "A picture may have been edited or generated",
+      "trigger": {
+        "finding_tags": ["image_edited", "image_generated", "picture_tampering", "dates_order", "thumbnail_mismatch", "several-exif"],
+        "evidence_types": ["picture"],
+        "title_words": ["edited picture", "edited photo", "deepfake"]
+      },
+      "meaning": "A picture in the case is part of the question. Edits and generated pictures can only be estimated from indicators; no tool can show for sure that a picture is fake.",
+      "next_steps": [
+        "Keep the original file untouched and work on a copy.",
+        "Check the embedded data (camera, software, dates) and whether it fits the story.",
+        "Look for signs of recompression or resizing, which make every check less reliable.",
+        "Record what could not be checked."
+      ],
+      "suggests": ["pictures"],
+      "teaching": [
+        {"term": "indicator score", "meaning": "A number that summarises signs of editing. It is not a probability that the picture is fake."},
+        {"term": "metadata", "meaning": "Data stored inside the file about the file: camera, software, dates. It can be changed or removed."}
+      ],
+      "limits": [
+        "The Pictures add-on reads only the structure and the metadata; the pixels are not analyzed yet (gap G38).",
+        "No indicators found does not mean the picture is unchanged or was made by a camera."
+      ],
+      "example": {"finding": {"tags": ["image_edited"], "title": "Manual note: edited photo suspected", "severity": "medium", "source": "manual"}}
+    },
+    {
+      "id": "picture-hidden-data",
+      "title": "A picture carries extra data or has the wrong name",
+      "trigger": {
+        "finding_tags": ["appended:executable", "appended:archive", "appended:script", "appended:document", "appended:unknown", "appended:text", "name-mismatch"]
+      },
+      "meaning": "Bytes after the end of a picture are ignored by picture programs, so they can carry another file. A file whose name does not match its content may be hiding what it is. Both are signs to look into, not a finding of what happened.",
+      "next_steps": [
+        "Keep the original file untouched and work on a copy.",
+        "Note the offset and size from the finding, cut the extra bytes out of a copy and register the copy as new evidence.",
+        "Analyze that copy with the Programs and Malware add-on if it looks like a program or a script; never open or run it.",
+        "Check whether a phone or camera normally stores extra pictures this way (many store a second picture at the end).",
+        "Record what could not be checked."
+      ],
+      "suggests": ["programs_malware"],
+      "teaching": [
+        {"term": "appended data", "meaning": "Bytes after the picture's own end marker. Picture programs stop reading at the marker and never show them."},
+        {"term": "type by content", "meaning": "The file type is read from the first bytes of the file, not from its name, because a name can be changed freely."}
+      ],
+      "limits": [
+        "The extra bytes are not extracted or analyzed automatically.",
+        "Phones and some programs add extra data for normal reasons."
+      ],
+      "example": {"finding": {"tags": ["appended:executable"], "title": "Data after the end of a picture", "severity": "high", "source": "pictures"}}
+    }
+  ]
+}

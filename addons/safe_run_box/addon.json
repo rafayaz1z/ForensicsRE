@@ -1,0 +1,14 @@
+{
+  "id": "safe_run_box",
+  "name": "Safe Run Box",
+  "description": "Runs a suspicious file in a VM and watches what it does",
+  "level": "2",
+  "status": "planned",
+  "stage": 7,
+  "version": "0.0.0",
+  "suggests_for": [
+    "pe_program",
+    "elf_program",
+    "suspicious_finding"
+  ]
+}

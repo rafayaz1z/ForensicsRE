@@ -1,0 +1,13 @@
+  FTP.dat: 242 folders; kinds {'root_folder': 6, 'volume': 10, 'file_entry': 198, 'control_panel_category': 3, 'control_panel_item': 2, 'item': 23}; name not given by libfwsi (its kind, ours): {('item', 'address'): 5, ('item', 'server folder'): 18}
+  acronis.dat: 40 folders; kinds {'file_entry': 20, 'root_folder': 5, 'users_property_view': 4, 'control_panel_category': 1, 'control_panel_item': 1, 'volume': 1, 'not read by libfwsi': 8}; name not given by libfwsi (its kind, ours): {('users_property_view', 'page'): 1, ('not read by libfwsi', 'unknown'): 8}
+  deleted.dat: 4 folders; kinds {'root_folder': 2, 'volume': 1, 'file_entry': 1}; name not given by libfwsi (its kind, ours): {}
+  plaso.dat: 6 folders; kinds {'root_folder': 2, 'control_panel_category': 1, 'control_panel_item': 1, 'users_property_view': 1, 'volume': 1}; name not given by libfwsi (its kind, ours): {('users_property_view', 'page'): 1}
+  win7.dat: 5009 folders; kinds {'root_folder': 1, 'volume': 7, 'file_entry': 5001}; name not given by libfwsi (its kind, ours): {}
+TOTAL 31450 checks, 0 different
+
+Oracle: hivexml (libhivex) for the registry file and pyfwsi (libfwsi 20240423) for each item, in the Ubuntu VM. Five public hives, 5,301 folders.
+Compared: number of folders, key times, names, own dates of the folders, file numbers, drives, network names, numbered folders.
+First run: 1 different (a date of 2037: the inner item of a "user's folder" entry was read two bytes too late), repaired.
+Not confirmed by the tool: 5 FTP addresses, 18 folders on FTP servers, 2 control panel pages (libfwsi gives no name); 8 items of Acronis True Image are
+unknown to us and libfwsi stops at them too. No public hive with a phone or with an Explorer item for a ZIP folder was there: those forms are checked
+only with items built by hand. Network shares: no such item in the five hives either; also only built by hand.

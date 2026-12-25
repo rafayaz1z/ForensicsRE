@@ -1,0 +1,219 @@
+10000160 exit
+100001ac main
+10000348 _start
+10000380 _start_c
+100003e0 deregister_tm_clones
+10000440 register_tm_clones
+100004b0 __do_global_dtors_aux
+10000520 frame_dummy
+10000580 dummy
+10000590 dummy1
+100005a0 __init_libc
+10000870 __libc_start_init libc_start_init
+10000960 libc_start_main_stage2
+100009e0 __libc_start_main
+10000a70 __init_ssp
+10000b20 __stack_chk_fail __stack_chk_fail_local
+10000b40 getenv
+10000c40 __funcs_on_exit dummy
+10000c50 __libc_exit_fini libc_exit_fini
+10000d40 free
+10000d80 __simple_malloc
+100011f0 __libc_malloc
+10001230 default_malloc malloc
+10001270 get_meta
+10001400 nontrivial_free
+10001920 __libc_free
+10001be0 __malloc_atfork
+10001c90 __malloc_alloc_meta
+100021a0 alloc_slot
+10002d80 __libc_malloc_impl
+10003320 __malloc_allzerop
+10003510 sin
+100036b0 __vm_wait dummy
+100036c0 __mmap mmap
+10003800 __mprotect mprotect
+10003880 dummy
+10003890 __munmap munmap
+10003910 connect
+10003a10 getaddrinfo
+10004090 htons
+100040b0 scopeof
+100041f0 addrcmp
+10004210 name_from_dns
+10004540 policyof
+10004620 is_valid_hostname
+10004700 name_from_hosts
+10004b00 dns_parse_callback
+10004cd0 __lookup_name
+100058e0 __lookup_serv
+10005e10 __res_mkquery res_mkquery
+10006080 cleanup
+100060e0 mtime
+100061c0 __res_msend_rc
+10007450 __res_msend
+10007560 __get_resolv_conf
+10007b50 sendmsg
+10007d60 sendto
+10007e70 setsockopt
+10007f70 socket
+10008170 execve
+100081c0 __aio_atfork __fork_handler __ldso_atfork __pthread_key_atfork dummy
+100081d0 __tl_lock __tl_unlock dummy_0
+100081e0 fork
+100084c0 poll
+10008530 __block_all_sigs
+10008570 __block_app_sigs
+100085b0 __restore_sigs
+100085e0 __fclose_ca
+10008630 __fopen_rb_ca
+10008760 __aio_close dummy
+10008770 __stdio_close
+100087d0 __stdio_read
+10008940 __stdio_seek
+10008980 fgets fgets_unlocked
+10008c40 locking_getc
+10008db0 _IO_getc getc
+10008e50 printf
+10008ec0 snprintf
+10008f10 pop_arg
+10009030 pad.part.0
+10009170 fmt_fp
+1000a960 printf_core
+1000bb00 vfprintf
+1000bdb0 sn_write
+1000bf20 vsnprintf
+1000c010 wrapper_cmp
+1000c060 qsort
+1000c0b0 strtox
+1000c190 strtof
+1000c1d0 strtod
+1000c1f0 strtold
+1000c210 __strtoull_internal strtoull
+1000c300 __strtoll_internal strtoll
+1000c3f0 __strtoul_internal strtoul
+1000c4e0 __strtol_internal strtol
+1000c5d0 __strtoimax_internal strtoimax
+1000c610 __strtoumax_internal strtoumax
+1000c650 memchr
+1000c7e0 memcmp
+1000c880 memcpy
+1000ccd0 memset
+1000ce60 strchr
+1000cec0 __strchrnul strchrnul
+1000d010 strcmp
+1000d060 strcpy
+1000d0c0 strlen
+1000d190 strncmp
+1000d230 strnlen
+1000d2c0 twoway_strstr
+1000d7f0 strstr
+1000da00 __lock
+1000dc20 __unlock
+1000dcd0 __syscall_cp_c sccp
+1000dd10 __syscall_cp
+1000dd50 __inhibit_ptc
+1000dd90 __acquire_ptc
+1000ddd0 __release_ptc
+1000de10 __do_cleanup_pop __do_cleanup_push dummy
+1000de20 _pthread_cleanup_push
+1000de60 _pthread_cleanup_pop
+1000ded0 __pthread_rwlock_rdlock pthread_rwlock_rdlock
+1000df20 __pthread_rwlock_timedrdlock pthread_rwlock_timedrdlock
+1000e0e0 __pthread_rwlock_tryrdlock pthread_rwlock_tryrdlock
+1000e180 __pthread_rwlock_unlock pthread_rwlock_unlock
+1000e2b0 __pthread_rwlock_wrlock pthread_rwlock_wrlock
+1000e2f0 __pthread_setcancelstate pthread_setcancelstate
+1000e340 __clock_gettime clock_gettime
+1000e410 dummy
+1000e420 close
+1000e4a0 dup2
+1000e540 __lseek lseek
+1000e5e0 isalnum
+1000e630 __isalnum_l isalnum_l
+1000e670 __init_tp
+1000e760 __copy_tls
+1000e880 __init_tls static_init_tls
+1000eaa0 ___errno_location __errno_location
+1000eac0 __strerror_l strerror_l
+1000eb50 strerror
+1000eb90 _Exit
+1000ebe0 scanexp
+1000eec0 decfloat
+1000fc00 __floatscan
+100107b0 __intscan
+10011000 __shlim
+10011050 __shgetc
+10011180 __syscall_ret
+100111f0 __lctrans_impl dummy
+10011200 __lctrans
+10011240 __lctrans_cur
+10011280 allzerop
+100112a0 calloc
+10011420 __cos
+100114e0 __rem_pio2
+10011940 __rem_pio2_large
+10012900 __sin
+100129d0 copysignl
+10012a10 fabsl
+10012a50 fmodl
+10012a90 frexpl
+10012ad0 fabs
+10012af0 floor
+10012b10 scalbn
+10012bd0 scalbnl
+10012c10 mbstowcs
+10012c60 wctomb
+10012cc0 bind
+10012da0 __dn_expand dn_expand
+10012fb0 __dns_parse
+100132b0 getsockname
+10013390 __lookup_ipliteral
+10013620 __convert_scm_timestamps
+10013630 recvmsg
+100137b0 dummy
+100137c0 __post_Fork
+100138e0 _Fork
+100139a0 __lockfile
+10013b20 __unlockfile
+10013bc0 __stdout_write
+10013ca0 __towrite
+10013d10 __towrite_needs_stdio_exit
+10013d50 __uflow
+10013e00 __fwritex
+10013fd0 fwrite fwrite_unlocked
+100140d0 cycle
+10014250 sift
+10014440 trinkle
+100147a0 __qsort_r qsort_r
+10014c80 __stpcpy stpcpy
+10014d90 __timedwait_cp
+10014fe0 __timedwait
+100150b4 __set_thread_area
+100150c0 __pthread_rwlock_timedwrlock pthread_rwlock_timedwrlock
+10015260 __pthread_rwlock_trywrlock pthread_rwlock_trywrlock
+100152c0 copysign
+100152e0 fmod
+10015540 frexp frexp.localalias
+10015620 mbsrtowcs
+10015b10 wcrtomb
+10015ca0 if_nametoindex
+10015da0 __inet_aton inet_aton
+10015f60 inet_pton inet_pton.localalias
+100163e0 close_file
+100164c0 __stdio_exit __stdio_exit_needed
+10016560 __stdio_write
+100166f0 __toread
+100167c0 __toread_needs_stdio_exit
+10016800 __ofl_lock
+10016850 __ofl_unlock
+10016890 memmove
+10016c30 strncpy
+10016c80 ioctl
+10016ce0 __stpncpy stpncpy
+10016ed8 _savegpr0_28
+10016edc _savegpr0_29
+10016ee0 _savegpr0_30
+10016ee4 _savegpr0_31
+10016ef0 _restgpr0_28
+10016ef4 _restgpr0_29

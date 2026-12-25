@@ -1,0 +1,56 @@
+files equal: 1 of 1; lines compared 97; methods 11; instructions 85
+D:\ForensicsRE\lab\out\net2\008.txt	no metadata	D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\mscordaccore_amd64_amd64_8.0.3426.52217.dll
+D:\ForensicsRE\lab\out\net2\010.txt	no metadata	D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\clrgc.dll
+NOT READ D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\mscordaccore_amd64_amd64_8.0.3426.52217.dll: this is not a .NET program (no .NET header)
+NOT READ D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\clrgc.dll: this is not a .NET program (no .NET header)
+files equal: 47 of 47; lines compared 3286729; methods 153438; instructions 3121601
+Files:
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Microsoft.VisualBasic.dll
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Core.dll
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Drawing.dll
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Xml.dll
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.dll
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\mscorlib.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Private.CoreLib.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Private.DataContractSerialization.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\mscordaccore_amd64_amd64_8.0.3426.52217.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Text.Encoding.CodePages.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\clrgc.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Threading.Tasks.Dataflow.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Diagnostics.Process.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Collections.Concurrent.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Net.Primitives.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Net.WebClient.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Threading.Tasks.Parallel.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\Microsoft.Win32.Registry.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Net.WebSockets.Client.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.IO.Compression.Brotli.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Diagnostics.TextWriterTraceListener.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Resources.Writer.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Net.ServicePoint.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Runtime.CompilerServices.VisualC.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Drawing.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Net.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Security.Cryptography.X509Certificates.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Security.Cryptography.Cng.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Globalization.Calendars.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Threading.Thread.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.IO.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Security.Cryptography.Encoding.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Xml.Linq.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.IO.FileSystem.Primitives.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Globalization.Extensions.dll
+D:\dotnet\shared\Microsoft.NETCore.App\8.0.34\System.Security.Cryptography.OpenSsl.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\Microsoft.VisualBasic.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\PresentationFramework-SystemCore.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\PresentationFramework.Aero.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\PresentationFramework.Royale.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\System.CodeDom.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\System.Diagnostics.PerformanceCounter.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\System.IO.Packaging.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\System.Security.Cryptography.Xml.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\System.Windows.Forms.Design.Editors.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\System.Windows.Presentation.dll
+D:\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.34\UIAutomationTypes.dll
+D:\dotnet\sdk\8.0.428\FSharp\FSharp.Core.dll
+D:\dotnet\sdk\8.0.428\Roslyn\bincore\Microsoft.CodeAnalysis.dll

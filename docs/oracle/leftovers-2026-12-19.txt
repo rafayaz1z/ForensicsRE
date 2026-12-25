@@ -1,0 +1,8 @@
+re-24 (2026-12-19).
+1. Stripped static programs (gcc 15.2, linked by hand with the C library of the named Ubuntu release), answer key: the unstripped twin (lab/oracle_functions.py).
+     Ubuntu 22.04 (glibc 2.35): named right 74 before, 845 now, wrong 1 before, 0 now; starts found 1109 of 1116
+     Ubuntu 24.04 (glibc 2.39): named right 180 before, 834 now, wrong 0 before, 1 now (_IO_seekoff.cold for __printf_fphex_buffer.cold)
+     The 66 samples of re-05 again: no worse. Ubuntu 18.04 and 20.04: linking failed (multiple definition of __lll_lock_wait_private), so not tested.
+2. False alarms (lab/falsealarm_leftovers.py): 480 ordinary programs of System32 and Program Files: 2 hits ("ffffffff" in hex digits,
+   "tuptuOttyPExe..." backwards); both kinds are refused now. New hash ways: 0 hits. Repeat after the change: 120 programs, 0 hits.
+3. Known values in the tests: one-at-a-time("a") = CA2E9442, times 31 of "hello" = 99162322 (as Java's hashCode).

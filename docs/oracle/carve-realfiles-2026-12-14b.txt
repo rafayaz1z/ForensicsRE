@@ -1,0 +1,30 @@
+Carving check with real files, session 2026-12-14b (lab/carve_realfiles.py, Ubuntu 26.04.1, Python 3.14.4).
+Code: tree ddf5568 = commit f1f6a35 (folder ~/forensicsre-6e3/src-1214b-c2/tree), lab script copied in.
+Real JPEG, PNG, GIF, PDF and ZIP-format files from /usr/share (read only, by content, <= 4 MiB, fixed random seed) were
+written one after another into a lab raw image with zero or random filler; the placement is the answer key.
+
+Carving check with real files (lab/carve_realfiles.py), image carve-real.img, 18846273 bytes, 79 files placed: jpeg 30, png 30, gif 2, pdf 12, zip 5
+  NOT EXACT pdf /usr/share/cups/data/classified.pdf at 1826372: carved as pdf, length 979 (placed 1191)
+  NOT EXACT pdf /usr/share/cups/data/form_english.pdf at 2212070: carved as pdf, length 276070 (placed 276117)
+  NOT EXACT pdf /usr/share/cups/data/standard.pdf at 6365754: carved as pdf, length 979 (placed 1191)
+  NOT EXACT pdf /usr/share/cups/data/topsecret.pdf at 12092595: carved as pdf, length 979 (placed 1191)
+  NOT EXACT pdf /usr/share/cups/data/default.pdf at 18091340: carved as pdf, length 845 (placed 1057)
+  NOT EXACT pdf /usr/share/cups/data/unclassified.pdf at 18092397: carved as pdf, length 981 (placed 1193)
+  NOT EXACT pdf /usr/share/cups/data/confidential.pdf at 18094102: carved as pdf, length 981 (placed 1193)
+  NOT EXACT pdf /usr/share/cups/data/secret.pdf at 18477133: carved as pdf, length 975 (placed 1187)
+  NOT EXACT pdf /usr/share/cups/data/form_russian.pdf at 18566158: carved as pdf, length 270261 (placed 270308)
+  gif: 2/2 exact; confidence of what was carved {'medium': 2}
+  jpeg: 30/30 exact; confidence of what was carved {'medium': 30}
+  pdf: 3/12 exact; confidence of what was carved {'medium': 12}
+  png: 30/30 exact; confidence of what was carved {'high': 30}
+  zip: 5/5 exact; confidence of what was carved {'high': 5}
+  carved at an offset where no file was placed: 0; nested start markers: 53; incomplete steps: []
+RESULT: 70/79 placed files carved exactly (offset, length and SHA-256)
+
+Explanation of the 9 NOT EXACT files (all PDF, all /usr/share/cups/data):
+these CUPS banner and form templates end with "%%EOF\n" followed by CUPS comment lines ("%%#PDF-BANNER",
+"%%Show ...", "%%Font ..."), checked with od on the VM (classified.pdf has one %%EOF, 212 bytes after it;
+form_english.pdf 47 bytes after it). The carved length ends exactly after "%%EOF\n", where the PDF format says the
+file ends; the trailing comment lines are not part of the PDF structure and cannot be told apart from other data.
+So: 70/79 exact by SHA-256; 79/79 found at the right offset with the right type; 0 carved where nothing was placed.
+Limits: one run, one seed, files contiguous (no fragmentation), no oracle tool (photorec/foremost) compared (G48).

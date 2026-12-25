@@ -1,0 +1,111 @@
+Tests first for the 3f2 follow-up (share rule renamed R9 -> R10, because rule 9 of docs/STAGE3_PLAN.md section 6 is the chat helper rule) and Stage 3 task 4 (Coverage Board, manifests, docs/REPORT_FORMAT.md), session 2026-12-12b, run on Windows 11 on the OLD code (commit d37d159 plus the edited tests/test_stage3f2_share.py and the new tests/test_stage3_board.py; no other file changed).
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+.......................................................................................................................................................................................................................................................................................................................................FFFFE............................................................................................................................................................................................................................................................FFFF.F.....s.....s.....................................................................................
+======================================================================
+ERROR: test_every_honesty_rule_is_explained (test_stage3_board.ReportFormatDocTests.test_every_honesty_rule_is_explained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 54, in test_every_honesty_rule_is_explained
+    doc = (ROOT / "docs" / "REPORT_FORMAT.md").read_text(encoding="utf-8")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ForensicsRE\\docs\\REPORT_FORMAT.md'
+
+======================================================================
+FAIL: test_board_markdown_matches_the_data (test_stage3_board.BoardTests.test_board_markdown_matches_the_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 44, in test_board_markdown_matches_the_data
+    self.assertRegex(out.getvalue(), r"Report maker\s+\S*\s*partial|Report maker.*partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'Report maker\\s+\\S*\\s*partial|Report maker.*partial' not found in 'Kind    Name                                     Status    Where                 \n---------------------------------------------------------------------------------\nCore    Chain of custody log                     Complete  Stage 0               \nCore    Fingerprints (hashing)                   Complete  Stage 0               \nCore    Case manager                             Partial   Stage 0               \nCore    Coverage Board                           Partial   Stage 0               \nCore    Findings notebook                        Partial   Stage 0               \nCore    Pack manager                             Partial   Stage 0               \nCore    Chat helper                              Planned   Stage 3               \nCore    Evidence copier (disk imaging)           Planned   Stage 4               \nCore    Evidence identifier                      Planned   Stage 2               \nCore    Evidence protection (read-only guard)    Planned   Stage 8               \nCore    File and disk explorer                   Planned   Stage 4               \nCore    Live USB builder                         Planned   Stage 8               \nCore    Report maker                             Planned   Stage 3               \nCore    Timeline and search                      Planned   Stage 4               \nAdd-on  Programs and Malware                     Partial   Level 1-2, Stage 1    \nAdd-on  AI Connector                             Planned   Level 2, Stage 3      \nAdd-on  Accuracy Scoring                         Planned   Level 2, Stage 10     \nAdd-on  Anti-Cover-up Checks                     Planned   Level 2, Stage 5      \nAdd-on  Apple Disks                              Planned   Level 3, Stage 11     \nAdd-on  Cloud and Online Accounts                Planned   Level 3, Stage 11     \nAdd-on  Code Viewer                              Planned   Level 3, Stage 1b     \nAdd-on  Email                                    Planned   Level 2, Stage 11     \nAdd-on  Export Formats                           Planned   Level 3, Stage 11     \nAdd-on  Live Response Collector                  Planned   Level 2, Stage 5      \nAdd-on  Memory                                   Planned   Level 2, Stage 9      \nAdd-on  Network                                  Planned   Level 2, Stage 6      \nAdd-on  Password Helper                          Planned   Level 3, Stage 11     \nAdd-on  Phone                                    Planned   Level 3, Stage 11     \nAdd-on  Pictures                                 Planned   Level 1-2, Stage 2    \nAdd-on  Ransomware Investigator                  Planned   Level 2, Stage 10     \nAdd-on  Report Styles                            Planned   Level 2, Stage 3      \nAdd-on  Safe Run Box                             Planned   Level 2, Stage 7      \nAdd-on  Team Cases                               Planned   Level 3, Stage 11     \nAdd-on  Team Processing                          Planned   Level 3, Stage 11     \nAdd-on  Text from Images                         Planned   Level 3, Stage 11     \nAdd-on  Vulnerability Check                      Planned   Level 2, Stage 11     \nAdd-on  Web Activity                             Planned   Level 1-2, Stage 5    \nAdd-on  Windows Activity                         Planned   Level 1-2, Stage 5    \nAdd-on  Content Review                           Reserved  Level 3, Stage 11     \nSlot    Memory capture slot                      Open      Stage 5               \nSlot    Cloud connectors                         Reserved  Stage 11              \nSlot    Model packs                              Reserved  Stage 11              \nSlot    Team workers                             Reserved  Stage 11              \nSlot    Validators                               Reserved  Stage 10              \nPack    Core capability rules v0.5.0             Partial   rule                  \nPack    Starter Guides v0.2.0                    Partial   guide                 \n\nTotals: Complete 2, Partial 7, Open 1, Planned 31, Reserved 5\n'
+
+======================================================================
+FAIL: test_chat_helper_is_partial_without_ai (test_stage3_board.BoardTests.test_chat_helper_is_partial_without_ai)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 27, in test_chat_helper_is_partial_without_ai
+    self.assertEqual(c["status"], "partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'planned' != 'partial'
+- planned
++ partial
+
+
+======================================================================
+FAIL: test_not_overstated (test_stage3_board.BoardTests.test_not_overstated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 37, in test_not_overstated
+    self.assertIn("note", m, addon)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'note' not found in {'id': 'report_styles', 'name': 'Report Styles', 'description': 'Extra report formats such as the university format', 'level': '2', 'status': 'planned', 'stage': 3, 'version': '0.0.0', 'suggests_for': []} : report_styles
+
+======================================================================
+FAIL: test_report_maker_is_partial_with_its_limits (test_stage3_board.BoardTests.test_report_maker_is_partial_with_its_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_board.py", line 21, in test_report_maker_is_partial_with_its_limits
+    self.assertEqual(c["status"], "partial")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'planned' != 'partial'
+- planned
++ partial
+
+
+======================================================================
+FAIL: test_missing_share_note_refused (test_stage3f2_share.ShareHonestyTests.test_missing_share_note_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 147, in test_missing_share_note_refused
+    self.assertTrue(self.problems(data, segs))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_path_left_in_a_known_field_refused (test_stage3f2_share.ShareHonestyTests.test_path_left_in_a_known_field_refused) (field='folder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 140, in test_path_left_in_a_known_field_refused
+    self.assertTrue(self.problems(data), field)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : folder
+
+======================================================================
+FAIL: test_path_left_in_a_known_field_refused (test_stage3f2_share.ShareHonestyTests.test_path_left_in_a_known_field_refused) (field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 140, in test_path_left_in_a_known_field_refused
+    self.assertTrue(self.problems(data), field)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : evidence
+
+======================================================================
+FAIL: test_path_left_in_a_known_field_refused (test_stage3f2_share.ShareHonestyTests.test_path_left_in_a_known_field_refused) (field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 140, in test_path_left_in_a_known_field_refused
+    self.assertTrue(self.problems(data), field)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : location
+
+======================================================================
+FAIL: test_share_note_in_a_normal_report_refused (test_stage3f2_share.ShareHonestyTests.test_share_note_in_a_normal_report_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f2_share.py", line 154, in test_share_note_in_a_normal_report_refused
+    self.assertTrue(self.problems(data, document.build_segments(data) + note))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 685 tests in 52.609s
+
+FAILED (failures=9, errors=1, skipped=2)

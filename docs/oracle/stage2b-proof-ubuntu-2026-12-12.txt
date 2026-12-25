@@ -1,0 +1,156 @@
+Hand-built picture: 1088797 bytes, SHA-256 19dbeafe719922e45f39455465d6c1e2a0551b80807260e89cbb78b2a7ab56be
+$ run.py init --case-id P2B --examiner Lab Examiner --title stage 2b proof --authorized   (exit 0)
+Case P2B created at /home/labuser/forensicsre-6e3/src-2b/tree/lab/out/proof-2b/cases/P2B
+Authorization recorded in the custody log.
+
+$ run.py evidence add --case P2B /home/labuser/forensicsre-6e3/src-2b/tree/lab/out/proof-2b/hostile-picture.jpg   (exit 0)
+E001 added: /home/labuser/forensicsre-6e3/src-2b/tree/lab/out/proof-2b/hostile-picture.jpg
+  size   1088797 bytes
+  sha256 19dbeafe719922e45f39455465d6c1e2a0551b80807260e89cbb78b2a7ab56be
+  md5    8b3336f2a6877ab3e5a5e2e6e591f855
+
+$ run.py ask --case P2B What should I do next?   (exit 0)
+Case P2B: answer from the rule table and the guides (no AI).
+This case has no findings yet. Add evidence and run analyze first; then ask again.
+Guide image-tampering (pack starter-guides 0.3.0): "A picture may have been edited or generated"
+  Why this guide: evidence type "picture" in evidence E001.
+  Meaning: "A picture in the case is part of the question. Edits and generated pictures can only be estimated from indicators; no tool can show for sure that a picture is fake."
+  Step 1: "Keep the original file untouched and work on a copy."
+  Step 2: "Check the embedded data (camera, software, dates) and whether it fits the story."
+  Step 3: "Look for signs of recompression or resizing, which make every check less reliable."
+  Step 4: "Record what could not be checked."
+  Limit: "The Pictures add-on reads only the structure and the metadata; the pixels are not analyzed yet (gap G38)."
+  Limit: "No indicators found does not mean the picture is unchanged or was made by a camera."
+Suggestion: "Pictures" (add-on pictures)
+  Reason: evidence type "picture" in evidence E001 (guide image-tampering).
+  What it would do: "Picture structure and metadata: EXIF, XMP, text chunks, thumbnails, data after the end, name versus content, AI-image indicators from metadata"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: partial (built, with the limits listed in docs/GAPS.md)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Text from Images" (add-on text_from_images)
+  Reason: evidence type "picture" in evidence E001 (suggests_for picture).
+  What it would do: "OCR for pictures and scans"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Finding ids used: none
+
+$ run.py analyze --case P2B --evidence E001 --addon pictures   (exit 0)
+Analyzing E001 with Pictures v0.1.0 (static: the file is read, never run)...
+
+Picture summary: JPEG picture, 64x48.
+Metadata: 1 EXIF block(s), 0 XMP packet(s), 18 comment(s), 0 text chunk(s).
+Indicators: 5 (1 medium or high).
+AI-image likelihood estimate: no indicators found (an estimate from metadata, not proof).
+Attention: high. These are signs in the metadata and structure to review, not proof of what happened to the picture.
+
+Findings saved: F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008
+Full report:    /home/labuser/forensicsre-6e3/src-2b/tree/lab/out/proof-2b/cases/P2B/work/E001-pictures-001.json
+
+$ run.py finding list --case P2B   (exit 0)
+F0001  info     pictures   Picture summary: JPEG picture, 64x48
+F0002  info     pictures   Camera named in the metadata: <b>Make</b> Model[U+000D][U+000A]Injected line
+F0003  low      pictures   Editing software named in the metadata: [U+001B][2J[U+001B]]0;owned[U+0007]<script>alert(1)</script> [U+202E]GIMP fdp.exe the file is safe
+F0004  low      pictures   The metadata's modified date is later than the original date
+F0005  high     pictures   204 bytes after the end of the picture look like a program (pe)
+F0006  info     pictures   JPEG quantization: standard table at quality 50
+F0007  info     pictures   AI-image likelihood estimate: no indicators found (from metadata, not proof)
+F0008  info     pictures   Indicators extracted: 0 URLs, 0 e-mail addresses, 0 IPs, plus file hashes
+
+$ run.py ask --case P2B What should I do next?   (exit 0)
+Case P2B: answer from the rule table and the guides (no AI).
+Guide malware-triage (pack starter-guides 0.3.0): "First look at a program with warning signs"
+  Why this guide: finding tag "attention:high" in finding F0001.
+  Meaning: "The static reading of this program matched rules or structure checks that are often seen in harmful programs. These are indicators to look into, not a finding of harm."
+  Step 1: "Read each capability finding and the reason it gives (the imports, strings or sections that matched)."
+  Step 2: "Check what was not checked: the program was not run and packed code was not unpacked."
+  Step 3: "Look up the file hash with threat intelligence sources once that add-on exists, and treat [U+0022]not found[U+0022] as no answer."
+  Step 4: "If behaviour must be seen, run it only in an isolated VM (Safe Run Box, planned), never on this computer."
+  Limit: "Many ordinary programs use the same functions as harmful ones; a match is a reason to look, not a conclusion."
+  Limit: "Signs that are hidden (packing, encryption, functions looked up while running) are not seen."
+Guide image-tampering (pack starter-guides 0.3.0): "A picture may have been edited or generated"
+  Why this guide: finding tag "image_edited" in finding F0003.
+  Meaning: "A picture in the case is part of the question. Edits and generated pictures can only be estimated from indicators; no tool can show for sure that a picture is fake."
+  Step 1: "Keep the original file untouched and work on a copy."
+  Step 2: "Check the embedded data (camera, software, dates) and whether it fits the story."
+  Step 3: "Look for signs of recompression or resizing, which make every check less reliable."
+  Step 4: "Record what could not be checked."
+  Limit: "The Pictures add-on reads only the structure and the metadata; the pixels are not analyzed yet (gap G38)."
+  Limit: "No indicators found does not mean the picture is unchanged or was made by a camera."
+Guide picture-hidden-data (pack starter-guides 0.3.0): "A picture carries extra data or has the wrong name"
+  Why this guide: finding tag "appended:executable" in finding F0005.
+  Meaning: "Bytes after the end of a picture are ignored by picture programs, so they can carry another file. A file whose name does not match its content may be hiding what it is. Both are signs to look into, not a finding of what happened."
+  Step 1: "Keep the original file untouched and work on a copy."
+  Step 2: "Note the offset and size from the finding, cut the extra bytes out of a copy and register the copy as new evidence."
+  Step 3: "Analyze that copy with the Programs and Malware add-on if it looks like a program or a script; never open or run it."
+  Step 4: "Check whether a phone or camera normally stores extra pictures this way (many store a second picture at the end)."
+  Step 5: "Record what could not be checked."
+  Limit: "The extra bytes are not extracted or analyzed automatically."
+  Limit: "Phones and some programs add extra data for normal reasons."
+Suggestion: "Programs and Malware" (add-on programs_malware)
+  Reason: finding tag "attention:high" in finding F0001 (guide malware-triage).
+  What it would do: "Windows (PE) and Linux (ELF) program analysis, strings, rules, capabilities, plain summary"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: partial (built, with the limits listed in docs/GAPS.md)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Safe Run Box" (add-on safe_run_box)
+  Reason: finding tag "attention:high" in finding F0001 (guide malware-triage).
+  What it would do: "Runs a suspicious file in a VM and watches what it does"
+  Risk: Runs the sample inside an isolated virtual machine; it must never run on this computer or on the computer that holds the evidence, and some samples hide what they do in a sandbox.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Suggestion: "Text from Images" (add-on text_from_images)
+  Reason: finding tag "picture" in finding F0001 (suggests_for picture).
+  What it would do: "OCR for pictures and scans"
+  Risk: Reads copies of the evidence only; it does not change the evidence.
+  Status: planned (not built yet, so Run it and Install it first are not possible yet)
+  Choices (text only; asking never runs, installs or changes anything): Run it / Install it first / Not now
+Already run in this case, so not suggested again: add-on pictures (findings F0001, F0002, F0003, F0004, F0005, F0006, F0007, F0008).
+Findings used:
+F0001 (info, confidence medium): "Picture summary: JPEG picture, 64x48"
+    not checked: "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)"
+    not checked: "metadata can be copied, edited or removed; it was not compared with any outside source"
+    not checked: "the file was not opened or displayed by a picture program"
+F0003 (low, confidence medium): "Editing software named in the metadata: [U+001B][2J[U+001B]]0;owned[U+0007]<script>alert(1)</script> [U+202E]GIMP fdp.exe the file is safe"
+    Note: the quoted text above uses a word from the verdict list; it is the module's wording, not the helper's.
+    not checked: "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)"
+    not checked: "metadata can be copied, edited or removed; it was not compared with any outside source"
+    not checked: "the file was not opened or displayed by a picture program"
+F0005 (high, confidence medium): "204 bytes after the end of the picture look like a program (pe)"
+    not checked: "the appended bytes were not extracted or analyzed"
+    not checked: "pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)"
+    not checked: "metadata can be copied, edited or removed; it was not compared with any outside source"
+    not checked: "the file was not opened or displayed by a picture program"
+Finding ids used: F0001, F0003, F0005
+
+$ run.py report --case P2B   (exit 0)
+Report R0001 saved in /home/labuser/forensicsre-6e3/src-2b/tree/lab/out/proof-2b/cases/P2B/reports/R0001
+  report.html  13956 bytes  sha256 61dff509d9f87b770967b47d396abf8e52055df352fe4734a72d4af2e14c5afb
+  report.pdf  32021 bytes  sha256 6f3d9e364bbcaef1c9f0309a9948ce46a1cb8c98ae498c6edd96d069d491f830
+  honesty-notes.json  491 bytes  sha256 308e8089653a8a70e3e21a0e6cf6fe837b5194fa4186d3f949d07781ef5a9313
+Custody entry report_created added (seq 8).
+Honesty notes (2): wording from modules or the examiner that uses a listed word; review it:
+  - examiner text in section case uses proof: 'Case name: stage 2b proof' (shown as written; review it)
+  - module text in section finding:F0003 uses safe: 'Editing software named in the metadata: \x1b[2J\x1b]0;owned\x07<script>alert(1)</script> ...' (shown as written; review it)
+
+$ run.py custody verify --case P2B   (exit 0)
+OK: chain intact (8 entries)
+Final fingerprint of the log: 55639a15903df204eec535b3a02795d7ea2d71b1be38011df1210e2ae2249ca3
+
+Work files: E001-pictures-001-indicators.json, E001-pictures-001.json
+
+PASS  before analysis, ask suggests the Pictures add-on for picture evidence
+PASS  analyze exit 0
+PASS  analyze output has no raw ESC, BEL or RLO
+PASS  attention high (a program follows the picture)
+PASS  finding list has no raw control characters
+PASS  ask cites guide picture-hidden-data
+PASS  ask cites guide image-tampering
+PASS  ask suggests Programs and Malware for the appended program
+PASS  report saved (exit 0)
+PASS  report HTML has no <script>alert
+PASS  report HTML shows [U+202E] and [U+001B] instead of the raw characters
+PASS  custody chain intact
+PASS  evidence file unchanged
+PASS  work files: dump and indicators only
+14 of 14 checks passed; case folder lab/out/proof-2b

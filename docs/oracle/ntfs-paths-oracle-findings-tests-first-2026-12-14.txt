@@ -1,0 +1,31 @@
+Tests first for two findings of lab/ntfs_paths_oracle.py (Ubuntu, 2026-12-14): fixup stride on 4,096-byte-sector volumes, and deleted folders whose sequence number is one higher. Run on the branch ntfs-paths code BEFORE the two fixes, Windows 11.
+Made with: py -3.14 -m unittest -v tests.test_ntfs_paths.OracleFindingTests
+
+test_deleted_folder_sequence_one_higher_is_the_deletion (tests.test_ntfs_paths.OracleFindingTests.test_deleted_folder_sequence_one_higher_is_the_deletion) ... FAIL
+test_fixup_stride_is_512_bytes_whatever_the_sector_size (tests.test_ntfs_paths.OracleFindingTests.test_fixup_stride_is_512_bytes_whatever_the_sector_size) ... FAIL
+
+======================================================================
+FAIL: test_deleted_folder_sequence_one_higher_is_the_deletion (tests.test_ntfs_paths.OracleFindingTests.test_deleted_folder_sequence_one_higher_is_the_deletion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 171, in test_deleted_folder_sequence_one_higher_is_the_deletion
+    self.assertEqual(r["path"], "/Old/deep.txt")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '/Old/deep.txt'
+
+======================================================================
+FAIL: test_fixup_stride_is_512_bytes_whatever_the_sector_size (tests.test_ntfs_paths.OracleFindingTests.test_fixup_stride_is_512_bytes_whatever_the_sector_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_ntfs_paths.py", line 155, in test_fixup_stride_is_512_bytes_whatever_the_sector_size
+    self.assertEqual(r["state"], "in use", r["problems"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fixup error' != 'in use'
+- fixup error
++ in use
+ : ['fixup array (offset 48, count 3) does not fit a 1024-byte record']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=2)

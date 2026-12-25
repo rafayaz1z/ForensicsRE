@@ -1,0 +1,486 @@
+re-26: split archives, RAR 1.4 to 2.x, RAR 3 sound filter, ZIP members packed with bzip2 and LZMA. 2026-12-19.
+Answer keys: unrar 7.2.4 package (UNRAR 7.20) and 7z 26.00 in the Ubuntu VM. Command: python3 lab/oracle_volumes.py FOLDER
+'different' below: the tool printed 0 bytes (links, two names it did not match, RAR inside a plain cut file that 7z does not open); our content fits the checksum in the archive.
+First list: made in the VM with 7z, zip -s and rar 7.20. Second list: public test files.
+
+r5.part01.rar (4 parts): equal 3, different 0, not unpacked 0, 0.4 s
+r50.part1.rar (4 parts): equal 2, different 0, not unpacked 0, 0.0 s
+r5s.part01.rar (4 parts): equal 3, different 0, not unpacked 0, 0.3 s
+s.7z.001 (3 parts): equal 3, different 0, not unpacked 0, 0.1 s
+s2.zip.001 (5 parts): equal 3, different 0, not unpacked 0, 0.0 s
+sp.zip (8 parts): equal 3, different 0, not unpacked 0, 0.0 s
+{'equal': 17, 'different': 0, 'not_unpacked': 0}
+adamhathcock_7Zip.ARM.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.ARM64.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.ARMT.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.BCJ.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.BCJ2.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.BZip2.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.BZip2.split.001 (7 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.Copy.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.EmptyStream.7z (1 parts): equal 4, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.Filters.7z (1 parts): equal 0, different 0, not unpacked {'packing method unknown (0b) is not read': 3}, 0.0 s
+adamhathcock_7Zip.IA64.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.LZMA.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.LZMA.Aes.7z (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_7Zip.LZMA2.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.LZMA2.Aes.7z (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_7Zip.PPC.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.PPMd.7z (1 parts): equal 3, different 0, not unpacked 0, 1.4 s
+adamhathcock_7Zip.RISCV.7z (1 parts): equal 0, different 0, not unpacked {'packing method unknown (0b) is not read': 3}, 0.0 s
+adamhathcock_7Zip.SPARC.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.Tar.tar.7z (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.ZSTD.7z (1 parts): equal 0, different 0, not unpacked {'packing method unknown (04f71101) is not read': 3}, 0.0 s
+adamhathcock_7Zip.ZSTD.Split.7z.001 (6 parts): equal 0, different 0, not unpacked {'packing method unknown (04f71101) is not read': 3}, 0.0 s
+adamhathcock_7Zip.delta.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.delta.distance.7z (1 parts): equal 7, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.encryptedFiles.7z (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_7Zip.eos.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.nonsolid.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.solid.1block.7z (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.solid.7z (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_7Zip.solid.Deflate.7z (1 parts): equal 7, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar.Audio_program.rar (1 parts): equal 1, different 0, not unpacked 0, 0.9 s
+adamhathcock_Rar.Encrypted.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar.EncryptedParts.part01.rar: not listed: part 1: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar.comment.rar (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar.encrypted_filesAndHeader.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar.encrypted_filesOnly.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Rar.issue1050.rar (1 parts): equal 18, different 0, not unpacked 0, 3.3 s
+adamhathcock_Rar.large_entry.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar.malformed_512byte.rar (1 parts): equal 0, different 0, not unpacked {'larger than the limit of 256 MiB': 1}, 0.0 s
+adamhathcock_Rar.multi.part01.rar (6 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar.multi.solid.part01.rar (6 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar.none.rar (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar.rar (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar.solid.rar (1 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar.test_invalid_exttime.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar15.large_entry.rar (1 parts): equal 1, different 0, not unpacked 0, 0.5 s
+adamhathcock_Rar15.rar (1 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar2.main_header_comment.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar2.multi.rar (7 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar2.rar (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar20.large_entry.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar4.multi.part01.rar (7 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar4.rar (1 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar4.split.001 (6 parts): equal 0, different [('exe/test.exe', 45056, 0), ('jpg/test.jpg', 40372, 0), ('тест.txt', 15498, 0)], not unpacked 0, 0.1 s
+adamhathcock_Rar5.comment.encrypted15.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar5.comment.encrypted16.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar5.comment.encrypted17.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar5.comment.filesOnly.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+adamhathcock_Rar5.comment.plain.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar5.comment.rar (1 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar5.crc_blake2.rar (1 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar5.encrypted_filesAndHeader.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar5.encrypted_filesOnly.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Rar5.large_entry.rar (1 parts): equal 1, different 0, not unpacked 0, 0.2 s
+adamhathcock_Rar5.multi.part01.rar (6 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar5.none.rar (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar5.rar (1 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Rar5.short_extra_record.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Rar5.solid.encrypted_headers.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+adamhathcock_Rar5.solid.rar (1 parts): equal 3, different 0, not unpacked 0, 0.1 s
+adamhathcock_Zip.644.zip (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.EntryComment.zip (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.Evil.zip (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.LongComment.zip (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.UnicodePathExtra.zip (1 parts): equal 0, different [('é½éσé½éπé±é½éßé±é½éπ_wav.frq', 10024, 0)], not unpacked 0, 0.0 s
+adamhathcock_Zip.badlocalextra.zip (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.bzip2.dd.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.bzip2.noEmptyDirs.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.bzip2.pkware.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.bzip2.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.WinzipAES.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.deflate.WinzipAES2.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.deflate.aes128.datadescriptor.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.deflate.aes192.datadescriptor.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.deflate.aes256.datadescriptor.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.deflate.dd-.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.dd.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.mod.zip (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.mod2.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.noEmptyDirs.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.pkware.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+adamhathcock_Zip.deflate.split.001 (6 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.deflate.zipcrypto.datadescriptor.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.deflate64.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.implode.zip (1 parts): equal 1, different 0, not unpacked {'packing method implode is not read': 2}, 0.0 s
+adamhathcock_Zip.lzma.WinzipAES.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.lzma.dd.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.lzma.empty.zip (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.lzma.noEmptyDirs.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.lzma.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.many.aes256.datadescriptor.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 40}, 0.0 s
+adamhathcock_Zip.none.datadescriptors.zip (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.none.encrypted.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 2}, 0.0 s
+adamhathcock_Zip.none.issue86.zip (1 parts): equal 5, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.none.noEmptyDirs.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.none.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.ppmd.dd.zip (1 parts): equal 0, different 0, not unpacked {'packing method ppmd is not read': 3}, 0.0 s
+adamhathcock_Zip.ppmd.noEmptyDirs.zip (1 parts): equal 0, different 0, not unpacked {'packing method ppmd is not read': 3}, 0.0 s
+adamhathcock_Zip.ppmd.zip (1 parts): equal 0, different 0, not unpacked {'packing method ppmd is not read': 3}, 0.0 s
+adamhathcock_Zip.reduce1.zip (1 parts): equal 0, different 0, not unpacked {'packing method shrink is not read': 1, 'packing method unknown (2) is not read': 2}, 0.0 s
+adamhathcock_Zip.reduce2.zip (1 parts): equal 0, different 0, not unpacked {'packing method shrink is not read': 1, 'packing method unknown (3) is not read': 2}, 0.0 s
+adamhathcock_Zip.reduce3.zip (1 parts): equal 0, different 0, not unpacked {'packing method shrink is not read': 1, 'packing method unknown (4) is not read': 2}, 0.0 s
+adamhathcock_Zip.reduce4.zip (1 parts): equal 0, different 0, not unpacked {'packing method shrink is not read': 1, 'packing method unknown (5) is not read': 2}, 0.0 s
+adamhathcock_Zip.shrink.zip (1 parts): equal 1, different 0, not unpacked {'packing method shrink is not read': 2}, 0.0 s
+adamhathcock_Zip.store.aes256.datadescriptor.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.store.zipcrypto.datadescriptor.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+adamhathcock_Zip.uncompressed.zip (1 parts): equal 4, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.zip64.compressedonly.zip (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.zip64.zip (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.zipx (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+adamhathcock_Zip.zstd.WinzipAES.mixed.zip (1 parts): equal 0, different 0, not unpacked {'packing method zstd is not read': 2, 'encrypted': 2}, 0.0 s
+adamhathcock_zipcrypto.zip (1 parts): equal 0, different 0, not unpacked {'encrypted': 8}, 0.0 s
+junrar_BoatModernEnglish-audio-text-unpack20.rar (1 parts): equal 2, different 0, not unpacked 0, 0.1 s
+junrar_BoatModernEnglish-audio-text-unpack30.rar (1 parts): equal 2, different 0, not unpacked 0, 0.1 s
+junrar_BoatModernEnglish-regular-unpack15-dos.rar (1 parts): equal 2, different 0, not unpacked 0, 0.1 s
+junrar_BoatModernEnglish-regular-unpack15-win.rar (1 parts): equal 2, different 0, not unpacked 0, 0.1 s
+junrar_BoatModernEnglish-regular-unpack20.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+junrar_BoatModernEnglish-regular-unpack30.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+junrar_as-vm-1-trigger.rar (1 parts): equal 0, different 0, not unpacked {'a filter that is not known; it is not undone': 1}, 0.0 s
+junrar_gh108.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+junrar_m0-plain-128k.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+junrar_m3-1gb-claim.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+junrar_m3-enc-hp.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+junrar_m3-enc-p.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+junrar_m3-plain-128k.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+junrar_m3-plain-32m.rar (1 parts): equal 1, different 0, not unpacked 0, 0.3 s
+junrar_m3-solid-128k.rar (1 parts): equal 5, different 0, not unpacked 0, 0.1 s
+junrar_m5-plain-128k.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+junrar_m5-solid-128k.rar (1 parts): equal 5, different 0, not unpacked 0, 0.1 s
+junrar_rar14-empty.rar content unknown
+junrar_rar14-password-compressed.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+junrar_rar14-password-stored.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+junrar_rar14-solid-password.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 3}, 0.0 s
+junrar_rar14-solid.rar (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+junrar_rar15-password-compressed.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+junrar_rar15-password-stored.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+junrar_rar20-password-compressed.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+junrar_rar20-password-stored.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 1}, 0.0 s
+junrar_rar4-ext_time.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+junrar_rar4.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+junrar_rar5-delta.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+junrar_rar5-e8.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+junrar_rar5-e8e9.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+junrar_rar5-links-hostile.rar (1 parts): equal 2, different 0, not unpacked {'a link to another file': 5}, 0.0 s
+junrar_rar5-links.rar (1 parts): equal 3, different 0, not unpacked {'a link to another file': 4}, 0.0 s
+junrar_void-dist-v15.rar (1 parts): equal 1, different 0, not unpacked {'the packed data are damaged (a copy from before the beginning)': 1}, 0.1 s
+junrar_void-dist-v20.rar (1 parts): equal 0, different 0, not unpacked {'the packed data are damaged (a copy from before the beginning)': 1}, 0.0 s
+junrar_void-dist-v29.rar (1 parts): equal 0, different 0, not unpacked {'the packed data are damaged (a copy from before the beginning)': 1}, 0.0 s
+libarchive_test_rar_multivolume_multiple_files.part1.rar (6 parts): equal 2, different 0, not unpacked 0, 0.0 s
+libarchive_test_rar_multivolume_single_file.part1.rar (3 parts): equal 1, different 0, not unpacked 0, 0.0 s
+libarchive_test_rar_multivolume_uncompressed_files.part01.rar (10 parts): equal 6, different [('testdir/testsymlink5', 36, 0), ('testdir/testsymlink6', 37, 0), ('testsymlink', 33, 0)], not unpacked 0, 0.1 s
+libarchive_test_read_format_rar3_lowdist_reset.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+libarchive_test_read_format_rar5_multiarchive.part01.rar (8 parts): equal 2, different 0, not unpacked 0, 0.1 s
+libarchive_test_read_format_rar5_multiarchive_solid.part01.rar (4 parts): equal 9, different 0, not unpacked 0, 0.1 s
+libarchive_test_read_format_rar_filter.rar (1 parts): equal 1, different 0, not unpacked 0, 0.1 s
+libarchive_test_read_format_rar_filter_incomplete_block.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+libarchive_test_read_format_rar_multivolume.part0001.rar (4 parts): equal 4, different [('testlink', 25, 0)], not unpacked 0, 2.3 s
+libarchive_test_read_format_rar_ppmd_lzss_conversion.rar (1 parts): equal 1, different 0, not unpacked 0, 2.1 s
+libarchive_test_read_format_rar_ppmd_use_after_free.rar: not listed: the checksum of the header at byte 7 does not fit
+libarchive_test_read_format_rar_ppmd_use_after_free2.rar: not listed: the checksum of the header at byte 7 does not fit
+markokr_rar15-comment-lock.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar15-comment.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar2-unix-owner.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+markokr_rar202-comment-nopsw.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar202-comment-psw.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 2}, 0.0 s
+markokr_rar3-comment-hpsw.rar: not listed: the table of contents is encrypted: not even the file names can be read without the password
+markokr_rar3-comment-plain.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar3-comment-psw.rar (1 parts): equal 0, different 0, not unpacked {'encrypted': 2}, 0.0 s
+markokr_rar3-old.rar (3 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar3-owner.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar3-readonly-unix.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+markokr_rar3-readonly-win.rar (1 parts): equal 1, different 0, not unpacked 0, 0.0 s
+markokr_rar3-solid.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar3-subdirs.rar (1 parts): equal 4, different 0, not unpacked 0, 0.0 s
+markokr_rar3-symlink-unix.rar (1 parts): equal 1, different [('data_link', 8, 0), ('random_link', 12, 0)], not unpacked 0, 0.0 s
+markokr_rar3-versions.rar (1 parts): equal 3, different 0, not unpacked 0, 0.0 s
+markokr_rar3-vols.part1.rar (3 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_rar5-vols.part1.rar (3 parts): equal 2, different 0, not unpacked 0, 0.0 s
+markokr_seektest.rar (1 parts): equal 2, different 0, not unpacked 0, 0.0 s
+{'equal': 329, 'different': 13, 'not_unpacked': 166, 'not listed': 12, 'no archive': 1}
+
+Public test files, downloaded 2026-12-19 (SHA-256, size, path). Sources: raw.githubusercontent.com of adamhathcock/sharpcompress (MIT), junrar/junrar (UnRAR licence; only test files),
+markokr/rarfile (ISC), libarchive/libarchive (BSD). By a too wide pattern two C test programs of libarchive were downloaded as well; they were not read or used.
+d0a90affe2ef831c7f6e7fd60a6b8965b5b2212a142749e75afad943427d02ad 59417 adamhathcock_7Zip.ARM.7z
+ea25dccf0d7b5d9a176b04fee997d9e0de4c3d9f6d2c016b2050690ad82914ae 59222 adamhathcock_7Zip.ARM64.7z
+25cad2d586df972de2ac4b6927f7edbb904927327c6bc3e5b20413825f663f99 59361 adamhathcock_7Zip.ARMT.7z
+730e0e8e767cc7b06bcb3a3183a0f2488fc5bf074cc6f9819d84336bddafc90f 58984 adamhathcock_7Zip.BCJ.7z
+89fbe0ed4a3fc4a091c2b781f69313fb80c389e882eb7bab99e5fa210add8aeb 60082 adamhathcock_7Zip.BCJ2.7z
+61f4b91e0ed5411257f58f44d2a36d93a6ab25dbd4992e9afe5ed7b997026bdc 63057 adamhathcock_7Zip.BZip2.7z
+d3d33730b94022077c33c24b91b19cc99c8662cb926f4616a7efc7b889259676 10240 adamhathcock_7Zip.BZip2.split.001
+8b0100a899bee4351e30e5d2092a5a30e3b555b6e64f3994002eba110000112f 10240 adamhathcock_7Zip.BZip2.split.002
+976f89ee4d114f9da124be140adb714c05fc2b46f0e45fb8012f7c0728dcd863 10240 adamhathcock_7Zip.BZip2.split.003
+072efb33b998e88d73a29499248ab9748e204d2348f2e749eaa3ce7a73b70e2e 10240 adamhathcock_7Zip.BZip2.split.004
+66c7bcc62e693a530b446c82d287a73ca207a716312bb5969fb22947b12c4a4e 10240 adamhathcock_7Zip.BZip2.split.005
+0f586b2ea414beac670576e6c541ebdb76852b801baf2aa7e1c6ee95e18b60a3 10240 adamhathcock_7Zip.BZip2.split.006
+cf806ff33d3e3c6dd0c958ef3557cf0709b2df96c2dd47e6bec69604e6dca766 1612 adamhathcock_7Zip.BZip2.split.007
+b199cb4dc09f58eaf09fc5dee0e7f3177239f33631c2e45b38fc6994ea847920 101119 adamhathcock_7Zip.Copy.7z
+21bb5bf20aeac18de96da6054340ddd5027aab6a55d75872d520f0d204f72eb2 182 adamhathcock_7Zip.EmptyStream.7z
+e28c0496c6cd1e0bc6e143b455ac3aac39e2c3f519b381ca9388621c71c35380 66536 adamhathcock_7Zip.Filters.7z
+59c4783bc9fa1748134d919128f05b34f91b47481a137cdcf40c84d0ee6dfff2 59301 adamhathcock_7Zip.IA64.7z
+ca67a51924796568b865cb8fa85b8df0661bd2d4677e508b620c56032e511295 58984 adamhathcock_7Zip.LZMA.7z
+517331153899be02ec41e03b9095e435701c2af66ae40db21081f0d77440b97a 59655 adamhathcock_7Zip.LZMA.Aes.7z
+9dc21162eaa4cc0aad74a847cdbe5b8d2cf75a86e84e4db8928e150f44b28bf1 58970 adamhathcock_7Zip.LZMA2.7z
+fa05b223e2bf44e404b6d3886db1b9fd661c0d6ad2856eee5d9c007a579ea8b4 59652 adamhathcock_7Zip.LZMA2.Aes.7z
+64991e7d02954266175cba9d45d8e77c7c5717b33169253f0edd7c0c26bb7873 59331 adamhathcock_7Zip.PPC.7z
+8a0a027b14d9eb3cab2910525d422a1acd444d92daa05a4a27e2406be32a9b27 59761 adamhathcock_7Zip.PPMd.7z
+fa3a332632e7cd16e1befe65721a1ca8884bc104a2b2cb9c03e04f6e6b0faac6 59143 adamhathcock_7Zip.RISCV.7z
+3f7a61f83f93f37f1b1fd6e3fddcd48b025823a547eb6e2e5d9af402b9b27c86 59732 adamhathcock_7Zip.SPARC.7z
+6610bed214ef12adfb31b2cb2a1a5777445c993106baaa75b00c6075e337c757 272 adamhathcock_7Zip.Tar.tar.7z
+49146f3d571432f55124ab89d936aa27fe1ba66ecc93a6a5ca9fbbd80cab364c 59707 adamhathcock_7Zip.ZSTD.7z
+315f6297acc385a66e8411acd4c1277ba9e57f12ba6080732bd6c3a004e8dee5 10240 adamhathcock_7Zip.ZSTD.Split.7z.001
+0a56291c146c5529b40740d11e5bdf6dcd0f1cbb5da0b61066df4b7a886c4b60 10240 adamhathcock_7Zip.ZSTD.Split.7z.002
+221087399e8a1935e8c0f4afc85144f6707791b62a3308fec7fa29a6ad1a2e16 10240 adamhathcock_7Zip.ZSTD.Split.7z.003
+e6b4ae23de08163f44444a17bab471c4393380bce63b2a45633d49d68aa7bb34 10240 adamhathcock_7Zip.ZSTD.Split.7z.004
+a445eb4a70ca7499f834e259541f1f9f7bd3aa7cabab558b618ef3a6e8fbe1f7 10240 adamhathcock_7Zip.ZSTD.Split.7z.005
+28707ba54fc5ff346069c8fb20918183ec3b705402b1c03e61b4d827a13ee6b0 8507 adamhathcock_7Zip.ZSTD.Split.7z.006
+b7ea32726870190ac6f893fb67e3ec95fb334eca673142c407cf321b75c68815 70342 adamhathcock_7Zip.delta.7z
+6377c5bb693fb5426e51420db48cc7eb3a208836f9cb595ab6ff2a9b86bc51bc 1136 adamhathcock_7Zip.delta.distance.7z
+54dada890893c9abe8d8b06bc446d66c288fa667cb51de919c2e3216d3c6de34 59042 adamhathcock_7Zip.encryptedFiles.7z
+cd0cbb8d74b0798a4963e794d690862cac4e9ffb810d02e7cd5688b9bac2933a 58811 adamhathcock_7Zip.eos.7z
+221db581cb21336219963acb1cd9f9f9760bd7ae1dec112e3c0c68eb1791354d 58982 adamhathcock_7Zip.nonsolid.7z
+937db2d16cb65d0a5884efb4e3b06361a91d921e73ac1aafa7b2f6beac62f3f8 41679 adamhathcock_7Zip.solid.1block.7z
+3c336bf14bef2dc998b548a304c0c07c9c9da899f90e426a965a5f322e232b53 58959 adamhathcock_7Zip.solid.7z
+c1b3ebded6ad383a3a3a1dcc9e65c36fbce141bb9a7cba60c1522c790f3ab4fd 33568 adamhathcock_7Zip.solid.Deflate.7z
+35af42ed2dbdddba16d6beb8385a85c5d4b2ae881d0f08707bd391723f870d2c 1000054 adamhathcock_Rar.Audio_program.rar
+7cd5ad37adb4c216f8618face8c0f568618adc6cfdfba1b26d1bcda256510064 60116 adamhathcock_Rar.Encrypted.rar
+d753717b1210d70b2835c6e2929f2a2d70170fed7bbb7430082a45d293149857 10240 adamhathcock_Rar.EncryptedParts.part01.rar
+56f164a11108a25c0c353825bce5169e160d3c2d2265ed2522c8596f9a8f6c48 10240 adamhathcock_Rar.EncryptedParts.part02.rar
+fcf69b2c8775a3ca8d9b1c88f0e3d4fe5ce2c730ea83984e008b7c3f9e3cde5b 10240 adamhathcock_Rar.EncryptedParts.part03.rar
+3d8569689c726f9d3a8f6a0016bf135316f220f629c4e289f50cabca1ceb5402 10240 adamhathcock_Rar.EncryptedParts.part04.rar
+39c072812755922fae70e62027f9878eaaaf61fa93f0d9fa103042891445503f 10240 adamhathcock_Rar.EncryptedParts.part05.rar
+a383f45967078ba441a99b90fc98f54d8130d34d856cd7b2922da51b53dc46d4 9576 adamhathcock_Rar.EncryptedParts.part06.rar
+ebcb2079d3754330d1809158a74c95769c84c596957716b8fdf96f9c9a141830 60074 adamhathcock_Rar.comment.rar
+3944a0cf36758d042c238dacae56a4fa494b6f790c4f0dd719d9a47b7c845202 60172 adamhathcock_Rar.encrypted_filesAndHeader.rar
+52c0d575e01750ae643c65866b5e06e67773a0aed5edea6b2b04e7de14a784a2 60069 adamhathcock_Rar.encrypted_filesOnly.rar
+b5087ba402618abd9171fcb0471c6808b19e15a789491226f66ca2e51380c9a1 4169488 adamhathcock_Rar.issue1050.rar
+e19c0ee416b2faf6eec58cab0511edd9dac5dee17bc572caebaadb7f7a17945e 253279 adamhathcock_Rar.large_entry.rar
+7d915245989596f6cd080151fa350b54f0551797c26681639fbd856d6cc16088 512 adamhathcock_Rar.malformed_512byte.rar
+6b431db9f9d4ef45b3c4d9a15baf760d3ba1ca8896c7c13c0ba47041c9816cf7 10240 adamhathcock_Rar.multi.part01.rar
+8211c7b2389c8c722bae7d535a7b71a5da90495d417e73afc33adc42511f95f6 10240 adamhathcock_Rar.multi.part02.rar
+473a598bed36b0371b21a7bde91d2d4af64d2e8ca35d8ddd4a344ca0a76cba04 10240 adamhathcock_Rar.multi.part03.rar
+3c692b219e8c33c4eb38881f1d4c5a97e98302e164f0cf17318027de7b17f619 10240 adamhathcock_Rar.multi.part04.rar
+49112d1702e61e52608fa3461f273a160159ff1db142f48fa0e9f84445fc46e5 10240 adamhathcock_Rar.multi.part05.rar
+1e1dd645b107c6f620672efb1e50dbf03d897df759f79f664dad3b962460251a 9287 adamhathcock_Rar.multi.part06.rar
+b6fec070a075fc244e8d35187b482cd6558a608e3cda158153b85a59a68903b8 10240 adamhathcock_Rar.multi.solid.part01.rar
+28257cb924d52518cc1192b9bbe222237b14e3137b829936a05c64b0a30242f5 10240 adamhathcock_Rar.multi.solid.part02.rar
+b6359f5e9f052fa3e4c5c89b416648e1fb67f3e2eb0939cdab988047e4aaeeed 10240 adamhathcock_Rar.multi.solid.part03.rar
+1b3b3dbbef9e563940af9f866511db5f692eb526b0bc51421c89f3cc091fe9d3 10240 adamhathcock_Rar.multi.solid.part04.rar
+93d4233225c7a83101464306360c0012dc9c0b2621482a1374134b9060ff4c19 10240 adamhathcock_Rar.multi.solid.part05.rar
+0196fec5b1ce4daf3beb6d8ac088d96f0abac853254640a0a11dae2a662d543a 9931 adamhathcock_Rar.multi.solid.part06.rar
+c9f4233a877fbb2940ff981ae09fba55d7854d5251d71e755268ce657c557ce2 101226 adamhathcock_Rar.none.rar
+60db161de57dc59aa12e0c45b1b70d78904da3d104e74748972ac38643f12802 60029 adamhathcock_Rar.rar
+e7e62f24f22f195d21437be09667c8956837d99ba48d7270090251a8e32babc5 60001 adamhathcock_Rar.solid.rar
+639d805312e9507299769fd617ecb5a798246239905914c952e791382d1c2c08 40439 adamhathcock_Rar.test_invalid_exttime.rar
+aafbcf78e3bdc0d87e9b32a4c9c170d5a7061054af502f902780fce102fc80d7 131181 adamhathcock_Rar15.large_entry.rar
+7cdf566b4b162ac3bf2e5e8476cb87e247a312cc8c36b8842b17e66aba2cab72 60472 adamhathcock_Rar15.rar
+313845534ef3acd7441e3a5a5fe14662a2e8a53adaad7e5705dce788f27b1cdc 89 adamhathcock_Rar2.main_header_comment.rar
+1f506b6e5518dda165de63a9c9fea4432ee1a6442fbdffeb24be5522ea21c4a6 10000 adamhathcock_Rar2.multi.r00
+270d317f092b0e7b8513ecc0a055d8cb703d91e86e927f91917e9b75c760942d 10000 adamhathcock_Rar2.multi.r01
+e010f1008bf415d3c31ce81fa859f979740d0b92e2086d524884bbc2c4104589 10000 adamhathcock_Rar2.multi.r02
+08f1927004b333789a4da356012eddc7e33bede968a9a3207af03990470f03fc 10000 adamhathcock_Rar2.multi.r03
+b6d0f9ecca5f96c0cc72e7cb94b8e806083eb08616bbab3c5d42f1c36e70f9bf 10000 adamhathcock_Rar2.multi.r04
+e8a358cfb78115f4ff56e88d0959f46e01e6680eb5d14b805b92fc54b8c3a30d 623 adamhathcock_Rar2.multi.r05
+bc8dc02828e7552e4a0689e9476a13391f9896b872659d846de902fd51e5790b 10000 adamhathcock_Rar2.multi.rar
+41560e58fa58b80325589f7649fefc37ac374d57ffee8e30ba3f3ccc56d292e9 60234 adamhathcock_Rar2.rar
+8f9a0b05631e2f91b414b8dc26903c2928da7ab01e0e5f77c3e3295de872cb6a 262262 adamhathcock_Rar20.large_entry.rar
+9401bceb34a5267df2c2c69466d899c1d754f63749d00f5313b717123dfc9c45 10000 adamhathcock_Rar4.multi.part01.rar
+56792b5e5bfcf3b5331665b8928fcebe7cbc88b4cc189024d1da73edcd8d85af 10000 adamhathcock_Rar4.multi.part02.rar
+d2d8c9d31b27ea43b5f92f3b1bf24176c72eaeeada6f304b5e3bef581fbde36f 10000 adamhathcock_Rar4.multi.part03.rar
+06a2411d79ed81fb12f3c5301defb1d09908c11e86f41d3624c1c6ed57796e9b 10000 adamhathcock_Rar4.multi.part04.rar
+151ec363ec047865ff6ac9317f4cda339704f16e4bcf6ceeaab86bb3e4dfe07a 10000 adamhathcock_Rar4.multi.part05.rar
+fd9d6eb0f59bce054306d2c7091534cb5aefddb94e41e151654c7b3d656b7734 10000 adamhathcock_Rar4.multi.part06.rar
+c3f1c6cf220c03ca081a3731bedf6490ed7ef2a3e13cf23a16d27573343993d9 550 adamhathcock_Rar4.multi.part07.rar
+9d9c261e50d3a84ab11a3701c7a736057fc970e59ca365885a41f60270c1875e 59998 adamhathcock_Rar4.rar
+403014835153ac745b803b1865b9916d9cd5efa1d1ad8b483e8fb1c1209ab9f2 10240 adamhathcock_Rar4.split.001
+0a594c122653d843f6f30d92faa96ad5ba81020aa131e2a40dca70239d43b4ba 10240 adamhathcock_Rar4.split.002
+3046c51bf0871d34e1b2e2744820d6fa537ff0fd7fb419f94311f324d71298a2 10240 adamhathcock_Rar4.split.003
+4bf5a04496b51f0f5114b9c0f21122cfffd53e8dae3e4fd1412f19f0fd35748c 10240 adamhathcock_Rar4.split.004
+89340ee320652ab3b630a3bbe0aad545b7de86dbe2c410d35208826cb5ff6616 10240 adamhathcock_Rar4.split.005
+5265cd9c1a393c92d0a09f6931bf7b7a28f637d74da8a00c03c10cf99fc18c57 8798 adamhathcock_Rar4.split.006
+9cd65548cf68aa6bd7b88663d06fc9a67688f1bd6264b4a79c4b1fc0410ff5f1 350 adamhathcock_Rar5.comment.encrypted15.rar
+06f1f0a420e0f4b144bd874841ddbbc668dc687663ac20f1958d4892587e2945 350 adamhathcock_Rar5.comment.encrypted16.rar
+6ecfa304d0e82ef0af0d7cc3cebffa0427f04a50fa7643a743eaf6b691625cb8 366 adamhathcock_Rar5.comment.encrypted17.rar
+069a241c658c3aea5ca9cf41b715c048d260b9f8e70c7b082d33e28366c21f83 176 adamhathcock_Rar5.comment.filesOnly.rar
+9cd2ca8ea137e220987da76b33863f4be0e74fe166d1459d79241d0e721da2ed 127 adamhathcock_Rar5.comment.plain.rar
+e26d6d4b049ddcac30b069b1b53b2a74e370c5373dc18d2e1b55bd6fd2b2cc55 60112 adamhathcock_Rar5.comment.rar
+e01bf809bcfbe18e9c7e8fd3372fbae5c02ddffbe81e5e8dc55c270b7bf214f8 60314 adamhathcock_Rar5.crc_blake2.rar
+63fc4b5576f7482311e950155607e171696588881bdd277c8c099efd2f98b6e2 60686 adamhathcock_Rar5.encrypted_filesAndHeader.rar
+e5fb06af812633b246430f029a051cc462d00180a0df455a798644deccdc7d07 60336 adamhathcock_Rar5.encrypted_filesOnly.rar
+0850c4f741a52ad7af3285cf28ff1ace830791960afaeb9e74673066530e68e5 253132 adamhathcock_Rar5.large_entry.rar
+ad9b6ac157e77ba2cc6b8be7eeba52a2c047a0ef2d06fa6ffa0c1d1ccce3a651 10240 adamhathcock_Rar5.multi.part01.rar
+3e139020f6894255675c384fea78348cfa561bf4cce763190ab8e490fb67de1c 10240 adamhathcock_Rar5.multi.part02.rar
+8145344bae1043aa894375926b17f0363868970e92e69732761570f7c467f1f6 10240 adamhathcock_Rar5.multi.part03.rar
+d4c3ed4fb217a3f4825d7cf4d831017c05c823b46c31a80e9bbe2eb13fa876d4 10240 adamhathcock_Rar5.multi.part04.rar
+825a861fbc93180461a254ca5b723404f6c2984cff988eac103702fa2087f250 10240 adamhathcock_Rar5.multi.part05.rar
+d5426c1ce37b19b468b68c33d2ecf7bff8b269c3c5029ffbbca9cc632930c237 9696 adamhathcock_Rar5.multi.part06.rar
+28de811250391954f88ec17cfffa2e55a7591f6872e1bf8730f65571e08b22ee 101393 adamhathcock_Rar5.none.rar
+3319de3e8a91a58d08d8a83f48ebae7e6b022c542b4a58775bab64f4063988a9 60066 adamhathcock_Rar5.rar
+986cb4e855f2c8a13c62fa53c68738452a3ae9293d92a4ee5474a16acec3b09e 88 adamhathcock_Rar5.short_extra_record.rar
+33a826f901e2a42337f39ad11bf6721d70212f26dde2b1a345ca72bfc8135b32 542 adamhathcock_Rar5.solid.encrypted_headers.rar
+3043d68c5a81f46adcbb5393632d243944ead44eb383a677ac82e68afdde27cf 60046 adamhathcock_Rar5.solid.rar
+caafd33d95e08d178e0b54574bbcc317d4c8596015925af839a5a943d6169f75 171 adamhathcock_Zip.644.zip
+7899410545db2126b3a32d64dfadf85aba5ce4e9152574d28431d7f8fc442cb2 194 adamhathcock_Zip.EntryComment.zip
+6c13fe739d77c3bc08c352e78f7979e05076b2a7f13cf3ed6bebb7eec2b186bc 547 adamhathcock_Zip.Evil.zip
+ffa018d2a43c7071754cb756bf5a4a1bb452632a21663a5be7611a39edb07a92 4261 adamhathcock_Zip.LongComment.zip
+dbe25e3a3c24e6fad063d75447de5f7da8403aa5ea350524b11937f8b48ac9c3 6895 adamhathcock_Zip.UnicodePathExtra.zip
+367e38b871a63128fb5c8360ba2fa587ea74829a7d7e79d61ed1d1769cbf92a0 185 adamhathcock_Zip.badlocalextra.zip
+e8f1050648d69581cdf021bd96458823e73bdcf6b6f0bc2a6b0fb0e1518a9051 62522 adamhathcock_Zip.bzip2.dd.zip
+f237a5659de030e8fa22cc74afdb0786dab45146ee34005c43fc71469a0d141a 62474 adamhathcock_Zip.bzip2.noEmptyDirs.zip
+f7a5e3bfde2fa8bf4543123346dca149050fe5e2c2383070eecfec3f2a4d6e40 62983 adamhathcock_Zip.bzip2.pkware.zip
+64ebccb1ed660c3a343fee57fc0fe01683e128a43f407d15b5de26863500e089 62939 adamhathcock_Zip.bzip2.zip
+deb1d7c7e0f0a6bc78c41ee9fe3f9bf501695f7d01091987a4ce22a9963be32b 61208 adamhathcock_Zip.deflate.WinzipAES.zip
+f483c724ad0192b52bded9e729bc70512277847a3604f2c13b294b9dd39f2e40 60801 adamhathcock_Zip.deflate.WinzipAES2.zip
+5f2949cefb5e15e38cb61312123ddea52135b26e4b7984620610f78913c35dca 3889 adamhathcock_Zip.deflate.aes128.datadescriptor.zip
+3e8e64516fd95b2c2a0850801bcb8be022744b5a2e3eebaed02f240226037d10 3909 adamhathcock_Zip.deflate.aes192.datadescriptor.zip
+073017cbf0e737ef3c13c84ced5da0147cc34b8f431738ecb675bd1f421974de 3929 adamhathcock_Zip.deflate.aes256.datadescriptor.zip
+54c1f27ef222013d098b94d9c0026cc376f3aa1001a96ef47ce3d15bb1ac26e5 61023 adamhathcock_Zip.deflate.dd-.zip
+9ebcad482dc6d7df3caaa2d40b359dee1ee16aaeb9629f4b1b48814eec33139a 61035 adamhathcock_Zip.deflate.dd.zip
+3ad440813027f5ce3d8764e151b31efff4fde0992772cac5425b7a39d11eba37 21965 adamhathcock_Zip.deflate.mod.zip
+3bd5f1fbb7e294580b31bcbad544806dd4b8d5fcdff8f8d7b111d612d572a924 60987 adamhathcock_Zip.deflate.mod2.zip
+3bd5f1fbb7e294580b31bcbad544806dd4b8d5fcdff8f8d7b111d612d572a924 60987 adamhathcock_Zip.deflate.noEmptyDirs.zip
+bf79da6d95ead6d7eb08c691306e89ebfb2a596b06f992305a8d14645edac9ba 274 adamhathcock_Zip.deflate.pkware.zip
+d275e13aab5715f866953a28e6ecdbb729ea3d48e1e1dddc324ec951e57e896c 10240 adamhathcock_Zip.deflate.split.001
+be030b617f6334269e1ff097a07726fd07c4612314b55846dd5e8b03cabceb04 10240 adamhathcock_Zip.deflate.split.002
+12a774354f4793eb149b67c637a8c4c5e6f3beaf096757abc50a67f2b9d19ed4 10240 adamhathcock_Zip.deflate.split.003
+5c06aaa693040a3ffa1dacc7346cf6f0e60131194bd405ef8904ed257b775f6e 10240 adamhathcock_Zip.deflate.split.004
+1a7baefc73b8bfd6412af14542afe29a72b06d828af3d8b2092c3ad521450cfa 10240 adamhathcock_Zip.deflate.split.005
+da83c9e72478f6d07598f52f513ffc78c0db898bc31ea5b69477a6952b6d220f 9817 adamhathcock_Zip.deflate.split.006
+78720af73face20069dcabda43589095b439f236531c6268f8301028dbb65f9c 61017 adamhathcock_Zip.deflate.zip
+a0429a2085d359b1484986c244c48ca89bfd04afc9b289a5d4eacd7d9c35c055 3739 adamhathcock_Zip.deflate.zipcrypto.datadescriptor.zip
+f5c77a3014606c711777e8e683b97816a90171aedbacb54dc381fa1cacc0248f 60747 adamhathcock_Zip.deflate64.zip
+13b07e0a7dbfc7b4abe6758bbcfd10fe89985aeebd2bdc5e5f6a16cc8969c30f 63534 adamhathcock_Zip.implode.zip
+aec72b0348f027202a489b1a1b6949b81237c1dd6158fb4c3d6785dba9ec965e 60033 adamhathcock_Zip.lzma.WinzipAES.zip
+f6381d21eee7acd32c1bd49ce033d4971cf85b8af12b1d4699873a1ca9a44dba 59447 adamhathcock_Zip.lzma.dd.zip
+285df55c45086f305936a56cc42b9988a73a3f9efa22c0ce772ca83de7c0d187 145 adamhathcock_Zip.lzma.empty.zip
+5d03947ddcf17e2df0cbcaeee602729054972d96b35edc6542d0acd0f48110dc 59383 adamhathcock_Zip.lzma.noEmptyDirs.zip
+35caa068e932e661b659e524cd02eb92ca4d16f0c5aaa9f2274fffdbb5b9d023 59842 adamhathcock_Zip.lzma.zip
+0801f1814c108fac581efd053fd8f8cb67072d45b0d05ee04f2f433f90e6085a 54505 adamhathcock_Zip.many.aes256.datadescriptor.zip
+afd6571b309152fd781a7f4225245584a33de47f9b60630c5b2e2ecb8eb9aa1c 744 adamhathcock_Zip.none.datadescriptors.zip
+3fa1b60719a807f6f3eabd14dedca1b21e0c03df24d0a36103d20b876a85f9c8 780 adamhathcock_Zip.none.encrypted.zip
+4d10f8783937a4524f27ae8f3368131b2e4658a184d95e7f585f5f0d4c88e725 1184 adamhathcock_Zip.none.issue86.zip
+63b2ebf572924e9d8c193628e5fbd535f4b335f87c38f469816c7ced33a75117 101248 adamhathcock_Zip.none.noEmptyDirs.zip
+2e4ba61fdecf0265b17b94790e405941db5ff54df4070570be1ca730f81170f1 101712 adamhathcock_Zip.none.zip
+f0d4c50d17a4753643560da73d43d8eab6e97f3346a6112c63421df67263a8c0 59851 adamhathcock_Zip.ppmd.dd.zip
+1f6831f1a99f5b7db1e3af622a03e25f9a0755178684e982d55bf471e49cf38d 59803 adamhathcock_Zip.ppmd.noEmptyDirs.zip
+957ad400590021536ba46ad494eaf60f2daa134c188c14b63175f9bfba9a4f5a 60134 adamhathcock_Zip.ppmd.zip
+215bdc4295d2ed6968618171b3ed9d560a91aad5db1fc4a59067618f4599dd38 67014 adamhathcock_Zip.reduce1.zip
+f56f236c07fe9d6916e0ece14dd4242b710f3d0f65902d5d7cf4fa651abe62ec 66505 adamhathcock_Zip.reduce2.zip
+bd80e0966b2f3de534ccba1f24ad951ebff7d89940d3da0bec30cdf4a127d604 66364 adamhathcock_Zip.reduce3.zip
+560d1243a560cd25134f724c73ce44eeba6b15b359601c286dded750993abd6b 66161 adamhathcock_Zip.reduce4.zip
+93e896b68b1ba06a266c956e58f614257f8aba4af85f52777cb1f54aee9abc59 71199 adamhathcock_Zip.shrink.zip
+a3f0f4a7333b0308624d4f4abd73c4280204b02e932a1bf2bca2571097ee82bc 26506 adamhathcock_Zip.store.aes256.datadescriptor.zip
+c08506b31e207bd1b4accbfe73a8d5caa9a1b37ff8f5a0da56ae8b406f086ac2 26316 adamhathcock_Zip.store.zipcrypto.datadescriptor.zip
+44ed8d8880bdbecfa530a3c9a5a84836a2b578cd3b8b2cc76889dd662b35e55c 544 adamhathcock_Zip.uncompressed.zip
+c343b8987b3aefc4bb905982c7fdb3c29f8b9ac85ec5ed3448580e28f1fb665f 454 adamhathcock_Zip.zip64.compressedonly.zip
+63dac9aaffc69672c08c7a9aa52b98753e17277d6d2222a582f1f368f3d708bb 61597 adamhathcock_Zip.zip64.zip
+f49e310b51d08c69328c26b26d75828b8aab448f66b6026654d3082bfdf2fb8f 59797 adamhathcock_Zip.zipx
+092d91070632d3ece0b6ac339de7905fa20cdfae3df26b32f2f39b303eb4d47a 328431 adamhathcock_Zip.zstd.WinzipAES.mixed.zip
+558e6dfe7632fb8ab6769c8ec7c92850714837dd5e4b2def70301d2eb33eb0df 1176 adamhathcock_zipcrypto.zip
+4144b4063f2f7c997b28b0bf42dc16cdb42ec913f271eecc47cd07b71335396e 28125 junrar_BoatModernEnglish-audio-text-unpack20.rar
+e7c6736027e069e35e0e431b52339d263d0c7807602440672627eecf4b44d2a6 24537 junrar_BoatModernEnglish-audio-text-unpack30.rar
+9c1deb8e11baa6fa1658c453b26a128a8437cefcbdeef3f4bcc499f6f7720a98 42948 junrar_BoatModernEnglish-regular-unpack15-dos.rar
+d60bb4720a49148d928728d70215b4f8a6b6ac68e838f09fa776d626eb0cbae6 42964 junrar_BoatModernEnglish-regular-unpack15-win.rar
+3baa87e8e4f44628655d64954a03e79b28abf84261eba6b21e7244f27c104b79 42774 junrar_BoatModernEnglish-regular-unpack20.rar
+0da83cdf9201e40d8a3e9359a3169988d31b6264eec3d346722477bac204c542 42230 junrar_BoatModernEnglish-regular-unpack30.rar
+8fea494c12ab71e524424be966a6681d1914003fafdbed82a8dca170e9673013 97 junrar_as-vm-1-trigger.rar
+61d200bb043875e3616442661ed41adc80636b7b682a8830828ca99ce46d1a43 74 junrar_gh108.rar
+6b415c36973e6b6d885001e4d0b3f68b4e09dbd737c7e200b78aaa1ec940807c 8552 junrar_m0-plain-128k.rar
+f1d6dcea597ba55c646eb7f3b2a61883cd5d74f6de0493bbec04cf282dd07b36 135 junrar_m3-1gb-claim.rar
+75c9309bf1dd5a3d0987d0cfd4c61008425c27f75eaf489a9461f3b999bcf196 78846 junrar_m3-enc-hp.rar
+f4ad15caf603e5709c2b5a6dff80eef3fbf796434d1994be66435d54b2ca58a3 78632 junrar_m3-enc-p.rar
+4ee20affff9cac75e651141457cfb4ea66a0feb73bb90891f8b7a29caa389269 78521 junrar_m3-plain-128k.rar
+6610a5d8f82b473a23c93a1ea2360b6ce55ab9548f5b6f3460b8840b1c9a09ec 295874 junrar_m3-plain-32m.rar
+a3bea228bfac430addddab61968d162950f6e6b331d27648336dfcfb6ca571ce 115675 junrar_m3-solid-128k.rar
+c2f24d6870a57ca454d5cf50335508dede56bf948e54d0d358c85dfec8a638e6 78521 junrar_m5-plain-128k.rar
+389366645155fb5aaebaadd08f1fdca8eba3a11cdea6dffe641a2b0b8dc6ba12 115675 junrar_m5-solid-128k.rar
+faa4ddb2144651aed00e45e14071e8ad6d443b94d04a8299727313692f03c15e 7 junrar_rar14-empty.rar
+b3b2828b19275ceb9cb0600ea0c24d0411a7906fa376024c9548f5ec57162e32 121 junrar_rar14-password-compressed.rar
+de1d90a29238af382650cd73fa1fbc0e5a5083d7099c768d4079e3fbfe073a54 125 junrar_rar14-password-stored.rar
+ca94c79a276a1d45a4f31a7540129f2282790bac5f49348f118b7f32dcd0e868 12023 junrar_rar14-solid-password.rar
+9034d38d8512118f2712dd5d82c45a2ac702098f320088a296535586896e801d 12023 junrar_rar14-solid.rar
+3a9aaafd5e3bb5af2cd2c50d58d9b58d2fcbb461509e9bc1ae1f3248ed0b4696 146 junrar_rar15-password-compressed.rar
+7c7e4d5dce619990e0ff44c162ef0f3e90db6c32ddeac1c8ce0a38923918eaab 149 junrar_rar15-password-stored.rar
+9f2791bc468da169f824e29add32220468df33c11cd33995b26014ad3d9425ab 158 junrar_rar20-password-compressed.rar
+4bb49f71f8380161439250c1a9f13894175565bfab9440126d85b8b69a99f0bf 158 junrar_rar20-password-stored.rar
+43cb06c0735d18aa22893243230975a3324fe586c2db304595dbced1ed592c78 242 junrar_rar4-ext_time.rar
+91e21f4126181790429f5e5ecdefedae6d6883ed6b4b396fc94d4ed6b32c065a 123 junrar_rar4.rar
+4a49eccf50ff5b40a7c3cbcc032f44de2fc0bd0039f100e52c29f2528701e1b6 122646 junrar_rar5-delta.rar
+97e51dac965a6adee0c827fddc9f5f7555e6da29b6e20652d56c2c4b96c67442 31370 junrar_rar5-e8.rar
+81280670bb37b1261bc0ee4b2a3183b66781602837628e91edb76d6ecea6b00c 35483 junrar_rar5-e8e9.rar
+49477eed27419aadedf1d6df398ebe331dfc8298996a6aa0ded238290cc912ca 457 junrar_rar5-links-hostile.rar
+c61ac78cf96221d26159acf531488a7e56515beda561297b573e36d1fb732b92 728 junrar_rar5-links.rar
+008b055a8b4966681bb8e583ea9be6b4bc24bcbd5f9ec17a4616979292f25368 42948 junrar_void-dist-v15.rar
+492262dc7f1bfdc552719bf7d7854b4425c826efbe2687a01bc4077efeaaede5 81 junrar_void-dist-v20.rar
+89458884e990d17a3e3169ed5f1d805576205130874d0ac5ed21bf52ab99e7c9 82 junrar_void-dist-v29.rar
+ccfc6e7e2fcfb3a969036e7e5b625d4215db0e64ed2b151d821618c36c7dd3de 9942 libarchive_test_rar_multivolume_multiple_files.part1.rar.uu
+3543ade162ded25d20f83e49f68c1bb34608f8c8572c961a6dcd3b4ecfe1cc37 9942 libarchive_test_rar_multivolume_multiple_files.part2.rar.uu
+b3d91518a15b6e2e88dad5b641f4bc561167afd32a07b50d63bf86f2d3a12c85 9942 libarchive_test_rar_multivolume_multiple_files.part3.rar.uu
+15d459d91668457a7bd2dd3150255ba84d3ade85ee737672e7ae92ae0da9491d 9942 libarchive_test_rar_multivolume_multiple_files.part4.rar.uu
+9e94db9da76ef3b1a00f52a0ee3a166221db808f44fcc9887ea82a8f91c545c5 9942 libarchive_test_rar_multivolume_multiple_files.part5.rar.uu
+952ab684964fc4680834548c377532515ef3ae7c517e71acf9ded31b26ab2f1a 7082 libarchive_test_rar_multivolume_multiple_files.part6.rar.uu
+27a0510a1efc95bc2c407326c5af8615314fc37c5a4c39041693bc200a1b0180 9707 libarchive_test_rar_multivolume_single_file.part1.rar.uu
+cee2fdd30ab1302e607289303f24fbe4a9362e5b87af0a63ee52d9f5ee3dec52 9707 libarchive_test_rar_multivolume_single_file.part2.rar.uu
+ccb5fd25a87790b3beb2722d11a4a69d13684002b31f87e8a0cdbf78e33c83dd 8921 libarchive_test_rar_multivolume_single_file.part3.rar.uu
+6206e46410d9803185a45ce5513cd045baab35bddb7a63544a284d8a96715db0 18411 libarchive_test_rar_multivolume_uncompressed_files.part01.rar.uu
+edc1bb6bfdab0363233831a81fd3ddf263ee8926ccccbd1cdf5784ebd5db4697 18411 libarchive_test_rar_multivolume_uncompressed_files.part02.rar.uu
+0d5f374098379362c365fa71f6f6f3e4422d38c5e10854a61f1c427fbc114466 18411 libarchive_test_rar_multivolume_uncompressed_files.part03.rar.uu
+f3295769a1e305456c93602738a52aa4f53c56699e3af76523949e0c954d29f1 18411 libarchive_test_rar_multivolume_uncompressed_files.part04.rar.uu
+7b08bd73ca5ef24de2c9d4cafc2e5b745f36fa9eb370d695552e3756db441f70 18411 libarchive_test_rar_multivolume_uncompressed_files.part05.rar.uu
+1d5ea541cce331a6db76f48b55ba49cd54cb5ece2e007d47f434cb69ecb55ccf 18411 libarchive_test_rar_multivolume_uncompressed_files.part06.rar.uu
+c3077ef25f21dbce4ada6e5a1ae582f2b3eaaae26a31a5b60fd52f446c75141a 18411 libarchive_test_rar_multivolume_uncompressed_files.part07.rar.uu
+e82a700851449b1086821adb5fbcfa575fa9b7129b454d289264ecd2316c7902 18411 libarchive_test_rar_multivolume_uncompressed_files.part08.rar.uu
+f9c45258b3624bb796407a0908abaff10c1d029185dcd04e846c6cc2ff42a00c 18411 libarchive_test_rar_multivolume_uncompressed_files.part09.rar.uu
+bb1587465106b34b05397e840976bcba37eba5009759b6b5f0979919abbd8ddd 4479 libarchive_test_rar_multivolume_uncompressed_files.part10.rar.uu
+48ff7093a3660736a945ec90bdd305dbf08eb362d9d5b2add28058eb2f8d6bbc 838 libarchive_test_read_format_rar3_lowdist_reset.rar.uu
+93481eb23735afd0b5c527a04585b6d79f0f821ce14d33e0c788c243a54e3e49 21226 libarchive_test_read_format_rar5_multiarchive.part01.rar.uu
+fb00b8cacdeb055197595a3d0ce61095b401aecd945880a14114b9c95ffc7552 21226 libarchive_test_read_format_rar5_multiarchive.part02.rar.uu
+25252a3834839995d2de6de48b1e005747140042ca771cad24d58b5e8093b3c9 21226 libarchive_test_read_format_rar5_multiarchive.part03.rar.uu
+84ac4783f777f36ebc7a9149a5a8619409503fa82549b44e5b9b52db4a517f7c 21226 libarchive_test_read_format_rar5_multiarchive.part04.rar.uu
+012ada9608abb5587924a0e8c6db5bbee675ee46987497fe2bac31cd8fafe155 21226 libarchive_test_read_format_rar5_multiarchive.part05.rar.uu
+81769852ce98c052a1eb08a4dc4a5392bd008f8ac24ef5498b0207d0ff9397db 21226 libarchive_test_read_format_rar5_multiarchive.part06.rar.uu
+12a3e733a6b3903e1b0b270d589c1c21581e1bd9876f5ac3cb6db810a186fc25 21226 libarchive_test_read_format_rar5_multiarchive.part07.rar.uu
+4b4f05f2d91e8f49c8628fee67e90877c0bb9402a830497a8f0b185a21ac92e6 12752 libarchive_test_read_format_rar5_multiarchive.part08.rar.uu
+198ab406491ef87855e5b48c62c5e86746c73627e5bcecc7a9b4850088aa670c 18412 libarchive_test_read_format_rar5_multiarchive_solid.part01.rar.uu
+a01fb59115f210d7f19c3d54e3c1904fa9be9f438822f2fefcdffc5f0bb82848 18412 libarchive_test_read_format_rar5_multiarchive_solid.part02.rar.uu
+072c7f69286153cc465745cff8747ae640ea97e7433de5ce74beca17fc8317e8 18412 libarchive_test_read_format_rar5_multiarchive_solid.part03.rar.uu
+d5e569b55002327f5f8f0b07f070a3e6952aab58ba079bb987e976acc21f0713 4590 libarchive_test_read_format_rar5_multiarchive_solid.part04.rar.uu
+5ea353c7d42344fe858f00eb945f57edbfd84bf81360d3321293d2a687d40a8f 2491 libarchive_test_read_format_rar_filter.c
+278b0669ae13c247c3dd0be71d48cf25f564ba03dad5ed0f6e802e2748c7308a 129976 libarchive_test_read_format_rar_filter.rar.uu
+00e9fd37659a4f1ed374914ca21c15644892dcd72d147d537fa41ea9358e0d8c 1723 libarchive_test_read_format_rar_filter_incomplete_block.c
+e24e969bf6b3b0869f9eb9f52cf5a9a9000d3193ed613068edc3aaaa6889ef29 343 libarchive_test_read_format_rar_filter_incomplete_block.rar.uu
+7e9d0e03f1335a812e09a03425dfdf8e4f763a8c536904b88ff9400bd2e44d68 82730 libarchive_test_read_format_rar_multivolume.part0001.rar.uu
+5257b494084e674b8488607434504b63cd80ef54fb46e8bf7f6e603691c498fd 82730 libarchive_test_read_format_rar_multivolume.part0002.rar.uu
+34c5423e7d1c63ef52e30ce0a71f1f5dc1b2e29dc1eff353779d723aca4a9a38 82730 libarchive_test_read_format_rar_multivolume.part0003.rar.uu
+26dc96814c529b0a5d40fcafa9e6a363395b68ba0ed767e99d0c5a903ff779ea 12740 libarchive_test_read_format_rar_multivolume.part0004.rar.uu
+3dbf97ef0c2023962bb902701bf90de65f602501c8e5b572555be6b51d913881 243516 libarchive_test_read_format_rar_ppmd_lzss_conversion.rar.uu
+8d0e11e6b9cf9fca7d79f7ef3110759779a7cbb3bb4ff3da438555ce31e9c023 479 libarchive_test_read_format_rar_ppmd_use_after_free.rar.uu
+52ea1a28293ad72eda74850cec1123425cbbec3df88edd7efaf33f02127ef364 460 libarchive_test_read_format_rar_ppmd_use_after_free2.rar.uu
+46fa170a5f69610f5a7ff2b1c6e3b6ec86064837c1cc963af254767c747fc7f1 210 markokr_rar15-comment-lock.rar
+f81c66b8a2d424e74a8ba76cf265206173404c3504b8dae7da6a27cf58141057 210 markokr_rar15-comment.rar
+899724d4ac341fee19567a23a4d3b08b35d69cca0d14a4d01a6e08a5869d2281 643 markokr_rar2-unix-owner.rar
+16715eaf4163092733579f8a616e83a78e3feae2b8bae15b1538bc88bf0dbc86 204 markokr_rar202-comment-nopsw.rar
+ec28322015b8102cc569c5564cdfecf1eb634350e2a67258c4230858182b8663 254 markokr_rar202-comment-psw.rar
+29c61403d1e7cec0b15eb7e33cfa217cebd56bf1a4a78a2642715eca474350b2 484 markokr_rar3-comment-hpsw.rar
+224a3f0aacab5cbb140b72dde616280a871589f251b9147bdb55b49651661813 300 markokr_rar3-comment-plain.rar
+ffb9b41571ac4d56ebf9a5ce5323740ea6150d66823b66abf7566f8dd2639803 332 markokr_rar3-comment-psw.rar
+f0741e5cba62f81280136d841318af1a448c1d446d931c34039d0b4c834dab42 102400 markokr_rar3-old.r00
+c0bd5bf9d02916b2aa23661e1448833bab3e96cc244189ae3ffdba9909d6d9a5 2572 markokr_rar3-old.r01
+57f57c2d61f4a6b437cbb38fbabecb42e6f826b5d3ce952d6e74cbbc7d5dcd71 102400 markokr_rar3-old.rar
+49cdad1acbffbefb42e0007352a64be99fa62887c779502c45b80a6ce74994c4 167 markokr_rar3-owner.rar
+ccd79713fa2c537462081d3d5f4cb2b49b2766577ce379c7ee2f5b2d7cd64abb 134 markokr_rar3-readonly-unix.rar
+a53818d1a9e62acc4568c684518edec348fb2b58ce0f15902f7b46446f6c19cd 134 markokr_rar3-readonly-win.rar
+0944932546b994f282cdb3ac724112c312d406b4c1aecfe1eaf9e734e8f96aa2 221 markokr_rar3-solid.rar
+d3d4bd8c90b22fa01c11f460589499de06f9d28e076ec3762eea738c0903e874 606 markokr_rar3-subdirs.rar
+146d979ca2a659e74712a8b259a47d198af8e94f95f94599ad7d31f0f0bb2a14 191 markokr_rar3-symlink-unix.rar
+972e189c4e10d5ec1c01503e6382e409783f1be913e09edadcad3fff61e472a1 187 markokr_rar3-versions.rar
+5a89fe55b4d9d32882544bd1d9b6f46134c80aa52939129b2b5de673dfbeb9c8 102400 markokr_rar3-vols.part1.rar
+abbe9191d7a8e0b165b6af24784cd5541b0de4cfb9c252fbe6def46fb5a9619f 102400 markokr_rar3-vols.part2.rar
+3ef3d6ba040b47d9f89210cb877fcf20166bf2b6299361459b5466248fb722be 2572 markokr_rar3-vols.part3.rar
+c997e965ad319646e3bead59b372a9bd87459aa471c8bc8ad02267d43e328c2f 102400 markokr_rar5-vols.part1.rar
+484343c1ca19e1eac8103946f1c0e7746d6df5d995f8f55395f03786ad34e709 102400 markokr_rar5-vols.part2.rar
+0b117cf1cb7b46877124d5f07ebc45580b4a5feadc24f5578196036a32c9eadc 11384 markokr_rar5-vols.part3.rar
+8143d03362e40e3abd0857b4110a1819071426f7c3c59f32238319061104db19 2253 markokr_seektest.rar

@@ -1,0 +1,50 @@
+Throw-away case T3B in lab/out/closing-proof/20261212T222328; report R0001 saved
+
+1. Saved reports against their custody entry
+   GET /<token>/reports -> 200
+     <p>report.html: matches custody entry</p>
+     <p>report.pdf: matches custody entry</p>
+     <p>honesty-notes.json: matches custody entry</p>
+   appended 27 bytes to R0001/report.html (throw-away case)
+   GET /<token>/reports/R0001/report.html -> 409, content-type text/html; charset=utf-8
+     <p>R0001 report.html does not match its custody entry (CHANGED since it was logged), so it is not shown.</p>
+     <p>The file in the case folder is left as it is. Check the custody log with: run.py custody verify --case ID</p>
+   GET /<token>/reports/R0001/report.pdf -> 200
+     <p>report.html: CHANGED since it was logged</p>
+     <p>report.pdf: matches custody entry</p>
+     <p>honesty-notes.json: matches custody entry</p>
+   copied folder R0002 (no custody entry): GET .../R0002/report.pdf -> 409
+     <p>R0002 report.pdf does not match its custody entry (no custody entry), so it is not shown.</p>
+
+2. Slow clients (server DEADLINE 10 s)
+   silent client (sent 1 byte, then nothing): closed by the server after 10.0 s
+   dribbling client (1 byte every 0.5 s): closed by the server after 10.0 s
+   8 slow clients connected, 11.5 s later GET /<token>/findings -> 200
+
+3. Token compared in constant time
+   one character off -> 404; unrelated path -> 404; same body: True
+   server log (route names only):
+     | GET reports 200
+     | GET report_refused 409
+     | GET report_file 200
+     | GET reports 200
+     | GET report_refused 409
+     | GET findings 200
+     | GET not_found 404
+     | GET not_found 404
+
+4. AI text check
+   fake AI mode curl: exit 0
+     | AI wording not used: the AI reply failed the checks: the reply contains a web address. The rule-made answer follows.
+   fake AI mode normal: exit 0
+     | Wording by AI (not checked by the rules; the facts are below)
+     |   "In plain words:"
+     |   "Case T3B: answer from the rule table and the guides (no AI)."
+     |   "Guide malware-triage (pack starter-guides 0.2.0): [U+0022]First look at a program with warning signs[U+0022]"
+     |   "  Why this guide: finding tag [U+0022]attention:high[U+0022] in finding F0001."
+     |   "  Meaning: [U+0022]The static reading of this program matched rules or structure checks that are often seen in harmful programs. These are indicators to look into, not a finding of harm.[U+0022]"
+   {"action":"ai_wording_used","actor":"Test Examiner","detail":{"ai_host":"127.0.0.1","ai_text_sha256":"c400ea58c469841161a6a88fe6eae70c78165166b51de562a22aced6c1f3bf42","model":"proof-model","validation":"failed: the reply contains a web address"},"entry_hash":"fa8b016550fd4c13f8e96cc0a020e637c4caf7e7b9e79d8788b59e3482cd464a","packs":{"capabilities-core":"0.5.0","starter-guides":"0.2.0"},"prev_hash":"82d49cf1206902b3580d40b49b8a52b0af7884a606115278f71b78314d9ff2ca","seq":10,"time":"2026-12-12T17:24:00+00:00","tool":{"name":"ForensicsRE","version":"0.1.0"}}
+   {"action":"ai_wording_used","actor":"Test Examiner","detail":{"ai_host":"127.0.0.1","ai_text_sha256":"f7c6c05eecbaf4a194e83394e118c287b54f67a18ffcb2b094a63a26c9b98c18","model":"proof-model","validation":"passed"},"entry_hash":"66dfc90a95a76f3a326efc238b3238152b358cbeed4948cd39f2643269e17d5f","packs":{"capabilities-core":"0.5.0","starter-guides":"0.2.0"},"prev_hash":"339c8e6cdec69a400cb3563802025275483b9b8ef339d49b0c103fb2c381154d","seq":12,"time":"2026-12-12T17:24:01+00:00","tool":{"name":"ForensicsRE","version":"0.1.0"}}
+
+Checks: 15 of 15 passed
+RESULT: all checks passed

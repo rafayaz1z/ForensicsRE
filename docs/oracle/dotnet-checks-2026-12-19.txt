@@ -1,0 +1,11 @@
+All ordinary .NET programs of the two Windows sets (lab/dotnet_checks_scan.py, lab/dotnet_packed_scan.py), 2026-12-19: 8,625 files.
+
+Date field and REPRO debug entry (gap G20, question Q4):
+  with a REPRO entry:    6,614 dates of 2038 or later (a hash), 17 earlier
+  without:               1,992 ordinary dates, 2 of 2038 or later (Microsoft.HostIntegration.Connectors.dll, Microsoft.MashupEngine.dll)
+  PDBCHECKSUM entry without a REPRO entry: 10 files, 8 of them with an ordinary date. So PDBCHECKSUM does not show that the date is a hash.
+  Result: Q4 stays held.
+
+Entropy of sections, embedded .NET resources left out:
+  medium "high entropy" notes: 10 before, 2 after (15 files have the low note now)
+  entropy part of win.evasion.packed: 16 files before, 8 after; 7 names left, mostly compressed pictures in .rsrc of .NET installers

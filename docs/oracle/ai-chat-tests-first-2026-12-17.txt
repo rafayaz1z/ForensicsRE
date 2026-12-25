@@ -1,0 +1,14 @@
+Tests written before the code was connected (no ai_chat.py, no --ai-chat):
+ImportError: Failed to import test module: test_ai_chat
+ImportError: cannot import name 'ai_chat' from 'forensicsre.helper' (D:\ForensicsRE\forensicsre\helper\__init__.py)
+Ran 1 test in 0.000s
+FAILED (errors=1)
+ERROR: test_rules_stand_after_the_case_data (tests.test_ai_chat.AnswerTests.test_rules_stand_after_the_case_data)
+FAIL: test_fixed_no_answer_sentence_is_accepted_without_ids (tests.test_ai_chat.AnswerTests.test_fixed_no_answer_sentence_is_accepted_without_ids)
+FAIL: test_rare_whole_words_decide_which_details_are_sent (tests.test_ai_chat.AnswerTests.test_rare_whole_words_decide_which_details_are_sent)
+Ran 21 tests in 30.622s
+FAILED (failures=2, errors=1)
+Before the EXPERIMENTAL marks:
+FAIL: test_help_board_and_runbook_say_experimental (tests.test_ai_chat.ExperimentalTests.test_help_board_and_runbook_say_experimental)
+Ran 1 test in 0.004s
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+UPX pack header (gap G4, piece 4 first step), branch upx-header, 2026-12-18.
+
+1. Answer key upx 4.2.4 (Ubuntu VM, upx --fileinfo and upx -l), lab/oracle_upx.py: format, UPX version, method, level, filter, filter parameter, original size.
+   17 packed programs made by lab/upx_samples.sh (mingw PE 32 and 64, static gcc ELF 32 and 64; NRV2B, NRV2D, NRV2E, LZMA, --best), plus 4 unpacked files:
+files 21, fields compared 119, differences 0
+/home/labuser/upx-B1HU/s/pe64.exe: upx does not list it, ours found none
+/home/labuser/upx-B1HU/s/elf64: upx does not list it, ours found none
+/usr/bin/upx: upx does not list it, ours found none
+/usr/bin/ls: upx does not list it, ours found none
+
+2. Ordinary Windows programs, lab/falsealarm_upx.py:
+files read 4996 (random 5000, seed 5), UPX header found in 0

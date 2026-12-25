@@ -1,0 +1,15 @@
+vx-05: packages inside snaps, 2026-12-20, the 13 snaps of our Ubuntu 26.04 VM
+
+1. Own squashfs reader (lab/oracle_squashfs.py): up to 60 files of each snap, read out of the .snap file, against the mounted files (SHA-256):
+   632 of 632 equal; 8 snaps packed with xz, 5 with LZO. 4 links of core24 lead out of the snap and were not compared.
+
+2. Packages against Ubuntu's lists (lab/oracle_snap_parts.py): for each snap a small folder with a dpkg status file was written, and OpenSCAP 1.4.3 looked at it
+   with the same OVAL file. Entries (USN) that fit:
+   core24 257 packages, 110 = 110    firefox 33, 18 = 18      gnome-46-2404 335, 97 = 97    mesa-2404 64, 6 = 6    hwctl 4, 1 = 1
+   desktop-security-center 1, 0 = 0  snapd (jammy) 13, 12 = 12
+   7 of 7 equal. gtk-common-themes was made from Ubuntu 20.04 and no list for it was given: the tool says so. 5 snaps name no packages.
+   Meaning: an older package lies in the box. Whether the snap uses it and whether it can be reached was not tested. Firefox 154.0 dates from August.
+
+3. Lists: https://security-metadata.canonical.com/oval/, downloaded 2026-12-20, only for the lab (Canonical's public security data)
+   com.ubuntu.noble.usn.oval.xml.bz2  1,950,572 bytes  SHA-256 1a8a1918468f4ff09e8b423d4c3f96840c825353d6cb70c480e1dab6e0492ee8
+   com.ubuntu.jammy.usn.oval.xml.bz2  2,082,039 bytes  SHA-256 bfa9400c666851cd8cd7f52df8e864a92eb07c67de99db3310162104c3e289a4

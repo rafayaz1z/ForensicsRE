@@ -1,0 +1,12 @@
+va-11 (2026-12-19), lab/oracle_more_packages.py.
+== lab VM (Ubuntu 26.04), RPM database made with rpm 6.0.1 and two own packages
+snap list: ours 13, theirs 13, equal 13; only ours []; only theirs []
+pip list: ours 92, theirs 92, equal 92; only ours []; only theirs []
+python in other places: 35 notes []
+rpm -qa: ours 2, theirs 2, equal 2; only ours []; only theirs []
+rpm notes []
+== Debian 13 folder of the live USB build, 189 packages, against debsecan 0.4.20.1 (asked its own public list on 2026-12-19)
+debsecan --only-fixed: ours 132, theirs 99, equal 99; only ours [('CVE-2026-107494', 'libssl3t64'), ('CVE-2026-107494', 'openssl'), ('CVE-2026-107494', 'openssl-provider-legacy'), ('CVE-2026-11850', 'libgssapi-krb5-2'), ('CVE-2026-11850', 'libk5crypto3'), ('CVE-2026-11850', 'libkrb5-3'), ('CVE-2026-11850', 'libkrb5support0'), ('CVE-2026-121482', 'libssl3t64'), ('CVE-2026-121482', 'openssl'), ('CVE-2026-121482', 'openssl-provider-legacy'), ('CVE-2026-124709', 'libssl3t64'), ('CVE-2026-124709', 'openssl')]; only theirs []
+entries compared 2133 without repair 194
+The 33 only ours: three of them looked up in debian-tracker.json: openssl CVE-2026-107494 and CVE-2026-121482 (repaired in 3.5.10-1~deb13u1, installed 3.5.9-1~deb13u1), krb5 CVE-2026-11850 (repaired in 1.21.3-5+deb13u2, installed 1.21.3-5+deb13u1). debsecan does not name these ids at all; why was not found out.
+Python packages against OSV: no second tool, because pip-audit would send the package names to the internet.

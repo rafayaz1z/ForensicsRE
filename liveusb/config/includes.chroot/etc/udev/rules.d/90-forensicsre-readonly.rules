@@ -1,0 +1,4 @@
+# ForensicsRE live system: every block device that appears is made read-only at once (software write guard).
+# Loop, RAM, zram and optical devices are left alone. The examiner makes one chosen evidence drive writable on
+# purpose with forensicsre-menu (after a typed confirmation). Not a hardware write blocker: root can undo it.
+ACTION=="add|change", SUBSYSTEM=="block", KERNEL!="loop*|ram*|zram*|sr*", RUN+="/usr/sbin/forensicsre-setro %k"

@@ -1,0 +1,260 @@
+{
+ "format": "forensicsre-checks/1",
+ "checks": [
+  {
+   "id": "plain.telnet",
+   "title": "Telnet answers without encryption",
+   "family": "plain",
+   "type": "safe",
+   "scope": "service",
+   "severity": "high",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "telnet"
+    ]
+   },
+   "when": {
+    "fact": "tls",
+    "empty": true
+   },
+   "show": [
+    "greeting"
+   ],
+   "cwe": [
+    "CWE-319"
+   ],
+   "source": "CWE-319 (names and passwords can be read on the way)",
+   "fix": "Use the encrypted form of the service, or close the port.",
+   "not_checked": "whether the service can switch to encryption later (STARTTLS), and whether a login is possible at all"
+  },
+  {
+   "id": "plain.ftp",
+   "title": "FTP answers without encryption",
+   "family": "plain",
+   "type": "safe",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "ftp"
+    ]
+   },
+   "when": {
+    "fact": "tls",
+    "empty": true
+   },
+   "show": [
+    "greeting"
+   ],
+   "cwe": [
+    "CWE-319"
+   ],
+   "source": "CWE-319 (names and passwords can be read on the way)",
+   "fix": "Use the encrypted form of the service, or close the port.",
+   "not_checked": "whether the service can switch to encryption later (STARTTLS), and whether a login is possible at all"
+  },
+  {
+   "id": "plain.pop3",
+   "title": "POP3 answers without encryption",
+   "family": "plain",
+   "type": "safe",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "pop3"
+    ]
+   },
+   "when": {
+    "fact": "tls",
+    "empty": true
+   },
+   "show": [
+    "greeting"
+   ],
+   "cwe": [
+    "CWE-319"
+   ],
+   "source": "CWE-319 (names and passwords can be read on the way)",
+   "fix": "Use the encrypted form of the service, or close the port.",
+   "not_checked": "whether the service can switch to encryption later (STARTTLS), and whether a login is possible at all"
+  },
+  {
+   "id": "plain.imap",
+   "title": "IMAP answers without encryption",
+   "family": "plain",
+   "type": "safe",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "imap"
+    ]
+   },
+   "when": {
+    "fact": "tls",
+    "empty": true
+   },
+   "show": [
+    "greeting"
+   ],
+   "cwe": [
+    "CWE-319"
+   ],
+   "source": "CWE-319 (names and passwords can be read on the way)",
+   "fix": "Use the encrypted form of the service, or close the port.",
+   "not_checked": "whether the service can switch to encryption later (STARTTLS), and whether a login is possible at all"
+  },
+  {
+   "id": "plain.vnc",
+   "title": "VNC (remote screen) answers without encryption",
+   "family": "plain",
+   "type": "safe",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "vnc"
+    ]
+   },
+   "when": {
+    "fact": "tls",
+    "empty": true
+   },
+   "show": [
+    "greeting"
+   ],
+   "cwe": [
+    "CWE-319"
+   ],
+   "source": "CWE-319 (names and passwords can be read on the way)",
+   "fix": "Use the encrypted form of the service, or close the port.",
+   "not_checked": "whether the service can switch to encryption later (STARTTLS), and whether a login is possible at all"
+  },
+  {
+   "id": "open.redis",
+   "title": "A Redis store answers on the network",
+   "family": "open",
+   "type": "safe",
+   "scope": "service",
+   "severity": "medium",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "redis"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "fact": "service",
+      "equals": "redis"
+     },
+     {
+      "fact": "loopback",
+      "true": false
+     }
+    ]
+   },
+   "show": [
+    "greeting"
+   ],
+   "cwe": [
+    "CWE-306"
+   ],
+   "source": "Redis documentation, page Security (not meant to be open to a network)",
+   "fix": "Bind it to 127.0.0.1 and set a password (requirepass).",
+   "not_checked": "whether it asks for a password: no command for data was sent"
+  },
+  {
+   "id": "open.database",
+   "title": "A database answers on the network",
+   "family": "open",
+   "type": "safe",
+   "scope": "service",
+   "severity": "low",
+   "confidence": "high",
+   "requires": {
+    "service": [
+     "mysql",
+     "postgresql"
+    ]
+   },
+   "when": {
+    "all": [
+     {
+      "fact": "service",
+      "in": [
+       "mysql",
+       "postgresql"
+      ]
+     },
+     {
+      "fact": "loopback",
+      "true": false
+     }
+    ]
+   },
+   "show": [
+    "product",
+    "version"
+   ],
+   "source": "CIS benchmarks of the databases (limit the listening address)",
+   "fix": "Let it listen only where it is needed.",
+   "not_checked": "whether a login is possible from here"
+  },
+  {
+   "id": "banner.version",
+   "title": "The service tells its exact version",
+   "family": "banner",
+   "type": "safe",
+   "scope": "service",
+   "severity": "info",
+   "confidence": "high",
+   "requires": {},
+   "when": {
+    "all": [
+     {
+      "fact": "version",
+      "matches": "[0-9]+\\.[0-9]"
+     },
+     {
+      "not": {
+       "fact": "service",
+       "equals": "http"
+      }
+     }
+    ]
+   },
+   "show": [
+    "product",
+    "version"
+   ],
+   "cwe": [
+    "CWE-200"
+   ],
+   "source": "CWE-200 (a help for attackers; hiding it repairs nothing)",
+   "fix": "Not needed; keep the service up to date.",
+   "not_checked": "whether the version is true"
+  },
+  {"id": "plain.command-prompt", "title": "A port shows a command prompt without a login", "family": "plain", "type": "safe", "scope": "service", "severity": "high", "confidence": "medium", "requires": {"service": ["command prompt"]}, "when": {"fact": "greeting", "matches": "[#$] ?$"}, "show": ["greeting"], "cwe": ["CWE-306"], "source": "CWE-306 (an important function without a login)", "fix": "Find out which program opens this port and who set it up; close the port if nobody needs it.", "not_checked": "whether it really carries out commands: no command was sent; a text that only looks like a prompt would give the same result"},
+  {"id": "smb.version1", "title": "The file share service still speaks SMB 1", "family": "smb", "type": "active", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["smb"], "facts": ["smb"]}, "when": {"fact": "smb.smb1", "true": true}, "show": ["smb.program", "smb.system"], "cwe": ["CWE-477"], "source": "Microsoft: SMBv1 is deprecated since 2014 and no longer installed by default", "fix": "Switch SMB 1 off (Samba: server min protocol = SMB2_02) after checking that no old device needs it.", "not_checked": "known faults of SMB 1 programs: none was tried; which devices still use it"},
+  {"id": "smb.signing", "title": "The file share service does not insist on signed messages", "family": "smb", "type": "active", "scope": "service", "severity": "low", "confidence": "high", "requires": {"service": ["smb"], "facts": ["smb"]}, "when": {"fact": "smb.signing", "in": ["off", "possible"]}, "show": ["smb.signing"], "cwe": ["CWE-345"], "source": "Microsoft: SMB signing is required by default since Windows 11 24H2", "fix": "Require signing (Samba: server signing = mandatory; Windows: RequireSecuritySignature).", "not_checked": "whether clients ask for signing themselves"},
+  {"id": "udp.small-services", "title": "An old test service answers everybody over UDP", "family": "udp", "type": "active", "scope": "service", "severity": "low", "confidence": "high", "requires": {"service": ["echo", "chargen", "qotd"]}, "when": {"fact": "protocol", "equals": "udp"}, "show": ["extra"], "cwe": ["CWE-406"], "source": "CISA TA14-017A (UDP services that make an attack on others larger); RFC 862, 864, 865", "fix": "Switch the service off (xinetd, inetd or the network device); nothing needs it today.", "not_checked": "whether the port can be reached from the internet, and whether anybody used it against others"},
+  {"id": "udp.memcached", "title": "memcached answers over UDP", "family": "udp", "type": "active", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["memcache"]}, "when": {"fact": "protocol", "equals": "udp"}, "show": ["version"], "cwe": ["CWE-406", "CWE-306"], "source": "CISA TA14-017A, entry memcached (2018); off by default since memcached 1.5.6", "fix": "Start memcached with -U 0 and let it listen on 127.0.0.1 only.", "not_checked": "which data lies in it: nothing was read"},
+  {"id": "udp.tftp", "title": "TFTP answers: files without a login", "family": "udp", "type": "active", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["tftp"]}, "when": {"fact": "protocol", "equals": "udp"}, "show": ["extra"], "cwe": ["CWE-306", "CWE-319"], "source": "RFC 1350, section 2: TFTP has no login and no encryption", "fix": "Switch it off, or let only the devices that start over the network reach it.", "not_checked": "which files it gives: only one name that does not exist was asked for, and nothing was written"},
+  {"id": "udp.ipmi", "title": "The remote control of the hardware (IPMI) can be reached", "family": "udp", "type": "active", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["ipmi"]}, "when": {"fact": "protocol", "equals": "udp"}, "show": ["extra"], "cwe": ["CWE-522"], "source": "CISA TA13-207A (IPMI); CVE-2013-4786: the IPMI 2.0 login gives away a password hash by design", "fix": "Put the management card into a network of its own, and use long passwords.", "not_checked": "whether a login is possible: none was tried, and no password hash was asked for"},
+  {"id": "udp.ipmi-open", "title": "The remote control of the hardware offers a login without a password", "family": "udp", "type": "active", "scope": "service", "severity": "high", "confidence": "medium", "requires": {"service": ["ipmi"], "facts": ["ipmi"]}, "when": {"fact": "ipmi.no_password", "true": true}, "show": ["ipmi.logins"], "cwe": ["CWE-306"], "source": "IPMI 2.0 specification, section 22.13 (the card names its ways to log in)", "fix": "Switch off the way \"none\" and the account without a name in the management card.", "not_checked": "whether such a login works: the card only says that it offers it, and none was tried"},
+  {"id": "udp.xdmcp", "title": "A graphical login is offered over the network without encryption (XDMCP)", "family": "udp", "type": "active", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["xdmcp"]}, "when": {"fact": "extra", "matches": "^offers a graphical login"}, "show": ["extra"], "cwe": ["CWE-319"], "source": "CIS Ubuntu Linux 24.04 LTS Benchmark 1.7.10", "fix": "Switch XDMCP off; use SSH or an encrypted remote desktop.", "not_checked": "whether anybody can log in: no login was tried"},
+  {"id": "ldap.no-starttls", "title": "The LDAP server does not offer StartTLS", "family": "ldap", "type": "safe", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["ldap"], "facts": ["ldap"]}, "when": {"fact": "ldap.starttls", "equals": false}, "show": ["ldap.naming", "ldap.sasl"], "cwe": ["CWE-319"], "source": "RFC 4513 section 3: simple binds without TLS send the password as it is; the root entry names StartTLS (1.3.6.1.4.1.1466.20037) when it is there", "fix": "Give the server a certificate and switch StartTLS on, or use LDAPS (port 636); then refuse simple binds without TLS (OpenLDAP: security simple_bind=128).", "not_checked": "whether the server is also reached over LDAPS on another port; whether clients really send passwords this way; no bind was tried"},
+  {"id": "ldap.weak-sasl", "title": "The LDAP server offers SASL ways that are advised against", "family": "ldap", "type": "safe", "scope": "service", "severity": "low", "confidence": "high", "requires": {"service": ["ldap"], "facts": ["ldap"]}, "when": {"not": {"fact": "ldap.weak_sasl", "empty": true}}, "show": ["ldap.weak_sasl"], "cwe": ["CWE-327"], "source": "RFC 6331 (DIGEST-MD5 historic); draft-ietf-sasl-crammd5-to-historic (CRAM-MD5); Microsoft: NTLM deprecated (2024)", "fix": "Leave only SCRAM-SHA-256 or newer, GSSAPI or EXTERNAL in the list (OpenLDAP: olcSaslSecProps / the SASL library's mech_list).", "not_checked": "which way the clients really use; no login was tried"},
+  {"id": "mssql.no-encryption", "title": "SQL Server says it cannot encrypt at all", "family": "mssql", "type": "safe", "scope": "service", "severity": "medium", "confidence": "high", "requires": {"service": ["ms-sql-s"], "facts": ["mssql"]}, "when": {"fact": "mssql.encryption", "equals": "not supported"}, "show": ["product", "version", "mssql.encryption"], "cwe": ["CWE-319"], "source": "MS-TDS 2.2.6.5: ENCRYPT_NOT_SUP means that not even the login packet with the password is encrypted", "fix": "Give the instance a certificate (SQL Server Configuration Manager, protocols, certificate) and set Force Encryption.", "not_checked": "no login was tried; what clients ask for"},
+  {"id": "mssql.encryption-off", "title": "SQL Server encrypts only the login", "family": "mssql", "type": "safe", "scope": "service", "severity": "low", "confidence": "high", "requires": {"service": ["ms-sql-s"], "facts": ["mssql"]}, "when": {"fact": "mssql.encryption", "equals": "off"}, "show": ["product", "version", "mssql.encryption"], "cwe": ["CWE-319"], "source": "MS-TDS 2.2.6.5: ENCRYPT_OFF: after the login the questions and answers go without encryption unless the client asks for it", "fix": "Set Force Encryption on the instance, or require encryption in every client's connection string.", "not_checked": "whether the clients ask for encryption; no login was tried"},
+  {"id": "llmnr.answers", "title": "The computer answers LLMNR name questions", "family": "llmnr", "type": "safe", "scope": "service", "severity": "low", "confidence": "high", "requires": {"service": ["llmnr"]}, "when": {"fact": "protocol", "equals": "udp"}, "show": ["extra"], "cwe": ["CWE-350"], "source": "MITRE ATT&CK T1557.001: a computer that uses LLMNR also asks with it, and anyone in the network can answer its questions and catch logins", "fix": "Switch LLMNR off (Windows: policy 'Turn off multicast name resolution'; systemd-resolved: LLMNR=no) and rely on DNS.", "not_checked": "whether the computer also asks with LLMNR (that is what the attack uses); NetBIOS and mDNS name services"}
+ ]
+}

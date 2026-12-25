@@ -1,0 +1,444 @@
+// at 0x11f50
+u32 f_add(u32 r0, u32 r1)
+{
+    return (r0 - 7) + (r1 + (r1 << 1));
+}
+// at 0x11f5c
+u32 f_signs(u32 r0, u32 r1, u32 r2)
+{
+    u32 fa32, fb32;
+    fa32 = r0;
+    fb32 = r1;
+    if ((i32)r0 < (i32)r1) {
+        return r2 + 1;
+    }
+    u32 t1 = (fa32 == fb32) ? (u32)(r2 >> 3) : (u32)((fa32 != fb32) ? (u32)(r0 - r1) : (u32)r0);
+    return (fa32 != fb32) ? (u32)(t1 + (t1 << 2)) : (u32)t1;
+}
+// at 0x11f70
+u32 f_abs(u32 r0)
+{
+    return ((i32)r0 < 0) ? (u32)((u32)0 - r0) : (u32)r0;
+}
+// at 0x11f78
+u32 f_max3(u32 r0, u32 r1, u32 r2)
+{
+    return ((i32)(((i32)r0 < (i32)r2) ? (u32)r2 : (u32)r0) < (i32)r1) ? (u32)r1 : (u32)(((i32)r0 < (i32)r2) ? (u32)r2 : (u32)r0);
+}
+// at 0x11f88
+u32 f_sum(u32 r0, u32 r1, u32 r2)
+{
+    u32 ip, r3, r4;
+    u8 t1 = (r2 & 0x3f) == 0;
+    r2 = r2 & 0x3f;
+    if (t1 != 0) {
+        return r2;
+    }
+    r3 = 0;
+    r4 = r0;
+    ip = 0;
+    r0 = 0;
+    while (1) {
+        u8 t2 = r2 != (ip + 1);
+        ip = ip + 1;
+        r0 = r0 + (r3 ^ r1);
+        r3 = r3 + r4;
+        if (t2 == 0) {
+            break;
+        }
+    }
+    return r0;
+}
+// at 0x11fb0
+u32 f_nested(u32 r0, u32 r1, u32 r2, u32 r3)
+{
+    u32 ip, lr, r4;
+    r4 = r1 & 0xf;
+    ip = ((r1 & 0xf) != 0) ? (u32)0 : (u32)ip;
+    if ((r1 & 0xf) != 0) {
+        while (1) {
+            r3 = (r4 > ip) ? (u32)ip : (u32)r3;
+            r1 = (r4 > ip) ? (u32)(ip * ip) : (u32)r1;
+            if (r4 > ip) {
+                while (1) {
+                    u8 t1 = ((ip ^ r3) & 1) != 0;
+                    r3 = r3 + 1;
+                    lr = r0 + 1;
+                    if (t1 == 0) {
+                        if ((i32)(r0 << 0xc) < 0) {
+                            break;
+                        }
+                        r0 = r1 + lr;
+                    }
+                    r1 = r1 + ip;
+                    if (r4 == r3) {
+                        break;
+                    }
+                }
+            }
+            u8 t2 = r4 != (ip + 1);
+            ip = ip + 1;
+            if (t2 == 0) {
+                break;
+            }
+        }
+    }
+    return r0;
+}
+// at 0x11ff4
+u32 f_while(u32 r0)
+{
+    u32 r2, r3;
+    u8 t1 = (r0 & 0xfffe) == 0;
+    r3 = r0;
+    r0 = r0 & 0xfffe;
+    if (t1 == 0) {
+        r3 = (u32)(u16)r3 | 1;
+        r0 = 0;
+        while (1) {
+            r2 = r3 + (r3 << 1);
+            if ((i32)(r3 << 0x1f) < 0) {
+                u8 t2 = r0 != 0x1f3;
+                r0 = r0 + 1;
+                r3 = r2 + 1;
+                if (t2 == 0) {
+                    break;
+                }
+            }
+            u8 t3 = (u8)((u8)(((r3 >> 1) != 1) && (r0 == 0x1f3)) || (u8)(((r3 >> 1) == 1) && ((r3 >> 1) == 1)));
+            r3 = r3 >> 1;
+            r0 = r0 + 1;
+            if (t3) {
+                break;
+            }
+        }
+    }
+    return r0;
+}
+// at 0x1202c
+u32 f_do(u32 r0)
+{
+    return (r0 == 0) ? (u32)1 : (u32)((u32)0x20 - ((r0 == 0) ? (u32)0x20 : (u32)__builtin_clz(r0)));
+}
+// at 0x1203c
+u32 f_gcd(u32 r0, u32 r1)
+{
+    u32 r4;
+    if (r1 == 0) {
+        return r0;
+    }
+    while (1) {
+        r4 = r1;
+        r1 = r0 % r1;
+        r0 = r4;
+        if (r1 == 0) {
+            break;
+        }
+    }
+    return r4;
+}
+// at 0x12058
+u32 f_switch(u32 r0, u32 r1)
+{
+    u8 t2 = (r0 & 0xf) > 9;
+    r0 = r0 & 0xf;
+    if (t2 == 0) {
+        switch (r0) {
+        case 0:
+            return r1 + 1;
+        case 1:
+            return r1 << 1;
+        case 2:
+            return r1 - 9;
+        case 3:
+            r1 = r1 ^ 0x55;
+            break;
+        case 4:
+            break;
+        case 5:
+            return ~(r1);
+        case 6:
+            return r1 >> 3;
+        case 7:
+            return r1 << 2;
+        case 8:
+            goto L_12094;
+        case 9:
+            return 0x63;
+        default: __builtin_unreachable();
+        }
+        return r1 + 4;
+    }
+  L_12094:;
+    return (r1 << 3) - r1;
+}
+// at 0x1209c
+u32 f_switch2(u32 r0, u32 r1)
+{
+    u32 t2 = r0 - (((u32)(((u64)r0 * 0xb21642c9) >> 0x20) >> 4) * 0x17);
+    r0 = t2 - 3;
+    if ((t2 - 3) <= 9) {
+        switch (r0) {
+        case 0:
+            return (r1 + 2) + ((r1 + 2) << 1);
+        case 1:
+            return (r1 * r1) + ((r1 * r1) << 1);
+        case 2:
+            return (r1 ^ 5) + ((r1 ^ 5) << 1);
+        case 3:
+            return ((u32)5 - r1) + (((u32)5 - r1) << 1);
+        case 4:
+            u32 t6 = ((r1 + 5) + (r1 >> 1)) + (r1 >> 2);
+            return ((t6 + (r1 >> 3)) + (r1 >> 4)) + (((t6 + (r1 >> 3)) + (r1 >> 4)) << 1);
+        case 5:
+            return (r1 | 8) + ((r1 | 8) << 1);
+        case 6: case 7:
+            break;
+        case 8:
+            return 3;
+        case 9:
+            u64 t4 = (u64)r1 * 0xaaaaaaab;
+            return ((u32)(t4 >> 0x20) & 0xfffffffe) + ((u32)(t4 >> 0x20) >> 1);
+        default: __builtin_unreachable();
+        }
+    }
+    return 0xf;
+}
+// at 0x1212c
+u32 f_div(u32 r0, u32 r1)
+{
+    r0 = ((r1 + 1) <= 1) ? (u32)0 : (u32)r0;
+    if ((r1 + 1) > 1) {
+        u32 t3 = r0;
+        r0 = (u32)((i32)r0 / (i32)r1);
+        r1 = (u32)((i32)t3 % (i32)r1);
+        r0 = r0 + (r1 * 0x64);
+    }
+    return r0;
+}
+// at 0x12144
+u32 f_udiv(u32 r0, u32 r1)
+{
+    if (r1 == 0) {
+        return 1;
+    }
+    u32 t3 = r0;
+    r0 = r0 / r1;
+    r1 = t3 % r1;
+    return r0 + r1;
+}
+// at 0x12154
+u32 f_divk(u32 r0, u32 r1)
+{
+    u64 t2 = (u64)r0 * 0x24924925;
+    return (((i32)((u32)0 - r1) >= 0) ? (u32)((u32)0 - (((u32)0 - r1) & 0xf)) : (u32)(r1 & 0xf)) + (((r0 - (((u32)(((u64)r0 * 0xcccccccd) >> 0x20) >> 3) * 0xa)) + (((u32)(t2 >> 0x20) + ((r0 - (u32)(t2 >> 0x20)) >> 1)) >> 2)) + ((u32)((i32)(u32)(((u64)(i64)(i32)r1 * 0x38e38e39) >> 0x20) >> 1) - (u32)((i32)r1 >> 0x1f)));
+}
+// at 0x121a8
+u32 f_bytes(u32 r0)
+{
+    return ((u32)(u8)(r0 >> 8) + (u32)(u8)r0) + (((u32)((i32)(r0 << 8) >> 0x18) + (r0 >> 0x18)) + (u32)(u8)(r0 - (r0 >> 8)));
+}
+// at 0x121c4
+u32 f_logic(u32 r0, u32 r1, u32 r2, u32 r3)
+{
+    if ((((i32)r1 > 4) ? (u32)0 : (u32)(((i32)r0 <= 3) ? (u32)0 : (u32)(((i32)r0 > 3) ? (u32)1 : (u32)r3))) == 0) {
+        if (r2 != 0) {
+            if ((r0 & r1) == 0) {
+                goto L_121da;
+            }
+        }
+        return r1;
+    }
+  L_121da:;
+    return r0 ^ r2;
+}
+// at 0x121e4
+u32 f_table(u32 r0)
+{
+    u16 t1 = *(u16 *)(((r0 & 0xf) << 1) + 0x1333c);
+    return (u32)*(u16 *)((((r0 >> 4) & 0xf) << 1) + 0x1333c) + ((u32)t1 + ((u32)t1 << 1));
+}
+// at 0x12204
+u32 f_local(u32 r0, u32 r1)
+{
+    u32 r3;
+    _Alignas(16) u8 stack[112];
+    *(u32 *)(u32)&stack[36] = *(u32 *)0x14f0c;
+    r3 = (u32)&stack[0];
+    while (1) {
+        *(u32 *)(r3 + 4) = r1;
+        u8 t9 = (r3 + 4) != (u32)&stack[32];
+        r3 = r3 + 4;
+        r1 = r1 + r0;
+        if (t9 == 0) {
+            break;
+        }
+    }
+    r3 = (u32)&stack[36];
+    r0 = 0;
+    while (1) {
+        u8 t10 = (r3 - 4) != (u32)&stack[4];
+        r0 = ((r0 << 5) - r0) + *(u32 *)(r3 - 4);
+        r3 = r3 - 4;
+        if (t10 == 0) {
+            break;
+        }
+    }
+    if ((*(u32 *)0x14f0c ^ *(u32 *)(u32)&stack[36]) != 0) {
+        __stack_chk_fail();
+    } else {
+        return r0;
+    }
+}
+// at 0x12258
+u32 f_calls(u32 r0, u32 r1)
+{
+    u32 r2, r3, r4, r5;
+    u32 t1 = f_add(r0, r1);
+    r3 = r0;
+    r4 = r1;
+    r0 = t1;
+    u32 t5 = f_gcd(r3, r4 | 1);
+    r5 = r0;
+    r0 = t5;
+    u32 t9 = f_do(r4);
+    r2 = r0;
+    r0 = t9;
+    return (r0 + r2) ^ r5;
+}
+// at 0x1227c
+u32 f_fact(u32 r0)
+{
+    u32 r3;
+    if ((r0 & 0xe) == 0) {
+        return 1;
+    }
+    r3 = r0 & 0xf;
+    r0 = 1;
+    while (1) {
+        u8 t1 = ((r3 - 1) & 0xe) != 0;
+        r0 = r3 * r0;
+        r3 = (r3 - 1) & 0xf;
+        if (t1 == 0) {
+            break;
+        }
+    }
+    return r0;
+}
+// at 0x122a0
+u32 f_fib(u32 r0)
+{
+    u32 r4, r5;
+    r4 = r0 & 0xf;
+    if ((r0 & 0xe) != 0) {
+        r5 = 0;
+        while (1) {
+            u32 t1 = f_fib(r4 - 1);
+            r0 = t1;
+            u8 t5 = ((r4 - 2) & 0xe) != 0;
+            r4 = (r4 - 2) & 0xf;
+            r5 = r5 + r0;
+            if (t5 == 0) {
+                break;
+            }
+        }
+        r4 = r4 + r5;
+    }
+    return r4;
+}
+// at 0x122c8
+u32 f_mem(u32 r0, u32 r1, u32 r2)
+{
+    *(u32 *)r2 = r0;
+    *(u32 *)(r2 + 4) = r1;
+    u32 t1 = *(u32 *)(r2 + 0xc);
+    *(u8 *)(r2 + 0x14) = (u8)r0;
+    *(u32 *)(r2 + 0x10) = r0 ^ r1;
+    *(u32 *)(r2 + 0xc) = (r0 - r1) + t1;
+    return ((r0 - r1) + t1) + (u32)(u16)(r0 ^ r1);
+}
+// at 0x122e4
+u32 f_count(u32 r0)
+{
+    u32 r2;
+    if (r0 != 0) {
+        r2 = 0;
+        while (1) {
+            u8 t1 = (r0 & (r0 - 1)) != 0;
+            r0 = r0 & (r0 - 1);
+            r2 = r2 + 1;
+            if (t1 == 0) {
+                break;
+            }
+        }
+        r0 = r2;
+    }
+    return r0;
+}
+// at 0x122f4
+u32 f_goto(u32 r0, u32 r1)
+{
+    u32 ip, r2, r3;
+    r3 = 0;
+    while (1) {
+        r2 = r3;
+        r3 = r3 + 3;
+        if ((r0 & 1) == 0) {
+            while (1) {
+                if ((r1 & 1) == 0) {
+                    return ((r0 ^ r1) + ((r0 ^ r1) << 1)) + (r1 + r3);
+                }
+                u8 t2 = (r1 >> 1) <= 0x64;
+                r1 = r1 >> 1;
+                ip = r2 + 4;
+                if (t2 != 0) {
+                    goto L_1230a;
+                }
+                if (ip <= 0x28) {
+                    r3 = r2 + 7;
+                    r2 = ip;
+                } else {
+                    return (r0 + (r0 << 1)) + (r1 + ip);
+                }
+            }
+        } else {
+            r0 = r0 >> 1;
+            if (r3 > 0x28) {
+                ip = r3;
+                break;
+            }
+        }
+    }
+  L_1230a:;
+    return (r0 + (r0 << 1)) + (r1 + ip);
+}
+// at 0x12348
+u32 f_six(u32 r0, u32 r1, u32 r2, u32 r3, u32 a_0, u32 a_4)
+{
+    return ((r0 - r1) + (r3 * r2)) ^ (a_0 + (a_4 >> 1));
+}
+// at 0x1235c
+u32 f_order(u32 r0, u32 r1, u32 r2, u32 r3)
+{
+    u32 t1 = ((i32)r0 >= (i32)r1) ? (u32)0 : (u32)(((i32)r0 < (i32)r1) ? (u32)1 : (u32)r3);
+    u32 t2 = ((i32)r0 <= (i32)r1) ? (u32)((((i32)r0 > (i32)r1) ? (u32)(t1 + 4) : (u32)t1) + 2) : (u32)(((i32)r0 > (i32)r1) ? (u32)(t1 + 4) : (u32)t1);
+    return ((u32)((i32)r0 >> 0x1a) & 0x20) + ((r0 < r1) ? (u32)(((r0 >= r1) ? (u32)(t2 + 0x10) : (u32)t2) + 8) : (u32)((r0 >= r1) ? (u32)(t2 + 0x10) : (u32)t2));
+}
+// at 0x12380
+u32 f_search(u32 r0)
+{
+    u32 ip, r1, r2, r3;
+    ip = r0 - (((u32)(((u64)r0 * 0x431bde83) >> 0x20) >> 0x12) * 0xf4240);
+    r2 = 0x3e8;
+    r1 = 0;
+    while (1) {
+        r3 = r1 + r2;
+        if ((i32)r1 >= (i32)r2) {
+            break;
+        }
+        u32 t3 = (u32)((i32)(r3 + (r3 >> 0x1f)) >> 1) * (u32)((i32)(r3 + (r3 >> 0x1f)) >> 1);
+        r1 = (ip > t3) ? (u32)((u32)((i32)(r3 + (r3 >> 0x1f)) >> 1) + 1) : (u32)r1;
+        r2 = (ip <= t3) ? (u32)(u32)((i32)(r3 + (r3 >> 0x1f)) >> 1) : (u32)r2;
+    }
+    return r1;
+}

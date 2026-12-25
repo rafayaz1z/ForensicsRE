@@ -1,0 +1,22 @@
+tests/test_rehearse_runbook.py on Windows 11, Python 3.14.6, against the runbook as it was on main 8190b7d. lab/rehearse_runbook.py was written together with these tests (not before them); the test of the real runbook failed first: scenario 3 step 6 held three commands in one cell.
+Result: 4 tests, 1 failure.
+
+test_case_suffix (tests.test_rehearse_runbook.ParseTests.test_case_suffix) ... ok
+test_match (tests.test_rehearse_runbook.ParseTests.test_match) ... ok
+test_parse_sample (tests.test_rehearse_runbook.ParseTests.test_parse_sample) ... ok
+test_real_runbook_is_runnable (tests.test_rehearse_runbook.ParseTests.test_real_runbook_is_runnable) ... 
+  test_real_runbook_is_runnable (tests.test_rehearse_runbook.ParseTests.test_real_runbook_is_runnable) (scenario=3, step='6') ... FAIL
+
+======================================================================
+FAIL: test_real_runbook_is_runnable (tests.test_rehearse_runbook.ParseTests.test_real_runbook_is_runnable) (scenario=3, step='6')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_rehearse_runbook.py", line 64, in test_real_runbook_is_runnable
+    self.assertTrue(s["command"].startswith("py -3.14 run.py "), s["command"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : `py -3.14 run.py evidence verify --case DEMO-C`, `custody verify`, `report --share`
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=1)

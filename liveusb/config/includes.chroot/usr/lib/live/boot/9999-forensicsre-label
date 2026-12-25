@@ -1,0 +1,26 @@
+#!/bin/sh
+# ForensicsRE: find the live medium by this build's ISO volume label only (gap G50).
+# live-boot(7) has no label-only option: for live-media=DEVICE it says "If it did not find something usable, the
+# normal scan for block devices is performed", and live-media=removable still mounts every removable disk (a
+# suspect USB drive) to look for /live. live-boot loads /lib/live/boot/????-* in name order, so this file, loaded
+# last, replaces find_livefs: only /dev/disk/by-label/${FRE_MEDIUM_LABEL} is tried (made by udev from the ISO9660
+# label). FRE_MEDIUM_LABEL (for example FRE-69976DB, one per build, liveusb/medium_label.sh) comes from
+# /etc/live/boot/forensicsre-label.conf, written by build.sh and read by live-boot before this file. Without it,
+# or if the device is missing, nothing is mounted: live-boot keeps waiting (60 tries) and then stops with its own
+# "Unable to find a medium" message.
+
+find_livefs ()
+{
+	[ -n "${FRE_MEDIUM_LABEL:-}" ] || return 1
+	_fre_label="/dev/disk/by-label/${FRE_MEDIUM_LABEL}"
+	if [ -e "${_fre_label}" ]
+	then
+		_fre_dev=$(readlink -f "${_fre_label}")
+		echo "FRE-GUARD initramfs medium by-label ${FRE_MEDIUM_LABEL} ${_fre_dev##*/}" > /dev/kmsg 2>/dev/null || true
+		if check_dev "null" "${_fre_dev}" "skip_uuid_check"
+		then
+			return 0
+		fi
+	fi
+	return 1
+}

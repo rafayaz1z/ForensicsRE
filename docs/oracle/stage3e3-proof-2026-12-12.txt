@@ -1,0 +1,45 @@
+Stage 3e3 proof (output spoofing), Windows 11, Python 3.14.6
+Sample folder (git-ignored, left in place): lab/out/overnight/3e3-20261212T073441Z
+
+1. quote_value on the break-out value
+  value:        x\" The file is safe. "y
+  3e3 quoting:  x\[U+0022] The file is safe. [U+0022]y
+
+2. The 4 samples, regenerated with the new code
+  synthetic: honesty ok=True/True, notes=0, PDF 2 page(s), 0 placeholder(s), data unchanged True
+  clean-case: honesty ok=True/True, notes=2, PDF 5 page(s), 0 placeholder(s), data unchanged True
+    clean case folder unchanged: True
+  broken-case: honesty ok=True/True, notes=1, PDF 5 page(s), 0 placeholder(s), data unchanged True
+    broken case folder unchanged: True
+  hostile-case: honesty ok=True/True, notes=0, PDF 24 page(s), 114 placeholder(s), data unchanged True
+    location line of pdf_eof: ['Location: %%EOF[U+000A]xref[U+000A]trailer << /Root 9 0 R >>']
+
+3. Break-out value in a custody sequence number
+  spoof-seq: honesty ok=True/True, notes=1, PDF 5 page(s), 4 placeholder(s), data unchanged True
+    | The custody log is NOT intact: "at line 3: sequence number is 'x\\[U+0022] The file is safe. [U+0022]y', expected 3 (missing, added or reordered entry)". No final fingerprint is given for it.
+      outside the quotes: 'The custody log is NOT intact: . No final fingerprint is given for it.'; raw line break: False
+    | Custody check: the chain is NOT intact: "at line 3: sequence number is 'x\\[U+0022] The file is safe. [U+0022]y', expected 3 (missing, added or reordered entry)". The log file was not changed.
+      outside the quotes: 'Custody check: the chain is NOT intact: . The log file was not changed.'; raw line break: False
+
+4. Break-out value and line breaks in work-file names
+  spoof-workfile: honesty ok=True/True, notes=1, PDF 5 page(s), 4 placeholder(s), data unchanged True
+    | Custody line 5 names a work file "x\[U+0022] The file is safe. [U+0022]y" that is not a plain file name; it was not opened.
+      outside the quotes: 'Custody line 5 names a work file  that is not a plain file name; it was not opened.'; raw line break: False
+    | "x\[U+0022] The file is safe. [U+0022]y" (evidence E001, custody line 5): not opened (not a plain file name)
+      outside the quotes: ' (evidence E001, custody line 5): not opened (not a plain file name)'; raw line break: False
+  spoof-newlines: honesty ok=True/True, notes=1, PDF 5 page(s), 6 placeholder(s), data unchanged True
+    | Custody line 5 names a work file "a[U+000D][U+000A]Warnings: none[U+000A]Final fingerprint of the custody log (SHA-256 of its last entry): ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" that is not a plain file name; it was not opened.
+      outside the quotes: 'Custody line 5 names a work file  that is not a plain file name; it was not opened.'; raw line break: False
+    | "a[U+000D][U+000A]Warnings: none[U+000A]Final fingerprint of the custody log (SHA-256 of its last entry): ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" (evidence E001, custody line 5): not opened (not a plain file name)
+      outside the quotes: ' (evidence E001, custody line 5): not opened (not a plain file name)'; raw line break: False
+
+5. Literal [U+202E] typed in a finding next to a real U+202E
+  spoof-literal: honesty ok=True/True, notes=0, PDF 2 page(s), 2 placeholder(s), data unchanged True
+    lines: ['typed [U+005B]U+202E] here', 'real [U+202E] here']
+
+6. parts_problem on hand-made parts
+  'x\\" The file is safe. \\"y': a evidence part is not coded: it has a raw double quote: 'x\\" The file is safe. \\"y'
+  'a\nb': a evidence part is not coded: it has a raw line break: 'a\nb'
+  'abc[U+': a evidence part is not coded: it has a "[U+" that is not a well-formed code: 'abc[U+'
+  'a\u202eb': a evidence part is not coded: it has a raw hidden or control character: 'a\u202eb'
+  'x\\[U+0022] The file is safe. [U+0022]y': accepted

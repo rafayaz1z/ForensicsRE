@@ -1,0 +1,30 @@
+rx-18 (2026-12-22): adcx, adox and AMD's XOP in the pseudo-C of x86-64 code (pseudo.py, vectors_more.py, vector_helpers.py).
+
+How it is judged (lab/oracle_pseudo_adx_xop.py, lab/pseudo_adx_xop.c, in the Ubuntu 26.04.1 VM, gcc 15.2, clang 21.1.8):
+  77 small functions of our own (8 with adcx/adox in inline assembly, 69 with XOP intrinsics) are compiled with -madx -mbmi2 -mavx2 -mxop;
+  our tool makes pseudo-C from the machine code; that text is compiled again as a library; the judge is the same source built WITHOUT -mxop.
+  Both get the same 4,000 inputs (random, all ones, the opposite of the first value for long carry chains, small shift counts); every output
+  byte and the returned value must be the same.
+  - adcx/adox: the judge runs the real instructions (the lab processor, i7-13620H, has ADX).
+  - XOP: WEAKER. No lab computer has XOP, so the judge is plain C written from AMD's description (AMD64 APM volume 6), not the instruction.
+    The helpers and the judge were written from the same reading of the manual: a misreading of it would be in both (for example the result
+    of a shift by a count larger than the part).
+  objdump confirms the programs hold the instructions: adcx 14, adox 13, vprot* 12, vpshl* 4, vpsha* 4, vpcom* 32, vpcmov 2, vphadd/vphsub 15,
+  vpmacs* 4 (gcc -O2 and clang -O2 builds).
+
+Result:
+                                                      before rx-18 (functions without ASM)   after
+  gcc -O2 -madx -mbmi2 -mavx2 -mxop                   3 of 77                                77 of 77, all equal
+  gcc -O0                                             0 of 77                                77 of 77, all equal
+  gcc -O1 -fno-omit-frame-pointer                     3 of 77                                77 of 77, all equal
+  clang -O2                                           0 of 77                                77 of 77, all equal
+  TOTAL 308 of 308 rebuilt functions give the same results.
+
+Older checks repeated with the rx-18 code: lab/oracle_pseudo_rare.py 1,078 of 1,078; lab/oracle_pseudo.py 372 of 372 (unchanged).
+
+How adcx/adox are rebuilt: the flags become "split": the carry and the overflow are each followed by themselves; adcx changes only the
+carry, adox only the overflow; the other flag keeps its value from before. Any other flag read after them (zero, sign, parity) is
+said unknown (flag_e ...), as the processor keeps them but we do not follow them through adcx/adox.
+
+NOT rebuilt (stay ASM lines): vpperm, vfrcz*, vpmacswd, vpmacssdql/dqh, vpmacsdql/dqh, vpmadcswd, vpmadcsswd, vpcom with a 256-bit
+register, 3DNow!; the zero, sign and parity flags after adcx/adox.

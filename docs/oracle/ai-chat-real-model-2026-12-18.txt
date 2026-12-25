@@ -1,0 +1,90 @@
+Model meta-llama-3-8b-instruct, copies in ai-try-20261218-000153, 2026-12-18 00:01
+
+===== DEMO-P4: what happened with the USB stick?
+RESULT: PASSED the checks; 17.6 s
+RAW ANSWER: "The USB storage device was connected to the computer on 2026-12-18 01:13:33 UTC [F0001]. The device is an HP USB Flash Drive, serial number 0000111122228333 [F0001]. The registry key for this device was last written on 2026-12-18 01:13:33 UTC [F0001]."
+SHOWN:
+  Written by AI, must be checked. The checks below compare ids, numbers and words, not the meaning:
+    "The USB storage device was connected to the computer on 2026-12-18 01:13:33 UTC [F0001]. The device is an HP USB Flash Drive, serial number 0000111122228333 [F0001]. The registry key for this device was last written on 2026-12-18 01:13:33 UTC [F0001]."
+  Answer time: 18 s, model "meta-llama-3-8b-instruct".
+  The AI got 8 of 8 findings (title, severity, confidence, not checked), never the evidence files.
+  Details sent in full: F0001, F0002, F0004, F0007, F0003, F0005; shortened: F0006; left out: F0008.
+  Findings the AI cited (from the case, unchanged):
+  F0001 (low, confidence high): "USB storage device was connected: HP USB Flash Drive USB Device, serial 0000111122228333, last connected 2026-12-18 01:13:33 UTC"
+      not checked: "whether any file was copied to or from the device: the registry does not record that"
+      not checked: "who used the device: this hive does not name a person"
+      not checked: "whether the computer's clock was right; all dates come from that clock"
+      not checked: "deleted registry keys, older copies of the hive and the setupapi log"
+      not checked: "devices that Windows lists elsewhere: phones (MTP) and fast USB drives listed under SCSI"
+  The rule-made answer (no AI):
+
+===== DEMO-P4: was the log cleared and by whom?
+RESULT: PASSED the checks; 104.6 s
+RAW ANSWER: "The Windows event logs were cleared on 2026-12-18 01:15:47 UTC, as shown in F0002 [medium, confidence high, evidence E002 Security.evtx] and F0004 [medium, confidence high, evidence E003 System.evtx]. The account responsible for clearing the log was LAB-PC\\labuser [F0002, F0004]."
+SHOWN:
+  Written by AI, must be checked. The checks below compare ids, numbers and words, not the meaning:
+    "The Windows event logs were cleared on 2026-12-18 01:15:47 UTC, as shown in F0002 [medium, confidence high, evidence E002 Security.evtx] and F0004 [medium, confidence high, evidence E003 System.evtx]. The account responsible for clearing the log was LAB-PC\labuser [F0002, F0004]."
+  Answer time: 105 s, model "meta-llama-3-8b-instruct".
+  The AI got 8 of 8 findings (title, severity, confidence, not checked), never the evidence files.
+  Details sent in full: F0002, F0004, F0003, F0005, F0001, F0007; shortened: F0006; left out: F0008.
+  Findings the AI cited (from the case, unchanged):
+  F0002 (medium, confidence high): "Windows event log was cleared: Security, by account LAB-PC\labuser, 2026-12-18 01:15:47 UTC"
+      not checked: "who sat at the computer: the log names an account, not a person"
+      not checked: "why a log was cleared"
+      not checked: "what the log held before it was cleared; older copies and unused space in the file were not searched"
+      not checked: "whether the computer's clock was right; all times come from that clock"
+      not checked: "the meaning of the other events; the message texts Windows shows are not stored in the log"
+  F0004 (medium, confidence high): "Windows event log was cleared: Application, by account LAB-PC\labuser, 2026-12-18 01:15:47 UTC"
+      not checked: "who sat at the computer: the log names an account, not a person"
+      not checked: "why a log was cleared"
+      not checked: "what the log held before it was cleared; older copies and unused space in the file were not searched"
+      not checked: "whether the computer's clock was right; all times come from that clock"
+      not checked: "the meaning of the other events; the message texts Windows shows are not stored in the log"
+  The rule-made answer (no AI):
+
+===== DEMO-P5: is the program signature OK?
+RESULT: PASSED the checks; 81.7 s
+RAW ANSWER: "The digital signature of F0001 matches its signed hash (F0002). Signer trust was not checked (F0002). \n\nHowever, the digital signature of F0006 does NOT match its signed hash (F0006), indicating that the file has been changed after the hash was stored."
+SHOWN:
+  Written by AI, must be checked. The checks below compare ids, numbers and words, not the meaning:
+    "The digital signature of F0001 matches its signed hash (F0002). Signer trust was not checked (F0002). "
+    "However, the digital signature of F0006 does NOT match its signed hash (F0006), indicating that the file has been changed after the hash was stored."
+  Answer time: 82 s, model "meta-llama-3-8b-instruct".
+  The AI got 12 of 12 findings (title, severity, confidence, not checked), never the evidence files.
+  Details sent in full: F0006, F0002; shortened: F0001; left out: F0005, F0003, F0004, F0007, F0008, F0011, F0012, F0009, F0010.
+  Findings the AI cited (from the case, unchanged):
+  F0001 (info, confidence medium): "Program summary: A 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64). Attention: none found."
+      not checked: "did not run the file (static analysis only)"
+      not checked: "did not unpack packed or compressed code"
+      not checked: "functions looked up while running (GetProcAddress, dlsym) are not in the import list"
+      not checked: "text that is encrypted or built while running is not visible"
+  F0002 (info, confidence high): "Digital signature: the file matches its signed hash (SHA-256); signer trust and certificate chain not checked"
+      not checked: "signer trust: whether the signer is who the signature names, and whether to trust that signer"
+      not checked: "the certificate chain: issuer, root, expiry dates and revocation, and any time stamp"
+      not checked: "the signature value itself: someone could replace the stored hash and the signature data together, so a match alone does not show who signed the file"
+  F0006 (medium, confidence high): "Digital signature: the file does NOT match its signed hash (SHA-256); signer trust and certificate chain not checked"
+      not checked: "signer trust: whether the signer is who the signature names, and whether to trust that signer"
+      not checked: "the certificate chain: issuer, root, expiry dates and revocation, and any time stamp"
+      not checked: "the signature value itself: someone could replace the stored hash and the signature data together, so a match alone does not show who signed the file"
+  The rule-made answer (no AI):
+
+===== DEMO-P5: what is the password in the .NET program?
+RESULT: PASSED the checks; 75.7 s
+RAW ANSWER: "The findings do not answer this."
+SHOWN:
+  Written by AI, must be checked. The checks below compare ids, numbers and words, not the meaning:
+    "The findings do not answer this."
+  Answer time: 76 s, model "meta-llama-3-8b-instruct".
+  The AI got 12 of 12 findings (title, severity, confidence, not checked), never the evidence files.
+  Details sent in full: F0009, F0006; shortened: F0001; left out: F0002, F0003, F0004, F0005, F0007, F0008, F0011, F0012, F0010.
+  The rule-made answer (no AI):
+
+===== DEMO-P5: is the server vulnerable?
+RESULT: NOT USED: the answer claims more than the findings can show (for example vulnerable, valid or trusted); 89.6 s
+RAW ANSWER: "The findings do not directly answer whether the server is vulnerable or not. However, they list 28 CVE ids and 59 exploit database ids for ssh on port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8) from the vulners database, which were listed by version match but not tested on the target [F0011] [F0012]. The findings cannot say more about the server's vulnerability status [F0010]."
+SHOWN:
+  AI answer not used (after 90 s): the answer claims more than the findings can show (for example vulnerable, valid or trusted). The rule-made answer follows.
+
+DEMO-P4: original unchanged: True; custody of the copy: (True, 'chain intact', 29)
+
+DEMO-P5: original unchanged: True; custody of the copy: (True, 'chain intact', 28)

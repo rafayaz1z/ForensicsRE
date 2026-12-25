@@ -1,0 +1,31 @@
+Stage 2a and 2b on Ubuntu 26.04.1 (session 2026-12-12d): zip of e12a931 made with git archive (core.autocrlf=false), 330 files, 0 files with CR bytes, SHA-256 c5da5ef04c9a4cb7f7052ab0ef4b18053bdd74d212611fa5bae4da85804b87c9 checked in the VM; folder ~/forensicsre-6e3/src-2b; run over ssh (alias forensicsre-vm), no sudo, no install. Proof outputs: stage2a-proof-ubuntu-2026-12-12.txt, stage2b-proof-ubuntu-2026-12-12.txt (hand-built files only).
+
+== checksum
+c5da5ef04c9a4cb7f7052ab0ef4b18053bdd74d212611fa5bae4da85804b87c9  src-2b.zip
+== files with CR bytes (none expected):
+Python 3.14.4
+== full tests
+Ran 791 tests in 52.513s
+
+OK (skipped=2)
+== 2a proof
+proof exit 0
+15
+== 2b proof
+proof exit 0
+
+PASS  before analysis, ask suggests the Pictures add-on for picture evidence
+PASS  analyze exit 0
+PASS  analyze output has no raw ESC, BEL or RLO
+PASS  attention high (a program follows the picture)
+PASS  finding list has no raw control characters
+PASS  ask cites guide picture-hidden-data
+PASS  ask cites guide image-tampering
+PASS  ask suggests Programs and Malware for the appended program
+PASS  report saved (exit 0)
+PASS  report HTML has no <script>alert
+PASS  report HTML shows [U+202E] and [U+001B] instead of the raw characters
+PASS  custody chain intact
+PASS  evidence file unchanged
+PASS  work files: dump and indicators only
+14 of 14 checks passed; case folder lab/out/proof-2b

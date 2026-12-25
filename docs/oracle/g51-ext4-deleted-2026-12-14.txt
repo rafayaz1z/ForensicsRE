@@ -1,0 +1,21 @@
+G51 point 4: why the 3 deleted ext4 files of scenario 3 are not under "Leftover folder entries" (2026-12-14)
+Image: demo-c-ntfs-d2310da/compare.img (built by lab/demo/c_build.py on Ubuntu 26.04.1, kernel 7.0.0-48-generic),
+ext4 partition at sector 2869248 (opened read-only: losetup -r -o 1469054976 --sizelimit 838860800).
+Tools: debugfs, dd, xxd, grep (e2fsprogs; lab only).
+
+1. debugfs "ls -d" (lists deleted entries too, in <>) shows none in /, /Docs, /Pictures, /Projects/Falcon/2024/Q4.
+2. The live /Docs folder block (block 3382):
+00000000: a11c 0000 0c00 0102 2e00 0000 0200 0000  ................
+00000010: 2000 0202 2e2e 0000 0000 0000 0000 0000   ...............
+00000020: 0000 0000 0000 0000 0000 0000 1700 0000  ................
+00000030: 1400 0b01 6172 6368 6976 652e 7a69 7000  ....archive.zip.
+   The ".." entry's record length grew to 0x20 to cover the deleted entry, and the deleted entry's bytes (0x18-0x2B)
+   are zeros: no inode number, no name. There is nothing left for a slack-space scan to find.
+3. The names occur in the partition only at blocks 65546 (budget.csv), 65552 (report.pdf) and 65553 (diagram.png);
+   the journal (inode 8) is blocks 65536-69631. Block 65552 is an old copy of the same /Docs block:
+00000010: 0c00 0202 2e2e 0000 1600 0000 1400 0a01  ................
+00000020: 7265 706f 7274 2e70 6466 0000 1700 0000  report.pdf......
+   (inode 0x16 = 22, name report.pdf).
+4. debugfs "stat <22>": Links 0, Size 0, Blockcount 0, no extents, dtime set: the inode no longer points to content.
+   debugfs "ncheck 18 22 26": no path. Sleuth Kit lists inodes 18, 22, 26 only as nameless $OrphanFiles.
+5. ForensicsRE (disk 0.6.0) ext4 listing of the same run: "deleted": [] (no leftover entries), which is correct.

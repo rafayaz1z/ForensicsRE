@@ -1,0 +1,12 @@
+re-17 (2026-12-19), Ubuntu VM: openjdk 25, dexdump 14.0.0+r15, dalvik-exchange 10.0.0+r36. Nothing was run except our own two test programs.
+
+JAVA (lab/java_roundtrip.py): lab/JavaRound.java and lab/JavaRound2.java (finally, synchronized, generics), each compiled three ways (-g, -g:none,
+--release 11), rebuilt by our tool, compiled again and run: the same output in 6 of 6. The programs were written for this test, so it is not a blind test.
+6,000 classes of java.base: 46,508 methods rebuilt, 1,409 not (583 jumps, 412 record methods, 236 switches with cases that run into each other, 74 half
+finished values, 60 pattern switches, 23 overlapping try, 20 finally blocks whose copies differ, 1 other). Before re-17: 3,058 not. Their source was
+not compiled again. Bridges made by the compiler are left out and named.
+
+ANDROID (lab/oracle_dex.py, dexdump -d): offset, name, registers, names and hex numbers of every instruction compared.
+  own two programs (DEX 039)        1,099 of 1,099 instructions,  41 of 41 methods, 32 of 32 try entries
+  ProGuard 6.2.2 (DEX 038)        124,540 of 124,540, 8,751 of 8,751 methods, 212 of 212 try entries (185 kinds of instructions)
+Not compared: the decimal form of numbers (dexdump guesses int or float, we write int). No real app was tested.

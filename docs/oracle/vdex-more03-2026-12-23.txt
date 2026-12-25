@@ -1,0 +1,25 @@
+Android .vdex and .odex (reva-more-03, gap G67), 2026-12-23. Code: forensicsre/engines/binary/oatdex.py, dex.py. Lab: android_image_parts.py, oracle_vdex.py (Ubuntu VM).
+
+Real files: taken out of the system images of the Android emulator (AOSP, dl.google.com/android/repository/sys-img/android), read only, never run, not in our repository.
+Judge: a DEX file carries an Adler-32 and a SHA-1 of its bytes from before the system exchanged instructions for faster ones (a compact DEX file: one check number).
+If one byte is put back wrong, they do not fit. Second judge: the check numbers in the .odex and the .vdex file of the same app.
+
+system           image        files              DEX files  methods   instructions  put back   check numbers fit   .odex and .vdex agree
+Android 8.0      x86-26_r01   48 vdex, 47 odex   48         195,492   3,604,883     737,130    48 of 48            46 of 46 pairs
+Android 8.1      x86-27_r01   60 vdex, 59 odex   60         155,746   2,799,688     617,290    59 of 60 (a)        59 of 59
+Android 9        x86-28_r04   61 vdex, 60 odex   61 (b)     233,147   4,222,862     798,056    61 of 61            60 of 60
+Android 10       x86-29_r08   72 vdex, 75 odex   none (c)   -         -             -          -                   73 of 73 (d)
+Android 11       x86_64-30    32 vdex, 38 odex   none (c)   -         -             -          -                   34 of 34 (d)
+Android 7        x86-24_r08   65 odex            65         101,166   1,697,131     9,794      35 of 65 (e)        -
+Android 4.4      x86-19_r06   12 odex (old)      12         35,664    541,789       2,891      0 of 12 (e)         -
+Android 4.1      x86-16_r07   12 odex (old)      12         70,747    856,306       4,348      0 of 12 (e)         -
+In all of them every instruction could be read (0 not decoded).
+(a) the one is services.jar (1,244 instructions put back); the reason was not found.
+(b) compact DEX files ("cdex").
+(c) these .vdex files hold only notes of the checker; the code of the app is in its .apk. The tool says so. Android 10 and 11 files WITH DEX files were only made by our own test.
+(d) 2 and 4 .odex files were not cut out whole (the image shares blocks between files), their list could not be read; the tool said so.
+(e) Android 7 and older: the file does not say which field or method a fast instruction means; these methods are listed with "-quick" instructions and counted
+    (14,457 methods in Android 7, 25,839 in 4.4, 50,806 in 4.1).
+
+NOT checked: Android 12 and later with a real file (own test only); files of phone makers; the compiled machine code of an .odex file is listed as machine code only, its methods are not named;
+.art files, .dm packages; how the system files looked that the fast instructions of old files mean (they are needed to name the fields).

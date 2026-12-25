@@ -1,0 +1,11 @@
+bad.key weak dfe2b2ec8ed559be43d4
+bad_req.csr weak 1f6a9e2c44a85af76ee2
+bad_rsa_4096_public.pem weak e8fb2ff12162e2a62448
+bad_rsa.key weak f8211229a1d0b24bf2ce
+bad_rsa_pkcs8.key weak f8211229a1d0b24bf2ce
+bad_selfmade.crt weak f8211229a1d0b24bf2ce
+bad_x509.pem weak e265a25d64c63ba0900f
+good_rsa.key not-in-the-list 555aa5d2fcfa7ca149ee
+good_x509.pem not-in-the-list 555aa5d2fcfa7ca149ee
+new_2048-1.crt not-in-the-list 310ccd331b240766f1f3
+new_static_1.key not-in-the-list ad31bf4a4c98b5b75211

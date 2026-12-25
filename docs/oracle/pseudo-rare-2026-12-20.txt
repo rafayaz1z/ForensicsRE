@@ -1,0 +1,47 @@
+rx-09 (gap G68): rare instructions in the pseudo-C that stayed ASM lines before, x86 and ARM, 2026-12-20
+
+How it is judged: small functions of our own, one for each instruction form, are compiled; our tool rebuilds them as pseudo-C; that text is compiled
+again for the same processor; both run with many random inputs (rare values such as "no number", infinity and the largest number included) and the
+results must be the same, bit by bit. Where two results are both "no number" (NaN), they count as equal even when the bits inside differ.
+
+1. x86, in the Ubuntu VM (gcc 15.2)
+   lab/oracle_pseudo_rare.py         1,078 of 1,078   AES, SHA, CRC32, carry-less products, byte tables, packed and masked forms, gather, FMA forms,
+                                                      BMI, atomic steps, string instructions, half numbers
+   lab/oracle_pseudo_rare.py 512       219 of 219     AVX-512 forms. WEAKER: this processor has no AVX-512, so the judge is plain C that we wrote
+                                                      after the description of Intel, not the instruction itself
+   lab/oracle_pseudo_old.py            156 of 156     old floating point unit, long double, changed rounding, string compares (SSE4.2); 64 and 32 bit
+   older checks repeated: oracle_pseudo 372 of 372; oracle_pseudo_float 64-bit 360 of 360, 32-bit 559 of 559, x87 200 of 200, AVX-512 200 of 200
+2. ARM, under qemu-user 10.2.1
+   lab/oracle_pseudo_neon.py         4,510 of 4,510   seven builds (gcc -O0, -O1 with and without the newer atomic instructions, -O2, clang -O2; Thumb;
+                                                      ARM): numbers that stop at their limit, rounding and halving forms, narrowing, mixed trays (ld2 to
+                                                      ld4), tables, AES, SHA-1, SHA-256, CRC32, dot products, load and store linked, fixed point, half
+                                                      numbers, the packed instructions of 32-bit ARM. 3 functions were left out: they say that one
+                                                      condition or value was not rebuilt
+   lab/oracle_risc_pseudo.py         2,000 of 2,000   the check of rx-05, see 4
+3. How many ASM lines are left (counted, not compared)
+                                            functions whole / with ASM or unknown values / not rebuilt    ASM lines
+   150 libraries of System32, before        101,800 /  7,092 / 2,933                                      12,800
+                              after         110,797 /    278 /   750                                          41
+   27 Linux libraries (x86-64), before       14,727 /  1,587 / 5,006                                      25,144
+                              after          25,361 /    120 / 5,020                                         210    (larger files allowed in this run)
+   4 ARM64 libraries, before                 12,621 /  1,828 /   151                                       1,182
+                      after                  11,578 /  1,427 /   164                                          86
+   4 ARM libraries, before                    9,990 /  2,957 /   271                                       4,035
+                    after                     9,222 /  2,178 /   214                                         158    (most of them: data read as code)
+   The number of functions differs between two runs, because reading stops at a time limit and because fewer false function starts are found on ARM.
+   On ARM the functions "with unknown values" that are left are mostly calls of functions we know nothing about: it is open whether the result has a
+   second half or is a number with a point, and the text says AFTER(...).
+   "not rebuilt" on Windows: the height of the stack could not be followed (723), too many instructions (25), 2 others.
+4. A MISTAKE OF rx-06, FOUND HERE: its better search for ARM functions took some ARM functions for Thumb and cut others in two. The check of rx-05 fell from
+   2,000 of 2,000 to 1,773 of 2,000 with the states rx-06, rx-07 and rx-08; it had not been repeated there. Corrected here: 2,000 of 2,000 again. The check
+   of rx-06 itself (lab/oracle_functions.py, 110 stripped programs) repeated: 0 wrong names; 32-bit ARM starts: Android 96.8 to 99.4 % (96.4 to 98.9 %
+   before), musl the same or better except one row with 1 start less; far fewer starts that are not in the answer key.
+   Found on the way: the ARM64 reader did not know the 4-byte and some 8-byte forms of swp and ldadd ("undefined"); the multiplication smmul was taken
+   for a jump; in 32-bit x86 code a given value in eax was not counted as an argument.
+
+NOT done, stays an ASM line: vfixupimm, vp2intersect, vdbpsadbw; XOP and 3DNow! of AMD; adcx and adox (two carries at the same time); fxsave, xsave,
+fnstenv, fnsave, ffree, fincstp; system calls of Windows; rdtscp, rdrand, rdseed; turning through the carry by more than one; instructions only the
+system may use; ARM: SVE, SME, memory tags, half numbers as such, SHA-512, SHA-3, SM3, SM4, matrix products, coprocessor instructions, the sticky
+"reached the limit" sign; MIPS: MSA, microMIPS, MIPS16, release 6.
+"load linked" and "store linked" are shown as: remember the value, write only when it is still there. A value that was changed and changed back in
+between is not noticed; the real instruction would notice it.

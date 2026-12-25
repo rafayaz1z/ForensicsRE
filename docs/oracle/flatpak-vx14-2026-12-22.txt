@@ -1,0 +1,16 @@
+vx-14: flatpak apps and runtimes, 2026-12-22
+Second tool: flatpak 1.16.6 (Ubuntu 26.04 package, unpacked into /tmp on the lab VM because its disk is full; nothing installed into the system).
+Test data: our own small repository, no network (lab/flatpak_make.sh): one runtime and five refs of four apps (one with two branches, one
+without AppStream data, one marked end of life by its maker), installed for one user and for the system (FLATPAK_USER_DIR,
+FLATPAK_SYSTEM_DIR below /tmp). Script: lab/oracle_flatpak.py.
+
+flatpak list --all --columns=application,name,version,branch,arch,origin,installation,active
+against ours (forensicsre/engines/scan/flatpaks.py, from the deploy files only):
+  7 of 7 refs equal in id, version, branch, arch, origin, installation (system / user) and active commit; no ref only on one side.
+  Names: 4 of 4 equal where the remote's AppStream data names the app. For the 3 refs without it flatpak shows a name of its own making
+  ("Plain" from the id, "test platform" for the runtime); we leave the name empty rather than make one up.
+  End of life: flatpak printed "org.test.Old is end-of-life, with reason: no longer kept up; use org.test.Hello" when it installed it;
+  we read the same text from the deploy file (key eol).
+The deploy files of five refs are kept as test data (tests/data/vx14, written by flatpak itself).
+Not compared: real apps from Flathub (no network download, the VM disk is full); deploy files of older flatpak versions (deploy-version
+below 4); what the remote says now (updates, an end of life marked after the install).

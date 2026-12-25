@@ -1,0 +1,11581 @@
+{
+"0.4.0-data/seed1/exec/elf": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "elf.persist.cron",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+13153,
+23770,
+25911,
+110373
+],
+"preview": "/etc/crontab"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+4605,
+10609,
+10624,
+44626,
+85454
+],
+"preview": "/var/spool/cron"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+39446,
+45655,
+104658,
+104669,
+130747
+],
+"preview": "/etc/cron.d"
+}
+]
+},
+{
+"id": "elf.persist.systemd",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$dir",
+"offsets": [
+76276,
+76295,
+94535,
+117138
+],
+"preview": "/etc/systemd/system"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$svc",
+"offsets": [
+17961,
+34335,
+34344,
+57623,
+96002
+],
+"preview": "[Service]"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$exec",
+"offsets": [
+7911,
+34976,
+41915,
+41925,
+52821
+],
+"preview": "ExecStart="
+}
+]
+},
+{
+"id": "elf.persist.ld_preload",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$p",
+"offsets": [
+654,
+30575,
+64232,
+64250,
+95136
+],
+"preview": "/etc/ld.so.preload"
+}
+]
+},
+{
+"id": "elf.persist.ssh_keys",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$k",
+"offsets": [
+4451,
+22915,
+33337,
+38806,
+104545
+],
+"preview": "authorized_keys"
+}
+]
+},
+{
+"id": "elf.anti.debug",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$t",
+"offsets": [
+5556,
+14211,
+25448,
+31612,
+54787
+],
+"preview": "TracerPid"
+}
+]
+},
+{
+"id": "elf.evasion.clear_history",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$h1",
+"offsets": [
+47424,
+64995,
+99729,
+120205,
+120215
+],
+"preview": "history -c"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$h2",
+"offsets": [
+23359,
+23373,
+43382,
+46307,
+77443
+],
+"preview": "unset HISTFILE"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$h3",
+"offsets": [
+23109,
+34823,
+53877,
+64937,
+97163
+],
+"preview": "HISTFILE=/dev/null"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$h4",
+"offsets": [
+23263,
+104465,
+105525,
+108459,
+108469
+],
+"preview": "HISTSIZE=0"
+}
+]
+},
+{
+"id": "elf.net.download_exec",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$wget",
+"offsets": [
+31205,
+37833,
+50129,
+50134,
+56594
+],
+"preview": "wget "
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$curl",
+"offsets": [
+25891,
+33373,
+48074,
+48079,
+80076
+],
+"preview": "curl "
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$chmod",
+"offsets": [
+97422
+],
+"preview": "chmod +x"
+}
+]
+},
+{
+"id": "elf.credentials.shadow",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s",
+"offsets": [
+23243,
+38760,
+61603,
+87279,
+88186
+],
+"preview": "/etc/shadow"
+}
+]
+}
+],
+"rules_run": 25,
+"truncated": false
+},
+"0.4.0-data/seed1/exec/file": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+}
+],
+"rules_run": 8,
+"truncated": false
+},
+"0.4.0-data/seed1/exec/pe": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "win.persist.run_key",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$run",
+"offsets": [
+11535,
+18029,
+18119,
+25127,
+28382
+],
+"preview": "Software\\Microsoft\\Windows\\Curre"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$regadd",
+"offsets": [
+1529,
+15028,
+21824,
+26586,
+33271
+],
+"preview": "reg add"
+},
+{
+"count": 8,
+"count_capped": false,
+"id": "$startup",
+"offsets": [
+5068,
+18785,
+45515,
+61813,
+72409
+],
+"preview": "\\Start Menu\\Programs\\Startup"
+}
+]
+},
+{
+"id": "win.persist.service",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 10,
+"count_capped": false,
+"id": "$sc",
+"offsets": [
+27396,
+39946,
+39964,
+73536,
+91888
+],
+"preview": "SC CREATE"
+}
+]
+},
+{
+"id": "win.persist.scheduled_task",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$schtasks",
+"offsets": [
+3241,
+8684,
+8874,
+21406,
+25496
+],
+"preview": "SCHTASKS"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$create",
+"offsets": [
+20313,
+34790,
+35131,
+47905,
+50722
+],
+"preview": "/create"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$com",
+"offsets": [
+13766,
+30625,
+31298,
+65115,
+65522
+],
+"preview": "sCHEDULE.sERVICE"
+}
+]
+},
+{
+"id": "win.net.download",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$urlcache",
+"offsets": [
+19280,
+23657,
+23675,
+54097,
+73587
+],
+"preview": "-urlcache"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$bits",
+"offsets": [
+9360,
+48600,
+62971,
+75050,
+79718
+],
+"preview": "bitsadmin"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$transfer",
+"offsets": [
+5344,
+6094,
+8897,
+8906,
+11206
+],
+"preview": "/transfer"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$iwr",
+"offsets": [
+3035,
+3952,
+10993,
+17257,
+20582
+],
+"preview": "Invoke-WebRequest"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$dlfile",
+"offsets": [
+2523,
+9164,
+15957,
+60853,
+66295
+],
+"preview": "DownloadFile("
+}
+]
+},
+{
+"id": "win.anti.vm",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$v1",
+"offsets": [
+7798,
+44101,
+62774,
+69897,
+109355
+],
+"preview": "VBoxService"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v2",
+"offsets": [
+7488,
+16411,
+26724,
+26732,
+55809
+],
+"preview": "VBoxTray"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v3",
+"offsets": [
+588,
+3813,
+12459,
+21414,
+21422
+],
+"preview": "vmtoolsd"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$v4",
+"offsets": [
+13857,
+14672,
+80391,
+82456,
+83285
+],
+"preview": "SbieDll.dll"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v5",
+"offsets": [
+5397,
+6725,
+15445,
+20959,
+20982
+],
+"preview": "wine_get_unix_file_name"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v6",
+"offsets": [
+914,
+32858,
+32884,
+49823,
+57104
+],
+"preview": "VBOX HARDDISK"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$v7",
+"offsets": [
+291,
+12013,
+19369,
+19383,
+48681
+],
+"preview": "VMware Virtual"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v8",
+"offsets": [
+30374,
+38745,
+49481,
+49489,
+52799
+],
+"preview": "QEMU"
+}
+]
+},
+{
+"id": "win.credentials.lsass_dump",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 28,
+"count_capped": false,
+"id": "$lsass",
+"offsets": [
+634,
+644,
+4944,
+13174,
+14781
+],
+"preview": "lsass"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$comsvcs",
+"offsets": [
+3190,
+8014,
+8036,
+8650,
+12489
+],
+"preview": "COMSVCS.DLL"
+},
+{
+"count": 31,
+"count_capped": false,
+"id": "$minidump",
+"offsets": [
+1915,
+2970,
+5129,
+5145,
+5891
+],
+"preview": "MiniDump"
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$rundll32",
+"offsets": [
+8130,
+8327,
+16392,
+22544,
+28336
+],
+"preview": "rundll32"
+}
+]
+},
+{
+"id": "win.exec.powershell",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 27,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+1936,
+3903,
+4210,
+6433,
+6453
+],
+"preview": "powershell"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$opt1",
+"offsets": [
+6407,
+8589,
+16142,
+22342,
+22372
+],
+"preview": "-encodedcommand"
+},
+{
+"count": 24,
+"count_capped": false,
+"id": "$opt2",
+"offsets": [
+1659,
+29328,
+31764,
+31810,
+34470
+],
+"preview": "-executionpolicy bypass"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$opt3",
+"offsets": [
+3459,
+9102,
+11952,
+15832,
+28732
+],
+"preview": "-windowstyle hidden"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$opt4",
+"offsets": [
+9922,
+15650,
+33496,
+40628,
+51067
+],
+"preview": "Invoke-Expression"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt5",
+"offsets": [
+9294,
+9300,
+10276,
+22011,
+24900
+],
+"preview": " -nop "
+}
+]
+},
+{
+"id": "win.exec.cmd",
+"matched_features": [
+"import(\"createprocess*\") -> createprocessw"
+],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+10818,
+10838,
+14500,
+17476,
+22779
+],
+"preview": "cmd.exe /c"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+5602,
+9239,
+14486,
+45812,
+51099
+],
+"preview": "cmd /c"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+3384,
+10197,
+12038,
+12058,
+14285
+],
+"preview": "cmd.exe /k"
+}
+]
+},
+{
+"id": "win.evasion.disable_defender",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$d1",
+"offsets": [
+4621,
+27707,
+39233,
+47843,
+51388
+],
+"preview": "DisableAntiSpyware"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d2",
+"offsets": [
+55376,
+55426,
+76119,
+90389,
+90414
+],
+"preview": "DisableRealtimeMonitoring"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d3",
+"offsets": [
+5779,
+16805,
+34924,
+37958,
+37974
+],
+"preview": "sET-mPpREFERENCE"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d4",
+"offsets": [
+6792,
+11332,
+12355,
+26127,
+26159
+],
+"preview": "Add-MpPreference"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$w",
+"offsets": [
+534,
+5836,
+5847,
+8978,
+15688
+],
+"preview": "wevtutil cl"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+14949,
+14977,
+18430,
+30025,
+39144
+],
+"preview": "Clear-EventLog"
+}
+]
+},
+{
+"id": "win.evasion.self_delete",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$del1",
+"offsets": [
+39347,
+44712,
+47138,
+59444,
+59451
+],
+"preview": "/c del "
+},
+{
+"count": 24,
+"count_capped": false,
+"id": "$del2",
+"offsets": [
+508,
+8851,
+19964,
+29168,
+33124
+],
+"preview": "& DEL "
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$del3",
+"offsets": [
+29166,
+33123,
+40967,
+42682,
+51335
+],
+"preview": "&& del "
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ping",
+"offsets": [
+9600,
+9628,
+12166,
+29044,
+31926
+],
+"preview": "ping 127.0.0.1"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$timeout",
+"offsets": [
+23062,
+43637,
+48113,
+62519,
+75863
+],
+"preview": "TIMEOUT /T"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$choice",
+"offsets": [
+2542,
+2586,
+25243,
+25265,
+55818
+],
+"preview": "choice /c y /n /d y /t"
+}
+]
+},
+{
+"id": "win.privilege.uac_bypass",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$k1",
+"offsets": [
+26811,
+49157,
+52381,
+59339,
+59386
+],
+"preview": "Software\\Classes\\ms-settings\\shell\\open\\command"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k2",
+"offsets": [
+1374,
+1417,
+5426,
+7246,
+12241
+],
+"preview": "Software\\Classes\\mscfile\\shell\\open\\command"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k3",
+"offsets": [
+10283,
+10371,
+11111,
+25612,
+35773
+],
+"preview": "Software\\Classes\\exefile\\shell\\r"
+}
+]
+}
+],
+"rules_run": 40,
+"truncated": false
+},
+"0.4.0-data/seed1/none/elf": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "elf.persist.cron",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+13153,
+23770,
+25911,
+110373
+],
+"preview": "/etc/crontab"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+4605,
+10609,
+10624,
+44626,
+85454
+],
+"preview": "/var/spool/cron"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+39446,
+45655,
+104658,
+104669,
+130747
+],
+"preview": "/etc/cron.d"
+}
+]
+},
+{
+"id": "elf.persist.systemd",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$dir",
+"offsets": [
+76276,
+76295,
+94535,
+117138
+],
+"preview": "/etc/systemd/system"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$svc",
+"offsets": [
+17961,
+34335,
+34344,
+57623,
+96002
+],
+"preview": "[Service]"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$exec",
+"offsets": [
+7911,
+34976,
+41915,
+41925,
+52821
+],
+"preview": "ExecStart="
+}
+]
+},
+{
+"id": "elf.persist.ld_preload",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$p",
+"offsets": [
+654,
+30575,
+64232,
+64250,
+95136
+],
+"preview": "/etc/ld.so.preload"
+}
+]
+},
+{
+"id": "elf.persist.ssh_keys",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$k",
+"offsets": [
+4451,
+22915,
+33337,
+38806,
+104545
+],
+"preview": "authorized_keys"
+}
+]
+},
+{
+"id": "elf.anti.debug",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$t",
+"offsets": [
+5556,
+14211,
+25448,
+31612,
+54787
+],
+"preview": "TracerPid"
+}
+]
+},
+{
+"id": "elf.evasion.clear_history",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$h1",
+"offsets": [
+47424,
+64995,
+99729,
+120205,
+120215
+],
+"preview": "history -c"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$h2",
+"offsets": [
+23359,
+23373,
+43382,
+46307,
+77443
+],
+"preview": "unset HISTFILE"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$h3",
+"offsets": [
+23109,
+34823,
+53877,
+64937,
+97163
+],
+"preview": "HISTFILE=/dev/null"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$h4",
+"offsets": [
+23263,
+104465,
+105525,
+108459,
+108469
+],
+"preview": "HISTSIZE=0"
+}
+]
+},
+{
+"id": "elf.net.download_exec",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$wget",
+"offsets": [
+31205,
+37833,
+50129,
+50134,
+56594
+],
+"preview": "wget "
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$curl",
+"offsets": [
+25891,
+33373,
+48074,
+48079,
+80076
+],
+"preview": "curl "
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$chmod",
+"offsets": [
+97422
+],
+"preview": "chmod +x"
+}
+]
+},
+{
+"id": "elf.credentials.shadow",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s",
+"offsets": [
+23243,
+38760,
+61603,
+87279,
+88186
+],
+"preview": "/etc/shadow"
+}
+]
+}
+],
+"rules_run": 25,
+"truncated": false
+},
+"0.4.0-data/seed1/none/file": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+}
+],
+"rules_run": 8,
+"truncated": false
+},
+"0.4.0-data/seed1/none/pe": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "win.persist.run_key",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$run",
+"offsets": [
+11535,
+18029,
+18119,
+25127,
+28382
+],
+"preview": "Software\\Microsoft\\Windows\\Curre"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$regadd",
+"offsets": [
+1529,
+15028,
+21824,
+26586,
+33271
+],
+"preview": "reg add"
+},
+{
+"count": 8,
+"count_capped": false,
+"id": "$startup",
+"offsets": [
+5068,
+18785,
+45515,
+61813,
+72409
+],
+"preview": "\\Start Menu\\Programs\\Startup"
+}
+]
+},
+{
+"id": "win.persist.service",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 10,
+"count_capped": false,
+"id": "$sc",
+"offsets": [
+27396,
+39946,
+39964,
+73536,
+91888
+],
+"preview": "SC CREATE"
+}
+]
+},
+{
+"id": "win.persist.scheduled_task",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$schtasks",
+"offsets": [
+3241,
+8684,
+8874,
+21406,
+25496
+],
+"preview": "SCHTASKS"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$create",
+"offsets": [
+20313,
+34790,
+35131,
+47905,
+50722
+],
+"preview": "/create"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$com",
+"offsets": [
+13766,
+30625,
+31298,
+65115,
+65522
+],
+"preview": "sCHEDULE.sERVICE"
+}
+]
+},
+{
+"id": "win.net.download",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$urlcache",
+"offsets": [
+19280,
+23657,
+23675,
+54097,
+73587
+],
+"preview": "-urlcache"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$bits",
+"offsets": [
+9360,
+48600,
+62971,
+75050,
+79718
+],
+"preview": "bitsadmin"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$transfer",
+"offsets": [
+5344,
+6094,
+8897,
+8906,
+11206
+],
+"preview": "/transfer"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$iwr",
+"offsets": [
+3035,
+3952,
+10993,
+17257,
+20582
+],
+"preview": "Invoke-WebRequest"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$dlfile",
+"offsets": [
+2523,
+9164,
+15957,
+60853,
+66295
+],
+"preview": "DownloadFile("
+}
+]
+},
+{
+"id": "win.anti.vm",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$v1",
+"offsets": [
+7798,
+44101,
+62774,
+69897,
+109355
+],
+"preview": "VBoxService"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v2",
+"offsets": [
+7488,
+16411,
+26724,
+26732,
+55809
+],
+"preview": "VBoxTray"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v3",
+"offsets": [
+588,
+3813,
+12459,
+21414,
+21422
+],
+"preview": "vmtoolsd"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$v4",
+"offsets": [
+13857,
+14672,
+80391,
+82456,
+83285
+],
+"preview": "SbieDll.dll"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v5",
+"offsets": [
+5397,
+6725,
+15445,
+20959,
+20982
+],
+"preview": "wine_get_unix_file_name"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v6",
+"offsets": [
+914,
+32858,
+32884,
+49823,
+57104
+],
+"preview": "VBOX HARDDISK"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$v7",
+"offsets": [
+291,
+12013,
+19369,
+19383,
+48681
+],
+"preview": "VMware Virtual"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v8",
+"offsets": [
+30374,
+38745,
+49481,
+49489,
+52799
+],
+"preview": "QEMU"
+}
+]
+},
+{
+"id": "win.credentials.lsass_dump",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 28,
+"count_capped": false,
+"id": "$lsass",
+"offsets": [
+634,
+644,
+4944,
+13174,
+14781
+],
+"preview": "lsass"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$comsvcs",
+"offsets": [
+3190,
+8014,
+8036,
+8650,
+12489
+],
+"preview": "COMSVCS.DLL"
+},
+{
+"count": 31,
+"count_capped": false,
+"id": "$minidump",
+"offsets": [
+1915,
+2970,
+5129,
+5145,
+5891
+],
+"preview": "MiniDump"
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$rundll32",
+"offsets": [
+8130,
+8327,
+16392,
+22544,
+28336
+],
+"preview": "rundll32"
+}
+]
+},
+{
+"id": "win.exec.powershell",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 27,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+1936,
+3903,
+4210,
+6433,
+6453
+],
+"preview": "powershell"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$opt1",
+"offsets": [
+6407,
+8589,
+16142,
+22342,
+22372
+],
+"preview": "-encodedcommand"
+},
+{
+"count": 24,
+"count_capped": false,
+"id": "$opt2",
+"offsets": [
+1659,
+29328,
+31764,
+31810,
+34470
+],
+"preview": "-executionpolicy bypass"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$opt3",
+"offsets": [
+3459,
+9102,
+11952,
+15832,
+28732
+],
+"preview": "-windowstyle hidden"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$opt4",
+"offsets": [
+9922,
+15650,
+33496,
+40628,
+51067
+],
+"preview": "Invoke-Expression"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt5",
+"offsets": [
+9294,
+9300,
+10276,
+22011,
+24900
+],
+"preview": " -nop "
+}
+]
+},
+{
+"id": "win.evasion.disable_defender",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$d1",
+"offsets": [
+4621,
+27707,
+39233,
+47843,
+51388
+],
+"preview": "DisableAntiSpyware"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d2",
+"offsets": [
+55376,
+55426,
+76119,
+90389,
+90414
+],
+"preview": "DisableRealtimeMonitoring"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d3",
+"offsets": [
+5779,
+16805,
+34924,
+37958,
+37974
+],
+"preview": "sET-mPpREFERENCE"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d4",
+"offsets": [
+6792,
+11332,
+12355,
+26127,
+26159
+],
+"preview": "Add-MpPreference"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$w",
+"offsets": [
+534,
+5836,
+5847,
+8978,
+15688
+],
+"preview": "wevtutil cl"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+14949,
+14977,
+18430,
+30025,
+39144
+],
+"preview": "Clear-EventLog"
+}
+]
+},
+{
+"id": "win.evasion.self_delete",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$del1",
+"offsets": [
+39347,
+44712,
+47138,
+59444,
+59451
+],
+"preview": "/c del "
+},
+{
+"count": 24,
+"count_capped": false,
+"id": "$del2",
+"offsets": [
+508,
+8851,
+19964,
+29168,
+33124
+],
+"preview": "& DEL "
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$del3",
+"offsets": [
+29166,
+33123,
+40967,
+42682,
+51335
+],
+"preview": "&& del "
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ping",
+"offsets": [
+9600,
+9628,
+12166,
+29044,
+31926
+],
+"preview": "ping 127.0.0.1"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$timeout",
+"offsets": [
+23062,
+43637,
+48113,
+62519,
+75863
+],
+"preview": "TIMEOUT /T"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$choice",
+"offsets": [
+2542,
+2586,
+25243,
+25265,
+55818
+],
+"preview": "choice /c y /n /d y /t"
+}
+]
+},
+{
+"id": "win.privilege.uac_bypass",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$k1",
+"offsets": [
+26811,
+49157,
+52381,
+59339,
+59386
+],
+"preview": "Software\\Classes\\ms-settings\\shell\\open\\command"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k2",
+"offsets": [
+1374,
+1417,
+5426,
+7246,
+12241
+],
+"preview": "Software\\Classes\\mscfile\\shell\\open\\command"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k3",
+"offsets": [
+10283,
+10371,
+11111,
+25612,
+35773
+],
+"preview": "Software\\Classes\\exefile\\shell\\r"
+}
+]
+}
+],
+"rules_run": 40,
+"truncated": false
+},
+"0.4.0-data/seed1/rich/elf": {
+"matches": [
+{
+"id": "any.net.sockets",
+"matched_features": [
+"import(\"socket\")",
+"import(\"connect\")",
+"import(\"bind\")",
+"import(\"listen\")"
+],
+"matched_strings": []
+},
+{
+"id": "any.indicators.network",
+"matched_features": [
+"urls > 0 (value 2)"
+],
+"matched_strings": []
+},
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.obfuscation.base64",
+"matched_features": [
+"base64_blobs >= 5 (value 6)"
+],
+"matched_strings": []
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "elf.exec.reverse_shell",
+"matched_features": [
+"import(\"dup2\")",
+"import(\"connect\")",
+"import(\"execve\")"
+],
+"matched_strings": [
+{
+"count": 1,
+"count_capped": false,
+"id": "$sh",
+"offsets": [
+76587
+],
+"preview": "/bin/sh"
+}
+]
+},
+{
+"id": "elf.exec.bind_shell",
+"matched_features": [
+"import(\"bind\")",
+"import(\"listen\")",
+"import(\"accept*\") -> accept",
+"import(\"dup2\")",
+"import(\"execve\")"
+],
+"matched_strings": [
+{
+"count": 1,
+"count_capped": false,
+"id": "$sh",
+"offsets": [
+76587
+],
+"preview": "/bin/sh"
+}
+]
+},
+{
+"id": "elf.exec.compact_remote_shell",
+"matched_features": [
+"import(\"dup2\")",
+"import_count >= 1 (value 3)",
+"import_count <= 40 (value 3)",
+"import(\"connect\")",
+"import(\"execve\")"
+],
+"matched_strings": [
+{
+"count": 1,
+"count_capped": false,
+"id": "$sh",
+"offsets": [
+76587
+],
+"preview": "/bin/sh"
+}
+]
+},
+{
+"id": "elf.persist.cron",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+13153,
+23770,
+25911,
+110373
+],
+"preview": "/etc/crontab"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+4605,
+10609,
+10624,
+44626,
+85454
+],
+"preview": "/var/spool/cron"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+39446,
+45655,
+104658,
+104669,
+130747
+],
+"preview": "/etc/cron.d"
+}
+]
+},
+{
+"id": "elf.persist.systemd",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$dir",
+"offsets": [
+76276,
+76295,
+94535,
+117138
+],
+"preview": "/etc/systemd/system"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$svc",
+"offsets": [
+17961,
+34335,
+34344,
+57623,
+96002
+],
+"preview": "[Service]"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$exec",
+"offsets": [
+7911,
+34976,
+41915,
+41925,
+52821
+],
+"preview": "ExecStart="
+}
+]
+},
+{
+"id": "elf.persist.ld_preload",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$p",
+"offsets": [
+654,
+30575,
+64232,
+64250,
+95136
+],
+"preview": "/etc/ld.so.preload"
+}
+]
+},
+{
+"id": "elf.net.accept",
+"matched_features": [
+"import(\"socket\")",
+"import(\"bind\")",
+"import(\"listen\")",
+"import(\"accept*\") -> accept"
+],
+"matched_strings": []
+},
+{
+"id": "elf.persist.ssh_keys",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$k",
+"offsets": [
+4451,
+22915,
+33337,
+38806,
+104545
+],
+"preview": "authorized_keys"
+}
+]
+},
+{
+"id": "elf.anti.debug",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$t",
+"offsets": [
+5556,
+14211,
+25448,
+31612,
+54787
+],
+"preview": "TracerPid"
+}
+]
+},
+{
+"id": "elf.evasion.clear_history",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$h1",
+"offsets": [
+47424,
+64995,
+99729,
+120205,
+120215
+],
+"preview": "history -c"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$h2",
+"offsets": [
+23359,
+23373,
+43382,
+46307,
+77443
+],
+"preview": "unset HISTFILE"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$h3",
+"offsets": [
+23109,
+34823,
+53877,
+64937,
+97163
+],
+"preview": "HISTFILE=/dev/null"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$h4",
+"offsets": [
+23263,
+104465,
+105525,
+108459,
+108469
+],
+"preview": "HISTSIZE=0"
+}
+]
+},
+{
+"id": "elf.evasion.packed",
+"matched_features": [
+"anomaly(\"packer_upx\")"
+],
+"matched_strings": []
+},
+{
+"id": "elf.net.download_exec",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$wget",
+"offsets": [
+31205,
+37833,
+50129,
+50134,
+56594
+],
+"preview": "wget "
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$curl",
+"offsets": [
+25891,
+33373,
+48074,
+48079,
+80076
+],
+"preview": "curl "
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$chmod",
+"offsets": [
+97422
+],
+"preview": "chmod +x"
+}
+]
+},
+{
+"id": "elf.credentials.shadow",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s",
+"offsets": [
+23243,
+38760,
+61603,
+87279,
+88186
+],
+"preview": "/etc/shadow"
+}
+]
+}
+],
+"rules_run": 25,
+"truncated": false
+},
+"0.4.0-data/seed1/rich/file": {
+"matches": [
+{
+"id": "any.indicators.network",
+"matched_features": [
+"urls > 0 (value 2)"
+],
+"matched_strings": []
+},
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.obfuscation.base64",
+"matched_features": [
+"base64_blobs >= 5 (value 6)"
+],
+"matched_strings": []
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+}
+],
+"rules_run": 8,
+"truncated": false
+},
+"0.4.0-data/seed1/rich/pe": {
+"matches": [
+{
+"id": "any.indicators.network",
+"matched_features": [
+"urls > 0 (value 2)"
+],
+"matched_strings": []
+},
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 22,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+11683,
+17353,
+17365,
+39759,
+42412
+],
+"preview": "ransom"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+10105,
+10116,
+41307,
+60807,
+81384
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6154,
+16668,
+16682,
+19941,
+20517
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+11486,
+62031,
+72059,
+89017,
+95854
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.obfuscation.base64",
+"matched_features": [
+"base64_blobs >= 5 (value 6)"
+],
+"matched_strings": []
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+78974,
+78988,
+104987,
+106648,
+116430
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+2276,
+59755,
+99353,
+108406,
+129148
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+2955,
+78476,
+78490,
+83770,
+95892
+],
+"preview": "--donate-level"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+9680,
+21649,
+27773,
+28058,
+36513
+],
+"preview": "xmrig"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+59547,
+85757,
+95563,
+130210
+],
+"preview": "cryptonight"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+66345,
+91226,
+106138,
+123705,
+123743
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 1,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+122078
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "win.inject.remote_thread",
+"matched_features": [
+"import(\"virtualallocex\")",
+"import(\"writeprocessmemory\")",
+"import(\"createremotethread*\") -> createremotethread"
+],
+"matched_strings": []
+},
+{
+"id": "win.inject.apc",
+"matched_features": [
+"import(\"writeprocessmemory\")",
+"import(\"queueuserapc\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.inject.hollowing",
+"matched_features": [
+"import(\"ntunmapviewofsection\")",
+"import(\"*setthreadcontext\") -> setthreadcontext",
+"import(\"writeprocessmemory\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.persist.run_key",
+"matched_features": [
+"import(\"regsetvalueex*\") -> regsetvalueexw"
+],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$run",
+"offsets": [
+11535,
+18029,
+18119,
+25127,
+28382
+],
+"preview": "Software\\Microsoft\\Windows\\Curre"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$regadd",
+"offsets": [
+1529,
+15028,
+21824,
+26586,
+33271
+],
+"preview": "reg add"
+},
+{
+"count": 8,
+"count_capped": false,
+"id": "$startup",
+"offsets": [
+5068,
+18785,
+45515,
+61813,
+72409
+],
+"preview": "\\Start Menu\\Programs\\Startup"
+}
+]
+},
+{
+"id": "win.persist.service",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 10,
+"count_capped": false,
+"id": "$sc",
+"offsets": [
+27396,
+39946,
+39964,
+73536,
+91888
+],
+"preview": "SC CREATE"
+}
+]
+},
+{
+"id": "win.persist.service_api",
+"matched_features": [
+"import(\"createservice*\") -> createservicew"
+],
+"matched_strings": []
+},
+{
+"id": "win.persist.scheduled_task",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$schtasks",
+"offsets": [
+3241,
+8684,
+8874,
+21406,
+25496
+],
+"preview": "SCHTASKS"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$create",
+"offsets": [
+20313,
+34790,
+35131,
+47905,
+50722
+],
+"preview": "/create"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$com",
+"offsets": [
+13766,
+30625,
+31298,
+65115,
+65522
+],
+"preview": "sCHEDULE.sERVICE"
+}
+]
+},
+{
+"id": "win.net.http",
+"matched_features": [
+"import(\"internetopen*\") -> internetopenw"
+],
+"matched_strings": []
+},
+{
+"id": "win.net.sockets",
+"matched_features": [
+"library(\"ws2_32\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.net.download",
+"matched_features": [
+"import(\"urldownloadtofile*\") -> urldownloadtofilew"
+],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$urlcache",
+"offsets": [
+19280,
+23657,
+23675,
+54097,
+73587
+],
+"preview": "-urlcache"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$bits",
+"offsets": [
+9360,
+48600,
+62971,
+75050,
+79718
+],
+"preview": "bitsadmin"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$transfer",
+"offsets": [
+5344,
+6094,
+8897,
+8906,
+11206
+],
+"preview": "/transfer"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$iwr",
+"offsets": [
+3035,
+3952,
+10993,
+17257,
+20582
+],
+"preview": "Invoke-WebRequest"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$dlfile",
+"offsets": [
+2523,
+9164,
+15957,
+60853,
+66295
+],
+"preview": "DownloadFile("
+}
+]
+},
+{
+"id": "win.crypto.api",
+"matched_features": [
+"import(\"cryptencrypt\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.discovery.files",
+"matched_features": [
+"import(\"findfirstfile*\") -> findfirstfilew",
+"import(\"findnextfile*\") -> findnextfilew"
+],
+"matched_strings": []
+},
+{
+"id": "win.impact.ransomware_pattern",
+"matched_features": [
+"import(\"cryptencrypt\")",
+"import(\"findfirstfile*\") -> findfirstfilew",
+"import(\"findnextfile*\") -> findnextfilew"
+],
+"matched_strings": [
+{
+"count": 25,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+169,
+7551,
+7559,
+16930
+],
+"preview": "vssadmin"
+},
+{
+"count": 17,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+3316,
+3982,
+5932,
+16304,
+20426
+],
+"preview": "delete shadows"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+6275,
+10743,
+41808,
+42768,
+54348
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$note",
+"offsets": [
+6825,
+6855,
+7836,
+13687,
+23815
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 20,
+"count_capped": false,
+"id": "$decrypt",
+"offsets": [
+357,
+4373,
+4387,
+6063,
+6070
+],
+"preview": "DECRYPT"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$btc",
+"offsets": [
+16121,
+17121,
+37818,
+41863,
+50201
+],
+"preview": "bitcoin"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+105620,
+122516
+],
+"preview": "pzhdfe7jraknpj2qgu5aw6p3oiuthrx3"
+}
+]
+},
+{
+"id": "win.anti.debug",
+"matched_features": [
+"import(\"checkremotedebuggerpresent\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.anti.vm",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$v1",
+"offsets": [
+7798,
+44101,
+62774,
+69897,
+109355
+],
+"preview": "VBoxService"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v2",
+"offsets": [
+7488,
+16411,
+26724,
+26732,
+55809
+],
+"preview": "VBoxTray"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v3",
+"offsets": [
+588,
+3813,
+12459,
+21414,
+21422
+],
+"preview": "vmtoolsd"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$v4",
+"offsets": [
+13857,
+14672,
+80391,
+82456,
+83285
+],
+"preview": "SbieDll.dll"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v5",
+"offsets": [
+5397,
+6725,
+15445,
+20959,
+20982
+],
+"preview": "wine_get_unix_file_name"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v6",
+"offsets": [
+914,
+32858,
+32884,
+49823,
+57104
+],
+"preview": "VBOX HARDDISK"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$v7",
+"offsets": [
+291,
+12013,
+19369,
+19383,
+48681
+],
+"preview": "VMware Virtual"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v8",
+"offsets": [
+30374,
+38745,
+49481,
+49489,
+52799
+],
+"preview": "QEMU"
+}
+]
+},
+{
+"id": "win.collect.keylogger",
+"matched_features": [
+"import(\"setwindowshookex*\") -> setwindowshookexw",
+"import(\"getasynckeystate\")",
+"import(\"mapvirtualkey*\") -> mapvirtualkeyw"
+],
+"matched_strings": []
+},
+{
+"id": "win.collect.screen",
+"matched_features": [
+"import(\"bitblt\")",
+"import(\"getdesktopwindow\")",
+"import(\"getdibits\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.collect.clipboard",
+"matched_features": [
+"import(\"openclipboard\")",
+"import(\"getclipboarddata\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.discovery.processes",
+"matched_features": [
+"import(\"createtoolhelp32snapshot\")",
+"import(\"process32first*\") -> process32firstw"
+],
+"matched_strings": []
+},
+{
+"id": "win.privilege.debug",
+"matched_features": [
+"import(\"adjusttokenprivileges\")"
+],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$se",
+"offsets": [
+3341,
+6480,
+15098,
+16065,
+18892
+],
+"preview": "sEdEBUGpRIVILEGE"
+}
+]
+},
+{
+"id": "win.credentials.lsass_dump",
+"matched_features": [
+"import(\"minidumpwritedump\")"
+],
+"matched_strings": [
+{
+"count": 28,
+"count_capped": false,
+"id": "$lsass",
+"offsets": [
+634,
+644,
+4944,
+13174,
+14781
+],
+"preview": "lsass"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$comsvcs",
+"offsets": [
+3190,
+8014,
+8036,
+8650,
+12489
+],
+"preview": "COMSVCS.DLL"
+},
+{
+"count": 31,
+"count_capped": false,
+"id": "$minidump",
+"offsets": [
+1915,
+2970,
+5129,
+5145,
+5891
+],
+"preview": "MiniDump"
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$rundll32",
+"offsets": [
+8130,
+8327,
+16392,
+22544,
+28336
+],
+"preview": "rundll32"
+}
+]
+},
+{
+"id": "win.evasion.dynamic_api",
+"matched_features": [
+"import(\"getprocaddress\")",
+"import(\"loadlibrary*\") -> loadlibraryw",
+"import_count < 15 (value 3)"
+],
+"matched_strings": []
+},
+{
+"id": "win.evasion.packed",
+"matched_features": [
+"anomaly(\"packer_section_name\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.exec.powershell",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 27,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+1936,
+3903,
+4210,
+6433,
+6453
+],
+"preview": "powershell"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$opt1",
+"offsets": [
+6407,
+8589,
+16142,
+22342,
+22372
+],
+"preview": "-encodedcommand"
+},
+{
+"count": 24,
+"count_capped": false,
+"id": "$opt2",
+"offsets": [
+1659,
+29328,
+31764,
+31810,
+34470
+],
+"preview": "-executionpolicy bypass"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$opt3",
+"offsets": [
+3459,
+9102,
+11952,
+15832,
+28732
+],
+"preview": "-windowstyle hidden"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$opt4",
+"offsets": [
+9922,
+15650,
+33496,
+40628,
+51067
+],
+"preview": "Invoke-Expression"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt5",
+"offsets": [
+9294,
+9300,
+10276,
+22011,
+24900
+],
+"preview": " -nop "
+}
+]
+},
+{
+"id": "win.evasion.disable_defender",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$d1",
+"offsets": [
+4621,
+27707,
+39233,
+47843,
+51388
+],
+"preview": "DisableAntiSpyware"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d2",
+"offsets": [
+55376,
+55426,
+76119,
+90389,
+90414
+],
+"preview": "DisableRealtimeMonitoring"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d3",
+"offsets": [
+5779,
+16805,
+34924,
+37958,
+37974
+],
+"preview": "sET-mPpREFERENCE"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d4",
+"offsets": [
+6792,
+11332,
+12355,
+26127,
+26159
+],
+"preview": "Add-MpPreference"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$w",
+"offsets": [
+534,
+5836,
+5847,
+8978,
+15688
+],
+"preview": "wevtutil cl"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+14949,
+14977,
+18430,
+30025,
+39144
+],
+"preview": "Clear-EventLog"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs_api",
+"matched_features": [
+"import(\"cleareventlog*\") -> cleareventlogw"
+],
+"matched_strings": []
+},
+{
+"id": "win.evasion.self_delete",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$del1",
+"offsets": [
+39347,
+44712,
+47138,
+59444,
+59451
+],
+"preview": "/c del "
+},
+{
+"count": 24,
+"count_capped": false,
+"id": "$del2",
+"offsets": [
+508,
+8851,
+19964,
+29168,
+33124
+],
+"preview": "& DEL "
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$del3",
+"offsets": [
+29166,
+33123,
+40967,
+42682,
+51335
+],
+"preview": "&& del "
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ping",
+"offsets": [
+9600,
+9628,
+12166,
+29044,
+31926
+],
+"preview": "ping 127.0.0.1"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$timeout",
+"offsets": [
+23062,
+43637,
+48113,
+62519,
+75863
+],
+"preview": "TIMEOUT /T"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$choice",
+"offsets": [
+2542,
+2586,
+25243,
+25265,
+55818
+],
+"preview": "choice /c y /n /d y /t"
+}
+]
+},
+{
+"id": "win.privilege.uac_bypass",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$k1",
+"offsets": [
+26811,
+49157,
+52381,
+59339,
+59386
+],
+"preview": "Software\\Classes\\ms-settings\\shell\\open\\command"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k2",
+"offsets": [
+1374,
+1417,
+5426,
+7246,
+12241
+],
+"preview": "Software\\Classes\\mscfile\\shell\\open\\command"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k3",
+"offsets": [
+10283,
+10371,
+11111,
+25612,
+35773
+],
+"preview": "Software\\Classes\\exefile\\shell\\r"
+}
+]
+}
+],
+"rules_run": 40,
+"truncated": false
+},
+"0.4.0-data/seed2/exec/elf": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "elf.persist.cron",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+15390,
+39782,
+39794,
+51596,
+71299
+],
+"preview": "/etc/crontab"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+8965,
+38564,
+65140,
+70784,
+113679
+],
+"preview": "/var/spool/cron"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+32593,
+38335,
+38757,
+38768,
+52159
+],
+"preview": "/etc/cron.d"
+}
+]
+},
+{
+"id": "elf.persist.systemd",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dir",
+"offsets": [
+18615,
+18634,
+62331,
+109271,
+111791
+],
+"preview": "/etc/systemd/system"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$svc",
+"offsets": [
+13251,
+31705,
+108649,
+115991,
+116000
+],
+"preview": "[Service]"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$exec",
+"offsets": [
+38850,
+83780,
+94682,
+96832,
+96842
+],
+"preview": "ExecStart="
+}
+]
+},
+{
+"id": "elf.persist.ld_preload",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$p",
+"offsets": [
+19411,
+32935,
+81762,
+93790
+],
+"preview": "/etc/ld.so.preload"
+}
+]
+},
+{
+"id": "elf.persist.ssh_keys",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$k",
+"offsets": [
+14313,
+17034,
+25780,
+25795,
+74653
+],
+"preview": "authorized_keys"
+}
+]
+},
+{
+"id": "elf.anti.debug",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$t",
+"offsets": [
+20976,
+93766,
+105843,
+105852,
+120204
+],
+"preview": "TracerPid"
+}
+]
+},
+{
+"id": "elf.evasion.clear_history",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$h1",
+"offsets": [
+13903,
+38501,
+75972,
+109093
+],
+"preview": "history -c"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$h2",
+"offsets": [
+56899,
+59377,
+59391,
+65310,
+86905
+],
+"preview": "unset HISTFILE"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$h3",
+"offsets": [
+34868,
+103180,
+104454,
+127226
+],
+"preview": "HISTFILE=/dev/null"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$h4",
+"offsets": [
+23540,
+31193,
+31203,
+67609,
+83197
+],
+"preview": "HISTSIZE=0"
+}
+]
+},
+{
+"id": "elf.net.download_exec",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$wget",
+"offsets": [
+57076,
+79800,
+102076,
+102081,
+103132
+],
+"preview": "wget "
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$curl",
+"offsets": [
+40825,
+50771,
+67677,
+72257,
+117894
+],
+"preview": "curl "
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$chmod",
+"offsets": [
+19392,
+92679
+],
+"preview": "chmod 755"
+}
+]
+},
+{
+"id": "elf.credentials.shadow",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s",
+"offsets": [
+41010,
+56009,
+81370,
+81381,
+87233
+],
+"preview": "/etc/shadow"
+}
+]
+}
+],
+"rules_run": 25,
+"truncated": false
+},
+"0.4.0-data/seed2/exec/file": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+}
+],
+"rules_run": 8,
+"truncated": false
+},
+"0.4.0-data/seed2/exec/pe": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "win.persist.run_key",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 8,
+"count_capped": false,
+"id": "$run",
+"offsets": [
+2992,
+3037,
+14046,
+58915,
+61969
+],
+"preview": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$regadd",
+"offsets": [
+3881,
+13789,
+38374,
+43771,
+49137
+],
+"preview": "REG ADD"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$startup",
+"offsets": [
+57142,
+67299,
+93363,
+101988
+],
+"preview": "\\Start Menu\\Programs\\Startup"
+}
+]
+},
+{
+"id": "win.persist.service",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$sc",
+"offsets": [
+132,
+44780,
+47164,
+56430,
+59764
+],
+"preview": "SC CREATE"
+}
+]
+},
+{
+"id": "win.persist.scheduled_task",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$schtasks",
+"offsets": [
+5053,
+5069,
+23631,
+39600,
+39608
+],
+"preview": "schtasks"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$create",
+"offsets": [
+32492,
+37415,
+42769,
+42783,
+54581
+],
+"preview": "/CREATE"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$com",
+"offsets": [
+2589,
+8047,
+11641,
+12044,
+25501
+],
+"preview": "Schedule.Service"
+}
+]
+},
+{
+"id": "win.net.download",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$urlcache",
+"offsets": [
+6627,
+46974,
+47051,
+47298,
+56866
+],
+"preview": "-urlcache"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$bits",
+"offsets": [
+11255,
+17738,
+48445,
+49600,
+52316
+],
+"preview": "bitsadmin"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$transfer",
+"offsets": [
+13707,
+13725,
+16082,
+24011,
+62359
+],
+"preview": "/transfer"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$iwr",
+"offsets": [
+30693,
+81213,
+95554,
+106574,
+106608
+],
+"preview": "iNVOKE-wEBrEQUEST"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$dlfile",
+"offsets": [
+17313,
+17326,
+38060,
+38086,
+51158
+],
+"preview": "DownloadFile("
+}
+]
+},
+{
+"id": "win.anti.vm",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$v1",
+"offsets": [
+362,
+403,
+425,
+6661,
+23804
+],
+"preview": "VBoxService"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v2",
+"offsets": [
+15299,
+15315,
+34064,
+37934,
+55139
+],
+"preview": "VBoxTray"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v3",
+"offsets": [
+2117,
+17279,
+17287,
+18216,
+24365
+],
+"preview": "vmtoolsd"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v4",
+"offsets": [
+6701,
+30748,
+30759,
+38788,
+40256
+],
+"preview": "SbieDll.dll"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v5",
+"offsets": [
+15236,
+21779,
+61646,
+68887,
+68933
+],
+"preview": "WINE_GET_UNIX_FILE_NAME"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v6",
+"offsets": [
+3994,
+7068,
+13556,
+80457,
+85632
+],
+"preview": "VBOX HARDDISK"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v7",
+"offsets": [
+1155,
+1169,
+31102,
+41896,
+48222
+],
+"preview": "VMware Virtual"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$v8",
+"offsets": [
+10969,
+11465,
+27821,
+36210,
+47826
+],
+"preview": "QEMU"
+}
+]
+},
+{
+"id": "win.credentials.lsass_dump",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 24,
+"count_capped": false,
+"id": "$lsass",
+"offsets": [
+2308,
+8009,
+20225,
+32736,
+32746
+],
+"preview": "lsass"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$comsvcs",
+"offsets": [
+18416,
+19210,
+24690,
+24701,
+35089
+],
+"preview": "comsvcs.dll"
+},
+{
+"count": 32,
+"count_capped": false,
+"id": "$minidump",
+"offsets": [
+5011,
+16995,
+17011,
+20651,
+23359
+],
+"preview": "MiniDump"
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$rundll32",
+"offsets": [
+9645,
+21612,
+21620,
+22427,
+29408
+],
+"preview": "rundll32"
+}
+]
+},
+{
+"id": "win.exec.powershell",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 26,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+10229,
+21403,
+21413,
+34987,
+38814
+],
+"preview": "POWERSHELL"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$opt1",
+"offsets": [
+538,
+7741,
+7829,
+11061,
+18364
+],
+"preview": "-ENCODEDCOMMAND"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$opt2",
+"offsets": [
+5814,
+24030,
+26756,
+33347,
+33370
+],
+"preview": "-executionpolicy bypass"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$opt3",
+"offsets": [
+7103,
+7691,
+9909,
+9947,
+14235
+],
+"preview": "-windowstyle hidden"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt4",
+"offsets": [
+14638,
+14672,
+21511,
+26807,
+27334
+],
+"preview": "Invoke-Expression"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt5",
+"offsets": [
+8686,
+8698,
+14762,
+14768,
+26280
+],
+"preview": " -nop "
+}
+]
+},
+{
+"id": "win.exec.cmd",
+"matched_features": [
+"import(\"createprocess*\") -> createprocessw"
+],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+24233,
+29039,
+32082,
+40696,
+44940
+],
+"preview": "cmd.exe /c"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+24945,
+36393,
+40160,
+41126,
+57474
+],
+"preview": "CMD /C"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+25564,
+28759,
+32134,
+35237,
+50086
+],
+"preview": "cmd.exe /k"
+}
+]
+},
+{
+"id": "win.evasion.disable_defender",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$d1",
+"offsets": [
+1110,
+10470,
+11145,
+15416,
+15434
+],
+"preview": "DisableAntiSpyware"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d2",
+"offsets": [
+9316,
+40832,
+42606,
+45114,
+45139
+],
+"preview": "DisableRealtimeMonitoring"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d3",
+"offsets": [
+5971,
+12731,
+27035,
+43443,
+46197
+],
+"preview": "sET-mPpREFERENCE"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d4",
+"offsets": [
+31555,
+42128,
+52695,
+53140,
+53156
+],
+"preview": "Add-MpPreference"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$w",
+"offsets": [
+10575,
+24105,
+37697,
+45597,
+45608
+],
+"preview": "WEVTUTIL CL"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+3407,
+3435,
+17690,
+18581,
+22220
+],
+"preview": "Clear-EventLog"
+}
+]
+},
+{
+"id": "win.evasion.self_delete",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$del1",
+"offsets": [
+8066,
+20588,
+43752,
+54407,
+54414
+],
+"preview": "/c del "
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$del2",
+"offsets": [
+7658,
+11131,
+26022,
+26036,
+27910
+],
+"preview": "& del "
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$del3",
+"offsets": [
+7656,
+11129,
+26020,
+26034,
+31289
+],
+"preview": "&& del "
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ping",
+"offsets": [
+4317,
+12424,
+18477,
+36073,
+41237
+],
+"preview": "PING 127.0.0.1"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$timeout",
+"offsets": [
+4637,
+4707,
+9427,
+9437,
+16967
+],
+"preview": "timeout /t"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$choice",
+"offsets": [
+5874,
+10928,
+11001,
+15166,
+17786
+],
+"preview": "choice /c y /n /d y /t"
+}
+]
+},
+{
+"id": "win.privilege.uac_bypass",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$k1",
+"offsets": [
+8494,
+25125,
+68705,
+98868,
+104862
+],
+"preview": "Software\\Classes\\ms-settings\\she"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k2",
+"offsets": [
+802,
+888,
+16582,
+18010,
+84501
+],
+"preview": "Software\\Classes\\mscfile\\shell\\o"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k3",
+"offsets": [
+660,
+13173,
+33122,
+46703,
+46747
+],
+"preview": "sOFTWARE\\cLASSES\\EXEFILE\\SHELL\\R"
+}
+]
+}
+],
+"rules_run": 40,
+"truncated": false
+},
+"0.4.0-data/seed2/none/elf": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "elf.persist.cron",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+15390,
+39782,
+39794,
+51596,
+71299
+],
+"preview": "/etc/crontab"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+8965,
+38564,
+65140,
+70784,
+113679
+],
+"preview": "/var/spool/cron"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+32593,
+38335,
+38757,
+38768,
+52159
+],
+"preview": "/etc/cron.d"
+}
+]
+},
+{
+"id": "elf.persist.systemd",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dir",
+"offsets": [
+18615,
+18634,
+62331,
+109271,
+111791
+],
+"preview": "/etc/systemd/system"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$svc",
+"offsets": [
+13251,
+31705,
+108649,
+115991,
+116000
+],
+"preview": "[Service]"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$exec",
+"offsets": [
+38850,
+83780,
+94682,
+96832,
+96842
+],
+"preview": "ExecStart="
+}
+]
+},
+{
+"id": "elf.persist.ld_preload",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$p",
+"offsets": [
+19411,
+32935,
+81762,
+93790
+],
+"preview": "/etc/ld.so.preload"
+}
+]
+},
+{
+"id": "elf.persist.ssh_keys",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$k",
+"offsets": [
+14313,
+17034,
+25780,
+25795,
+74653
+],
+"preview": "authorized_keys"
+}
+]
+},
+{
+"id": "elf.anti.debug",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$t",
+"offsets": [
+20976,
+93766,
+105843,
+105852,
+120204
+],
+"preview": "TracerPid"
+}
+]
+},
+{
+"id": "elf.evasion.clear_history",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$h1",
+"offsets": [
+13903,
+38501,
+75972,
+109093
+],
+"preview": "history -c"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$h2",
+"offsets": [
+56899,
+59377,
+59391,
+65310,
+86905
+],
+"preview": "unset HISTFILE"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$h3",
+"offsets": [
+34868,
+103180,
+104454,
+127226
+],
+"preview": "HISTFILE=/dev/null"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$h4",
+"offsets": [
+23540,
+31193,
+31203,
+67609,
+83197
+],
+"preview": "HISTSIZE=0"
+}
+]
+},
+{
+"id": "elf.net.download_exec",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$wget",
+"offsets": [
+57076,
+79800,
+102076,
+102081,
+103132
+],
+"preview": "wget "
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$curl",
+"offsets": [
+40825,
+50771,
+67677,
+72257,
+117894
+],
+"preview": "curl "
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$chmod",
+"offsets": [
+19392,
+92679
+],
+"preview": "chmod 755"
+}
+]
+},
+{
+"id": "elf.credentials.shadow",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s",
+"offsets": [
+41010,
+56009,
+81370,
+81381,
+87233
+],
+"preview": "/etc/shadow"
+}
+]
+}
+],
+"rules_run": 25,
+"truncated": false
+},
+"0.4.0-data/seed2/none/file": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+}
+],
+"rules_run": 8,
+"truncated": false
+},
+"0.4.0-data/seed2/none/pe": {
+"matches": [
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "win.persist.run_key",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 8,
+"count_capped": false,
+"id": "$run",
+"offsets": [
+2992,
+3037,
+14046,
+58915,
+61969
+],
+"preview": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$regadd",
+"offsets": [
+3881,
+13789,
+38374,
+43771,
+49137
+],
+"preview": "REG ADD"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$startup",
+"offsets": [
+57142,
+67299,
+93363,
+101988
+],
+"preview": "\\Start Menu\\Programs\\Startup"
+}
+]
+},
+{
+"id": "win.persist.service",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$sc",
+"offsets": [
+132,
+44780,
+47164,
+56430,
+59764
+],
+"preview": "SC CREATE"
+}
+]
+},
+{
+"id": "win.persist.scheduled_task",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$schtasks",
+"offsets": [
+5053,
+5069,
+23631,
+39600,
+39608
+],
+"preview": "schtasks"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$create",
+"offsets": [
+32492,
+37415,
+42769,
+42783,
+54581
+],
+"preview": "/CREATE"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$com",
+"offsets": [
+2589,
+8047,
+11641,
+12044,
+25501
+],
+"preview": "Schedule.Service"
+}
+]
+},
+{
+"id": "win.net.download",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$urlcache",
+"offsets": [
+6627,
+46974,
+47051,
+47298,
+56866
+],
+"preview": "-urlcache"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$bits",
+"offsets": [
+11255,
+17738,
+48445,
+49600,
+52316
+],
+"preview": "bitsadmin"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$transfer",
+"offsets": [
+13707,
+13725,
+16082,
+24011,
+62359
+],
+"preview": "/transfer"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$iwr",
+"offsets": [
+30693,
+81213,
+95554,
+106574,
+106608
+],
+"preview": "iNVOKE-wEBrEQUEST"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$dlfile",
+"offsets": [
+17313,
+17326,
+38060,
+38086,
+51158
+],
+"preview": "DownloadFile("
+}
+]
+},
+{
+"id": "win.anti.vm",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$v1",
+"offsets": [
+362,
+403,
+425,
+6661,
+23804
+],
+"preview": "VBoxService"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v2",
+"offsets": [
+15299,
+15315,
+34064,
+37934,
+55139
+],
+"preview": "VBoxTray"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v3",
+"offsets": [
+2117,
+17279,
+17287,
+18216,
+24365
+],
+"preview": "vmtoolsd"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v4",
+"offsets": [
+6701,
+30748,
+30759,
+38788,
+40256
+],
+"preview": "SbieDll.dll"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v5",
+"offsets": [
+15236,
+21779,
+61646,
+68887,
+68933
+],
+"preview": "WINE_GET_UNIX_FILE_NAME"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v6",
+"offsets": [
+3994,
+7068,
+13556,
+80457,
+85632
+],
+"preview": "VBOX HARDDISK"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v7",
+"offsets": [
+1155,
+1169,
+31102,
+41896,
+48222
+],
+"preview": "VMware Virtual"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$v8",
+"offsets": [
+10969,
+11465,
+27821,
+36210,
+47826
+],
+"preview": "QEMU"
+}
+]
+},
+{
+"id": "win.credentials.lsass_dump",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 24,
+"count_capped": false,
+"id": "$lsass",
+"offsets": [
+2308,
+8009,
+20225,
+32736,
+32746
+],
+"preview": "lsass"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$comsvcs",
+"offsets": [
+18416,
+19210,
+24690,
+24701,
+35089
+],
+"preview": "comsvcs.dll"
+},
+{
+"count": 32,
+"count_capped": false,
+"id": "$minidump",
+"offsets": [
+5011,
+16995,
+17011,
+20651,
+23359
+],
+"preview": "MiniDump"
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$rundll32",
+"offsets": [
+9645,
+21612,
+21620,
+22427,
+29408
+],
+"preview": "rundll32"
+}
+]
+},
+{
+"id": "win.exec.powershell",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 26,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+10229,
+21403,
+21413,
+34987,
+38814
+],
+"preview": "POWERSHELL"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$opt1",
+"offsets": [
+538,
+7741,
+7829,
+11061,
+18364
+],
+"preview": "-ENCODEDCOMMAND"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$opt2",
+"offsets": [
+5814,
+24030,
+26756,
+33347,
+33370
+],
+"preview": "-executionpolicy bypass"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$opt3",
+"offsets": [
+7103,
+7691,
+9909,
+9947,
+14235
+],
+"preview": "-windowstyle hidden"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt4",
+"offsets": [
+14638,
+14672,
+21511,
+26807,
+27334
+],
+"preview": "Invoke-Expression"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt5",
+"offsets": [
+8686,
+8698,
+14762,
+14768,
+26280
+],
+"preview": " -nop "
+}
+]
+},
+{
+"id": "win.evasion.disable_defender",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$d1",
+"offsets": [
+1110,
+10470,
+11145,
+15416,
+15434
+],
+"preview": "DisableAntiSpyware"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d2",
+"offsets": [
+9316,
+40832,
+42606,
+45114,
+45139
+],
+"preview": "DisableRealtimeMonitoring"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d3",
+"offsets": [
+5971,
+12731,
+27035,
+43443,
+46197
+],
+"preview": "sET-mPpREFERENCE"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d4",
+"offsets": [
+31555,
+42128,
+52695,
+53140,
+53156
+],
+"preview": "Add-MpPreference"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$w",
+"offsets": [
+10575,
+24105,
+37697,
+45597,
+45608
+],
+"preview": "WEVTUTIL CL"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+3407,
+3435,
+17690,
+18581,
+22220
+],
+"preview": "Clear-EventLog"
+}
+]
+},
+{
+"id": "win.evasion.self_delete",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$del1",
+"offsets": [
+8066,
+20588,
+43752,
+54407,
+54414
+],
+"preview": "/c del "
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$del2",
+"offsets": [
+7658,
+11131,
+26022,
+26036,
+27910
+],
+"preview": "& del "
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$del3",
+"offsets": [
+7656,
+11129,
+26020,
+26034,
+31289
+],
+"preview": "&& del "
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ping",
+"offsets": [
+4317,
+12424,
+18477,
+36073,
+41237
+],
+"preview": "PING 127.0.0.1"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$timeout",
+"offsets": [
+4637,
+4707,
+9427,
+9437,
+16967
+],
+"preview": "timeout /t"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$choice",
+"offsets": [
+5874,
+10928,
+11001,
+15166,
+17786
+],
+"preview": "choice /c y /n /d y /t"
+}
+]
+},
+{
+"id": "win.privilege.uac_bypass",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$k1",
+"offsets": [
+8494,
+25125,
+68705,
+98868,
+104862
+],
+"preview": "Software\\Classes\\ms-settings\\she"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k2",
+"offsets": [
+802,
+888,
+16582,
+18010,
+84501
+],
+"preview": "Software\\Classes\\mscfile\\shell\\o"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k3",
+"offsets": [
+660,
+13173,
+33122,
+46703,
+46747
+],
+"preview": "sOFTWARE\\cLASSES\\EXEFILE\\SHELL\\R"
+}
+]
+}
+],
+"rules_run": 40,
+"truncated": false
+},
+"0.4.0-data/seed2/rich/elf": {
+"matches": [
+{
+"id": "any.net.sockets",
+"matched_features": [
+"import(\"socket\")",
+"import(\"connect\")",
+"import(\"bind\")",
+"import(\"listen\")"
+],
+"matched_strings": []
+},
+{
+"id": "any.indicators.network",
+"matched_features": [
+"urls > 0 (value 2)"
+],
+"matched_strings": []
+},
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.obfuscation.base64",
+"matched_features": [
+"base64_blobs >= 5 (value 6)"
+],
+"matched_strings": []
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "elf.exec.reverse_shell",
+"matched_features": [
+"import(\"dup2\")",
+"import(\"connect\")",
+"import(\"execve\")"
+],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$sh",
+"offsets": [
+20395,
+121393
+],
+"preview": "/bin/sh"
+}
+]
+},
+{
+"id": "elf.exec.bind_shell",
+"matched_features": [
+"import(\"bind\")",
+"import(\"listen\")",
+"import(\"accept*\") -> accept",
+"import(\"dup2\")",
+"import(\"execve\")"
+],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$sh",
+"offsets": [
+20395,
+121393
+],
+"preview": "/bin/sh"
+}
+]
+},
+{
+"id": "elf.exec.compact_remote_shell",
+"matched_features": [
+"import(\"dup2\")",
+"import_count >= 1 (value 3)",
+"import_count <= 40 (value 3)",
+"import(\"connect\")",
+"import(\"execve\")"
+],
+"matched_strings": [
+{
+"count": 2,
+"count_capped": false,
+"id": "$sh",
+"offsets": [
+20395,
+121393
+],
+"preview": "/bin/sh"
+}
+]
+},
+{
+"id": "elf.persist.cron",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$c1",
+"offsets": [
+15390,
+39782,
+39794,
+51596,
+71299
+],
+"preview": "/etc/crontab"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$c2",
+"offsets": [
+8965,
+38564,
+65140,
+70784,
+113679
+],
+"preview": "/var/spool/cron"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$c3",
+"offsets": [
+32593,
+38335,
+38757,
+38768,
+52159
+],
+"preview": "/etc/cron.d"
+}
+]
+},
+{
+"id": "elf.persist.systemd",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dir",
+"offsets": [
+18615,
+18634,
+62331,
+109271,
+111791
+],
+"preview": "/etc/systemd/system"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$svc",
+"offsets": [
+13251,
+31705,
+108649,
+115991,
+116000
+],
+"preview": "[Service]"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$exec",
+"offsets": [
+38850,
+83780,
+94682,
+96832,
+96842
+],
+"preview": "ExecStart="
+}
+]
+},
+{
+"id": "elf.persist.ld_preload",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$p",
+"offsets": [
+19411,
+32935,
+81762,
+93790
+],
+"preview": "/etc/ld.so.preload"
+}
+]
+},
+{
+"id": "elf.net.accept",
+"matched_features": [
+"import(\"socket\")",
+"import(\"bind\")",
+"import(\"listen\")",
+"import(\"accept*\") -> accept"
+],
+"matched_strings": []
+},
+{
+"id": "elf.persist.ssh_keys",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$k",
+"offsets": [
+14313,
+17034,
+25780,
+25795,
+74653
+],
+"preview": "authorized_keys"
+}
+]
+},
+{
+"id": "elf.anti.debug",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$t",
+"offsets": [
+20976,
+93766,
+105843,
+105852,
+120204
+],
+"preview": "TracerPid"
+}
+]
+},
+{
+"id": "elf.evasion.clear_history",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 4,
+"count_capped": false,
+"id": "$h1",
+"offsets": [
+13903,
+38501,
+75972,
+109093
+],
+"preview": "history -c"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$h2",
+"offsets": [
+56899,
+59377,
+59391,
+65310,
+86905
+],
+"preview": "unset HISTFILE"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$h3",
+"offsets": [
+34868,
+103180,
+104454,
+127226
+],
+"preview": "HISTFILE=/dev/null"
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$h4",
+"offsets": [
+23540,
+31193,
+31203,
+67609,
+83197
+],
+"preview": "HISTSIZE=0"
+}
+]
+},
+{
+"id": "elf.evasion.packed",
+"matched_features": [
+"anomaly(\"packer_upx\")"
+],
+"matched_strings": []
+},
+{
+"id": "elf.net.download_exec",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 7,
+"count_capped": false,
+"id": "$wget",
+"offsets": [
+57076,
+79800,
+102076,
+102081,
+103132
+],
+"preview": "wget "
+},
+{
+"count": 5,
+"count_capped": false,
+"id": "$curl",
+"offsets": [
+40825,
+50771,
+67677,
+72257,
+117894
+],
+"preview": "curl "
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$chmod",
+"offsets": [
+19392,
+92679
+],
+"preview": "chmod 755"
+}
+]
+},
+{
+"id": "elf.credentials.shadow",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$s",
+"offsets": [
+41010,
+56009,
+81370,
+81381,
+87233
+],
+"preview": "/etc/shadow"
+}
+]
+}
+],
+"rules_run": 25,
+"truncated": false
+},
+"0.4.0-data/seed2/rich/file": {
+"matches": [
+{
+"id": "any.indicators.network",
+"matched_features": [
+"urls > 0 (value 2)"
+],
+"matched_strings": []
+},
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.obfuscation.base64",
+"matched_features": [
+"base64_blobs >= 5 (value 6)"
+],
+"matched_strings": []
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+}
+],
+"rules_run": 8,
+"truncated": false
+},
+"0.4.0-data/seed2/rich/pe": {
+"matches": [
+{
+"id": "any.indicators.network",
+"matched_features": [
+"urls > 0 (value 2)"
+],
+"matched_strings": []
+},
+{
+"id": "any.net.tor",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "any.impact.ransom_note",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 16,
+"count_capped": false,
+"id": "$n1",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$n2",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$n3",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$n4",
+"offsets": [
+18464,
+28291,
+30796,
+31777,
+67921
+],
+"preview": "ransom"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$n5",
+"offsets": [
+244,
+28724,
+30188,
+33724,
+46036
+],
+"preview": "private key"
+}
+]
+},
+{
+"id": "any.impact.delete_backups",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$wbadmin",
+"offsets": [
+6927,
+10702,
+10716,
+15056,
+16232
+],
+"preview": "wbadmin delete"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$bcd",
+"offsets": [
+13410,
+54731,
+57909,
+60561,
+62505
+],
+"preview": "recoveryenabled no"
+}
+]
+},
+{
+"id": "any.obfuscation.base64",
+"matched_features": [
+"base64_blobs >= 5 (value 6)"
+],
+"matched_strings": []
+},
+{
+"id": "any.impact.cryptominer",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$s1",
+"offsets": [
+44850,
+44864,
+84068,
+102153,
+131072
+],
+"preview": "stratum+tcp://"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$s2",
+"offsets": [
+15934,
+57770,
+57784,
+70184,
+80351
+],
+"preview": "stratum+ssl://"
+},
+{
+"count": 6,
+"count_capped": false,
+"id": "$s3",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$s4",
+"offsets": [
+66147,
+79745,
+108558
+],
+"preview": "--donate-level"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$s5",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.impact.cryptominer_mention",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 6,
+"count_capped": false,
+"id": "$m1",
+"offsets": [
+15890,
+18814,
+43496,
+60833,
+70301
+],
+"preview": "xmrig"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$m2",
+"offsets": [
+34498,
+56719
+],
+"preview": "CRYPTONIGHT"
+}
+]
+},
+{
+"id": "any.embedded.windows_program",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 5,
+"count_capped": false,
+"id": "$dos",
+"offsets": [
+23371,
+23409,
+35408,
+43369,
+53759
+],
+"preview": "This program cannot be run in DOS mode"
+},
+{
+"count": 2,
+"count_capped": false,
+"id": "$mz",
+"offsets": [
+113699,
+130312
+],
+"preview": "MZ"
+}
+]
+},
+{
+"id": "win.inject.remote_thread",
+"matched_features": [
+"import(\"virtualallocex\")",
+"import(\"writeprocessmemory\")",
+"import(\"createremotethread*\") -> createremotethread"
+],
+"matched_strings": []
+},
+{
+"id": "win.inject.apc",
+"matched_features": [
+"import(\"writeprocessmemory\")",
+"import(\"queueuserapc\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.inject.hollowing",
+"matched_features": [
+"import(\"ntunmapviewofsection\")",
+"import(\"*setthreadcontext\") -> setthreadcontext",
+"import(\"writeprocessmemory\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.persist.run_key",
+"matched_features": [
+"import(\"regsetvalueex*\") -> regsetvalueexw"
+],
+"matched_strings": [
+{
+"count": 8,
+"count_capped": false,
+"id": "$run",
+"offsets": [
+2992,
+3037,
+14046,
+58915,
+61969
+],
+"preview": "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$regadd",
+"offsets": [
+3881,
+13789,
+38374,
+43771,
+49137
+],
+"preview": "REG ADD"
+},
+{
+"count": 4,
+"count_capped": false,
+"id": "$startup",
+"offsets": [
+57142,
+67299,
+93363,
+101988
+],
+"preview": "\\Start Menu\\Programs\\Startup"
+}
+]
+},
+{
+"id": "win.persist.service",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$sc",
+"offsets": [
+132,
+44780,
+47164,
+56430,
+59764
+],
+"preview": "SC CREATE"
+}
+]
+},
+{
+"id": "win.persist.service_api",
+"matched_features": [
+"import(\"createservice*\") -> createservicew"
+],
+"matched_strings": []
+},
+{
+"id": "win.persist.scheduled_task",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 12,
+"count_capped": false,
+"id": "$schtasks",
+"offsets": [
+5053,
+5069,
+23631,
+39600,
+39608
+],
+"preview": "schtasks"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$create",
+"offsets": [
+32492,
+37415,
+42769,
+42783,
+54581
+],
+"preview": "/CREATE"
+},
+{
+"count": 9,
+"count_capped": false,
+"id": "$com",
+"offsets": [
+2589,
+8047,
+11641,
+12044,
+25501
+],
+"preview": "Schedule.Service"
+}
+]
+},
+{
+"id": "win.net.http",
+"matched_features": [
+"import(\"internetopen*\") -> internetopenw"
+],
+"matched_strings": []
+},
+{
+"id": "win.net.sockets",
+"matched_features": [
+"library(\"ws2_32\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.net.download",
+"matched_features": [
+"import(\"urldownloadtofile*\") -> urldownloadtofilew"
+],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$urlcache",
+"offsets": [
+6627,
+46974,
+47051,
+47298,
+56866
+],
+"preview": "-urlcache"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$bits",
+"offsets": [
+11255,
+17738,
+48445,
+49600,
+52316
+],
+"preview": "bitsadmin"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$transfer",
+"offsets": [
+13707,
+13725,
+16082,
+24011,
+62359
+],
+"preview": "/transfer"
+},
+{
+"count": 7,
+"count_capped": false,
+"id": "$iwr",
+"offsets": [
+30693,
+81213,
+95554,
+106574,
+106608
+],
+"preview": "iNVOKE-wEBrEQUEST"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$dlfile",
+"offsets": [
+17313,
+17326,
+38060,
+38086,
+51158
+],
+"preview": "DownloadFile("
+}
+]
+},
+{
+"id": "win.crypto.api",
+"matched_features": [
+"import(\"cryptencrypt\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.discovery.files",
+"matched_features": [
+"import(\"findfirstfile*\") -> findfirstfilew",
+"import(\"findnextfile*\") -> findnextfilew"
+],
+"matched_strings": []
+},
+{
+"id": "win.impact.ransomware_pattern",
+"matched_features": [
+"import(\"cryptencrypt\")",
+"import(\"findfirstfile*\") -> findfirstfilew",
+"import(\"findnextfile*\") -> findnextfilew"
+],
+"matched_strings": [
+{
+"count": 23,
+"count_capped": false,
+"id": "$vss",
+"offsets": [
+7,
+13744,
+17131,
+20757,
+39423
+],
+"preview": "vssadmin"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$del",
+"offsets": [
+5605,
+13513,
+15354,
+20929,
+21897
+],
+"preview": "DELETE SHADOWS"
+},
+{
+"count": 19,
+"count_capped": false,
+"id": "$wmic",
+"offsets": [
+2717,
+2734,
+3607,
+8423,
+28639
+],
+"preview": "shadowcopy delete"
+},
+{
+"count": 16,
+"count_capped": false,
+"id": "$note",
+"offsets": [
+1795,
+15850,
+21564,
+24133,
+48608
+],
+"preview": "your files have been encrypted"
+},
+{
+"count": 22,
+"count_capped": false,
+"id": "$decrypt",
+"offsets": [
+1862,
+5517,
+5524,
+11674,
+13634
+],
+"preview": "decrypt"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$btc",
+"offsets": [
+8383,
+26192,
+29931,
+33527,
+36288
+],
+"preview": "bitcoin"
+},
+{
+"count": 3,
+"count_capped": false,
+"id": "$onion",
+"offsets": [
+277,
+80976,
+93823
+],
+"preview": "expyuzz4wqqyqhjn.onion"
+}
+]
+},
+{
+"id": "win.anti.debug",
+"matched_features": [
+"import(\"checkremotedebuggerpresent\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.anti.vm",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$v1",
+"offsets": [
+362,
+403,
+425,
+6661,
+23804
+],
+"preview": "VBoxService"
+},
+{
+"count": 11,
+"count_capped": false,
+"id": "$v2",
+"offsets": [
+15299,
+15315,
+34064,
+37934,
+55139
+],
+"preview": "VBoxTray"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v3",
+"offsets": [
+2117,
+17279,
+17287,
+18216,
+24365
+],
+"preview": "vmtoolsd"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v4",
+"offsets": [
+6701,
+30748,
+30759,
+38788,
+40256
+],
+"preview": "SbieDll.dll"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v5",
+"offsets": [
+15236,
+21779,
+61646,
+68887,
+68933
+],
+"preview": "WINE_GET_UNIX_FILE_NAME"
+},
+{
+"count": 10,
+"count_capped": false,
+"id": "$v6",
+"offsets": [
+3994,
+7068,
+13556,
+80457,
+85632
+],
+"preview": "VBOX HARDDISK"
+},
+{
+"count": 12,
+"count_capped": false,
+"id": "$v7",
+"offsets": [
+1155,
+1169,
+31102,
+41896,
+48222
+],
+"preview": "VMware Virtual"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$v8",
+"offsets": [
+10969,
+11465,
+27821,
+36210,
+47826
+],
+"preview": "QEMU"
+}
+]
+},
+{
+"id": "win.collect.keylogger",
+"matched_features": [
+"import(\"setwindowshookex*\") -> setwindowshookexw",
+"import(\"getasynckeystate\")",
+"import(\"mapvirtualkey*\") -> mapvirtualkeyw"
+],
+"matched_strings": []
+},
+{
+"id": "win.collect.screen",
+"matched_features": [
+"import(\"bitblt\")",
+"import(\"getdesktopwindow\")",
+"import(\"getdibits\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.collect.clipboard",
+"matched_features": [
+"import(\"openclipboard\")",
+"import(\"getclipboarddata\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.discovery.processes",
+"matched_features": [
+"import(\"createtoolhelp32snapshot\")",
+"import(\"process32first*\") -> process32firstw"
+],
+"matched_strings": []
+},
+{
+"id": "win.privilege.debug",
+"matched_features": [
+"import(\"adjusttokenprivileges\")"
+],
+"matched_strings": [
+{
+"count": 11,
+"count_capped": false,
+"id": "$se",
+"offsets": [
+33948,
+34816,
+44110,
+53085,
+55962
+],
+"preview": "SeDebugPrivilege"
+}
+]
+},
+{
+"id": "win.credentials.lsass_dump",
+"matched_features": [
+"import(\"minidumpwritedump\")"
+],
+"matched_strings": [
+{
+"count": 24,
+"count_capped": false,
+"id": "$lsass",
+"offsets": [
+2308,
+8009,
+20225,
+32736,
+32746
+],
+"preview": "lsass"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$comsvcs",
+"offsets": [
+18416,
+19210,
+24690,
+24701,
+35089
+],
+"preview": "comsvcs.dll"
+},
+{
+"count": 32,
+"count_capped": false,
+"id": "$minidump",
+"offsets": [
+5011,
+16995,
+17011,
+20651,
+23359
+],
+"preview": "MiniDump"
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$rundll32",
+"offsets": [
+9645,
+21612,
+21620,
+22427,
+29408
+],
+"preview": "rundll32"
+}
+]
+},
+{
+"id": "win.evasion.dynamic_api",
+"matched_features": [
+"import(\"getprocaddress\")",
+"import(\"loadlibrary*\") -> loadlibraryw",
+"import_count < 15 (value 3)"
+],
+"matched_strings": []
+},
+{
+"id": "win.evasion.packed",
+"matched_features": [
+"anomaly(\"packer_section_name\")"
+],
+"matched_strings": []
+},
+{
+"id": "win.exec.powershell",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 26,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+10229,
+21403,
+21413,
+34987,
+38814
+],
+"preview": "POWERSHELL"
+},
+{
+"count": 25,
+"count_capped": false,
+"id": "$opt1",
+"offsets": [
+538,
+7741,
+7829,
+11061,
+18364
+],
+"preview": "-ENCODEDCOMMAND"
+},
+{
+"count": 23,
+"count_capped": false,
+"id": "$opt2",
+"offsets": [
+5814,
+24030,
+26756,
+33347,
+33370
+],
+"preview": "-executionpolicy bypass"
+},
+{
+"count": 26,
+"count_capped": false,
+"id": "$opt3",
+"offsets": [
+7103,
+7691,
+9909,
+9947,
+14235
+],
+"preview": "-windowstyle hidden"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt4",
+"offsets": [
+14638,
+14672,
+21511,
+26807,
+27334
+],
+"preview": "Invoke-Expression"
+},
+{
+"count": 28,
+"count_capped": false,
+"id": "$opt5",
+"offsets": [
+8686,
+8698,
+14762,
+14768,
+26280
+],
+"preview": " -nop "
+}
+]
+},
+{
+"id": "win.evasion.disable_defender",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$d1",
+"offsets": [
+1110,
+10470,
+11145,
+15416,
+15434
+],
+"preview": "DisableAntiSpyware"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d2",
+"offsets": [
+9316,
+40832,
+42606,
+45114,
+45139
+],
+"preview": "DisableRealtimeMonitoring"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$d3",
+"offsets": [
+5971,
+12731,
+27035,
+43443,
+46197
+],
+"preview": "sET-mPpREFERENCE"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$d4",
+"offsets": [
+31555,
+42128,
+52695,
+53140,
+53156
+],
+"preview": "Add-MpPreference"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 14,
+"count_capped": false,
+"id": "$w",
+"offsets": [
+10575,
+24105,
+37697,
+45597,
+45608
+],
+"preview": "WEVTUTIL CL"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ps",
+"offsets": [
+3407,
+3435,
+17690,
+18581,
+22220
+],
+"preview": "Clear-EventLog"
+}
+]
+},
+{
+"id": "win.evasion.clear_event_logs_api",
+"matched_features": [
+"import(\"cleareventlog*\") -> cleareventlogw"
+],
+"matched_strings": []
+},
+{
+"id": "win.evasion.self_delete",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$del1",
+"offsets": [
+8066,
+20588,
+43752,
+54407,
+54414
+],
+"preview": "/c del "
+},
+{
+"count": 27,
+"count_capped": false,
+"id": "$del2",
+"offsets": [
+7658,
+11131,
+26022,
+26036,
+27910
+],
+"preview": "& del "
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$del3",
+"offsets": [
+7656,
+11129,
+26020,
+26034,
+31289
+],
+"preview": "&& del "
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$ping",
+"offsets": [
+4317,
+12424,
+18477,
+36073,
+41237
+],
+"preview": "PING 127.0.0.1"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$timeout",
+"offsets": [
+4637,
+4707,
+9427,
+9437,
+16967
+],
+"preview": "timeout /t"
+},
+{
+"count": 13,
+"count_capped": false,
+"id": "$choice",
+"offsets": [
+5874,
+10928,
+11001,
+15166,
+17786
+],
+"preview": "choice /c y /n /d y /t"
+}
+]
+},
+{
+"id": "win.privilege.uac_bypass",
+"matched_features": [],
+"matched_strings": [
+{
+"count": 13,
+"count_capped": false,
+"id": "$k1",
+"offsets": [
+8494,
+25125,
+68705,
+98868,
+104862
+],
+"preview": "Software\\Classes\\ms-settings\\she"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k2",
+"offsets": [
+802,
+888,
+16582,
+18010,
+84501
+],
+"preview": "Software\\Classes\\mscfile\\shell\\o"
+},
+{
+"count": 14,
+"count_capped": false,
+"id": "$k3",
+"offsets": [
+660,
+13173,
+33122,
+46703,
+46747
+],
+"preview": "sOFTWARE\\cLASSES\\EXEFILE\\SHELL\\R"
+}
+]
+}
+],
+"rules_run": 40,
+"truncated": false
+}
+}

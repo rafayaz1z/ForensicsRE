@@ -1,0 +1,6 @@
+FAIL: test_limits_are_said (tests.test_browser_history.AddonTests.test_limits_are_said)
+FAIL: test_title_that_only_repeats_the_address (tests.test_browser_history.AddonTests.test_title_that_only_repeats_the_address)
+FAIL: test_other_device_from_the_older_table (tests.test_browser_history.ReaderTests.test_other_device_from_the_older_table)
+FAIL: test_redirects_are_not_called_typed (tests.test_browser_history.ReaderTests.test_redirects_are_not_called_typed)
+Ran 18 tests in 3.183s
+FAILED (failures=4)

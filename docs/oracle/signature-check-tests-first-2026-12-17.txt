@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: test_signature_check (unittest.loader._FailedTest.test_signature_check)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_signature_check
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "D:\ForensicsRE\tests\test_signature_check.py", line 19, in <module>
+    from forensicsre.engines.binary import authenticode, pe  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'authenticode' from 'forensicsre.engines.binary' (D:\ForensicsRE\forensicsre\engines\binary\__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

@@ -1,0 +1,25 @@
+Hidden text (branch hidden-strings), 2026-12-18, Windows 11, read only.
+
+1. Planted answers: lab/hidden_plant.sh (Ubuntu VM: mingw-w64 13, coreutils base64, perl XOR, random keys), lab/oracle_hidden.py
+planted 180, found exactly 180, missed 0, reported but not planted 0
+planted 300, found exactly 300, missed 0, reported but not planted 0
+(set2: 60 programs, set3: 100 programs; programs.sha256 in lab/out/hidden-plant-set2 and -set3; a set1 was never built: awk had no xor)
+
+2. Ordinary Windows programs, FINAL code: lab/falsealarm_hidden.py --seed 7, 3,000 files at random from System32, SysWOW64, Program Files, Program Files (x86)
+files chosen 3000 of 21416, analyzed 2989, skipped {'not PE': 2, 'large': 9}
+finding at all: 3 of 2989 (0.1 %) | low: 2 of 2989 (0.1 %)
+base64 text: 1 of 2989 (0.0 %) | XOR hits: 2 of 2989 (0.1 %) | XOR hits in all: 2 | keys: [(128, 2)]
+seconds per file: median 0.28, 99 % 20.87, max 23.03; notes [('XOR: the time limit of 20 s was reached; not every key was tried', 49), ('XOR: only the first 8 MiB were searched', 39)]
+
+Every file with a finding (final code, seed 7):
+  C:\Program Files (x86)\Microsoft\EdgeCore\Optimized\microsoft_shell_integration.dll info | XOR [] | base64 [['text', 'UVNCemRISnZibWRsY2lCaFkyTmxjM01nYlc5a1pXd2dabTl5SUU1TVJ3PT0=', ['base64']]]
+  C:\Program Files\Common Files\microsoft shared\ClickToRun\C2RINTL.uk-ua.dll low | XOR [[128, ' http://c2r ']] | base64 []
+  C:\Program Files\Common Files\microsoft shared\ClickToRun\C2RINTL.hi-in.dll low | XOR [[128, ' http://c2r ']] | base64 []
+
+Every file with a finding (code before the two zero-byte fixes, seed 2: finding 6 of 2,993, low 2, base64 text 4, XOR 2 (key 0x80 both)):
+  C:\Program Files\Common Files\microsoft shared\ClickToRun\C2RINTL.uk-ua.dll low | XOR [[128, ' http://c2r ']] | base64 []
+  C:\Program Files (x86)\Microsoft\Edge\Application\159.0.4402.55\microsoft_shell_integration.dll info | XOR [] | base64 [['text', 'UVNCemRISnZibWRsY2lCaFkyTmxjM01nYlc5a1pXd2dabTl5SUU1TVJ3PT0=', ['base64']]]
+  C:\Windows\System32\ClipUp.exe info | XOR [] | base64 [['text', 'msft:pkey/2009/cryptoprofile/hmac/sha256', []]]
+  C:\Program Files\Common Files\microsoft shared\ClickToRun\C2RINTL.th-th.dll low | XOR [[128, ' http://c2r ']] | base64 []
+  C:\Windows\SysWOW64\MsSpellCheckingFacility.dll info | XOR [] | base64 [['text', 'UVNCemRISnZibWRsY2lCaFkyTmxjM01nYlc5a1pXd2dabTl5SUU1TVJ3PT0=', ['base64']]]
+  C:\Windows\System32\Microsoft-Edge-WebView\microsoft_shell_integration.dll info | XOR [] | base64 [['text', 'UVNCemRISnZibWRsY2lCaFkyTmxjM01nYlc5a1pXd2dabTl5SUU1TVJ3PT0=', ['base64']]]

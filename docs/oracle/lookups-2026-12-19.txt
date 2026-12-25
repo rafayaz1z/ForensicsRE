@@ -1,0 +1,45 @@
+Planted lookups (lab/lookup_samples.sh, 186 programs) and ordinary files (lab/re_falsealarm.py lookups), 2026-12-19.
+GetProcAddress 32: the names reported but not planted are lookups the mingw start code really makes.
+hash .../low in an ordinary file = chance or a real table, not told apart.
+w0-O0-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w0-O1-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w0-O2-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w1-O0-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w1-O1-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w1-O2-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w2-O0-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w2-O1-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w2-O2-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w3-O0-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w3-O1-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+w3-O2-32.prog missing [] extra ['___lc_codepage_func', '__deregister_frame_info', '__lc_codepage', '__register_frame_info']
+  GetProcAddress 32                              120 of  120 names, not planted but reported 96
+  GetProcAddress 64                              120 of  120 names, not planted but reported 0
+  dlsym 32                                       120 of  120 names, not planted but reported 0
+  dlsym 32nopie                                  120 of  120 names, not planted but reported 0
+  dlsym 64                                       120 of  120 names, not planted but reported 0
+  numbers: CRC-32                                 36 of   36 names, not planted but reported 0
+  numbers: FNV-1                                  36 of   36 names, not planted but reported 0
+  numbers: FNV-1a                                 36 of   36 names, not planted but reported 0
+  numbers: ROL-5                                  36 of   36 names, not planted but reported 0
+  numbers: ROL-7                                  36 of   36 names, not planted but reported 0
+  numbers: ROR-13                                 36 of   36 names, not planted but reported 0
+  numbers: ROR-13 with the ending zero            36 of   36 names, not planted but reported 0
+  numbers: ROR-7                                  36 of   36 names, not planted but reported 0
+  numbers: djb2                                   36 of   36 names, not planted but reported 0
+  numbers: djb2 with XOR                          36 of   36 names, not planted but reported 0
+  numbers: sdbm                                   36 of   36 names, not planted but reported 0
+lookups on linux: 1494 files read (of 4234 in the list), {'ok': 1494, 'not readable': 5, 'too large': 1}, 28 s
+  imports a lookup function                    69 files   4.62%  e.g. 1x usermod; 1x rsyslogd; 1x openvpn; 1x NetworkManager
+  called                                       49 files   3.28%  e.g. 95x libgp-collector.so; 59x libgomp.so.1.0.0; 46x libgp-iotrace.so; 30x libpipewire-module-jack-tunnel.so
+  slowest: [(4.045, 'perf'), (3.825, 'libvulkan_nouveau.so'), (2.934, 'libadwaita-1.so.0')]
+lookups on windows: 295 files read (of 9469 in the list), {'ok': 295, 'too large': 1, 'not readable': 4}, 57 s
+  imports a lookup function                   181 files  61.36%  e.g. 1x ze_intel_gpu_raytracing.dll; 1x wuapihost.exe; 1x wshcon.dll; 1x wscapi.dll
+  called                                      175 files  59.32%  e.g. 281x ze_loader.dll; 115x dbgcore.dll; 84x ServicingUAPI.dll; 46x ze_intel_gpu_raytracing.dll
+  in_text                                     103 files  34.92%  e.g. 208x dbgcore.dll; 149x AcGenral.dll; 38x PayloadRestrictions.dll; 32x vulkan-1-999-0-0-0.dll
+  slowest: [(16.661, 'shell32.dll'), (11.436, 'rtwlane.sys'), (9.732, 'directml.dll')]
+lookups on programfiles: 236 files read (of 11790 in the list), {'ok': 236, 'not readable': 14}, 50 s
+  imports a lookup function                    34 files  14.41%  e.g. 1x uvicorn.exe; 1x MpUpdate.dll; 1x SenseTracer.exe; 1x nl7data0011_v2.dll
+  called                                       30 files  12.71%  e.g. 128x OfficeC2RClient.exe; 54x msdia140.dll; 40x vmcli.exe; 34x msedge.exe
+  in_text                                      10 files   4.24%  e.g. 19x wab32.dll; 13x microsoft_shell_integration.dll; 13x ie_to_edge_bho_64.dll; 13x learning_tools.dll
+  slowest: [(38.343, 'OfficeC2RClient.exe'), (35.01, 'widevinecdm.dll'), (15.929, 'nl7data0011_v2.dll')]

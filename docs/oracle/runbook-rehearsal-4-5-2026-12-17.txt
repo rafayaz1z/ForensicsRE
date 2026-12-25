@@ -1,0 +1,495 @@
+===== Scenario 4
+--- step 1 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py init --case-id DEMO-P4r --examiner "Your name" --title "Windows traces" --authorized
+Case DEMO-P4r created at D:\ForensicsRE\cases\DEMO-P4r
+Authorization recorded in the custody log.
+
+--- step 2 (0.4 s; runbook: 0.6 s): ok
+$ py -3.14 run.py evidence add lab\demo\windows\SYSTEM.hiv --case DEMO-P4r
+E001 added: D:\ForensicsRE\lab\demo\windows\SYSTEM.hiv
+  size   11567104 bytes
+  sha256 e8d3755c3f70191c20a2640e7f10918c30f94c826abc652c51ed1e948ff28311
+  md5    b64e3de9417a6174746c9bd81114be0e
+
+--- step 3 (0.5 s; runbook: 0.7 s): ok
+$ py -3.14 run.py analyze --case DEMO-P4r --evidence E001 --addon windows_activity
+Analyzing E001 with Windows Activity v0.2.0 (static: the file is read, never run)...
+
+USB storage history: 1 device in ControlSet001 of computer LAB-PC
+  USB storage device was connected: HP USB Flash Drive USB Device, serial 0000111122228333, last connected 2026-12-18 01:13:33 UTC, drive letter E:
+Connected does not mean that files were copied; the registry does not record that.
+
+Findings saved: F0001
+Full report:    D:\ForensicsRE\cases\DEMO-P4r\work\E001-windows_activity-001.json
+
+--- step 4 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py finding show --case DEMO-P4r F0001
+Id:           F0001
+Title:        USB storage device was connected: HP USB Flash Drive USB Device, serial 0000111122228333, last connected 2026-12-18 01:13:33 UTC
+Severity:     low
+Confidence:   high
+Source:       windows_activity
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\demo\windows\SYSTEM.hiv
+Event time:   2026-12-18T01:13:33+00:00
+Recorded:     2026-12-17T14:24:06+00:00
+Tags:         usb-storage, registry
+
+Detail:
+Vendor: HP; product: USB_Flash_Drive; revision: PMAP
+Serial number: 0000111122228333 (from the device)
+USB vendor and product number: VID_03F0&PID_2003
+Stored in MountedDevices: drive letter E:
+First installed: 2026-12-18 01:13:33 UTC
+Installed: 2026-12-18 01:13:33 UTC
+Last connected: 2026-12-18 01:13:33 UTC
+Last removed: 2026-12-18 01:15:02 UTC
+Registry key last written: 2026-12-18 01:13:33 UTC (can change for other reasons, for example an update)
+Registry key: ControlSet001\Enum\USBSTOR\Disk&Ven_HP&Prod_USB_Flash_Drive&Rev_PMAP\0000111122228333&0
+
+Not checked:
+  - whether any file was copied to or from the device: the registry does not record that
+  - who used the device: this hive does not name a person
+  - whether the computer's clock was right; all dates come from that clock
+  - deleted registry keys, older copies of the hive and the setupapi log
+  - devices that Windows lists elsewhere: phones (MTP) and fast USB drives listed under SCSI
+
+--- step 5 (0.3 s; runbook: 0.5 s): ok
+$ py -3.14 run.py evidence add lab\demo\windows\Security.evtx --case DEMO-P4r
+E002 added: D:\ForensicsRE\lab\demo\windows\Security.evtx
+  size   69632 bytes
+  sha256 46b26581a16f50947a78468423ddf7ee9622f9d3907ef32ed4665edc365e0e7b
+  md5    fbdfd29d47148668edbd8ea3a6a51fa9
+
+--- step 6 (0.4 s; runbook: 0.6 s): ok
+$ py -3.14 run.py analyze --case DEMO-P4r --evidence E002 --addon windows_activity
+Analyzing E002 with Windows Activity v0.2.0 (static: the file is read, never run)...
+
+Event log Security: 1 event, 2026-12-18 01:15:47 UTC to 2026-12-18 01:15:47 UTC
+  Windows event log was cleared: Security, by account LAB-PC\labuser, 2026-12-18 01:15:47 UTC
+
+Findings saved: F0002, F0003
+Full report:    D:\ForensicsRE\cases\DEMO-P4r\work\E002-windows_activity-001.json
+
+--- step 7 (0.3 s; runbook: 0.5 s): ok
+$ py -3.14 run.py finding show --case DEMO-P4r F0003
+Id:           F0003
+Title:        Windows event log read: Security, 1 event
+Severity:     info
+Confidence:   high
+Source:       windows_activity
+Evidence:     E002
+Location:     D:\ForensicsRE\lab\demo\windows\Security.evtx
+Event time:   not known
+Recorded:     2026-12-17T14:24:08+00:00
+Tags:         event-log
+
+Detail:
+Log: Security; computer: LAB-PC
+First event: 2026-12-18 01:15:47 UTC; last event: 2026-12-18 01:15:47 UTC
+Most frequent: Microsoft-Windows-Eventlog 1102 (1)
+The first event has number 1130, so 1129 earlier events are not in this file (cleared, overwritten or left out by an export)
+Events that say a log was cleared: 1 (own findings)
+
+Not checked:
+  - who sat at the computer: the log names an account, not a person
+  - why a log was cleared
+  - what the log held before it was cleared; older copies and unused space in the file were not searched
+  - whether the computer's clock was right; all times come from that clock
+  - the meaning of the other events; the message texts Windows shows are not stored in the log
+
+--- step 8 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py evidence add lab\demo\windows\System.evtx --case DEMO-P4r
+E003 added: D:\ForensicsRE\lab\demo\windows\System.evtx
+  size   1118208 bytes
+  sha256 bce2f1a74b2459ae83bf649dfedd7374c8b6158d5e83ab956d711322e7b2da62
+  md5    625c802cd35bb34d180d44bb21d6705c
+
+--- step 9 (0.5 s; runbook: 0.8 s): ok
+$ py -3.14 run.py analyze --case DEMO-P4r --evidence E003 --addon windows_activity
+Analyzing E003 with Windows Activity v0.2.0 (static: the file is read, never run)...
+
+Event log System: 294 events, 2026-12-18 00:34:06 UTC to 2026-12-18 01:15:47 UTC
+  Windows event log was cleared: Application, by account LAB-PC\labuser, 2026-12-18 01:15:47 UTC
+
+Findings saved: F0004, F0005
+Full report:    D:\ForensicsRE\cases\DEMO-P4r\work\E003-windows_activity-001.json
+
+--- step 10 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py evidence add lab\demo\web\History --case DEMO-P4r
+E004 added: D:\ForensicsRE\lab\demo\web\History
+  size   126976 bytes
+  sha256 c0bf616b299404c80beeece2229c32da7b0be0c995720110d3072592c8193332
+  md5    cf7184728f5404494b2edd9aa213253e
+
+--- step 11 (0.5 s; runbook: 0.6 s): ok
+$ py -3.14 run.py analyze --case DEMO-P4r --evidence E004 --addon web_activity
+Analyzing E004 with Web Activity v0.1.0 (static: the file is read, never run)...
+
+Browser history read: 17 visits to 13 addresses, 2026-12-18 02:41:54 UTC to 2026-12-18 02:43:50 UTC
+  File was downloaded in the browser: Paro_Taktsang,_Bhutan_(edited).jpg, 84259 bytes, 2026-12-18 02:43:56 UTC
+  Search terms in the browser history: 1
+
+Findings saved: F0006, F0007, F0008
+Full report:    D:\ForensicsRE\cases\DEMO-P4r\work\E004-web_activity-001.json
+
+--- step 12 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py finding show --case DEMO-P4r F0006
+Id:           F0006
+Title:        Browser history read: 17 visits to 13 addresses, 2026-12-18 02:41:54 UTC to 2026-12-18 02:43:50 UTC
+Severity:     info
+Confidence:   high
+Source:       web_activity
+Evidence:     E004
+Location:     D:\ForensicsRE\lab\demo\web\History
+Event time:   2026-12-18T02:43:50+00:00
+Recorded:     2026-12-17T14:24:10+00:00
+Tags:         browser-history
+
+Detail:
+Visits:
+  2026-12-18 02:41:54 UTC  https://go.microsoft.com/fwlink/?linkid=2132659  (Welcome to Microsoft Edge; start page)
+  2026-12-18 02:41:54 UTC  https://explore.microsoft.com/edge/welcome?form=MT00LJ  (Welcome to Microsoft Edge; automatic redirect)
+  2026-12-18 02:41:54 UTC  https://explore.microsoft.com/edge/welcome?form=MT00LJ&ch=1  (Welcome to Microsoft Edge; automatic redirect)
+  2026-12-18 02:41:54 UTC  https://explore.microsoft.com/en-us/edge/welcome?ep=2526&es=417&form=MT00LJ&ch=1&cs=1886758359  (Welcome to Microsoft Edge; automatic redirect)
+  2026-12-18 02:41:55 UTC  https://explore.microsoft.com/en-us/edge/welcome?ep=2526&es=417&form=MT00LJ&ch=1&cs=1886758359  (Welcome to Microsoft Edge; link)
+  2026-12-18 02:41:56 UTC  https://explore.microsoft.com/en-us/edge/welcome?ep=2526&es=417&form=MT00LJ&ch=1&cs=1886758359  (Welcome to Microsoft Edge; link)
+  2026-12-18 02:41:56 UTC  https://explore.microsoft.com/en-us/edge/welcome?ep=2526&es=417&form=MT00LJ&ch=1&cs=1886758359  (Welcome to Microsoft Edge; link)
+  2026-12-18 02:42:07 UTC  http://example.com/  (Example Domain; typed or chosen in the address bar)
+  2026-12-18 02:42:28 UTC  https://www.bing.com/search?q=nmap&cvid=3734207f720143c8b7e6639b4d8be94b&aqs=edge..69i57j0l5.1107j0j4&FORM=ANAB01&PC=U531  (search in the address bar)
+  2026-12-18 02:43:06 UTC  https://www.bing.com/ck/a?!&&p=3b6f437aeb726049987f852525919ec0bda6f457e6b984fb5c166c1d94143ac6JmltdHM9MTc5NzQ2NTYwMA&ptn=3&ver=2&hsh=4&fclid=0f94ec3d-c420-6584-2bfb-f40fc5296405&psq=nmap&u=a1aHR0cHM6 [cut]  (link)
+  2026-12-18 02:43:06 UTC  https://www.bing.com/search?q=nmap&cvid=3734207f720143c8b7e6639b4d8be94b&aqs=edge..69i57j0l5.1107j0j4&FORM=ANAB01&PC=U531  (link)
+  2026-12-18 02:43:08 UTC  https://nmap.org/  (Nmap: the Network Mapper - Free Security Scanner; automatic redirect)
+  2026-12-18 02:43:26 UTC  http://wikipedia.org/  (Wikipedia; typed or chosen in the address bar)
+  2026-12-18 02:43:26 UTC  https://wikipedia.org/  (Wikipedia; automatic redirect)
+  2026-12-18 02:43:26 UTC  https://www.wikipedia.org/  (Wikipedia; automatic redirect)
+  2026-12-18 02:43:50 UTC  https://commons.wikimedia.org/  (Wikimedia Commons; link)
+  2026-12-18 02:43:50 UTC  https://commons.wikimedia.org/wiki/Main_Page  (Wikimedia Commons; automatic redirect)
+Most visited sites: explore.microsoft.com (6), www.bing.com (3), wikipedia.org (2), commons.wikimedia.org (2), go.microsoft.com (1), example.com (1), nmap.org (1), www.wikipedia.org (1)
+
+Not checked:
+  - who used the browser: the file belongs to a browser profile, not to a person
+  - whether the computer's clock was right; all times come from that clock
+  - private (InPrivate, Incognito) windows: they are not written to this file
+  - deleted entries in unused space of the file; the browser itself removes visits after about 90 days
+  - whether the newest visits or all visits were deleted: this leaves no missing number
+  - cookies, bookmarks, cache and other profiles or browsers
+
+--- step 13 (0.3 s; runbook: 0.5 s): ok
+$ py -3.14 run.py finding list --case DEMO-P4r --min-severity low
+F0001  low      windows_activity USB storage device was connected: HP USB Flash Drive USB Device, serial 0000111122228333, last connected 2026-12-18 01:13:33 UTC
+F0002  medium   windows_activity Windows event log was cleared: Security, by account LAB-PC\labuser, 2026-12-18 01:15:47 UTC
+F0004  medium   windows_activity Windows event log was cleared: Application, by account LAB-PC\labuser, 2026-12-18 01:15:47 UTC
+F0007  low      web_activity File was downloaded in the browser: Paro_Taktsang,_Bhutan_(edited).jpg, 84259 bytes, 2026-12-18 02:43:56 UTC
+
+--- step 14 (0.4 s; runbook: 0.6 s): ok
+$ py -3.14 run.py evidence verify --case DEMO-P4r
+E001  OK        fingerprints match
+E002  OK        fingerprints match
+E003  OK        fingerprints match
+E004  OK        fingerprints match
+
+--- step 15 (0.3 s; runbook: 0.5 s): ok
+$ py -3.14 run.py custody verify --case DEMO-P4r
+OK: chain intact (18 entries)
+Final fingerprint of the log: 0e0ffb8564810fe99388d9433994c646a9e60d44e98a2783d9f6db51209001c3
+
+--- step 16 (0.5 s; runbook: 1 s): ok
+$ py -3.14 run.py report --case DEMO-P4r --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO-P4r\reports\R0001
+  report.html  21183 bytes  sha256 a204ef7a7d1aef6b8301ce0245c5e75f97117493e7d9a69a265885cdcf926b93
+  report.pdf  50635 bytes  sha256 e03bd50419066dcac1e950aa248d20c8ead6188cc4488e23c3623a74309bb64d
+  honesty-notes.json  268 bytes  sha256 c9d24abd69fe89a12eb38c9deeccd165b3ae53b9df1569a7d3ee87fa047981e3
+Custody entry report_created added (seq 19).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+Honesty notes (1): wording from modules or the examiner that uses a listed word; review it:
+  - shared report: module text in section finding:F0007 looks like it contains a drive-letter path (not removed; review it before sharing)
+
+Scenario 4: 16 of 16 steps matched, total 6 s
+
+===== Scenario 5
+--- step 1 (0.3 s; runbook: 0.5 s): ok
+$ py -3.14 run.py init --case-id DEMO-P5r --examiner "Your name" --title "Program check" --authorized
+Case DEMO-P5r created at D:\ForensicsRE\cases\DEMO-P5r
+Authorization recorded in the custody log.
+
+--- step 2 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py evidence add lab\demo\program_signed.bin --case DEMO-P5r
+E001 added: D:\ForensicsRE\lab\demo\program_signed.bin
+  size   311488 bytes
+  sha256 0f88c0d80dc3a2465830de1733d9b12c570a99eca3035074cc65db938eb66bd5
+  md5    bd1ece9492aab029c21878ab0fb85b7b
+
+--- step 3 (0.7 s; runbook: 1 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5r --evidence E001 --addon programs_malware
+Analyzing E001 with Programs and Malware v0.2.0 (static: the file is read, never run)...
+
+A 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64). Attention: none found.
+
+What it is: a 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64).
+Built-in protections: ASLR on, DEP on, CFG on.
+It carries an embedded digital signature, and the file matches the hash stored in it (signer trust and the certificate chain were not checked).
+It asks Windows for 374 functions from 45 libraries, plus 6 libraries loaded on first use.
+Its build date field holds a hash (reproducible build), not a real date.
+No signs of packing were found.
+Text inside mentions 3 web addresses, 3 domain names (kept as indicators for later threat-intelligence lookups).
+
+Abilities found:
+  - Contains web addresses or IP addresses [info]
+
+Attention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.
+Why this level: no rule or structure check matched.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0001, F0002, F0003, F0004
+Full report:    D:\ForensicsRE\cases\DEMO-P5r\work\E001-programs_malware-001.json
+
+--- step 4 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py evidence add lab\demo\program_changed.bin --case DEMO-P5r
+E002 added: D:\ForensicsRE\lab\demo\program_changed.bin
+  size   311488 bytes
+  sha256 13b4e7bbbde95189712ba70d8b7fafacdce7d7405dce43bf408f5b6c39a3980c
+  md5    9001551fec664390cf61af2e7a3f99b4
+
+--- step 5 (0.7 s; runbook: 1 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5r --evidence E002 --addon programs_malware
+Analyzing E002 with Programs and Malware v0.2.0 (static: the file is read, never run)...
+
+A 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64). Attention: medium.
+
+What it is: a 64-bit Windows program (EXE), with windows (GUI), for 64-bit Intel/AMD (x86-64).
+Built-in protections: ASLR on, DEP on, CFG on.
+It carries an embedded digital signature, but the file does NOT match the hash stored in it: changed after signing, or the signature is from another file (signer trust and the certificate chain were not checked).
+It asks Windows for 374 functions from 45 libraries, plus 6 libraries loaded on first use.
+Its build date field holds a hash (reproducible build), not a real date.
+No signs of packing were found.
+Text inside mentions 3 web addresses, 3 domain names (kept as indicators for later threat-intelligence lookups).
+
+Abilities found:
+  - Contains web addresses or IP addresses [info]
+
+Warning signs in the file structure:
+  - the file does not match the hash stored in its digital signature
+
+Attention level: MEDIUM: some warning signs were found. They have innocent explanations too.
+Why this level: a medium-severity warning sign in the file structure.
+This is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.
+
+Not checked:
+  - did not run the file (static analysis only)
+  - did not unpack packed or compressed code
+  - functions looked up while running (GetProcAddress, dlsym) are not in the import list
+  - text that is encrypted or built while running is not visible
+
+Findings saved: F0005, F0006, F0007, F0008
+Full report:    D:\ForensicsRE\cases\DEMO-P5r\work\E002-programs_malware-001.json
+
+--- step 6 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py finding show --case DEMO-P5r F0006
+Id:           F0006
+Title:        Digital signature: the file does NOT match its signed hash (SHA-256); signer trust and certificate chain not checked
+Severity:     medium
+Confidence:   high
+Source:       programs_malware
+Evidence:     E002
+Location:     D:\ForensicsRE\lab\demo\program_changed.bin
+Event time:   not known
+Recorded:     2026-12-17T14:24:14+00:00
+Tags:         signature, signature_mismatch
+
+Detail:
+Reason: the hash of the file now is not the hash stored in the signature.
+SHA-256 stored in the signature: ea9c1c6079fbd8eb6e16ec65a3f4647bcb468cb363edf7ab28dadab0746f7b26
+SHA-256 of the file now: 4bb9255e6a5a912c2ed9f18b2a42e11910ee9172b3278fcecd075dd320115acc
+The checksum field and the signature table are left out of this hash, as the format says.
+The signature names this signer: "Microsoft Windows" (text read from the file, not checked).
+The file was changed after the hash was stored, or the signature came from another file. This does not say who changed it or why; damage while copying looks the same.
+
+Not checked:
+  - signer trust: whether the signer is who the signature names, and whether to trust that signer
+  - the certificate chain: issuer, root, expiry dates and revocation, and any time stamp
+  - the signature value itself: someone could replace the stored hash and the signature data together, so a match alone does not show who signed the file
+
+--- step 7 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py evidence add lab\demo\dotnet\DemoLogin.bin --case DEMO-P5r
+E003 added: D:\ForensicsRE\lab\demo\dotnet\DemoLogin.bin
+  size   4608 bytes
+  sha256 cd01b80c11c8044893e9af3a5fa8968e894ffb96820340d2f94b931b065c5598
+  md5    5730f6f87b6fdc4df63a82e8845522c1
+
+--- step 8 (0.4 s; runbook: 0.6 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5r --evidence E003 --addon code_viewer
+Analyzing E003 with Code Viewer v0.1.0 (static: the file is read, never run)...
+
+.NET code listing: 4 types, 11 methods, 85 instructions (IL instructions, not source code)
+Listing: D:\ForensicsRE\cases\DEMO-P5r\work\E003-code_viewer-001.txt
+
+class Demo.Login    // token 0x02000002
+  private static extern uint GetTickCount()    // token 0x06000001
+    // no IL: calls GetTickCount in kernel32.dll
+  public static bool CheckPassword(string password)    // token 0x06000002
+    IL_0000: ldarg.0    // password
+    IL_0001: ldstr "falcon-2026"
+    IL_0006: call bool System.String::op_Equality(string, string)
+    IL_000B: ret
+  public static int Sum(int[] marks)    // token 0x06000003
+    IL_0000: ldc.i4.0
+    IL_0001: stloc.0
+    IL_0002: ldarg.0    // marks
+    IL_0003: stloc.2
+    IL_0004: ldc.i4.0
+    IL_0005: stloc.3
+    IL_0006: br.s IL_0014
+    IL_0008: ldloc.2
+    IL_0009: ldloc.3
+    IL_000A: ldelem.i4
+    IL_000B: stloc.1
+    IL_000C: ldloc.0
+    IL_000D: ldloc.1
+    IL_000E: add
+    IL_000F: stloc.0
+    IL_0010: ldloc.3
+    IL_0011: ldc.i4.1
+    IL_0012: add
+    IL_0013: stloc.3
+    IL_0014: ldloc.3
+    IL_0015: ldloc.2
+    IL_0016: ldlen
+    IL_0017: conv.i4
+    IL_0018: blt.s IL_0008
+    IL_001A: ldloc.0
+    IL_001B: ret
+  public static string Describe(int kind)    // token 0x06000004
+    IL_0000: ldarg.0    // kind
+    IL_0001: stloc.0
+    IL_0002: ldloc.0
+    IL_0003: switch (IL_001A, IL_0020, IL_0026, IL_002C)
+    IL_0018: br.s IL_0032
+    IL_001A: ldstr "guest"
+    IL_001F: ret
+    IL_0020: ldstr "student"
+    IL_0025: ret
+    IL_0026: ldstr "teacher"
+    IL_002B: ret
+    IL_002C: ldstr "admin"
+    IL_0031: ret
+    IL_0032: ldstr "unknown � [U+0627][U+0631][U+062F][U+0648]"
+    IL_0037: ret
+  private static int Main(string[] args)    // token 0x06000005
+    IL_0000: ldarg.0    // args
+    IL_0001: ldc.i4.0
+    IL_0002: ldelem.ref
+    IL_0003: call bool Demo.Login::CheckPassword(string)
+    IL_0008: brtrue.s IL_0011
+    IL_000A: ldstr "Wrong password"
+    IL_000F: br.s IL_0016
+    IL_0011: ldstr "Welcome"
+    IL_0016: call void System.Console::WriteLine(string)
+    IL_001B: call uint Demo.Login::GetTickCount()
+    IL_0020: ldc.i4.2
+    IL_0021: rem.un
+    IL_0022: stloc.0
+    IL_0023: leave.s IL_0034
+    IL_0025: pop
+    IL_0026: ldstr "Usage: login PASSWORD"
+    IL_002B: call void System.Console::WriteLine(string)
+    IL_0030: ldc.i4.2
+... 37 more lines in the listing file
+
+Findings saved: F0009
+Full report:    D:\ForensicsRE\cases\DEMO-P5r\work\E003-code_viewer-001.json
+
+--- step 9 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py evidence add lab\demo\vuln\scan-20261217.xml --case DEMO-P5r
+E004 added: D:\ForensicsRE\lab\demo\vuln\scan-20261217.xml
+  size   34859 bytes
+  sha256 953c6b2379f6cc7f12a42633bc50f6ff1d51238b05274999594919da39b3705f
+  md5    ac7ac7b10e94bf64da69b673648012e1
+
+--- step 10 (0.4 s; runbook: 0.6 s): ok
+$ py -3.14 run.py analyze --case DEMO-P5r --evidence E004 --addon vulnerability_check
+Analyzing E004 with Vulnerability Check v0.1.0 (static: the file is read, never run)...
+
+Nmap scan read: 1 host, 1 open port
+  Host 192.168.10.137: up; other ports: 999 closed
+    22/tcp open: ssh, OpenSSH 10.2p1 Ubuntu 2ubuntu3.8, Ubuntu Linux; protocol 2.0
+  28 CVE ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+  59 exploit database ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+
+Findings saved: F0010, F0011, F0012
+Full report:    D:\ForensicsRE\cases\DEMO-P5r\work\E004-vulnerability_check-001.json
+
+--- step 11 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py finding show --case DEMO-P5r F0011
+Id:           F0011
+Title:        28 CVE ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+Severity:     low
+Confidence:   low
+Source:       vulnerability_check
+Evidence:     E004
+Location:     D:\ForensicsRE\lab\demo\vuln\scan-20261217.xml
+Event time:   not known
+Recorded:     2026-12-17T14:24:16+00:00
+Tags:         cve-list, version-match
+
+Detail:
+Highest score in the list: 9.4 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 9.4 (1): CVE-2026-60002 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 8.1 (4): CVE-2026-123158, CVE-2026-35385, CVE-2026-35386, CVE-2026-35414 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 7.8 (1): CVE-2026-106583 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 7.5 (4): CVE-2026-106553, CVE-2026-106555, CVE-2026-59999, CVE-2026-60000 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 6.5 (5): CVE-2026-106552, CVE-2026-106585, CVE-2026-35387, CVE-2026-59998, CVE-2026-60001 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 5.4 (3): CVE-2026-59995, CVE-2026-59996, CVE-2026-59997 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 4.8 (1): CVE-2026-73282 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 4.3 (1): CVE-2026-106586 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.7 (1): CVE-2026-106582 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.6 (1): CVE-2026-106587 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.5 (1): CVE-2026-73281 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.3 (1): CVE-2026-106584 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 3.1 (1): CVE-2026-106588 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 2.9 (1): CVE-2026-106589 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+Score 2.5 (2): CVE-2026-35388, CVE-2026-73283 [listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version]
+
+Not checked:
+  - whether any listed id applies to the target: compare the installed package version with the notices of the distribution
+  - whether the service version Nmap saw is right: it comes from what the service says about itself
+  - which CVSS version a score uses, and whether the database was complete and up to date on the day of the scan
+  - ports and services the scan did not reach
+
+--- step 12 (0.3 s; runbook: 0.5 s): ok
+$ py -3.14 run.py finding list --case DEMO-P5r --min-severity low
+F0006  medium   programs_malware Digital signature: the file does NOT match its signed hash (SHA-256); signer trust and certificate chain not checked
+F0011  low      vulnerability_check 28 CVE ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+F0012  low      vulnerability_check 59 exploit database ids for ssh on 192.168.10.137 port 22/tcp (OpenSSH 10.2p1 Ubuntu 2ubuntu3.8), listed by version match from the vulners database, not tested on the target; distributions such as Ubuntu backport fixes without changing the version
+
+--- step 13 (1.8 s; runbook: 0.6 s): ok
+$ py -3.14 run.py evidence verify --case DEMO-P5r
+E001  OK        fingerprints match
+E002  OK        fingerprints match
+E003  OK        fingerprints match
+E004  OK        fingerprints match
+
+--- step 14 (0.3 s; runbook: 0.5 s): ok
+$ py -3.14 run.py custody verify --case DEMO-P5r
+OK: chain intact (18 entries)
+Final fingerprint of the log: 7bdae41baac537bce9890e02b6893c123f477c313b983abe6dba780866a20bb0
+
+--- step 15 (0.6 s; runbook: 1 s): ok
+$ py -3.14 run.py report --case DEMO-P5r --share
+Report R0001 saved in D:\ForensicsRE\cases\DEMO-P5r\reports\R0001
+  report.html  32555 bytes  sha256 5c507174352a63ff2c454c2f6f6cb0aee21a9546f50cc362d9ac4a316ad7c362
+  report.pdf  82250 bytes  sha256 5d52e2dd03e1990e4271254f7dfda5de3b69a94fb20fb11f64dc1b4c5b307fe2
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 19).
+Shared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.
+Kept in the shared version: examiner name, case title, authorization statement (identity fields are not removed).
+
+Scenario 5: 15 of 15 steps matched, total 8 s
+

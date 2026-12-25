@@ -1,0 +1,32 @@
+Picture robustness scan (lab/picture_scan.py), 2026-12-12 22:56 local time
+System: Linux 7.0.0-48-generic, Python 3.14.4
+Folders: /usr/share, /usr/lib; limit 20000; read only, nothing run, links not followed
+Files looked at (first 32 bytes): 90220; unreadable while looking: 2; pictures by content: 16977 (search 74 s, total 80 s)
+
+Status: ok 16975, unparsed 2
+CRASHES (exceptions from our code): 0
+Formats: png 16929, jpeg 38, webp 5, gif 3, ico 1, bmp 1
+Attention: none found 16950, low 27
+AI-image estimate: weak 16976, no indicators found 1
+
+Indicators (id/severity: files):
+  camera/info: 1
+  dates_modified_later/low: 2
+  editing_software/low: 30
+  jpeg_quality/info: 38
+  no_metadata/info: 15931
+  software/info: 997
+
+Incomplete steps (step: reason: files):
+  GIF blocks: damaged data: 1
+
+Unparsed, by reason (top 15):
+       1  not a picture: the content looks like ico
+       1  
+
+Slowest 5 files:
+  0.253 s  5515214 bytes  /usr/share/backgrounds/Resolute_Raccoon_Wallpaper_Light_3840x2160.png
+  0.102 s  5180624 bytes  /usr/share/backgrounds/moskalenko-v-Low_poly_Raccoon_Light.webp
+  0.096 s  5626347 bytes  /usr/share/backgrounds/vale1ntin0omf-Electric_Veins_of_the_Storm.jpg
+  0.053 s  6801685 bytes  /usr/share/backgrounds/warty-final-ubuntu.png
+  0.052 s  4918544 bytes  /usr/share/backgrounds/moskalenko-v-Low_poly_Raccoon_Dark.webp

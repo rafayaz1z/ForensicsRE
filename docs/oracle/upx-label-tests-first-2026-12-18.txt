@@ -1,0 +1,15 @@
+F..........
+======================================================================
+FAIL: test_copied_header_gives_the_same_finding_and_the_text_says_so (test_upx_header.AddonTests.test_copied_header_gives_the_same_finding_and_the_text_says_so)
+An ordinary, unpacked program with a valid UPX header copied into it: reported too, so the text must not
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_upx_header.py", line 92, in test_copied_header_gives_the_same_finding_and_the_text_says_so
+    self.assertIn(part, text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 'label only' not found in 'the program was not unpacked: its real code, imports and strings were not read\na changed or fake UPX header (some programs edit it to stop unpacking) is not recognized as UPX\nother packers'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.698s
+
+FAILED (failures=1)

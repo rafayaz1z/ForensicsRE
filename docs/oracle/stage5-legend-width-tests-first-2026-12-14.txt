@@ -1,0 +1,37 @@
+Tests first for the follow-up of 2026-12-14b (code legend lines at most 85 characters), run on Windows 11 on the OLD code (stage5 at 2975b78; main does not hold the merge yet) plus the new tests/test_stage5_legend_width.py.
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s..........................................................................................................................................................................................................................................FEF
+======================================================================
+ERROR: test_limit_constant (test_stage5_legend_width.LegendWidthTests.test_limit_constant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_legend_width.py", line 26, in test_limit_constant
+    self.assertEqual(pdf.LEGEND_MAX_CHARS, LIMIT)
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.pdf' has no attribute 'LEGEND_MAX_CHARS'
+
+======================================================================
+FAIL: test_layout_lines_of_the_legend (test_stage5_legend_width.LegendWidthTests.test_layout_lines_of_the_legend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_legend_width.py", line 22, in test_layout_lines_of_the_legend
+    self.assertLessEqual(len(text), LIMIT, text)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 90 not less than or equal to 85 : controls the text, one this report cannot show, or one coded on purpose (a double quote or
+
+======================================================================
+FAIL: test_saved_pdf_text (test_stage5_legend_width.LegendWidthTests.test_saved_pdf_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage5_legend_width.py", line 39, in test_saved_pdf_text
+    self.assertLessEqual(len(text), LIMIT, text)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 90 not less than or equal to 85 : controls the text, one this report cannot show, or one coded on purpose (a double quote or
+
+----------------------------------------------------------------------
+Ran 942 tests in 164.202s
+
+FAILED (failures=2, errors=1, skipped=2)

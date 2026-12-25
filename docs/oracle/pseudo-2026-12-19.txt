@@ -1,0 +1,12 @@
+Simple pseudo-C (re-16, G68) against the original functions, 2026-12-19, Ubuntu VM, gcc 15. lab/oracle_pseudo.py, lab/pseudo_shapes.c.
+Every function is compiled, rebuilt by our pseudo.py from the machine code, compiled again and both get the same 3,000 random inputs.
+  64 bit, 8 builds (-O0, -O1, -O2, -Os, -O3, without jump tables, without CET marks, -O0 without frame pointer): 33 functions each
+  32 bit, 4 builds (-O0, -O1, -O2, -Os): 27 functions each
+  Result: 371 of 371 rebuilt functions give the same results. One function in one build (-O3, vector code) keeps assembly lines and was not compared.
+Honest note: the functions were written by us and used while building the tool, so this is not a blind test. Real programs were only counted, not run.
+
+Ordinary programs (lab/native_scan.py), nothing is run:
+  40 Linux programs of /usr/bin: 10,398 functions, 8,311 rebuilt completely, 2,010 with assembly lines, 77 not; 839 jump tables followed, 817 computed jumps not
+  20 Windows programs of System32: 13,837 functions, 11,097 completely, 2,663 with assembly lines, 77 not; 16 jump tables followed, 82 computed jumps not
+
+AMD instructions against objdump (lab/disasm_all.py 64 amd and 32 amd): 82,432 cases each, 1,952 equal, 0 different.

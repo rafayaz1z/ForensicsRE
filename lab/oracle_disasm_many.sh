@@ -1,0 +1,3 @@
+# LAB ONLY (re-15, in the VM): lab/oracle_disasm.py on several files at the same time:  bash lab/oracle_disasm_many.sh MAX FILE ...
+max=$1; shift
+printf '%s\0' "$@" | xargs -0 -P 4 -I{} python3 lab/oracle_disasm.py "$max" {} 

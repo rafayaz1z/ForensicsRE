@@ -1,0 +1,43 @@
+Partition oracle (lab only): sfdisk/sgdisk images on plain files, compared with sfdisk -J
+
+[mbr-primary] label dos; scheme ours MBR; ok True; incomplete []
+  sfdisk: [(2048, 20480, '0x0c'), (22528, 40960, '0x83'), (63488, 10240, '0x82')]
+  ours:   [(2048, 20480, '0x0c'), (22528, 40960, '0x83'), (63488, 10240, '0x82')]
+[mbr-logical] label dos; scheme ours MBR; ok True; incomplete []
+  sfdisk: [(2048, 10240, '0x83'), (14336, 10240, '0x82'), (112640, 20480, '0x83'), (133120, 20480, '0x07')]
+  ours:   [(2048, 10240, '0x83'), (14336, 10240, '0x82'), (112640, 20480, '0x83'), (133120, 20480, '0x07')]
+[mbr-gaps] label dos; scheme ours MBR; ok True; incomplete []
+  sfdisk: [(4096, 8192, '0x83'), (65536, 8192, '0x8e')]
+  ours:   [(4096, 8192, '0x83'), (65536, 8192, '0x8e')]
+[gpt-basic] label gpt; scheme ours GPT; ok True; incomplete []
+  GPT header CRC True, entries CRC True, backup entries CRC True, backup differs []
+  names: 'EFI', 'root', 'swap'
+  sfdisk: [(2048, 20480, 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'), (22528, 40960, '0fc63daf-8483-4772-8e79-3d69d8477de4'), (63488, 10240, '0657fd6d-a4ab-43c4-84e5-0933c84b4f4f')]
+  ours:   [(2048, 20480, 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'), (22528, 40960, '0fc63daf-8483-4772-8e79-3d69d8477de4'), (63488, 10240, '0657fd6d-a4ab-43c4-84e5-0933c84b4f4f')]
+[gpt-windows] label gpt; scheme ours GPT; ok True; incomplete []
+  GPT header CRC True, entries CRC True, backup entries CRC True, backup differs []
+  names: '', '', 'Basic data partition', ''
+  sfdisk: [(2048, 204800, 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'), (206848, 32768, 'e3c9e316-0b5c-4db8-817d-f92df00215ae'), (239616, 100000, 'ebd0a0a2-b9e5-4433-87c0-68b6b72699c7'), (339968, 20480, 'de94bba4-06d1-4d40-a16a-bfd50179d6ac')]
+  ours:   [(2048, 204800, 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'), (206848, 32768, 'e3c9e316-0b5c-4db8-817d-f92df00215ae'), (239616, 100000, 'ebd0a0a2-b9e5-4433-87c0-68b6b72699c7'), (339968, 20480, 'de94bba4-06d1-4d40-a16a-bfd50179d6ac')]
+[sgdisk-mixed] sgdisk -p:
+Disk ../part-oracle/sgdisk-mixed.img: 409600 sectors, 200.0 MiB
+Sector size (logical): 512 bytes
+Disk identifier (GUID): F57A2FFC-87CB-443D-817D-4CE2F23B4FC0
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 34, last usable sector is 409566
+Partitions will be aligned on 2048-sector boundaries
+Total free space is 337853 sectors (165.0 MiB)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            2048           22527   10.0 MiB    EF00  boot
+   2           22528           63487   20.0 MiB    8300  اردو name
+   3           63488           73727   5.0 MiB     8E00  
+
+[sgdisk-mixed] label gpt; scheme ours GPT; ok True; incomplete []
+  GPT header CRC True, entries CRC True, backup entries CRC True, backup differs []
+  names: 'boot', 'اردو name', ''
+  sfdisk: [(2048, 20480, 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'), (22528, 40960, '0fc63daf-8483-4772-8e79-3d69d8477de4'), (63488, 10240, 'e6d6d379-f507-44c2-a23c-238f2a3df928')]
+  ours:   [(2048, 20480, 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'), (22528, 40960, '0fc63daf-8483-4772-8e79-3d69d8477de4'), (63488, 10240, 'e6d6d379-f507-44c2-a23c-238f2a3df928')]
+
+Fields compared: 57; agree: 57; differ: 0

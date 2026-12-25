@@ -1,0 +1,26 @@
+Rule pack capabilities-core 0.7.0 (gap G10, re-11), 2026-12-19. New rules on ordinary files (lab/re_falsealarm.py rules, seed 11).
+
+rules on windows: 1490 files read (of 9469 in the list), {'ok': 1490, 'not readable': 8, 'too large': 2}, 291 s
+  win.credentials.manager                      11 files   0.74%  e.g. 1x wininet.dll; 1x winhttp.dll; 1x wincredui.dll; 1x wecsvc.dll
+  win.discovery.shares                          8 files   0.54%  e.g. 1x net.exe; 1x fsutil.exe; 1x cscsvc.dll; 1x ntshrui.dll
+  win.impact.raw_disk                           8 files   0.54%  e.g. 1x wbengine.exe; 1x rdbui.dll; 1x dcntel.dll; 1x appraiser.dll
+  win.collect.microphone                        2 files   0.13%  e.g. 1x wmp.dll; 1x qcap.dll
+  win.persist.wmi_event                         2 files   0.13%  e.g. 1x WMIMigrationPlugin.dll; 1x WMIMigrationPlugin.dll
+  win.privilege.token_theft                     1 files   0.07%  e.g. 1x copilotapp.exe
+  win.persist.image_options                     1 files   0.07%  e.g. 1x edgehtml.dll
+
+rules on programfiles: 1443 files read (of 11790 in the list), {'ok': 1443, 'not readable': 57}, 268 s
+  win.credentials.manager                       4 files   0.28%  e.g. 1x MSOIDCLIL.DLL; 1x VVIEWER.DLL; 1x OLMAPI32.DLL; 1x inventory.dll
+  win.impact.raw_disk                           4 files   0.28%  e.g. 1x vmware-vmx-stats.exe; 1x vix.dll; 1x ovftool.exe; 1x cpuidsdk.dll
+  win.privilege.token_theft                     2 files   0.14%  e.g. 1x elevation_service.exe; 1x copilotapp.exe
+  win.discovery.shares                          1 files   0.07%  e.g. 1x OLMAPI32.DLL
+  win.collect.microphone                        1 files   0.07%  e.g. 1x vmware-vmx-stats.exe
+
+rules on linux: 2490 files read (of 4234 in the list), {'ok': 2490, 'too large': 4, 'not readable': 6}, 77 s
+  elf.persist.kernel_module                     3 files   0.12%  e.g. 1x libkmod.so.2.5.1; 1x grub-mkrescue; 1x busybox
+  elf.evasion.memory_file                       1 files   0.04%  e.g. 1x python3.14
+
+New rules not named above fired on no file of the three sets.
+
+Compiled examples, only read, never run (lab/rule_samples.py): all 17 new rules fire.
+elf.persist.kernel_module needed a small stand-in library, because the C library has no finit_module.

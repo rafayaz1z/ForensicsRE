@@ -1,0 +1,59 @@
+Tests first for content-based add-on choice (branch content-detect), tests/test_content_detect.py run on Windows 11, Python 3.14.6, on the OLD code (main 97fa654 plus the new test file only).
+Result: 5 tests, 3 failures, 2 errors.
+
+test_disk_image_named_txt_goes_to_disk (tests.test_content_detect.ContentChoiceTests.test_disk_image_named_txt_goes_to_disk) ... FAIL
+test_disk_options_follow_the_content_choice (tests.test_content_detect.ContentChoiceTests.test_disk_options_follow_the_content_choice) ... FAIL
+test_explicit_addon_wins (tests.test_content_detect.ContentChoiceTests.test_explicit_addon_wins) ... ERROR
+test_jpeg_named_bin_goes_to_pictures (tests.test_content_detect.ContentChoiceTests.test_jpeg_named_bin_goes_to_pictures) ... FAIL
+test_program_and_unknown_go_to_programs (tests.test_content_detect.ContentChoiceTests.test_program_and_unknown_go_to_programs) ... ERROR
+
+======================================================================
+ERROR: test_explicit_addon_wins (tests.test_content_detect.ContentChoiceTests.test_explicit_addon_wins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_content_detect.py", line 83, in test_explicit_addon_wins
+    self.assertEqual(self.custody_addons()[-1]["addon_chosen_by"], "examiner")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'addon_chosen_by'
+
+======================================================================
+ERROR: test_program_and_unknown_go_to_programs (tests.test_content_detect.ContentChoiceTests.test_program_and_unknown_go_to_programs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_content_detect.py", line 75, in test_program_and_unknown_go_to_programs
+    self.assertEqual(self.custody_addons()[-1]["addon_chosen_by"], "content")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'addon_chosen_by'
+
+======================================================================
+FAIL: test_disk_image_named_txt_goes_to_disk (tests.test_content_detect.ContentChoiceTests.test_disk_image_named_txt_goes_to_disk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_content_detect.py", line 65, in test_disk_image_named_txt_goes_to_disk
+    self.assertIn("with Disk images", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'with Disk images' not found in 'Analyzing E001 with Programs and Malware v0.1.0 (static: the file is read, never run)...\n\nNot readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program). Attention: none found.\n\nWhat it is: not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program).\n\nAbilities found: none matched the rules.\n\nAttention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.\nWhy this level: no rule or structure check matched.\nThis is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.\n\nNot checked:\n  - did not run the file (static analysis only)\n  - did not unpack packed or compressed code\n  - functions looked up while running (GetProcAddress, dlsym) are not in the import list\n  - text that is encrypted or built while running is not visible\n  - the file could not be read as a Windows or Linux program, so only byte and text rules ran\n\nFindings saved: F0001, F0002, F0003\nFull report:    C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpk3webs0w\\cases\\T3B\\work\\E001-programs_malware-001.json\n'
+
+======================================================================
+FAIL: test_disk_options_follow_the_content_choice (tests.test_content_detect.ContentChoiceTests.test_disk_options_follow_the_content_choice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_content_detect.py", line 88, in test_disk_options_follow_the_content_choice
+    self.assertEqual(code, 0, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : --carve works only with --addon disk (not programs_malware); nothing was analyzed.
+
+
+======================================================================
+FAIL: test_jpeg_named_bin_goes_to_pictures (tests.test_content_detect.ContentChoiceTests.test_jpeg_named_bin_goes_to_pictures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_content_detect.py", line 53, in test_jpeg_named_bin_goes_to_pictures
+    self.assertIn("Analyzing E001 with Pictures", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Analyzing E001 with Pictures' not found in 'Analyzing E001 with Programs and Malware v0.1.0 (static: the file is read, never run)...\n\nNot readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program). Attention: none found.\n\nWhat it is: not readable as a Windows or Linux program (could not parse: not a Windows (PE) or Linux (ELF) program).\n\nAbilities found: none matched the rules.\n\nAttention level: NONE FOUND: no warning signs matched. This does not mean the file is safe.\nWhy this level: no rule or structure check matched.\nThis is a static reading of indicators, not proof. The file was not run, and code that is packed, encrypted or downloaded later cannot be seen.\n\nNot checked:\n  - did not run the file (static analysis only)\n  - did not unpack packed or compressed code\n  - functions looked up while running (GetProcAddress, dlsym) are not in the import list\n  - text that is encrypted or built while running is not visible\n  - the file could not be read as a Windows or Linux program, so only byte and text rules ran\n\nFindings saved: F0001, F0002, F0003\nFull report:    C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpuwjfnkjb\\cases\\T3B\\work\\E001-programs_malware-001.json\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.729s
+
+FAILED (failures=3, errors=2)

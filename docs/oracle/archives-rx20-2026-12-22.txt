@@ -1,0 +1,104 @@
+rx-20 (2026-12-22, gap G63): PPMd variant I inside ZIP; Inno Setup 5 installers with their own password; PKWARE's other ciphers (NOT done).
+
+1. PPMd var.I rev.1 in ZIP (method 98), forensicsre/engines/binary/ppmd_i.py (own code; written from the public-domain description of
+   Igor Pavlov's Ppmd8.c as kept in libarchive, read in the VM; the writer's memory book-keeping is rebuilt exactly, so the moment it
+   starts its model again is the same).
+   Samples: lab/ppmd_zip_samples.sh, 7-Zip 26.00 (Ubuntu VM): orders 2, 3, 4, 6, 8, 10, 12, 16 x memory 1, 4, 16, 64 MiB (7-Zip writes at
+   most 8 MiB), -mx=9, default, and a 4 MB part of a program with 1 MiB of memory (the model starts again many times). Answer key: 7z x.
+   python3 lab/oracle_more_archives.py ~/ppmdzip/*.zip
+     ppmd-big-o12-small-memory.zip: 7z exit 0, its files 1, ours 1, equal 1  
+     ppmd-big-small-memory.zip: 7z exit 0, its files 1, ours 1, equal 1  
+     ppmd-default.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o10-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o10-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o10-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o10-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o12-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o12-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o12-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o12-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o16-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o16-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o16-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o16-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o2-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o2-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o2-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o2-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o3-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o3-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o3-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o3-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o4-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o4-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o4-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o4-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o6-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o6-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o6-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o6-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o8-m16.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o8-m1.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o8-m4.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-o8-m64.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     ppmd-x9.zip: 7z exit 0, its files 9, ours 9, equal 9  
+     total: {'equal': 308, 'only_ours': 0, 'only_theirs': 0}
+   First version (memory only estimated): 261 equal, 47 refused ("the memory would be full"), 0 different. With the exact book-keeping:
+   308 of 308 equal, 0 only ours, 0 only theirs. Cut-off way (7z -mx=9 -mmem=1m on the 4 MB part): refused with its reason, nothing
+   written. Damaged copy (3 bytes changed): 8 of 9 files equal, the damaged one refused as damaged (7-Zip writes it with "Data Error").
+   Speed: about 6.5 minutes for the 36 archives (roughly 0.1 to 0.2 MB per second); one entry may take 60 s at most.
+
+2. Inno Setup 5 with its own password (Encryption=yes), forensicsre/engines/binary/installers.py (_inno_unlock, _arc4).
+   Samples: lab/inno_password_samples.sh, the official compilers 5.5.8, 5.5.0 (Unicode) and 5.3.3 under wine 10.0, with ISCrypt.dll from
+   jrsoftware.org/download.php/iscrypt.dll (2,560 bytes, SHA-256 2f6294f9aa09f59a574b5dcd33be54e16b39377984f3d5658cda44950fa0f8fc);
+   lzma, zip and bzip, solid and not; 5 files of our own each. Answer key: innoextract 1.9 --password.
+   python3 lab/oracle_inno_password.py rx20-lab-password /tmp/innopw2/*.exe
+     pw-5.3.3-bzip-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every p
+     pw-5.3.3-bzip-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, 
+     pw-5.3.3-bzip-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every 
+     pw-5.3.3-bzip-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted,
+     pw-5.3.3-lzma-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every p
+     pw-5.3.3-lzma-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, 
+     pw-5.3.3-lzma-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every 
+     pw-5.3.3-lzma-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted,
+     pw-5.3.3-zip-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every pa
+     pw-5.3.3-zip-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, a
+     pw-5.3.3-zip-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every p
+     pw-5.3.3-zip-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, 
+     pw-5.5.0-unicode-bzip-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds
+     pw-5.5.0-unicode-bzip-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are enc
+     pw-5.5.0-unicode-bzip-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list hold
+     pw-5.5.0-unicode-bzip-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are en
+     pw-5.5.0-unicode-lzma-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds
+     pw-5.5.0-unicode-lzma-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are enc
+     pw-5.5.0-unicode-lzma-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list hold
+     pw-5.5.0-unicode-lzma-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are en
+     pw-5.5.0-unicode-zip-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds 
+     pw-5.5.0-unicode-zip-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encr
+     pw-5.5.0-unicode-zip-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds
+     pw-5.5.0-unicode-zip-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are enc
+     pw-558-bzip-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every pat
+     pw-558-bzip-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, an
+     pw-558-bzip-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every pa
+     pw-558-bzip-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, a
+     pw-558-lzma-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every pat
+     pw-558-lzma-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, an
+     pw-558-lzma-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every pa
+     pw-558-lzma-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, a
+     pw-558-zip-solidno.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every path
+     pw-558-zip-solidno.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, and
+     pw-558-zip-solidyes.exe [right password]: innoextract exit 0, its files 5, ours 5, equal 5 the other paths of the list are not packed files: the list holds every pat
+     pw-558-zip-solidyes.exe [wrong password]: innoextract exit 2, its files 0, ours 0, equal 0 the packed files themselves were not opened: 5 of 5 they are encrypted, an
+     total: {'right equal': 90, 'right only ours': 0, 'right only theirs': 0, 'wrong equal': 0, 'wrong only ours': 0, 'wrong only theirs': 0}
+   First version: 54 equal, 36 not opened (lzma and zip): the length of an encrypted chunk does not count its 8 bytes of salt, so the end
+   was cut off (bzip2 keeps only its end mark there). Fixed: 90 of 90 equal; a wrong password: innoextract and we both open nothing.
+   Older checks repeated after the change: lab/oracle_inno_old.py [2005, 2005, 1955] (as before), lab/oracle_inno_bins.py 206 of 206 (as before).
+   5.1.14 could not be installed in the VM (its disk was full; see HISTORY); 4.x installers with a password were not built.
+
+3. PKWARE's strong encryption with 3DES, RC2, RC4, DES: NOT done. No program in the lab makes such files (PKZIP and SecureZIP are not
+   free) and 7-Zip opens only the AES form, so there is no answer key; a reader checked only against files of our own making would rest
+   on our own reading of the format and of Windows' key derivation (for example RC2's effective key length). The AES form stays read (rx-07).
+
+Does NOT check: PPMd var.I in the cut-off or freeze way when memory gets full; PPMd in other containers than ZIP; Inno Setup 6 (not read at
+all, with or without a password; 6.4 and later use XChaCha20); Inno Setup 4.x and before 5.1 with a password; encrypted Inno chunks over
+64 MiB; PKWARE's strong encryption other than AES; certificates instead of passwords; password guessing (only given passwords are tried).

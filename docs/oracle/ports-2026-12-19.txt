@@ -1,0 +1,5 @@
+va-16 (2026-12-19), lab/oracle_ports.py in the lab VM, nmap -sT -Pn -n
+127.0.0.1       20,000 ports: ours 22, 631; nmap 22, 631: EQUAL (ours 20.1 s at 1,000 per second)
+192.168.10.137  20,000 ports: ours 22; nmap 22: EQUAL
+::1              3,000 ports: ours 22, 631; nmap 22, 631: EQUAL (first try: nmap was called without -6 and scanned nothing)
+Not compared: networks with silent or filtered computers (only the VM and this computer may be contacted).

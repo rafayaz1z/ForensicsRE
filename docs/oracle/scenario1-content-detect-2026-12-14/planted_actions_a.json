@@ -1,0 +1,124 @@
+{
+  "image_sha256": "1f1324a45084d9564d2c3292053a2aa769437489fa72721e850212f81f511584",
+  "actions": [
+    {
+      "time": "2026-12-14T18:08:16Z",
+      "step": 1,
+      "action": "documents created",
+      "volume": "V1",
+      "paths": [
+        "/Projects/Falcon/falcon_costs_01.csv",
+        "/Projects/Falcon/falcon_report_02.pdf",
+        "/Projects/Falcon/falcon_archive_03.zip",
+        "/Projects/Falcon/falcon_design_04.txt",
+        "/Projects/Falcon/falcon_costs_05.csv",
+        "/Projects/Falcon/falcon_report_06.pdf",
+        "/Projects/Falcon/falcon_archive_07.zip",
+        "/Projects/Falcon/falcon_design_08.txt",
+        "/Projects/Falcon/falcon_costs_09.csv",
+        "/Projects/Falcon/falcon_report_10.pdf",
+        "/Projects/Falcon/falcon_archive_11.zip",
+        "/Projects/Falcon/falcon_design_12.txt",
+        "/Projects/Falcon/falcon_costs_13.csv",
+        "/Projects/Falcon/falcon_report_14.pdf",
+        "/Projects/Falcon/falcon_archive_15.zip",
+        "/Projects/Falcon/falcon_design_16.txt",
+        "/Projects/Falcon/falcon_costs_17.csv",
+        "/Projects/Falcon/falcon_report_18.pdf",
+        "/Projects/Falcon/falcon_archive_19.zip",
+        "/Projects/Falcon/falcon_design_20.txt",
+        "/Projects/Falcon/falcon_costs_21.csv",
+        "/Projects/Falcon/falcon_report_22.pdf",
+        "/Projects/Falcon/falcon_archive_23.zip",
+        "/Projects/Falcon/falcon_design_24.txt",
+        "/Projects/Falcon/falcon_costs_25.csv",
+        "/Projects/Falcon/falcon_report_26.pdf",
+        "/Projects/Falcon/falcon_archive_27.zip",
+        "/Projects/Falcon/falcon_design_28.txt",
+        "/Projects/Falcon/falcon_costs_29.csv",
+        "/Projects/Falcon/falcon_report_30.pdf",
+        "/Projects/Falcon/falcon_archive_31.zip",
+        "/Projects/Falcon/falcon_design_32.txt",
+        "/Projects/Falcon/falcon_costs_33.csv",
+        "/Projects/Falcon/falcon_report_34.pdf",
+        "/Projects/Falcon/falcon_archive_35.zip",
+        "/Projects/Falcon/falcon_design_36.txt",
+        "/Projects/Falcon/falcon_costs_37.csv",
+        "/Projects/Falcon/falcon_report_38.pdf",
+        "/Projects/Falcon/falcon_archive_39.zip",
+        "/Projects/Falcon/falcon_design_40.txt",
+        "/Pictures/site_photo.jpg"
+      ]
+    },
+    {
+      "time": "2026-12-14T18:08:18Z",
+      "step": 2,
+      "action": "folder copied to the USB stick (times kept)",
+      "from": "V1:/Projects/Falcon",
+      "to": "V2:/Falcon",
+      "files": 40
+    },
+    {
+      "time": "2026-12-14T18:08:20Z",
+      "step": 3,
+      "action": "copies deleted and renamed on the stick",
+      "deleted": [
+        "/Falcon/falcon_archive_03.zip",
+        "/Falcon/falcon_report_06.pdf",
+        "/Falcon/falcon_costs_09.csv",
+        "/Falcon/falcon_design_12.txt",
+        "/Falcon/falcon_archive_15.zip",
+        "/Falcon/falcon_report_18.pdf",
+        "/Falcon/falcon_costs_21.csv",
+        "/Falcon/falcon_design_24.txt",
+        "/Falcon/falcon_archive_27.zip",
+        "/Falcon/falcon_report_30.pdf"
+      ],
+      "renamed": {
+        "/Falcon/falcon_report_02.pdf": "/Falcon/old_notes_2.txt",
+        "/Falcon/falcon_costs_05.csv": "/Falcon/misc_5.csv",
+        "/Falcon/falcon_design_08.txt": "/Falcon/backup_8.pdf",
+        "/Falcon/falcon_archive_11.zip": "/Falcon/x11.txt",
+        "/Falcon/falcon_report_14.pdf": "/Falcon/tmp_14.csv"
+      }
+    },
+    {
+      "time": "2026-12-14T18:08:20Z",
+      "step": 4,
+      "action": "originals deleted on the data disk",
+      "deleted": [
+        "/Projects/Falcon/falcon_report_38.pdf",
+        "/Projects/Falcon/falcon_archive_39.zip"
+      ]
+    },
+    {
+      "time": "2026-12-14T18:08:22Z",
+      "step": 5,
+      "action": "photo edited (GIMP named in EXIF, later ModifyDate)",
+      "path": "V1:/Pictures/site_photo.jpg",
+      "sha256_before": "d658dffe48ca10f42719834d1cfab4f9b747ee8398e3c5ddadfb645baeb335cc",
+      "sha256_after": "67717fccee87a1a37e10e5b56b6aa5d756d2b470facb1e4dcbf15e8ffd3a374b"
+    },
+    {
+      "time": "2026-12-14T18:08:22Z",
+      "step": 6,
+      "action": "modified/accessed times set back to 2025-03-04 10:00:00 (local time of the VM) with touch",
+      "volume": "V1",
+      "paths": [
+        "/Projects/Falcon/falcon_costs_01.csv",
+        "/Projects/Falcon/falcon_design_04.txt",
+        "/Projects/Falcon/falcon_archive_07.zip",
+        "/Projects/Falcon/falcon_report_10.pdf",
+        "/Projects/Falcon/falcon_costs_13.csv",
+        "/Projects/Falcon/falcon_design_16.txt",
+        "/Projects/Falcon/falcon_archive_19.zip",
+        "/Projects/Falcon/falcon_report_22.pdf"
+      ]
+    }
+  ],
+  "not_scored": [
+    "renames on the stick (the old names are not an item kind; the new names are scored as files)",
+    "which stick files are copies of data-disk files (same SHA-256; scored as files on both)",
+    "cleared Security event log and USB device history: not planted (no Windows guest)"
+  ]
+}

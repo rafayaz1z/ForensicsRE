@@ -1,0 +1,88 @@
+Tests first for the real-hardware self-test (branch selftest-realhw), tests/test_selftest_realhw.py on Windows 11, Python 3.14.6, before the self-test, parser and menu were changed: 11 tests, 7 failures, 2 errors; the 2 that pass check that nothing runs or shows without forensicsre.selftest=1 (true of the old code too).
+
+FF.EEF.FFFF
+======================================================================
+ERROR: test_qemu_mode_needs_every_check (tests.test_selftest_realhw.ParserModeTests.test_qemu_mode_needs_every_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 219, in test_qemu_mode_needs_every_check
+    self.assertEqual(r["mode"], "qemu")
+                     ~^^^^^^^^
+KeyError: 'mode'
+
+======================================================================
+ERROR: test_real_mode_needs_the_real_checks_only (tests.test_selftest_realhw.ParserModeTests.test_real_mode_needs_the_real_checks_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 206, in test_real_mode_needs_the_real_checks_only
+    self.assertEqual((r["result"], r["mode"]), ("PASS", "real"), r)
+                                   ~^^^^^^^^
+KeyError: 'mode'
+
+======================================================================
+FAIL: test_boot_result_is_shown_and_saved_when_an_output_drive_is_chosen (tests.test_selftest_realhw.MenuSelfTestTests.test_boot_result_is_shown_and_saved_when_an_output_drive_is_chosen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 250, in test_boot_result_is_shown_and_saved_when_an_output_drive_is_chosen
+    self.assertIn("FRE-SELFTEST RESULT PASS", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FRE-SELFTEST RESULT PASS' not found in '/usr/bin/bash: line 1: show_boot_selftest: command not found\n'
+
+======================================================================
+FAIL: test_menu_offers_the_self_test_without_power_off (tests.test_selftest_realhw.MenuSelfTestTests.test_menu_offers_the_self_test_without_power_off)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 245, in test_menu_offers_the_self_test_without_power_off
+    self.assertIn("7) Self-test", body)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '7) Self-test' not found in '#!/bin/bash\n# ForensicsRE live system menu (plain text, docs/LIVE_USB_PLAN.md section 4). Started on tty1 after automatic login.\n# Every disk is read-only from the moment it appears (initramfs guard and udev rule). Only the output drive the\n# examiner picks (for the case folder and copies) is made writable, after a typed confirmation. Suspect disks are\n# only ever mounted with -o ro,noload; every suspect partition of this session and its whole disk are written to a\n# list in a RAM folder, and the menu refuses to make any of them the output drive. The list is gone after power-off.\nset -u\nset -e\nset +e   # interactive menu: a failed command must not end the session\nTOOL=/opt/forensicsre\nROOT=""\nSTATE=${FRE_STATE:-${XDG_RUNTIME_DIR:-/tmp}/forensicsre}\nSUSPECTS=$STATE/suspects-this-session\n\nconfirm() {   # confirm "question" -> 0 only when the examiner types YES\n    local answer\n    read -r -p "$1 Type YES to confirm: " answer\n    [ "$answer" = "YES" ]\n}\n\ndev_exists() { [ -b "/dev/$1" ]; }\n\ndisk_of() {   # disk_of sdb1 -> sdb; disk_of sdb -> sdb\n    local parent\n    parent=$(lsblk -ndo PKNAME "/dev/$1" 2>/dev/null)\n    echo "${parent:-$1}"\n}\n\nremember_suspect() {\n    mkdir -p "$STATE"\n    { echo "$1"; disk_of "$1"; } >> "$SUSPECTS"\n}\n\nis_suspect() {   # true when the device or its whole disk was chosen as a suspect in this session\n    [ -f "$SUSPECTS" ] || return 1\n    grep -qx -e "$1" -e "$(disk_of "$1")" "$SUSPECTS"\n}\n\nbanner() {\n    echo "ForensicsRE live system  ($(grep -h \'^commit=\' $TOOL/RELEASE 2>/dev/null))"\n    echo "All disks are read-only. Nothing is mounted. This is a software guard, not a hardware write blocker."\n    echo "Case folder: ${ROOT:-not chosen yet (choose an output drive first)}"\n    if [ -s "$SUSPECTS" ]; then echo "Suspect disks this session: $(sort -u "$SUSPECTS" | tr \'\\n\' \' \')"; fi\n}\n\nlist_disks() { lsblk -o NAME,MODEL,SERIAL,SIZE,RO,TYPE,FSTYPE,LABEL,MOUNTPOINTS; }\n\nchoose_output_drive() {\n    list_disks\n    local part\n    read -r -p "Partition for the case folder and copies (output drive; never a suspect disk): " part\n    dev_exists "$part" || { echo "No such device: /dev/$part"; return; }\n    if is_suspect "$part"; then\n        echo "REFUSED: /dev/$part is on disk $(disk_of "$part"), which was opened as a suspect in this session."\n        return\n    fi\n    if confirm "Make /dev/$part WRITABLE and mount it at /mnt/output-drive? Never choose a suspect disk."; then\n        sudo blockdev --setrw "/dev/$part"\n        sudo mkdir -p /mnt/output-drive\n        sudo mount "/dev/$part" /mnt/output-drive && sudo mkdir -p /mnt/output-drive/forensicsre &&\n            sudo chown "$(id -u):$(id -g)" /mnt/output-drive/forensicsre &&\n            cp -a $TOOL/. /mnt/output-drive/forensicsre/ && ROOT=/mnt/output-drive/forensicsre\n        echo "Case folder: ${ROOT:-not set (mount failed)}"\n    else\n        echo "Nothing changed."\n    fi\n}\n\nmount_suspect_ro() {\n    list_disks\n    local part\n    read -r -p "Suspect partition to look at (mounted read-only, journal not replayed): " part\n    dev_exists "$part" || { echo "No such device: /dev/$part"; return; }\n    remember_suspect "$part"\n    sudo mkdir -p "/mnt/ro-$part"\n    sudo mount -o ro,noload "/dev/$part" "/mnt/ro-$part" 2>/dev/null || sudo mount -o ro "/dev/$part" "/mnt/ro-$part"\n    findmnt "/mnt/ro-$part"\n}\n\nrun_tool() {\n    [ -n "$ROOT" ] || { echo "Choose an output drive first (the case folder must not live in RAM)."; return; }\n    echo "ForensicsRE commands, for example:"\n    echo "  python3 $ROOT/run.py --root $ROOT init --case-id CASE1 --examiner NAME"\n    echo "  python3 $ROOT/run.py --root $ROOT evidence add /mnt/output-drive/image.dd --case CASE1"\n    echo "  python3 $ROOT/run.py --root $ROOT analyze --case CASE1 --evidence E001 --addon disk"\n    echo "Disk imaging is not built into ForensicsRE yet (Stage 4 evidence copier)."\n    bash --login\n}\n\nmain_menu() {\n    local c\n    while true; do\n        echo; banner; echo\n        echo "1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)"\n        echo "4) ForensicsRE shell   5) Shell   6) Power off"\n        read -r -p "Choice: " c || exit 0\n        case "$c" in\n            1) list_disks ;;\n            2) choose_output_drive ;;\n            3) mount_suspect_ro ;;\n            4) run_tool ;;\n            5) bash --login ;;\n            6) sudo systemctl poweroff ;;\n        esac\n    done\n}\n\n# Sourced (tests): define the functions only. Run: start the menu.\nif [ "${BASH_SOURCE[0]}" = "$0" ]; then main_menu; fi\n'
+
+======================================================================
+FAIL: test_mode_detection (tests.test_selftest_realhw.SelfTestRealHardwareTests.test_mode_detection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 114, in test_mode_detection
+    self.assertTrue(self.mode().startswith("real"), self.mode())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : grep: /proc/cmdline: No such file or directory
+
+======================================================================
+FAIL: test_qemu_mode_keeps_its_checks_and_powers_off_only_at_boot (tests.test_selftest_realhw.SelfTestRealHardwareTests.test_qemu_mode_keeps_its_checks_and_powers_off_only_at_boot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 185, in test_qemu_mode_keeps_its_checks_and_powers_off_only_at_boot
+    self.assertIn("FRE-SELFTEST MODE qemu", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FRE-SELFTEST MODE qemu' not found in 'grep: /proc/cmdline: No such file or directory\n'
+
+======================================================================
+FAIL: test_real_hardware_failures_are_reported (tests.test_selftest_realhw.SelfTestRealHardwareTests.test_real_hardware_failures_are_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 159, in test_real_hardware_failures_are_reported
+    self.assertIn("FRE-CHECK ro FAIL sda ro=0", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FRE-CHECK ro FAIL sda ro=0' not found in 'grep: /proc/cmdline: No such file or directory\n'
+
+======================================================================
+FAIL: test_real_hardware_passes_skips_qemu_checks_and_never_powers_off (tests.test_selftest_realhw.SelfTestRealHardwareTests.test_real_hardware_passes_skips_qemu_checks_and_never_powers_off)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 133, in test_real_hardware_passes_skips_qemu_checks_and_never_powers_off
+    self.assertIn("FRE-SELFTEST MODE real", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FRE-SELFTEST MODE real' not found in 'grep: /proc/cmdline: No such file or directory\n'
+
+======================================================================
+FAIL: test_result_saved_to_the_output_drive_when_one_is_mounted (tests.test_selftest_realhw.SelfTestRealHardwareTests.test_result_saved_to_the_output_drive_when_one_is_mounted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_selftest_realhw.py", line 174, in test_result_saved_to_the_output_drive_when_one_is_mounted
+    self.assertIn("output drive: sdc", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'output drive: sdc' not found in 'grep: /proc/cmdline: No such file or directory\n'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.794s
+
+FAILED (failures=7, errors=2)

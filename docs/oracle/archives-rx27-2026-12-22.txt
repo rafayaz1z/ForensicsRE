@@ -1,0 +1,58 @@
+rx-27 (2026-12-22, gap G63): Inno Setup 6, encrypted Inno chunks over 64 MiB, PPMd var.I in the cut-off way; what could NOT be done and why.
+
+1. Inno Setup 6 (forensicsre/engines/binary/installers.py). Samples: the official installers of Inno Setup itself (each is an Inno Setup
+   installer), from the project's GitHub releases (github.com/jrsoftware/issrc/releases/download/is-X_Y_Z/innosetup-X.Y.Z.exe; the old
+   files.jrsoftware.org folders now point there). They were only read, never run. SHA-256:
+     innosetup-6.0.5.exe ae6823b523df87e9441789e51845434e4e0e70aac0b88afe80f94f20f4b98acb
+     innosetup-6.2.2.exe 8117d10d00a2ad33a1390978ea3872861c330e087914410a6377b22c4c5b8563
+     innosetup-6.3.3.exe 0bcb2a409dea17e305a27a6b09555cabe600e984f88570ab72575cd7e93c95e6
+     innosetup-6.4.3.exe f3c42116542c4cc57263c5ba6c4feabfc49fe771f2f98a79d2f7628b8762723b
+     innosetup-6.7.4.exe a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c
+   a) innoextract 1.9 as the answer key (it reads data versions 6.0 and 6.1, not 6.3 or later: "Unexpected setup data version: 6.3.0"):
+      python3 lab/oracle_inno_old.py FOLDER (fingerprints of what innoextract wrote, NAME.sha)
+        innosetup-6.0.5 (data 6.0.0, Unicode): theirs 86, same content 86, same name too 86, ours 86
+        innosetup-6.2.2 (data 6.1.0, Unicode): theirs 92, same content 92, same name too 92, ours 92
+      Already true before rx-27: the record "Inno Setup 6 not read at all" (rx-20) was wrong for these versions.
+   b) 6.3 and later, without an outside answer key: every packed file has its own check value in the installer (SHA-1, SHA-256 from 6.4),
+      and a file counts only when its check value fits.
+        before rx-27: 6.3.3 94 of 94, 6.4.3 0 (the table of their places is not known to this reader), 6.7.4 122 of 122
+        after rx-27:  6.3.3 94 of 94, 6.4.3 103 of 103, 6.7.4 122 of 122 (every file with a fitting check value)
+      The change: 6.4 rows of the file table are 85 bytes (32-bit start field, SHA-256 check value); added with 84 as for the other forms.
+   Older checks repeated: lab/oracle_inno_old.py on rx07i [2005, 2005, 1955] (as before); lab/oracle_inno_bins.py 206 of 206 (as before).
+
+2. Encrypted Inno chunks over 64 MiB. MAX_LOCKED (64 MiB) is now MAX_OUT (256 MiB); ARC4 XORs in slices of 1 MiB (same bytes, tested).
+   Sample: lab/inno_big_password_sample.sh, official compiler 5.5.0 (Unicode) under wine with ISCrypt.dll (SHA-256 2f6294f9...0f8fc), one
+   70 MiB file of noise (packing cannot make it smaller) and one small text, password rx27-lab-password; installer 74,929,326 bytes.
+   (The 5.5.8 folder in the VM holds an empty ISCrypt.dll, 0 bytes: "Failed to load iscrypt.dll (193)"; 5.5.0 was used instead.)
+     python3 lab/oracle_inno_password.py rx27-lab-password pw-big.exe
+       right password: innoextract 2 files, ours 2, equal 2;  wrong password: innoextract 0, ours 0
+     68 s and 745 MB of memory at most for this file in the VM.
+   rx-20's 18 password installers (90 files) repeated: 90 of 90 equal, a wrong password opens nothing (as before).
+
+3. PPMd var.I in the cut-off way (forensicsre/engines/binary/ppmd_i.py: RestoreModel, CutOff, Refresh, MoveUnitsUp, SpecialFreeUnit,
+   ExpandTextArea, GetUsedMemory; written from the public-domain Ppmd8 code as kept in libarchive 3.8 (archive_ppmd8.c), read in the VM;
+   every context now keeps its own place in the writer's memory).
+   Samples: lab/ppmd_cutoff_samples.sh, 7-Zip 26.00: level 9 (and 7) with orders 2, 3, 4, 6, 8, 12, 16 and 1, 2 or 4 MiB of memory, on a
+   4 MB part of a program, 7 MB of text, 200 KB of noise and numbers; 23 archives. Answer key: 7z x.
+     before rx-27: 43 files equal, 49 refused ("the writer cuts its model down then; that is not rebuilt")
+     after rx-27 (time limit lifted for this check only): 92 of 92 equal, 0 only ours, 0 only 7-Zip's
+   With the normal limit of 60 s for one entry, the 4 MB part at order 16 stops with "the time for unpacking was over" (no bytes).
+   One choice was decided by 7-Zip's output: after a cut-off the next symbol is read in the root context (MinContext = MaxContext);
+   libarchive's text leaves MinContext as it was.
+   rx-20's 36 PPMd archives (308 files) repeated: see point 5.
+   The rx-20 test file ppmd-cutoff.zip, refused before, now gives what 7-Zip gives (tests/test_rx20_archives.py).
+
+4. NOT done, with the exact reason:
+   - Inno Setup 6 and 4.x installers with a password: building them needs the compilers to be installed under wine in the VM; the step
+     "wine innosetup-6.0.5.exe /VERYSILENT ..." was refused by the permission check of this session and was not tried another way.
+     So 6.x passwords (ARC4 up to 6.3, XChaCha20 from 6.4) and 4.x passwords are not read or checked.
+   - PKWARE's strong encryption with 3DES, RC2, RC4 or DES: no program in the lab makes such files and 7-Zip opens only the AES form, so
+     there is no answer key (as in rx-20).
+   - PPMd "freeze" way: no program in the lab writes it; refused with a reason (as before).
+
+5. rx-20 PPMd regression (python3 lab/oracle_more_archives.py ~/ppmdzip/*.zip, 37 archives; rx-20: 308 of 308 equal):
+     with the normal limit of 60 s, while the VM ran other checks: 306 equal, 0 only ours, 3 stopped with "the time for unpacking was over"
+     (ppmd-big-small-memory.zip, ppmd-big-o12-small-memory.zip: 4 MB with 1 MiB of memory; ppmd-cutoff.zip, the rx-20 cut-off file)
+     the same 3 with the limit lifted: 3 of 3 equal; so 309 of 309 files equal in all (the cut-off file is new among them)
+     time for ppmd-big-small-memory.zip on the idle Windows host: code before rx-27 73.3 s, after 58.4 s, the same bytes: the cut-off
+     work did not make the restart way slower; these files lie near the limit of 60 s, and on a busy machine over it.

@@ -1,0 +1,957 @@
+Tests first for session 2026-12-12c task 1 (strict share path rule, G35), run on Windows 11 on the OLD code (commit 31b03b1 plus the new tests/test_stage3_share_strict.py and lab/run_tests_to_file.py arguments; no product file changed).
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+............................................................................................................................................................................................................................................................................................................................................EEEEEEEEEEEEEEEEEEEEEEEEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F.F.....................................................................................................................................................................................................................................................................s.....s.....................................................................................
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='/root/.cache/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='/tmp/x/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='/var/lib/docker/a.bin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='/mnt/usb/case/a.img')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='\\\\?\\C:\\Evidence\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='\\\\?\\UNC\\server\\share\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='C:/Users/bob/Desktop/a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='C:\\PROGRA~1\\Tool\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='C:\\PROGRA~1\\APPLIC~1.EXE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='APPLIC~1.EXE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='file:///C:/Evidence/a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='FILE:a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='~/samples/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='~bob')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='C:a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='relative/dir/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='..\\..\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='D:')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 74, in test_file_name_problem
+    self.assertTrue(share.file_name_problem(value), value)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 78, in test_file_name_problem
+    self.assertIsNone(share.file_name_problem(value), value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='notepad.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 78, in test_file_name_problem
+    self.assertIsNone(share.file_name_problem(value), value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='offset 0x40, section .text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 78, in test_file_name_problem
+    self.assertIsNone(share.file_name_problem(value), value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='E001-programs_malware-001.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 78, in test_file_name_problem
+    self.assertIsNone(share.file_name_problem(value), value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='ratio 3:1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 78, in test_file_name_problem
+    self.assertIsNone(share.file_name_problem(value), value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+ERROR: test_file_name_problem (test_stage3_share_strict.FileNameRuleTests.test_file_name_problem) (value='(file name left out for sharing)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 78, in test_file_name_problem
+    self.assertIsNone(share.file_name_problem(value), value)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.share' has no attribute 'file_name_problem'
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='/root/.cache/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/root/.cache/a.elf' != 'a.elf'
+- /root/.cache/a.elf
++ a.elf
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='/tmp/x/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/x/a.elf' != 'a.elf'
+- /tmp/x/a.elf
++ a.elf
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='/var/lib/docker/a.bin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/var/lib/docker/a.bin' != 'a.bin'
+- /var/lib/docker/a.bin
++ a.bin
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='/mnt/usb/case/a.img')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/mnt/usb/case/a.img' != 'a.img'
+- /mnt/usb/case/a.img
++ a.img
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='\\\\?\\C:\\Evidence\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\\\\?\\C:\\Evidence\\a.exe' != 'a.exe'
+- \\?\C:\Evidence\a.exe
++ a.exe
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='\\\\?\\UNC\\server\\share\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '\\\\?\\UNC\\server\\share\\a.exe' != 'a.exe'
+- \\?\UNC\server\share\a.exe
++ a.exe
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='C:/Users/bob/Desktop/a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'C:/Users/bob/Desktop/a.exe' != 'a.exe'
+- C:/Users/bob/Desktop/a.exe
++ a.exe
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='C:\\PROGRA~1\\Tool\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'C:\\PROGRA~1\\Tool\\a.exe' != 'a.exe'
+- C:\PROGRA~1\Tool\a.exe
++ a.exe
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='C:\\PROGRA~1\\APPLIC~1.EXE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 87, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["evidence"][0]["path"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'APPLIC~1.EXE' != '(file name left out for sharing)'
+- APPLIC~1.EXE
++ (file name left out for sharing)
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='APPLIC~1.EXE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 87, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["evidence"][0]["path"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'APPLIC~1.EXE' != '(file name left out for sharing)'
+- APPLIC~1.EXE
++ (file name left out for sharing)
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='file:///C:/Evidence/a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'file:///C:/Evidence/a.exe' != 'a.exe'
+- file:///C:/Evidence/a.exe
++ a.exe
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='FILE:a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 87, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["evidence"][0]["path"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FILE:a.exe' != '(file name left out for sharing)'
+- FILE:a.exe
++ (file name left out for sharing)
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='~/samples/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '~/samples/a.elf' != 'a.elf'
+- ~/samples/a.elf
++ a.elf
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='~bob')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 87, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["evidence"][0]["path"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '~bob' != '(file name left out for sharing)'
+- ~bob
++ (file name left out for sharing)
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='C:a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'C:a.exe' != 'a.exe'
+- C:a.exe
+? --
++ a.exe
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='relative/dir/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'relative/dir/a.elf' != 'a.elf'
+- relative/dir/a.elf
++ a.elf
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='..\\..\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 89, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["work_files"][0]["name"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '..\\..\\a.exe' != 'a.exe'
+- ..\..\a.exe
++ a.exe
+
+
+======================================================================
+FAIL: test_every_known_field_becomes_a_file_name (test_stage3_share_strict.ShareDataStrictTests.test_every_known_field_becomes_a_file_name) (value='D:')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 87, in test_every_known_field_becomes_a_file_name
+    self.assertEqual(data["evidence"][0]["path"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '(file name left out)' != '(file name left out for sharing)'
+- (file name left out)
++ (file name left out for sharing)
+?                    ++++++++++++
+
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='/root/.cache/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/root/.cache/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.elf</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.elf</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;/root/.cache/a.elf&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='/tmp/x/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/x/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.elf</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.elf</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;/tmp/x/a.elf&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='/var/lib/docker/a.bin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/var/lib/docker/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.bin</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.bin</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;/var/lib/docker/a.bin&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='/mnt/usb/case/a.img')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/mnt/usb/case/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.img</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.img</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;/mnt/usb/case/a.img&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='\\\\?\\C:\\Evidence\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '//?/C:/Evidence/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.exe</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.exe</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;//?/C:/Evidence/a.exe&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='\\\\?\\UNC\\server\\share\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '//?/UNC/server/share/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.exe</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.exe</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;//?/UNC/server/share/a.exe&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='C:/Users/bob/Desktop/a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'C:/Users/bob/Desktop/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.exe</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.exe</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;C:/Users/bob/Desktop/a.exe&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='C:\\PROGRA~1\\Tool\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'C:/PROGRA~1/Tool/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.exe</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.exe</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;C:/PROGRA~1/Tool/a.exe&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='C:\\PROGRA~1\\APPLIC~1.EXE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'C:/PROGRA~1/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: APPLIC~1.EXE</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: APPLIC~1.EXE</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;C:/PROGRA~1/APPLIC~1.EXE&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='file:///C:/Evidence/a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'file:///C:/Evidence/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.exe</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.exe</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;file:///C:/Evidence/a.exe&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='~/samples/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '~/samples/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.elf</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.elf</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;~/samples/a.elf&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='relative/dir/a.elf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'relative/dir/' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.elf</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.elf</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;relative/dir/a.elf&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_shared_report_renders_without_the_path (test_stage3_share_strict.ShareDataStrictTests.test_shared_report_renders_without_the_path) (value='..\\..\\a.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 101, in test_shared_report_renders_without_the_path
+    self.assertNotIn(value.replace("\\", "/").rsplit("/", 1)[0] + "/", html.replace("\\", "/"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '../../' unexpectedly found in '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src \'none\'; font-src \'none\'; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>ForensicsRE case report</title>\n<style>\nbody { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;\n       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }\nh1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }\nh2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }\nh3 { font-size: 1.05em; margin-bottom: .2em; }\nh1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }\np { margin: .25em 0; white-space: pre-wrap; }\nsection.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }\nsection.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }\n@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }\n</style>\n</head>\n<body>\n<header>\n<section class="header">\n<h1>ForensicsRE case report</h1>\n<p>Tool: ForensicsRE 0.1.0</p>\n<p>Packs: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>Report time: 2026-12-12T12:00:00+00:00</p>\n<p>Report number: none (preview, not saved)</p>\n</section>\n</header>\n<main>\n<section class="case">\n<h2>Case</h2>\n<p>Case name: Synthetic case</p>\n<p>Case ID: SYN3D</p>\n<p>Examiner: Test Examiner</p>\n<p>Case created: 2026-12-12T08:00:00+00:00</p>\n<p>Case folder: local path left out for sharing</p>\n<p>Authorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.</p>\n<p>Statement: I confirm that I am authorized to examine this evidence.</p>\n</section>\n<section class="summary">\n<h2>Summary</h2>\n<p>1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.</p>\n<p>Custody log: chain intact.</p>\n<p>Evidence E001: fingerprint unchanged since it was registered; 3 findings.</p>\n<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>\n</section>\n<section class="evidence">\n<h2>Evidence</h2>\n</section>\n<section class="evidence">\n<h3>Evidence E001</h3>\n<p>File name: a.exe</p>\n<p>Note: test file</p>\n<p>Size: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.</p>\n<p>SHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd</p>\n<p>MD5: efefefefefefefefefefefefefefefef</p>\n<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>\n<p>Attention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.</p>\n</section>\n<section class="findings">\n<h2>Findings in detail</h2>\n</section>\n<section class="finding">\n<h3>Manual note</h3>\n<p>F0002 · Severity: low · Source: manual</p>\n<p>Evidence: E001</p>\n<p>Location: a.exe</p>\n<p>Event time: 2026-12-01T10:00:00+00:00</p>\n<p>Recorded: 2026-12-12T09:05:00+00:00</p>\n<p>Confidence: not recorded</p>\n<p>Not checked: not recorded (this does not mean everything was checked)</p>\n<p>Corrected by: F0003 (read the correction too)</p>\n</section>\n<section class="finding">\n<h3>Correction of the manual note</h3>\n<p>F0003 · Severity: low · Source: manual</p>\n<p>Seen in Downloads.</p>\n<p>Evidence: E001</p>\n<p>Recorded: 2026-12-12T09:06:00+00:00</p>\n<p>Confidence: high</p>\n<p>Not checked:</p>\n<p>who copied it there</p>\n<p>Tags: manual</p>\n<p>Corrects: F0002 (this finding corrects an earlier one, which stays listed)</p>\n</section>\n<section class="finding">\n<h3>Program summary: a test program</h3>\n<p>F0001 · Severity: info · Source: programs_malware</p>\n<p>Line one.\nLine two.</p>\n<p>Evidence: E001</p>\n<p>Location: tool.exe</p>\n<p>Recorded: 2026-12-12T09:00:00+00:00</p>\n<p>Confidence: medium</p>\n<p>Not checked:</p>\n<p>did not run the file</p>\n<p>Tags: summary, attention:none found</p>\n</section>\n<section class="not_checked">\n<h2>Not checked</h2>\n<p>What the modules and the examiner recorded as not checked, for the whole case:</p>\n<p>who copied it there</p>\n<p>(from F0003)</p>\n<p>did not run the file</p>\n<p>(from F0001)</p>\n</section>\n<section class="limits">\n<h2>Limits of this report</h2>\n<p>This report only repeats what is recorded in this case.</p>\n<p>Findings are indicators with a confidence level, not proof.</p>\n<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;.</p>\n<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>\n<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>\n</section>\n<section class="warnings">\n<h2>Warnings</h2>\n<p>Warnings: none</p>\n</section>\n<section class="custody">\n<h2>Chain of custody</h2>\n<p>Custody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).</p>\n<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>\n<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0</p>\n<p>The custody log is tamper-evident, not tamper-proof.</p>\n</section>\n<section class="work_files">\n<h2>Work files</h2>\n<p>&quot;../../a.exe&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>\n</section>\n</main>\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/root/.cache/a.elf', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/root/.cache/a.elf', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/root/.cache/a.elf', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/root/.cache/a.elf', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/root/.cache/a.elf', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/root/.cache/a.elf', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/tmp/x/a.elf', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/tmp/x/a.elf', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/tmp/x/a.elf', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/tmp/x/a.elf', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/tmp/x/a.elf', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/tmp/x/a.elf', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/var/lib/docker/a.bin', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/var/lib/docker/a.bin', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/var/lib/docker/a.bin', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/var/lib/docker/a.bin', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/var/lib/docker/a.bin', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/var/lib/docker/a.bin', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/mnt/usb/case/a.img', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/mnt/usb/case/a.img', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/mnt/usb/case/a.img', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/mnt/usb/case/a.img', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='/mnt/usb/case/a.img', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('/mnt/usb/case/a.img', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='\\\\?\\C:\\Evidence\\a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('\\\\?\\C:\\Evidence\\a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='\\\\?\\UNC\\server\\share\\a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('\\\\?\\UNC\\server\\share\\a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='C:/Users/bob/Desktop/a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('C:/Users/bob/Desktop/a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='C:\\PROGRA~1\\Tool\\a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('C:\\PROGRA~1\\Tool\\a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='C:\\PROGRA~1\\APPLIC~1.EXE', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('C:\\PROGRA~1\\APPLIC~1.EXE', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='APPLIC~1.EXE', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('APPLIC~1.EXE', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='APPLIC~1.EXE', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('APPLIC~1.EXE', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='APPLIC~1.EXE', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('APPLIC~1.EXE', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='file:///C:/Evidence/a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('file:///C:/Evidence/a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='FILE:a.exe', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('FILE:a.exe', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='FILE:a.exe', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('FILE:a.exe', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='FILE:a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('FILE:a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='~/samples/a.elf', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('~/samples/a.elf', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='~/samples/a.elf', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('~/samples/a.elf', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='~/samples/a.elf', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('~/samples/a.elf', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='~bob', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('~bob', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='~bob', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('~bob', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='~bob', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('~bob', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='C:a.exe', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('C:a.exe', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='C:a.exe', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('C:a.exe', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='C:a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('C:a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='relative/dir/a.elf', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('relative/dir/a.elf', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='relative/dir/a.elf', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('relative/dir/a.elf', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='relative/dir/a.elf', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('relative/dir/a.elf', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='..\\..\\a.exe', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('..\\..\\a.exe', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='..\\..\\a.exe', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('..\\..\\a.exe', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='..\\..\\a.exe', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('..\\..\\a.exe', 'work_file')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='D:', field='evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('D:', 'evidence')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='D:', field='location')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('D:', 'location')
+
+======================================================================
+FAIL: test_hostile_value_left_in_a_known_field_is_refused (test_stage3_share_strict.ShareHonestyStrictTests.test_hostile_value_left_in_a_known_field_is_refused) (value='D:', field='work_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 134, in test_hostile_value_left_in_a_known_field_is_refused
+    self.assertTrue(self.problems(data), (value, field))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('D:', 'work_file')
+
+======================================================================
+FAIL: test_report_says_identity_fields_are_kept (test_stage3_share_strict.ShareNoticeTests.test_report_says_identity_fields_are_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 148, in test_report_says_identity_fields_are_kept
+    self.assertIn("examiner name, case title and authorization statement are kept", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'examiner name, case title and authorization statement are kept' not found in 'ForensicsRE case report\nTool: ForensicsRE 0.1.0\nPacks: capabilities-core 0.5.0, starter-guides 0.1.0\nReport time: 2026-12-12T12:00:00+00:00\nReport number: none (preview, not saved)\nCase\nCase name: Synthetic case\nCase ID: SYN3D\nExaminer: Test Examiner\nCase created: 2026-12-12T08:00:00+00:00\nCase folder: local path left out for sharing\nAuthorization: confirmed by the examiner at 2026-12-12T08:00:00+00:00.\nStatement: I confirm that I am authorized to examine this evidence.\nSummary\n1 evidence item, 3 findings (critical 0, high 0, medium 0, low 2, info 1), 0 warnings.\nCustody log: chain intact.\nEvidence E001: fingerprint unchanged since it was registered; 3 findings.\nFindings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.\nEvidence\nEvidence E001\nFile name: tool.exe\nNote: test file\nSize: 1234 bytes. Registered: 2026-12-12T08:30:00+00:00.\nSHA-256: cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\nMD5: efefefefefefefefefefefefefefefef\nRe-check for this report: the SHA-256 and MD5 computed now match the register.\nAttention (finding F0001): none found. No warning signs matched. This does not mean the file is safe.\nFindings in detail\nManual note\nF0002 · Severity: low · Source: manual\nEvidence: E001\nEvent time: 2026-12-01T10:00:00+00:00\nRecorded: 2026-12-12T09:05:00+00:00\nConfidence: not recorded\nNot checked: not recorded (this does not mean everything was checked)\nCorrected by: F0003 (read the correction too)\nCorrection of the manual note\nF0003 · Severity: low · Source: manual\nSeen in Downloads.\nEvidence: E001\nRecorded: 2026-12-12T09:06:00+00:00\nConfidence: high\nNot checked:\nwho copied it there\nTags: manual\nCorrects: F0002 (this finding corrects an earlier one, which stays listed)\nProgram summary: a test program\nF0001 · Severity: info · Source: programs_malware\nLine one.\nLine two.\nEvidence: E001\nLocation: tool.exe\nRecorded: 2026-12-12T09:00:00+00:00\nConfidence: medium\nNot checked:\ndid not run the file\nTags: summary, attention:none found\nNot checked\nWhat the modules and the examiner recorded as not checked, for the whole case:\nwho copied it there\n(from F0003)\ndid not run the file\n(from F0001)\nLimits of this report\nThis report only repeats what is recorded in this case.\nFindings are indicators with a confidence level, not proof.\nCodes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains "[U+" is shown as "[U+005B]U+".\nThis report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.\nText from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.\nWarnings\nWarnings: none\nChain of custody\nCustody check: chain intact (9 lines, first entry 2026-12-12T08:00:00+00:00, last entry 2026-12-12T09:06:00+00:00).\nFinal fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a "report_created" entry after it, so the log\'s current final fingerprint is different; that entry records this value.\nAnalyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.1.0\nThe custody log is tamper-evident, not tamper-proof.\nWork files\n"E001-programs_malware-001.json" (evidence E001, custody line 5): fingerprint matches the custody log'
+
+======================================================================
+FAIL: test_share_prints_the_kept_identity_fields (test_stage3_share_strict.ShareScreenTests.test_share_prints_the_kept_identity_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3_share_strict.py", line 174, in test_share_prints_the_kept_identity_fields
+    self.assertIn("Kept in the shared version: examiner name, case title, authorization statement", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Kept in the shared version: examiner name, case title, authorization statement' not found in "Report R0001 saved in C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp481blz75\\cases\\T3B\\reports\\R0001\n  report.html  15030 bytes  sha256 eecefd95759177cf1416778e136cf6d0f4f12f1e57cf5055ca27651125e2de34\n  honesty-notes.json  301 bytes  sha256 56b4ef2538c7b381d506aa9198911a1bb806a946aa8d9f3e2f83b13c7b79ec56\nCustody entry report_created added (seq 8).\nShared version: local paths left out (case folder; evidence and location paths show the file name). Text from evidence elsewhere may still contain paths; see the honesty notes.\nHonesty notes (1): wording from modules or the examiner that uses a listed word; review it:\n  - module text in section finding:F0002 uses harmless: 'The reverse-shell or bind-shell combination in a program with at most 40 importe...' (shown as written; review it)\n"
+
+----------------------------------------------------------------------
+Ran 695 tests in 146.418s
+
+FAILED (failures=75, errors=24, skipped=2)

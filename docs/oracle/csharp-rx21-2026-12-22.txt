@@ -1,0 +1,64 @@
+rx-21 (G55, code_viewer 0.21.0): C# attributes, events, auto-properties and async iterators in the rebuilt source
+Date: 2026-12-22. Code: forensicsre/engines/binary/dotnet_attrs.py (new), dotnet_undo.async_iterator, dotnet_source.py.
+
+1. Round trip of our own program (lab/roundtrip_attrs.cs; lab/dotnet_roundtrip3.py in the Ubuntu VM, .NET SDK 10.0.116):
+   compiled in release and debug mode -> source rebuilt by our tool -> compiled again -> both programs run.
+   The program prints what reflection sees of its own attributes (custom ones with values, typeof, arrays, enums, named values;
+   StructLayout, FieldOffset, Serializable, NonSerialized, DllImport, MethodImpl), adds and removes event handlers, and walks two
+   async iterators with await foreach.
+     attrs-opt    58 methods rebuilt, 0 not, helper classes left 0, same output: yes
+     attrs-debug  59 methods rebuilt, 0 not, helper classes left 0, same output: yes
+   2 of 2 the same. The older round trip (lab/dotnet_roundtrip2.py, Windows, framework and Roslyn compilers): 6 of 6, unchanged.
+
+2. ILSpy 11.3 (decompiler library, lab/ilspy_types.cs built in /tmp of the VM) against our text, 40 libraries of the .NET SDK
+   10.0.116 (the rx-08 list) plus the own program (lab/oracle_attributes.py). Counted: every attribute that stands on its own line,
+   by its short name, and every event by its name.
+                       ILSpy      ours     equal
+     attributes        2,948      2,901    2,784
+     events               81         81       79   (the 2 others are the same events: ILSpy writes "= delegate { }" after two of
+                                                     them and the counting script read "delegate" as the name; a fault of the script)
+   Before the flag attributes were added (first run): 2,216 equal, ours 2,403.
+   Differences looked at:
+     only ILSpy  CompilerGenerated 98   on the InlineArray and Embedded helper types, which we leave out as compiler-made
+                 Obsolete 22, UnconditionalSuppressMessage 14, JsonIgnore 12, MemberNotNullWhen 3
+                                       on local functions and explicitly implemented interface properties (we write the first inline
+                                       and the second as plain methods: their attributes are not shown)
+                 MethodImpl 7           on local functions (same reason)
+     only ours   DebuggerHidden 36      inside the helper classes of async iterators that we could not undo (they are shown whole)
+                 DllImport 26           the P/Invoke inner functions of LibraryImport: ILSpy shows them inside the method as local
+                                       functions, we show them as methods of the class
+                 StructLayout 13, FixedBuffer 12, UnsafeValueType 12
+                                       fixed buffers: we show the helper struct with its attributes, ILSpy writes "fixed byte x[16]"
+                 DebuggerBrowsable 10   on fields of the helper classes that we show
+   The rx-08 method check (lab/oracle_ilspy.py --undo, same 40 libraries): unchanged, await and yield return equal in 848 of 848.
+
+3. 348 ordinary .NET programs of this PC (rt8/net.jsonl, the rx-08 list; one process per program, no time limit, so that a loaded
+   PC does not change the numbers):
+                            rx-20 code              rx-21 code
+     methods with IL        150,050                 150,050
+     rebuilt                150,012 (99.97 %)       150,012 (99.97 %)
+     still with a goto        3,368                   3,367
+     helper classes left         26                      25
+   The scan with its 40-second limit and 6 processes runs over the limit with both versions on this PC now (1,182 and 1,726 methods
+   in the largest program; alone it takes 22.6 s and 23.2 s).
+   Found by this check and fixed before the commit: field-like events of reference assemblies counted as rebuilt, and the event
+   accessors counted twice (a variable name shared with the constructor code).
+
+4. Async iterators in the 40 SDK libraries: 5; 2 rebuilt, 3 kept with their helper class ("yield inside a try block": await foreach
+   or using inside the iterator).
+
+5. Older faults found by the new round trip and fixed: methods without IL (extern, abstract) were written without ";"; the <Main>
+   start of "async Task Main" was shown; a number for an enum of another program chose another overload (text.Split(' ', 0) called
+   Split(char, int count) and returned nothing; now (System.StringSplitOptions)0; two saved reference texts changed by this cast);
+   an exception kept as object after an await was thrown without a cast.
+
+Does NOT check / not done:
+  - async iterators whose yield stands inside try (await foreach, using), and the dispose path of an iterator stopped early
+  - attributes on parameters, return values ([return: ...]), generic parameters, local functions, lambdas and the assembly or module
+  - explicitly implemented interface properties and events are shown as methods (their attributes are missing)
+  - enum values of other programs are written as numbers ((System.AttributeTargets)32767), combined flags too
+  - fixed buffers are shown as their helper struct; MarshalAs, DefaultParameterValue, SpecialName and security attributes
+    (DeclSecurity) are not written
+  - attributes of a type that sits in another file are decoded with int for enums of that file; a blob that does not add up is shown
+    by name with its reason, never guessed
+  - the rebuilt source of ordinary programs is compared by counts, not compiled again

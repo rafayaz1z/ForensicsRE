@@ -1,0 +1,25 @@
+vx-04: versions in free text and the CVE match, 2026-12-20. Targets: Metasploitable 2, the Ubuntu VM and this PC (127.0.0.1) only.
+
+1. Against nmap 7.98 -sV (lab/demo_files/metasploitable-nmap.xml)
+   445  Samba: ours 3.0.20-Debian, nmap 3.0.20-Debian     139: ours 3.0.20-Debian, nmap only 3.X - 4.X
+   5432 PostgreSQL: ours 8.3.0 - 8.3.7, nmap 8.3.0 - 8.3.7 (the server is one of them; the answer does not say which)
+   8787 Ruby 1.8, both.   3306 MySQL: ours 5.0.51a-3ubuntu5, nmap nothing
+   How: Samba and Windows name themselves in their question during a sign-in; we send only the first message (no name, no password) and hang up.
+   New Samba 4.23.6 (own test server in the VM, 127.0.0.1:4445, stopped afterwards): "Samba 4 or late Samba 3"; nmap: Samba smbd 4.
+   This PC: Windows build 10.0.26100, SMB 3.0.2, signing required.
+   PostgreSQL: the refusal of an unknown protocol version names the line in its source. The table of 510 releases was made with lab/make_postgres_lines.py from
+   github.com/postgres/postgres (PostgreSQL licence, only line numbers are kept; hash over the hashes of all files
+   d2f4363b1acd09c41429926de761b85356ad12dc8800a775980d1b06fd70f109). 173 of 221 line numbers belong to one group of releases.
+
+2. Order of versions (lab/oracle_version_order.py): 3,323 pairs (our versions against every limit NVD names for these programs) against dpkg --compare-versions:
+   3,319 equal. Wanted differences: 8.3 = 8.3.0, 1.8 = 1.8.0, 5.5 = 5.5.0. One limit of NVD is no version ("pl1" for PHP).
+
+3. Entries of the offline CVE list (NVD files of 2026-12-18), all "possible, based on the version; not tested on the target"
+                      before          now
+   Samba              0 (no version)  64
+   PostgreSQL         0               64 (entries that fit only a part of the range say so)
+   PHP 5.2.4          not seen        324 (from the header of the web server)
+   MySQL 5.0.51a      not seen        235
+   ProFTPD 1.3.1      28 (nmap only)  28
+   Ruby 1.8           48 (nmap only)  48
+   unchanged: vsftpd 3, OpenSSH 65, BIND 51, Apache 87

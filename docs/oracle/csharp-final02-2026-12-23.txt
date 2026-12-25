@@ -1,0 +1,38 @@
+reva-final-02: rebuilt C#, the last forms and wrong number types repaired (G55), 2026-12-23. Code: dotnet_source.py, dotnet_undo.py, dotnet_attrs.py, dotnet_declare.py (new).
+
+Answer keys: Microsoft's C# compiler (.NET SDK 10.0.116, Ubuntu VM; and the compilers of the Windows PC), ILSpy 11.3, the programs themselves (they are run before and after).
+
+1. NEW CHECK: random functions that mix number types (lab/oracle_csharp_numbers.py: write, compile, rebuild with our tool, compile again, compare every result).
+   35,500 function builds (18 fresh seeds of 1,000, optimised and debug): 0 different, 0 refused by the compiler, 0 not rebuilt. Seeds 501 and 502 again on the final (faster) code: the same.
+   It found real errors that 0.26.0 and older have (so main 9a832b0 too). The shown source could calculate something else than the program:
+     (ulong)(uint)x shown as (ulong)x;  (long)(int)u shown as (long)u;  (float)(uint)x shown as (float)x;  64-bit unsigned comparisons cut to 32 bits;
+     (uint)(byte)x shortened to (uint)x;  steps inside checked(...) checked although the program does not check them;  a division whose result is not used left out (it can stop the program).
+   With the first version of this check: 23 compile errors in 256 functions and more than 10 different results. The IL listing beside the source was always right.
+
+2. Own programs, compiled in release and debug mode, rebuilt, compiled again, run: the same output every time.
+   Ubuntu: async2, forms3, ptr4, wide5 (new), attrs, attrs2: 12 of 12.   Windows: dotnet_roundtrip.py 4 of 4, dotnet_roundtrip2.py 6 of 6.
+
+3. 40 SDK libraries (23,828 methods) against ILSpy 11.3: methods left as IL 0 (before 42); of 850 methods with a state machine or closure await and yield are equal in 848 (ILSpy could not rebuild the other 2 itself);
+   loops 845, catch 847, throw 847, switch 839, finally 672, lambdas 822, texts 813 of 850. These numbers compare counts: two decompilers never write the same text, so a difference is not an error by itself.
+   Attributes: assembly 725 of 786, return 38 of 40, parameters 660 of 665, MarshalAs 26 of 26, fixed buffers 12 of 12, explicit members 654 of 655.
+   Microsoft's compiler reads the grammar of the rebuilt text of 40 of 40 other libraries (lab/oracle_csharp_parse.py; before: 0 of 40). Grammar only: names of other libraries were not looked up.
+
+4. Ordinary programs of the Windows PC (1,500 files, lab scan, 3 workers), before (main) and after:
+     main:   1493 .NET programs, 563202 methods with IL, rebuilt 561630 (99.72%), of these 14900 still hold a goto; crashes 0; slowest 40.7 s
+             time was over for 926 methods; not rebuilt for another reason: 646; methods still shown with helper classes of the compiler: 281
+     now:    1493 .NET programs, 563202 methods with IL, rebuilt 562808 (99.93%), of these 14470 still hold a goto; crashes 0; slowest 22.0 s
+                  353 the stack is empty where a value is needed
+                   18 a jump into a fixed block
+                   13 a comparison without sign of something that is not a number
+                    4 a fixed block of another shape
+                    3 a reference without a first value
+                    2 the instruction mkrefany is not rebuilt
+                    1 a reference that is set to a number
+             helper classes of the compiler undone: 11333; methods still shown with them: 168
+                   89 a name of the compiler would be left
+                   64 a stop of another shape (inside try or finally)
+                    8 two different things at one place of the stack
+   A first scan of the new code was slower (4,403 methods stopped by the time limit); type names are remembered now and two counting steps were made lighter. Seven larger programs: main 24.3 s, now 15.6 s; the text of 60 programs was the same before and after that step.
+
+5. Not checked, not done: number types only in check 1 (texts, objects, structs and generics are covered by the round trips); the names of enum values that are defined in another program (only the number is in the file);
+   extra marks of pointers to functions (SuppressGCTransition); mkrefany; a constant step that always overflows is written as new int[] { v }[0] so that the compiler accepts it; programs protected by an obfuscator.

@@ -1,0 +1,19 @@
+EXIF oracle (lab only, never in the product), session 2026-12-13 task 1d
+Builder: lab/exif_oracle_build.ps1 (Windows PowerShell 5.1, System.Drawing): 20 JPEG files 64x48, PropertyItems Make 0x010F, Model 0x0110, Software 0x0131, DateTime 0x0132, DateTimeOriginal 0x9003, Orientation 0x0112 (1..8), synthetic GPS latitude/longitude on even files (GDI+ accepted all items); saved as JPEG so GDI+ wrote the EXIF itself.
+Compare: lab/exif_oracle_compare.py
+
+== Windows 11: our parser vs System.Drawing read-back (and the written values)
+Files: 20; fields compared: 320; agree: 320; differ: 0
+(each file: width, height and every EXIF field System.Drawing read back, compared with ours; plus the six values the builder wrote, compared with ours)
+Differences: none
+Not compared: tags GDI+ adds by itself (0x5090/0x5091 luminance/chrominance tables, thumbnail tags).
+
+== Ubuntu 26.04.1: our parser vs file 5.46 (manufacturer, model, datetime); files copied with scp to ~/forensicsre-6e3/exif-oracle-1213
+Files: 20; fields compared: 60; agree: 57; differ: 3
+Differences:
+exif-18.jpg Make: file None, ours 'DJI'
+exif-18.jpg Model: file None, ours 'FC3582'
+exif-18.jpg DateTime: file None, ours '2018:06:24 17:59:07'
+Explanation: in exif-18.jpg Make is 'DJI' plus NUL = 4 bytes, so TIFF stores it inside the IFD entry's value field (bytes 01 0f 00 02 00 00 00 04 44 4a 49 00). file 5.46 prints only 'direntries=6' for this file and none of the three fields; our parser and System.Drawing both read DJI / FC3582 / 2018:06:24 17:59:07. The difference is file's, not ours (our reading agrees with GDI+).
+
+== testdata/photos: D:\ForensicsRE\testdata\photos does not exist; the camera-photo comparison was skipped.

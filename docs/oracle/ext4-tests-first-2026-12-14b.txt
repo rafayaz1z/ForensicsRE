@@ -1,0 +1,588 @@
+Tests first for the ext4 reader and the disk add-on 0.4.0 (overnight session 2026-12-14b, E1 to E4), run on Windows 11 on a copy of the OLD code (main dfa5308 from git archive) plus the new tests/test_ext4.py and tests/ext4_builders.py and the two edited version pins (tests/test_stage4_board.py, tests/test_stage5_d.py: 0.3.1 to 0.4.0).
+Made with: py -3.14 lab/run_tests_to_file.py NAME DESCRIPTION (unittest discovery of tests/, written by the script).
+
+Python 3.14.6
+
+.........FFFFEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................s.....s..........................................................................................................................F.....................................................................................................F............
+======================================================================
+ERROR: test_crc32c_and_crc16_known_values (test_ext4.ChecksumTests.test_crc32c_and_crc16_known_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 63, in test_crc32c_and_crc16_known_values
+    m = mod()
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_deleted_entries_listed_only (test_ext4.DirectoryTests.test_deleted_entries_listed_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 243, in test_deleted_entries_listed_only
+    res = read(b.build(), extract=True)
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_extraction_generated_names (test_ext4.DirectoryTests.test_extraction_generated_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 273, in test_extraction_generated_names
+    res = read(E.sample().build(), extract=True)
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_htree_folder_read_as_linear (test_ext4.DirectoryTests.test_htree_folder_read_as_linear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 233, in test_htree_folder_read_as_linear
+    res = read(b.build())
+               ~~~~~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\ext4_builders.py", line 330, in build
+    off = self.itable[g] * bs + i * self.isz
+          ~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_rename_leftover_points_to_a_live_inode (test_ext4.DirectoryTests.test_rename_leftover_points_to_a_live_inode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 257, in test_rename_leftover_points_to_a_live_inode
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_type_mismatch_and_loop (test_ext4.DirectoryTests.test_type_mismatch_and_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 268, in test_type_mismatch_and_loop
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_budgets (test_ext4.HostileTests.test_budgets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 343, in test_budgets
+    res = read(img, read_budget=3000)
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_deep_folders_limit (test_ext4.HostileTests.test_deep_folders_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 355, in test_deep_folders_limit
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_extent_loop (test_ext4.HostileTests.test_extent_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 318, in test_extent_loop
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_extent_outside_volume (test_ext4.HostileTests.test_extent_outside_volume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 338, in test_extent_outside_volume
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_huge_extent_count (test_ext4.HostileTests.test_huge_extent_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 328, in test_huge_extent_count
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_random_and_mutated (test_ext4.HostileTests.test_random_and_mutated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 304, in test_random_and_mutated
+    read(bytes(m), extract=True)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_truncated_everywhere (test_ext4.HostileTests.test_truncated_everywhere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 293, in test_truncated_everywhere
+    res = read(img[:cut])
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_contents_hashes_and_types (test_ext4.InodeTests.test_contents_hashes_and_types) (<subtest>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 155, in test_contents_hashes_and_types
+    res = read(E.sample(**kw).build(), extract=True)
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_contents_hashes_and_types (test_ext4.InodeTests.test_contents_hashes_and_types) (extents=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 155, in test_contents_hashes_and_types
+    res = read(E.sample(**kw).build(), extract=True)
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_contents_hashes_and_types (test_ext4.InodeTests.test_contents_hashes_and_types) (bs=4096, blocks=64, bit64=True, csum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 155, in test_contents_hashes_and_types
+    res = read(E.sample(**kw).build(), extract=True)
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_double_indirect_block_map (test_ext4.InodeTests.test_double_indirect_block_map)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 195, in test_double_indirect_block_map
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_extent_index_level_and_fragments (test_ext4.InodeTests.test_extent_index_level_and_fragments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 186, in test_extent_index_level_and_fragments
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_inline_data (test_ext4.InodeTests.test_inline_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 220, in test_inline_data
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_sparse_and_unwritten_read_as_zeros (test_ext4.InodeTests.test_sparse_and_unwritten_read_as_zeros)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 203, in test_sparse_and_unwritten_read_as_zeros
+    res = read(b.build(), extract=True)
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_sparse_file_in_block_map (test_ext4.InodeTests.test_sparse_file_in_block_map)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 213, in test_sparse_file_in_block_map
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_times_with_nanoseconds (test_ext4.InodeTests.test_times_with_nanoseconds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 172, in test_times_with_nanoseconds
+    res = read(E.sample().build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_group_count (test_ext4.SuperblockTests.test_bad_group_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 145, in test_bad_group_count
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_values (test_ext4.SuperblockTests.test_bad_values) [magic]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 138, in test_bad_values
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_values (test_ext4.SuperblockTests.test_bad_values) [block size]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 138, in test_bad_values
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_values (test_ext4.SuperblockTests.test_bad_values) [inodes per group]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 138, in test_bad_values
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_bad_values (test_ext4.SuperblockTests.test_bad_values) [inode size]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 138, in test_bad_values
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_fields_features_and_checksums (test_ext4.SuperblockTests.test_fields_features_and_checksums) (bs=1024, bit64=False, csum=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 74, in test_fields_features_and_checksums
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_fields_features_and_checksums (test_ext4.SuperblockTests.test_fields_features_and_checksums) (bs=2048, bit64=True, csum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 74, in test_fields_features_and_checksums
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_fields_features_and_checksums (test_ext4.SuperblockTests.test_fields_features_and_checksums) (bs=4096, bit64=True, csum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 74, in test_fields_features_and_checksums
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_fields_features_and_checksums (test_ext4.SuperblockTests.test_fields_features_and_checksums) (bs=4096, bit64=False, csum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 74, in test_fields_features_and_checksums
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_fields_features_and_checksums (test_ext4.SuperblockTests.test_fields_features_and_checksums) (bs=65536, bit64=True, csum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 74, in test_fields_features_and_checksums
+    res = read(b.build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_group_checksums_crc32c_and_crc16 (test_ext4.SuperblockTests.test_group_checksums_crc32c_and_crc16) (csum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 101, in test_group_checksums_crc32c_and_crc16
+    self.assertEqual(read(bytes(img))["group_checksums"]["matches"], 1)
+                     ~~~~^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_group_checksums_crc32c_and_crc16 (test_ext4.SuperblockTests.test_group_checksums_crc32c_and_crc16) (gdt_csum=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 101, in test_group_checksums_crc32c_and_crc16
+    self.assertEqual(read(bytes(img))["group_checksums"]["matches"], 1)
+                     ~~~~^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_group_checksums_crc32c_and_crc16 (test_ext4.SuperblockTests.test_group_checksums_crc32c_and_crc16) (gdt_csum=True, bit64=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 101, in test_group_checksums_crc32c_and_crc16
+    self.assertEqual(read(bytes(img))["group_checksums"]["matches"], 1)
+                     ~~~~^^^^^^^^^^^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_inode_checksum_does_not_match (test_ext4.SuperblockTests.test_inode_checksum_does_not_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 111, in test_inode_checksum_does_not_match
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_kinds_ext2_ext3 (test_ext4.SuperblockTests.test_kinds_ext2_ext3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 117, in test_kinds_ext2_ext3
+    res = read(E.sample(extents=False, journal=False).build())
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_superblock_checksum_does_not_match (test_ext4.SuperblockTests.test_superblock_checksum_does_not_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 92, in test_superblock_checksum_does_not_match
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+ERROR: test_unknown_incompat_feature_stops_without_guessing (test_ext4.SuperblockTests.test_unknown_incompat_feature_stops_without_guessing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 125, in test_unknown_incompat_feature_stops_without_guessing
+    res = read(bytes(img))
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 42, in read
+    return mod().read_volume(r, extract_to=store)
+           ~~~^^
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 34, in mod
+    from forensicsre.engines.disk import ext4
+ImportError: cannot import name 'ext4' from 'forensicsre.engines.disk' (D:\ForensicsRE\lab\out\tf-ext4\forensicsre\engines\disk\__init__.py)
+
+======================================================================
+FAIL: test_ext_partitions_in_mbr_and_gpt (test_ext4.AddonTests.test_ext_partitions_in_mbr_and_gpt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 415, in test_ext_partitions_in_mbr_and_gpt
+    self.assertIn("partition MBR 1", " ".join(f.title for f in self.case.findings.read()[0]))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partition MBR 1' not found in 'Disk image summary: MBR, 1 partition'
+
+======================================================================
+FAIL: test_hostile_names_coded_on_screen_and_in_report (test_ext4.AddonTests.test_hostile_names_coded_on_screen_and_in_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 443, in test_hostile_names_coded_on_screen_and_in_report
+    self.assertIn("[U+202E]", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: '[U+202E]' not found in 'Analyzing E001 with Disk images v0.3.1 (static: the file is read, never run)...\n\nDisk image: no partition table found.\nSize: 262,144 bytes (512 sectors of 512 bytes).\nMBR boot signature: missing (0000)\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)\n\nFindings saved: F0001\nFull report:    C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpe1b3m5zo\\cases\\T3B\\work\\E001-disk-001.json\nId:           F0001\nTitle:        Disk image summary: no partition table found\nSeverity:     info\nConfidence:   medium\nSource:       disk\nEvidence:     E001\nLocation:     C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpe1b3m5zo\\evidence-files\\h.img\nEvent time:   not known\nRecorded:     2026-12-13T22:22:59+00:00\nTags:         summary, disk_image, disk, attention:none found\n\nDetail:\nDisk image: no partition table found.\nSize: 262,144 bytes (512 sectors of 512 bytes).\nMBR boot signature: missing (0000)\nAttention: none found (none found does not mean the disk holds nothing of interest; the filesystems were not read)\n\nNot checked:\n  - the filesystems inside the partitions were not read (FAT reader: Stage 4b; NTFS, ext4 and others later)\n  - gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)\n  - only 512-byte sectors are read; 4,096-byte-sector tables are only noticed\n  - the image was not compared with the original disk (only the image file was read)\n'
+
+======================================================================
+FAIL: test_manifest_version (test_ext4.AddonTests.test_manifest_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 376, in test_manifest_version
+    self.assertEqual(m["version"], "0.4.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.3.1' != '0.4.0'
+- 0.3.1
++ 0.4.0
+
+
+======================================================================
+FAIL: test_volume_image_findings (test_ext4.AddonTests.test_volume_image_findings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_ext4.py", line 387, in test_volume_image_findings
+    self.assertTrue({"ext4", "ext_deleted_entries", "ext_inode_checksum"} <= tags, tags)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : {'summary', 'attention:none found', 'disk_image', 'disk'}
+
+======================================================================
+FAIL: test_disk_addon_manifest (test_stage4_board.BoardTests.test_disk_addon_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_stage4_board.py", line 33, in test_disk_addon_manifest
+    self.assertEqual((m["status"], m["version"]), ("partial", "0.4.0"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('partial', '0.3.1') != ('partial', '0.4.0')
+
+First differing element 1:
+'0.3.1'
+'0.4.0'
+
+- ('partial', '0.3.1')
+?                ^ ^
+
++ ('partial', '0.4.0')
+?                ^ ^
+
+
+======================================================================
+FAIL: test_disk_addon_version (test_stage5_d.ManifestTests.test_disk_addon_version)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\lab\out\tf-ext4\tests\test_stage5_d.py", line 39, in test_disk_addon_version
+    self.assertEqual(m["version"], "0.4.0")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0.3.1' != '0.4.0'
+- 0.3.1
++ 0.4.0
+
+
+----------------------------------------------------------------------
+Ran 974 tests in 123.481s
+
+FAILED (failures=6, errors=39, skipped=2)

@@ -1,0 +1,30 @@
+rx-28 (2026-12-22, gap G71): Excel 4 macro sheets in Excel 5.0/95 workbooks (BIFF5, the "Book" stream). Nothing is calculated or run.
+
+Answer key: Excel 16 itself (installed on the Windows host). lab/xlm5_samples.ps1 types the formulas into new workbooks through COM, with
+calculation set to manual, events off and macros forced off (AutomationSecurity 3), saves each book twice (FileFormat 39 "Excel 5.0/95",
+FileFormat 56 "Excel 97-2003") and writes the formula text Excel gives back for every cell (Range.Formula) next to each file.
+   powershell -NoProfile -File lab\xlm5_samples.ps1 OUT;   comparison: lab/out/rx28/check.py (the same as tests/test_rx28_xlm5.py)
+   Book 1 (22 formulas): commands, CHAR chains, relative/absolute/mixed references, areas, a 3-D reference and area to another sheet, IF,
+          CONCATENATE, MID, FORMULA, SET.VALUE, GOTO, array constants with numbers, texts, TRUE and #N/A, unary minus and %, PI, text with
+          quotes, TRUE, #N/A, NOW, RETURN; the defined name Auto_Open.
+   Book 2 (16 formulas): a hidden and a very hidden macro sheet, a sheet name outside ASCII (Données), a defined name used in a formula
+          (EXEC(Target)), CALL, REGISTER with an empty argument, FOPEN, RUN, ON.TIME, HALT, a text and a number cell, a filled range
+          that Excel keeps as one shared formula (C1:C6).
+
+Results (ours / Excel's own text, cell by cell):
+                          before rx-28                          after rx-28
+   xlm-biff5.xls           0 of 22 ("BIFF5: not read")           22 of 22
+   xlm-hidden-biff5.xls    0 of 16                               16 of 16, sheet states hidden / very hidden, names Auto_Open, Target
+   xlm-biff8.xls          22 of 22                               22 of 22
+   xlm-hidden-biff8.xls   15 of 16 ('Données'!B1 was quoted)     16 of 16 (sheet names of letters outside ASCII are left unquoted, as Excel does)
+   Signs found in the Excel 5/95 book are the same as in its Excel 97 twin (starts by itself, very hidden, program, library call, files,
+   macro run, start later).
+Facts learned from Excel's own files (not from a description): in BIFF5 the size bytes of an array constant are the counts (Excel 97
+keeps count - 1); texts in arrays and formulas have a count byte and no flags byte; Excel 16 writes the shared-formula record as 0x4BC in
+Excel 5/95 books too (the old number 0xBC is read as well).
+Earlier oracles repeated: lab/oracle_xlm.py 126 of 126 typed cells (.xls, .xlsm, .xlsb, unchanged); lab/oracle_xlm_rebuild.py
+lab/out/xlm-chain3: 27/27 three times, rebuilt text 12/13, 10/12, 12/13 (unchanged).
+
+NOT checked: books made by Excel 5 or Excel 95 themselves (only Excel 16's "Excel 5.0/95" form was made; no copy of the old programs is in
+the lab); code pages other than 1252 (read from the CODEPAGE record, not tried); Excel 5/95 references to other workbooks (shown as
+[external]); encrypted Excel 5/95 books (XOR obfuscation; still "not read"); Excel 4.0 files themselves (BIFF4, .xlm), still not read.

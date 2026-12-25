@@ -1,0 +1,25 @@
+Tests first for the single-line title fix (session d final review): new TitleTests in tests/test_stage2b_pictures.py, run on the committed code of 96792d1 (working tree = HEAD apart from this test). Command: py -3.14 -m unittest discover -s tests -p "test_stage2b_pictures.py".
+
+...................FF.
+======================================================================
+FAIL: test_titles_are_one_line (test_stage2b_pictures.TitleTests.test_titles_are_one_line) (title='Camera named in the metadata: Make\r\nRepo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage2b_pictures.py", line 215, in test_titles_are_one_line
+    self.assertNotIn("\n", f.title)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Camera named in the metadata: Make\r\nReport line M\nX'
+
+======================================================================
+FAIL: test_titles_are_one_line (test_stage2b_pictures.TitleTests.test_titles_are_one_line) (title='Editing software named in the metadata: ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage2b_pictures.py", line 215, in test_titles_are_one_line
+    self.assertNotIn("\n", f.title)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: '\n' unexpectedly found in 'Editing software named in the metadata: GIMP\r\nInjected'
+
+----------------------------------------------------------------------
+Ran 21 tests in 8.329s
+
+FAILED (failures=2)

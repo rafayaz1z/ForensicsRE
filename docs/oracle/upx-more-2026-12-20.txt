@@ -1,0 +1,21 @@
+rx-04: UPX 3.x, 4.x, 5.x, Linux shared libraries, and programs whose UPX label was changed or wiped (upx_unpack.py), 2026-12-20
+
+Answer key: upx -d of the official releases (github.com/upx/upx, GPL-2.0-or-later, lab only), downloaded 2026-12-20 into the Ubuntu VM; SHA-256 of
+upx-VERSION-amd64_linux.tar.xz:
+  3.94  e1fc0d55c88865ef758c7e4fabbc439e4b5693b9328d219e0b9b3604186abe20    3.95  b5d6856b89dd696138ad8c7245a8f0dae4b76f41b5a31c7c43a21bc72c479c4e
+  3.96  ac75f5172c1c530d1b5ce7215ca9e94586c07b675a26af3b97f8421b8b8d413d    4.0.2 c6274d23944608fb5db5b07b478c09fbe29b7a11dab2484f61e07f5195dddc3c
+  4.1.0 49a13e9b80dfacdd55796a41bccc0ae5dfea321f6ff87eba9a25dc5135839af5    4.2.4 75cab4e57ab72fb4585ee45ff36388d280c7afd72aa03e8d4b9c3cbddb474193
+  5.0.0 b32abf118d721358a50f1aa60eacdbf3298df379c431c3a86f139173ab8289a1    5.0.2 ddc2654063fe4dc80d95b420788494e4db078ebb01a650692d623b5a9906e61e
+  5.1.0 946b7269d0f7fcc1c5da0f771ea7fe9c0fed3534cf41d285980830019b4bc95e    5.1.1 1ff660454227861e00772f743f66b900072116b9dc24f6ee28b97cce88a7828a
+(3.91: "HTTP Error 404: Not Found", not used.)
+
+Samples: lab/upx_versions_samples.sh: 18 harmless programs of our own (Windows x86 and x64 programs and libraries; Linux x86, x64, ARM, ARM64 programs
+and shared libraries), 4 ways of packing, 10 UPX versions: 631 packed files. Nothing was run but upx. Old UPX versions refused some kinds.
+Result (lab/oracle_upx_versions.py), compared byte by byte with "upx -d" (Windows files of UPX 3 with "upx -d" of 5.1.1, because version 3 writes a few
+header fields in another way); for a file that its own upx -d cannot open, compared with the original program:
+  as packed                                      619 of 631 identical   (before this branch: Linux programs only of UPX 4, no library)
+  every word "UPX!" replaced                     619 of 631 identical
+  label wiped with zeros                         619 of 631 identical
+  label and Linux size table wiped               619 of 631 identical
+The 12 others are 32-bit x86 libraries of UPX 3.95, 3.96 and 4.0.2. "upx -d" itself fails there too (NotPackedException, InternalError).
+Ordinary programs that look packed without a label (lab/falsealarm_upx_nolabel.py): 0 of 2,500 (Ubuntu), 0 of 1,200 (Windows).

@@ -1,0 +1,204 @@
+Tests first for Stage 3 checkpoint 3f3 (case ids and links, disk full while saving, custody lock), run on 2026-12-12 on Windows 11 on the OLD code (commit 3da3ad9 on branch stage3 plus the new tests/test_stage3f3.py; no other test changed).
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+Earlier uses wrote stage3e-, stage3e2-, stage3e3-, stage3f0-, stage3f1-, stage3f-tests-first-2026-12-12.txt.
+
+Python 3.14.6
+
+..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................Fs.EFFEFEEE.FsFF..FFFF......................
+======================================================================
+ERROR: test_create_refuses_a_trailing_line_break (test_stage3f3.CaseIdTests.test_create_refuses_a_trailing_line_break)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpj_gj2r7h\\cases\\T3B\n\\work'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpj_gj2r7h\\cases\\T3B\n'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 122, in test_create_refuses_a_trailing_line_break
+    Case.create(self.base, "T3B\n", "Examiner", "title", True)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\case.py", line 46, in create
+    (case_dir / sub).mkdir(parents=True)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1015, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1016, in mkdir
+    self.mkdir(mode, parents=False, exist_ok=exist_ok)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+OSError: [WinError 123] The filename, directory name, or volume label syntax is incorrect: 'C:\\Users\\labuser\\AppData\\Local\\Temp\\tmpj_gj2r7h\\cases\\T3B\n'
+
+======================================================================
+ERROR: test_init_refuses_ids_that_are_not_plain (test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) (case_id='T3B\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 117, in test_init_refuses_ids_that_are_not_plain
+    Case(self.base, bad)
+    ~~~~^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\case.py", line 27, in __init__
+    raise FileNotFoundError(f"case '{case_id}' not found in {self.root / 'cases'}")
+FileNotFoundError: case 'T3B
+' not found in C:\Users\labuser\AppData\Local\Temp\tmp34t0u58g\cases
+
+======================================================================
+ERROR: test_init_refuses_ids_that_are_not_plain (test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) (case_id='a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 117, in test_init_refuses_ids_that_are_not_plain
+    Case(self.base, bad)
+    ~~~~^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\case.py", line 27, in __init__
+    raise FileNotFoundError(f"case '{case_id}' not found in {self.root / 'cases'}")
+FileNotFoundError: case 'a' not found in C:\Users\labuser\AppData\Local\Temp\tmp34t0u58g\cases
+
+======================================================================
+ERROR: test_init_refuses_ids_that_are_not_plain (test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) (case_id='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 117, in test_init_refuses_ids_that_are_not_plain
+    Case(self.base, bad)
+    ~~~~^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\case.py", line 27, in __init__
+    raise FileNotFoundError(f"case '{case_id}' not found in {self.root / 'cases'}")
+FileNotFoundError: case '' not found in C:\Users\labuser\AppData\Local\Temp\tmp34t0u58g\cases
+
+======================================================================
+ERROR: test_init_refuses_ids_that_are_not_plain (test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) (case_id='-T3B')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 117, in test_init_refuses_ids_that_are_not_plain
+    Case(self.base, bad)
+    ~~~~^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\forensicsre\core\case.py", line 27, in __init__
+    raise FileNotFoundError(f"case '{case_id}' not found in {self.root / 'cases'}")
+FileNotFoundError: case '-T3B' not found in C:\Users\labuser\AppData\Local\Temp\tmp34t0u58g\cases
+
+======================================================================
+FAIL: test_case_folder_junction_refused (test_stage3f3.CaseIdTests.test_case_folder_junction_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 143, in test_case_folder_junction_refused
+    self._case_folder_link("junction")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 135, in _case_folder_link
+    with self.assertRaises(ValueError) as ctx:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_init_refuses_ids_that_are_not_plain (test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) (case_id='../x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 116, in test_init_refuses_ids_that_are_not_plain
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_init_refuses_ids_that_are_not_plain (test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) (case_id='C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp34t0u58g\\x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 116, in test_init_refuses_ids_that_are_not_plain
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_init_refuses_ids_that_are_not_plain (test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) (case_id='T3B/../T3B')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 116, in test_init_refuses_ids_that_are_not_plain
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reports_folder_junction_refused (test_stage3f3.CaseIdTests.test_reports_folder_junction_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 162, in test_reports_folder_junction_refused
+    self._reports_link("junction")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 151, in _reports_link
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_lock_file_stays_empty_and_format_is_unchanged (test_stage3f3.CustodyLockTests.test_lock_file_stays_empty_and_format_is_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 289, in test_lock_file_stays_empty_and_format_is_unchanged
+    self.assertTrue(self.lock.is_file())
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_lock_of_a_dead_process_is_released (test_stage3f3.CustodyLockTests.test_lock_of_a_dead_process_is_released)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 273, in test_lock_of_a_dead_process_is_released
+    with self.assertRaises(OSError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_record_waits_for_the_lock_and_then_gives_up (test_stage3f3.CustodyLockTests.test_record_waits_for_the_lock_and_then_gives_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 254, in test_record_waits_for_the_lock_and_then_gives_up
+    with self.assertRaises(OSError) as ctx:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: OSError not raised
+
+======================================================================
+FAIL: test_report_exits_3_when_the_lock_times_out (test_stage3f3.CustodyLockTests.test_report_exits_3_when_the_lock_times_out)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 312, in test_report_exits_3_when_the_lock_times_out
+    self.assertEqual(code, 3, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 3 : Report R0001 saved in C:\Users\labuser\AppData\Local\Temp\tmpjyx50hgf\cases\T3B\reports\R0001
+  report.html  4742 bytes  sha256 1333c32dfc3dd8aa238569ac84fa2a2f8d4f725bf3075201fa123b0feabcf163
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 4).
+
+
+======================================================================
+FAIL: test_enospc_on_the_pdf_after_the_html_is_complete (test_stage3f3.DiskFullTests.test_enospc_on_the_pdf_after_the_html_is_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 211, in test_enospc_on_the_pdf_after_the_html_is_complete
+    self.assertEqual(code, 3, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 3 : Error: [Errno 28] No space left on device
+
+
+======================================================================
+FAIL: test_other_oserror_while_writing_gives_exit_3 (test_stage3f3.DiskFullTests.test_other_oserror_while_writing_gives_exit_3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f3.py", line 235, in test_other_oserror_while_writing_gives_exit_3
+    self.assertEqual(code, 3, out + err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 3 : Error: [Errno 5] Input/output error
+
+
+----------------------------------------------------------------------
+Ran 608 tests in 45.700s
+
+FAILED (failures=11, errors=5, skipped=2)

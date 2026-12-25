@@ -1,0 +1,14 @@
+Stripped static programs against their unstripped twins (lab/functions_samples.sh, lab/oracle_functions.py), 2026-12-19.
+Own patterns from glibc 2.31, 2.36, 2.41, 2.43 and musl 1.2.5; deb2.43 is a build that is NOT in the patterns. deb2.31 could not be linked with gcc 15.
+deb2.36-32     files 6 | function starts found 6091 of 6145 (99.1%), not in the answer key 102 | named right 4709, wrong 0, at no function 0 | 2.2 s per file
+deb2.36-64     files 6 | function starts found 6478 of 6520 (99.4%), not in the answer key 138 | named right 4835, wrong 0, at no function 0 | 0.5 s per file
+deb2.41-32     files 6 | function starts found 6295 of 6331 (99.4%), not in the answer key 78 | named right 4877, wrong 0, at no function 0 | 2.2 s per file
+deb2.41-64     files 6 | function starts found 6697 of 6739 (99.4%), not in the answer key 126 | named right 4970, wrong 0, at no function 0 | 0.4 s per file
+deb2.43-32     files 6 | function starts found 6325 of 6361 (99.4%), not in the answer key 78 | named right 4271, wrong 0, at no function 0 | 1.9 s per file
+deb2.43-64     files 6 | function starts found 6727 of 6769 (99.4%), not in the answer key 126 | named right 1332, wrong 6, at no function 0 | 0.4 s per file
+musl64         files 6 | function starts found 306 of 438 (69.9%), not in the answer key 0 | named right 216, wrong 0, at no function 0 | 0.1 s per file
+notable64      files 6 | function starts found 6634 of 6685 (99.2%), not in the answer key 156 | named right 5051, wrong 0, at no function 0 | 1.4 s per file
+pie64          files 6 | function starts found 6643 of 6685 (99.4%), not in the answer key 42 | named right 5057, wrong 0, at no function 0 | 1.3 s per file
+ubuntu32       files 6 | function starts found 6319 of 6355 (99.4%), not in the answer key 78 | named right 4889, wrong 0, at no function 0 | 1.8 s per file
+ubuntu64       files 6 | function starts found 6643 of 6685 (99.4%), not in the answer key 156 | named right 5051, wrong 0, at no function 0 | 1.4 s per file
+WRONG a-O0-deb2.43-64 0x463920 46 ['__wcsnlen_sse2'] ['__wcsnlen_generic']

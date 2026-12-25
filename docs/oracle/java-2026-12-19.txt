@@ -1,0 +1,11 @@
+Java reader (Stage 1b, re-14), 2026-12-19, Ubuntu VM, OpenJDK 25.
+
+Bytecode against javap -c -p (lab/oracle_java.py), 3,000 random classes of java.base: 699,203 of 699,203 instructions equal (offset, name, operands).
+Number of fields and methods equal on 2,999; the other is module-info.class, where javap prints module lines instead.
+
+Round trip of our own lab/JavaRound.java (lab/java_roundtrip.py): compiled, source rebuilt, compiled again, both run: same output for -g, -g:none and --release 11.
+First try was wrong: rebuilt methods called lambda$... clashed with the names that javac makes itself; they are now written lambda_...
+
+6,000 classes of java.base: 47,426 methods rebuilt, 3,058 not (1,768 finally or synchronized, 415 jumps, 412 record methods, 222 switches, 116 overlapping try, 70 + 55 other).
+The source of these classes was not compiled again.
+8,000 damaged copies of two classes: 5,284 refused, 2,716 read, no crash.

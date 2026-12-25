@@ -1,0 +1,99 @@
+Stage 3f3 on Ubuntu 26.04.1 (Python 3.14.4), 2026-12-12, over ssh (alias forensicsre-vm, key login); written only inside ~/forensicsre-6e3/src-3f3; no sudo, nothing installed, no evidence file run. Zips made with git -c core.autocrlf=false archive and checked on Windows (0 files with CR bytes) and on the VM (SHA-256 below).
+
+== RUN 1: commit c9babe5 (zip 246 files, SHA-256 36f9ea3b2ec67230de61eb65f5388113c6dfb3f1b2b9e12135379f9596768c66). Result: 1 FAILURE (test_other_oserror_while_writing_gives_exit_3: on POSIX the reports-folder fsync ran outside the new error handling); fixed in 93e598b.
+
+== checksum
+36f9ea3b2ec67230de61eb65f5388113c6dfb3f1b2b9e12135379f9596768c66  src-3f3.zip
+== unzip
+== files with CR bytes (none expected):
+== python
+Python 3.14.4
+== full tests
+Ran 608 tests in 14.474s
+
+FAILED (failures=1, skipped=2)
+== 3f3 tests verbose
+test_case_folder_junction_refused (tests.test_stage3f3.CaseIdTests.test_case_folder_junction_refused) ... skipped 'junctions exist only on Windows'
+test_case_folder_symlink_refused (tests.test_stage3f3.CaseIdTests.test_case_folder_symlink_refused) ... ok
+test_cli_still_checks_the_id (tests.test_stage3f3.CaseIdTests.test_cli_still_checks_the_id) ... ok
+test_create_refuses_a_trailing_line_break (tests.test_stage3f3.CaseIdTests.test_create_refuses_a_trailing_line_break) ... ok
+test_init_refuses_ids_that_are_not_plain (tests.test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) ... ok
+test_plain_ids_still_work (tests.test_stage3f3.CaseIdTests.test_plain_ids_still_work) ... ok
+test_reports_folder_junction_refused (tests.test_stage3f3.CaseIdTests.test_reports_folder_junction_refused) ... skipped 'junctions exist only on Windows'
+test_reports_folder_symlink_refused (tests.test_stage3f3.CaseIdTests.test_reports_folder_symlink_refused) ... ok
+test_lock_file_stays_empty_and_format_is_unchanged (tests.test_stage3f3.CustodyLockTests.test_lock_file_stays_empty_and_format_is_unchanged) ... ok
+test_lock_of_a_dead_process_is_released (tests.test_stage3f3.CustodyLockTests.test_lock_of_a_dead_process_is_released) ... ok
+test_old_sample_log_still_verifies_with_the_same_fingerprint (tests.test_stage3f3.CustodyLockTests.test_old_sample_log_still_verifies_with_the_same_fingerprint) ... ok
+test_record_goes_on_when_the_lock_is_free_again (tests.test_stage3f3.CustodyLockTests.test_record_goes_on_when_the_lock_is_free_again) ... ok
+test_record_waits_for_the_lock_and_then_gives_up (tests.test_stage3f3.CustodyLockTests.test_record_waits_for_the_lock_and_then_gives_up) ... ok
+test_report_exits_3_when_the_lock_times_out (tests.test_stage3f3.CustodyLockTests.test_report_exits_3_when_the_lock_times_out) ... ok
+test_enospc_on_the_pdf_after_the_html_is_complete (tests.test_stage3f3.DiskFullTests.test_enospc_on_the_pdf_after_the_html_is_complete) ... ok
+test_other_oserror_while_writing_gives_exit_3 (tests.test_stage3f3.DiskFullTests.test_other_oserror_while_writing_gives_exit_3) ... FAIL
+Ran 16 tests in 1.680s
+FAILED (failures=1, skipped=2)
+
+$ python3 lab/stage3f3_race.py
+3f3 race: 3 round(s), mode lock, Python 3.14.4, linux, folder lab/out/race-3f3/20261212T120540Z
+round 1: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (55 lines); race_append 50 {'A1': 25, 'B1': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0002']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: True -> PASS
+round 2: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (55 lines); race_append 50 {'A2': 25, 'B2': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in none; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: True -> PASS
+round 3: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (55 lines); race_append 50 {'A3': 25, 'B3': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: True -> PASS
+RESULT: 3 of 3 rounds passed
+(exit 0)
+
+$ python3 lab/stage3f3_race.py --no-lock
+3f3 race: 3 round(s), mode NO LOCK in the appenders (demonstration), Python 3.14.4, linux, folder lab/out/race-3f3/20261212T120542Z-nolock
+round 1: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 10: sequence number is 9, expected 10 (missing, added or reordered entry) (56 lines); race_append 50 {'A1': 25, 'B1': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: False -> FAIL
+round 2: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 25: sequence number is 24, expected 25 (missing, added or reordered entry) (55 lines); race_append 50 {'A2': 25, 'B2': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: False -> FAIL
+round 3: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 9: sequence number is 8, expected 9 (missing, added or reordered entry) (56 lines); race_append 50 {'A3': 25, 'B3': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: False -> FAIL
+RESULT: 0 of 3 rounds passed
+(exit 0)
+
+
+== RUN 2: commit 93e598b (zip 247 files, SHA-256 b94ab2fec13dd21ddd2454a7124e79fa76c6aa730be95c65c173f620c191fadf), folder ~/forensicsre-6e3/src-3f3/b-93e598b. Result: 609 tests OK (2 junction tests skipped on Linux); race 3 of 3 rounds pass with the lock; the no-lock demonstration breaks the chain in 3 of 3 rounds.
+
+== checksum
+b94ab2fec13dd21ddd2454a7124e79fa76c6aa730be95c65c173f620c191fadf  src-3f3b.zip
+== unzip
+== files with CR bytes (none expected):
+== python
+Python 3.14.4
+== full tests
+Ran 609 tests in 14.533s
+
+OK (skipped=2)
+== 3f3 tests verbose
+test_case_folder_junction_refused (tests.test_stage3f3.CaseIdTests.test_case_folder_junction_refused) ... skipped 'junctions exist only on Windows'
+test_case_folder_symlink_refused (tests.test_stage3f3.CaseIdTests.test_case_folder_symlink_refused) ... ok
+test_cli_still_checks_the_id (tests.test_stage3f3.CaseIdTests.test_cli_still_checks_the_id) ... ok
+test_create_refuses_a_trailing_line_break (tests.test_stage3f3.CaseIdTests.test_create_refuses_a_trailing_line_break) ... ok
+test_init_refuses_ids_that_are_not_plain (tests.test_stage3f3.CaseIdTests.test_init_refuses_ids_that_are_not_plain) ... ok
+test_plain_ids_still_work (tests.test_stage3f3.CaseIdTests.test_plain_ids_still_work) ... ok
+test_reports_folder_junction_refused (tests.test_stage3f3.CaseIdTests.test_reports_folder_junction_refused) ... skipped 'junctions exist only on Windows'
+test_reports_folder_symlink_refused (tests.test_stage3f3.CaseIdTests.test_reports_folder_symlink_refused) ... ok
+test_lock_file_stays_empty_and_format_is_unchanged (tests.test_stage3f3.CustodyLockTests.test_lock_file_stays_empty_and_format_is_unchanged) ... ok
+test_lock_of_a_dead_process_is_released (tests.test_stage3f3.CustodyLockTests.test_lock_of_a_dead_process_is_released) ... ok
+test_old_sample_log_still_verifies_with_the_same_fingerprint (tests.test_stage3f3.CustodyLockTests.test_old_sample_log_still_verifies_with_the_same_fingerprint) ... ok
+test_record_goes_on_when_the_lock_is_free_again (tests.test_stage3f3.CustodyLockTests.test_record_goes_on_when_the_lock_is_free_again) ... ok
+test_record_waits_for_the_lock_and_then_gives_up (tests.test_stage3f3.CustodyLockTests.test_record_waits_for_the_lock_and_then_gives_up) ... ok
+test_report_exits_3_when_the_lock_times_out (tests.test_stage3f3.CustodyLockTests.test_report_exits_3_when_the_lock_times_out) ... ok
+test_enospc_on_the_pdf_after_the_html_is_complete (tests.test_stage3f3.DiskFullTests.test_enospc_on_the_pdf_after_the_html_is_complete) ... ok
+test_folder_fsync_error_on_posix_gives_exit_3 (tests.test_stage3f3.DiskFullTests.test_folder_fsync_error_on_posix_gives_exit_3) ... ok
+test_other_oserror_while_writing_gives_exit_3 (tests.test_stage3f3.DiskFullTests.test_other_oserror_while_writing_gives_exit_3) ... ok
+Ran 17 tests in 1.590s
+OK (skipped=2)
+
+$ python3 lab/stage3f3_race.py
+3f3 race: 3 round(s), mode lock, Python 3.14.4, linux, folder lab/out/race-3f3/20261212T120948Z
+round 1: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (55 lines); race_append 50 {'A1': 25, 'B1': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0002']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: True -> PASS
+round 2: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (55 lines); race_append 50 {'A2': 25, 'B2': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: True -> PASS
+round 3: exit codes [0, 0, 0, 0]; custody verify: OK chain intact (56 lines); race_append 50 {'A3': 25, 'B3': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: True -> PASS
+RESULT: 3 of 3 rounds passed
+(exit 0)
+
+$ python3 lab/stage3f3_race.py --no-lock
+3f3 race: 3 round(s), mode NO LOCK in the appenders (demonstration), Python 3.14.4, linux, folder lab/out/race-3f3/20261212T120950Z-nolock
+round 1: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 10: sequence number is 9, expected 10 (missing, added or reordered entry) (55 lines); race_append 50 {'A1': 25, 'B1': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: False -> FAIL
+round 2: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 27: sequence number is 26, expected 27 (missing, added or reordered entry) (56 lines); race_append 50 {'A2': 25, 'B2': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0001', 'R0002']; report_fingerprint_mismatch entries 1; .partial files none; seq 1..56 without gaps or doubles: False -> FAIL
+round 3: exit codes [0, 0, 0, 0]; custody verify: FAILED at line 35: sequence number is 34, expected 35 (missing, added or reordered entry) (55 lines); race_append 50 {'A3': 25, 'B3': 25}; report folders ['R0001', 'R0002']; report_created ['R0001', 'R0002']; fingerprint_mismatch true in ['R0002']; report_fingerprint_mismatch entries 0; .partial files none; seq 1..55 without gaps or doubles: False -> FAIL
+RESULT: 0 of 3 rounds passed
+(exit 0)

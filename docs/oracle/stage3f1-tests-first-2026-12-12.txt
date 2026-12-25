@@ -1,0 +1,344 @@
+Tests first for Stage 3 checkpoint 3f1 (report text and honesty changes), run on 2026-12-12 on Windows 11 on the OLD code (commit bec2334 on branch stage3 plus the new tests/test_stage3f1_report_text.py and two test edits: the 3c reference document gets the report number line, the code legend and the words 'before this report was logged'; the 3e note-per-page test ignores the legend's example codes).
+Made with: py -3.14 lab/run_tests_to_file.py (unittest discovery of tests/, written by the script).
+Earlier uses wrote stage3e-, stage3e2-, stage3e3-, stage3f0-tests-first-2026-12-12.txt.
+
+Python 3.14.6
+
+.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................FFFFFFFFFFFEEEEE.FFEEEFFFFFFFF.
+======================================================================
+ERROR: test_legend_text_is_the_planned_sentence (test_stage3f1_report_text.LegendTests.test_legend_text_is_the_planned_sentence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 99, in test_legend_text_is_the_planned_sentence
+    self.assertEqual(document().CODE_LEGEND, LEGEND)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'forensicsre.report.document' has no attribute 'CODE_LEGEND'
+
+======================================================================
+ERROR: test_any_oserror_is_caught_and_coded (test_stage3f1_report_text.MainOSErrorTests.test_any_oserror_is_caught_and_coded) (exc='OSError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 311, in test_any_oserror_is_caught_and_coded
+    code, out, err = self.run_main(["--root", str(self.base), "evidence", "add", str(target),
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    "--case", "OSE"])
+                                    ^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 291, in run_main
+    code = cli.main(argv)
+  File "D:\ForensicsRE\forensicsre\cli.py", line 280, in main
+    return args.func(args)
+           ~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\forensicsre\cli.py", line 43, in cmd_evidence_add
+    item = _case(args).evidence.add(args.path, args.note or "")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1241, in _execute_mock_call
+    raise effect
+OSError: [Errno 5] I/O error [2J
+
+======================================================================
+ERROR: test_any_oserror_is_caught_and_coded (test_stage3f1_report_text.MainOSErrorTests.test_any_oserror_is_caught_and_coded) (exc='IsADirectoryError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 311, in test_any_oserror_is_caught_and_coded
+    code, out, err = self.run_main(["--root", str(self.base), "evidence", "add", str(target),
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    "--case", "OSE"])
+                                    ^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 291, in run_main
+    code = cli.main(argv)
+  File "D:\ForensicsRE\forensicsre\cli.py", line 280, in main
+    return args.func(args)
+           ~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\forensicsre\cli.py", line 43, in cmd_evidence_add
+    item = _case(args).evidence.add(args.path, args.note or "")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1241, in _execute_mock_call
+    raise effect
+IsADirectoryError: [Errno 21] Is a directory
+
+======================================================================
+ERROR: test_any_oserror_is_caught_and_coded (test_stage3f1_report_text.MainOSErrorTests.test_any_oserror_is_caught_and_coded) (exc='NotADirectoryError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 311, in test_any_oserror_is_caught_and_coded
+    code, out, err = self.run_main(["--root", str(self.base), "evidence", "add", str(target),
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    "--case", "OSE"])
+                                    ^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 291, in run_main
+    code = cli.main(argv)
+  File "D:\ForensicsRE\forensicsre\cli.py", line 280, in main
+    return args.func(args)
+           ~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\forensicsre\cli.py", line 43, in cmd_evidence_add
+    item = _case(args).evidence.add(args.path, args.note or "")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1241, in _execute_mock_call
+    raise effect
+NotADirectoryError: [Errno 20] Not a directory
+
+======================================================================
+ERROR: test_any_oserror_is_caught_and_coded (test_stage3f1_report_text.MainOSErrorTests.test_any_oserror_is_caught_and_coded) (exc='TimeoutError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 311, in test_any_oserror_is_caught_and_coded
+    code, out, err = self.run_main(["--root", str(self.base), "evidence", "add", str(target),
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    "--case", "OSE"])
+                                    ^^^^^^^^^^^^^^^^^
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 291, in run_main
+    code = cli.main(argv)
+  File "D:\ForensicsRE\forensicsre\cli.py", line 280, in main
+    return args.func(args)
+           ~~~~~~~~~^^^^^^
+  File "D:\ForensicsRE\forensicsre\cli.py", line 43, in cmd_evidence_add
+    item = _case(args).evidence.add(args.path, args.note or "")
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\labuser\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1241, in _execute_mock_call
+    raise effect
+TimeoutError: timed out
+
+======================================================================
+ERROR: test_bad_or_hidden_report_number_is_refused (test_stage3f1_report_text.ReportNumberTests.test_bad_or_hidden_report_number_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 270, in test_bad_or_hidden_report_number_is_refused
+    data = build_report_data(cases.new_case(self.base / "b", "BAD"), now=NOW, report_id="R0001")
+TypeError: build_report_data() got an unexpected keyword argument 'report_id'
+
+======================================================================
+ERROR: test_preview_without_a_number (test_stage3f1_report_text.ReportNumberTests.test_preview_without_a_number)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 265, in test_preview_without_a_number
+    self.assertIsNone(data["generated"]["report_id"])
+                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+KeyError: 'report_id'
+
+======================================================================
+ERROR: test_report_number_line (test_stage3f1_report_text.ReportNumberTests.test_report_number_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 256, in test_report_number_line
+    data = build_report_data(case, now=NOW, report_id="R0007")
+TypeError: build_report_data() got an unexpected keyword argument 'report_id'
+
+======================================================================
+FAIL: test_honesty_requires_before_this_report_was_logged (test_stage3f1_report_text.FingerprintWordingTests.test_honesty_requires_before_this_report_was_logged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 248, in test_honesty_requires_before_this_report_was_logged
+    self.assertTrue(any("before this report was logged" in p["text"] for p in self.problems(data, changed)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_intact_chain_line (test_stage3f1_report_text.FingerprintWordingTests.test_intact_chain_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 239, in test_intact_chain_line
+    self.assertEqual(seg["text"], FP_WORDS.format(fp=data["custody"]["final_fingerprint"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Fina[55 chars]ntry): abababababababababababababababababababa[21 chars]abab' != 'Fina[55 chars]ntry) before this report was logged: ababababa[196 chars]lue.'
+- Final fingerprint of the custody log (SHA-256 of its last entry): abababababababababababababababababababababababababababababababab
++ Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: abababababababababababababababababababababababababababababababab. Saving this report adds a "report_created" entry after it, so the log's current final fingerprint is different; that entry records this value.
+
+
+======================================================================
+FAIL: test_honesty_refuses_a_fake_exact_segment (test_stage3f1_report_text.LegendTests.test_honesty_refuses_a_fake_exact_segment) (name='other text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 158, in test_honesty_refuses_a_fake_exact_segment
+    self.assertTrue(self.problems(data, segs + [fake]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_honesty_refuses_a_fake_exact_segment (test_stage3f1_report_text.LegendTests.test_honesty_refuses_a_fake_exact_segment) (name='examiner origin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 158, in test_honesty_refuses_a_fake_exact_segment
+    self.assertTrue(self.problems(data, segs + [fake]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_honesty_refuses_a_fake_exact_segment (test_stage3f1_report_text.LegendTests.test_honesty_refuses_a_fake_exact_segment) (name='unknown role')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 158, in test_honesty_refuses_a_fake_exact_segment
+    self.assertTrue(self.problems(data, segs + [fake]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_honesty_refuses_a_fake_exact_segment (test_stage3f1_report_text.LegendTests.test_honesty_refuses_a_fake_exact_segment) (name='wrong section')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 158, in test_honesty_refuses_a_fake_exact_segment
+    self.assertTrue(self.problems(data, segs + [fake]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_honesty_requires_the_legend (test_stage3f1_report_text.LegendTests.test_honesty_requires_the_legend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 166, in test_honesty_requires_the_legend
+    self.assertTrue(any("legend" in p["text"] for p in self.problems(data, segs)))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_legend_reads_exactly_in_html (test_stage3f1_report_text.LegendTests.test_legend_reads_exactly_in_html)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 107, in test_legend_reads_exactly_in_html
+    self.assertEqual(len(legend), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_legend_reads_exactly_in_pdf_and_is_not_a_placeholder (test_stage3f1_report_text.LegendTests.test_legend_reads_exactly_in_pdf_and_is_not_a_placeholder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 118, in test_legend_reads_exactly_in_pdf_and_is_not_a_placeholder
+    self.assertIn(squash(LEGEND), squash(body))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Codessuchas[U+202E]standforacharactershownasitscode:onethatishiddenorcontrolsthetext,onethisreportcannotshow,oronecodedonpurpose(adoublequoteoralinebreakinsideaquotedvalue).Textthatitselfcontains"[U+"isshownas"[U+005B]U+".' not found in 'ForensicsREcasereportTool:ForensicsRE0.1.0Packs:capabilities-core0.5.0,starter-guides0.1.0Reporttime:2026-12-12T12:00:00+00:00CaseCasename:SyntheticcaseCaseID:SYN3DExaminer:TestExaminerCasecreated:2026-12-12T08:00:00+00:00Casefolder:D:\\cases\\SYN3DAuthorization:confirmedbytheexaminerat2026-12-12T08:00:00+00:00.Statement:IconfirmthatIamauthorizedtoexaminethisevidence.Summary1evidenceitem,3findings(critical0,high0,medium0,low2,info1),0warnings.Custodylog:chainintact.EvidenceE001:fingerprintunchangedsinceitwasregistered;3findings.Findingsareindicatorswithaconfidencelevel,notproof.Thetechnicalpartbelowlistseveryfindingwithwhatwasnotchecked.EvidenceEvidenceE001Path:D:\\case\\tool.exeNote:testfileSize:1234bytes.Registered:2026-12-12T08:30:00+00:00.SHA-256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdMD5:efefefefefefefefefefefefefefefefRe-checkforthisreport:theSHA-256andMD5computednowmatchtheregister.Attention(findingF0001):nonefound.Nowarningsignsmatched.Thisdoesnotmeanthefileissafe.FindingsindetailManualnoteF0002·Severity:low·Source:manualEvidence:E001Eventtime:2026-12-01T10:00:00+00:00Recorded:2026-12-12T09:05:00+00:00Confidence:notrecordedNotchecked:notrecorded(thisdoesnotmeaneverythingwaschecked)Correctedby:F0003(readthecorrectiontoo)CorrectionofthemanualnoteF0003·Severity:low·Source:manualSeeninDownloads.Evidence:E001Recorded:2026-12-12T09:06:00+00:00Confidence:highNotchecked:whocopieditthereTags:manualCorrects:F0002(thisfindingcorrectsanearlierone,whichstayslisted)Programsummary:atestprogramF0001·Severity:info·Source:programs_malwareLineone.Linetwo.Evidence:E001Location:D:\\case\\tool.exeRecorded:2026-12-12T09:00:00+00:00Confidence:mediumNotchecked:didnotrunthefileTags:summary,attention:nonefoundNotcheckedWhatthemodulesandtheexaminerrecordedasnotchecked,forthewholecase:whocopieditthere(fromF0003)didnotrunthefile(fromF0001)LimitsofthisreportThisreportonlyrepeatswhatisrecordedinthiscase.Findingsareindicatorswithaconfidencelevel,notproof.WarningsWarnings:noneChainofcustodyCustodycheck:chainintact(9lines,firstentry2026-12-12T08:00:00+00:00,lastentry2026-12-12T09:06:00+00:00).Finalfingerprintofthecustodylog(SHA-256ofitslastentry):ababababababababababababababababababababababababababababababababAnalysesatcustodyline(s)5used:capabilities-core0.5.0,starter-guides0.1.0Thecustodylogistamper-evident,nottamper-proof.Workfiles"E001-programs_malware-001.json"(evidenceE001,custodyline5):fingerprintmatchesthecustodylog'
+
+======================================================================
+FAIL: test_legend_text_in_a_finding_is_coded (test_stage3f1_report_text.LegendTests.test_legend_text_in_a_finding_is_coded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 128, in test_legend_text_in_a_finding_is_coded
+    self.assertEqual(texts.count(LEGEND), 1)                       # only the tool's own sentence
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_legend_text_in_a_warning_value_and_an_evidence_line_is_coded (test_stage3f1_report_text.LegendTests.test_legend_text_in_a_warning_value_and_an_evidence_line_is_coded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 136, in test_legend_text_in_a_warning_value_and_an_evidence_line_is_coded
+    self.assertEqual(texts.count(LEGEND), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_a_page_with_only_a_quote_code_carries_the_note (test_stage3f1_report_text.PdfNoteTests.test_a_page_with_only_a_quote_code_carries_the_note)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 183, in test_a_page_with_only_a_quote_code_carries_the_note
+    self.assertIn(NOTE, p)
+    ~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 'Note: [U+XXXX] = a character shown as its code: one this PDF cannot draw, or one coded on purpose (see "Limits of this report"). The HTML report shows the real text of the characters this PDF cannot draw.' not found in ['ForensicsRE case report', 'Tool: ForensicsRE 0.1.0', 'Packs: capabilities-core 0.5.0, starter-guides 0.1.0', 'Report time: 2026-12-12T12:00:00+00:00', 'Case', 'Case name: hand-built test case', 'Case ID: UNREAD', 'Examiner: Test Examiner', 'Case created: 2026-12-12T09:00:00+00:00', 'Case folder: C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp1fnl5x20\\u\\cases\\UNREAD', 'Authorization: confirmed by the examiner at 2026-12-12T09:00:00+00:00.', 'Statement: I confirm that I am authorized to examine this evidence, and that I will use', 'this tool only on systems and data I own or have written permission to examine.', 'Summary', '1 evidence item, 0 findings (critical 0, high 0, medium 0, low 0, info 0), 1 warning.', 'Custody log: chain intact.', 'Evidence E001: could not be read for the re-check (see Warnings); 0 findings.', 'Findings are indicators with a confidence level, not proof. The technical part below lists', 'every finding with what was not checked.', 'Evidence', 'Evidence E001', 'Path: C:\\Users\\labuser\\AppData\\Local\\Temp\\tmp1fnl5x20\\u\\gone/he said "hi".bin', 'Size: 1 bytes. Registered: 2026-12-12T09:00:00+00:00.', 'SHA-256: 0000000000000000000000000000000000000000000000000000000000000000', 'MD5: 00000000000000000000000000000000', 'Re-check for this report: the file could not be read (see Warnings).', 'Findings in detail', 'No findings are recorded in this case.', 'Not checked', 'No finding records a not checked list. This does not mean everything was checked.', 'Limits of this report', 'This report only repeats what is recorded in this case (evidence register, findings,', 'custody log and work files). The report maker does not analyze anything itself.', 'Findings are indicators with a confidence level, not proof.', '"Not checked" lists come from the modules that wrote the findings. Where a finding has', 'none, the report says "not recorded"; that does not mean everything was checked.', 'No threat-intelligence lookup was made (that add-on is planned for Stage 3b of the build', 'plan).', 'The custody log is tamper-evident, not tamper-proof: it shows changes, it cannot prevent', 'them.', 'Warnings', 'Evidence E001 could not be read for the re-check: "[Errno 2] No such file or directory:', "'C:\\\\Users\\\\labuser\\\\AppData\\\\Local\\\\Temp\\\\tmp1fnl5x20\\\\u\\\\gone/he said", '[U+0022]hi[U+0022].bin\'".', 'Chain of custody', 'Custody check: chain intact (2 lines, first entry 2026-12-12T09:00:00+00:00, last entry', '2026-12-12T09:00:00+00:00).', 'Final fingerprint of the custody log (SHA-256 of its last entry):', 'e7bb91ff85da92d4b07a920eda83948457d8561653136784bf4f4f32f3b57a85', 'The custody log is tamper-evident, not tamper-proof.', 'Note: [U+XXXX] = a character this PDF cannot draw. The HTML report shows the real text.', 'Page 1 of 2 - ForensicsRE case report']
+
+======================================================================
+FAIL: test_new_note_wording (test_stage3f1_report_text.PdfNoteTests.test_new_note_wording)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 172, in test_new_note_wording
+    self.assertEqual(mod.PLACEHOLDER_NOTE, NOTE)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Note[20 chars]cter this PDF cannot draw. The HTML report sho[13 chars]ext.' != 'Note[20 chars]cter shown as its code: one this PDF cannot dr[130 chars]raw.'
+- Note: [U+XXXX] = a character this PDF cannot draw. The HTML report shows the real text.
++ Note: [U+XXXX] = a character shown as its code: one this PDF cannot draw, or one coded on purpose (see "Limits of this report"). The HTML report shows the real text of the characters this PDF cannot draw.
+
+
+======================================================================
+FAIL: test_pdf_date_of_a_naive_time_is_none (test_stage3f1_report_text.ReportTimeTests.test_pdf_date_of_a_naive_time_is_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 228, in test_pdf_date_of_a_naive_time_is_none
+    self.assertIsNone(mod._pdf_date("2026-12-12T12:00:00"))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "D:20261212070000+00'00'" is not None
+
+======================================================================
+FAIL: test_pdf_refuses_a_naive_time (test_stage3f1_report_text.ReportTimeTests.test_pdf_refuses_a_naive_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 223, in test_pdf_refuses_a_naive_time
+    with self.assertRaises(honesty().HonestyError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: HonestyError not raised
+
+======================================================================
+FAIL: test_time_must_have_offset_zero (test_stage3f1_report_text.ReportTimeTests.test_time_must_have_offset_zero) (time='2026-12-12T12:00:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 218, in test_time_must_have_offset_zero
+    self.assertTrue(any(p["rule"] == "R6" and "+00:00" in p["text"] for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_time_must_have_offset_zero (test_stage3f1_report_text.ReportTimeTests.test_time_must_have_offset_zero) (time='2026-12-12T17:00:00+05:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 218, in test_time_must_have_offset_zero
+    self.assertTrue(any(p["rule"] == "R6" and "+00:00" in p["text"] for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_time_must_have_offset_zero (test_stage3f1_report_text.ReportTimeTests.test_time_must_have_offset_zero) (time='2026-12-12T12:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 218, in test_time_must_have_offset_zero
+    self.assertTrue(any(p["rule"] == "R6" and "+00:00" in p["text"] for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_time_must_have_offset_zero (test_stage3f1_report_text.ReportTimeTests.test_time_must_have_offset_zero) (time='12 December')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 218, in test_time_must_have_offset_zero
+    self.assertTrue(any(p["rule"] == "R6" and "+00:00" in p["text"] for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_time_must_have_offset_zero (test_stage3f1_report_text.ReportTimeTests.test_time_must_have_offset_zero) (time='2026-12-12T12:00:00-00:30')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 218, in test_time_must_have_offset_zero
+    self.assertTrue(any(p["rule"] == "R6" and "+00:00" in p["text"] for p in problems), problems)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_long_error_message_gets_a_visible_marker (test_stage3f1_report_text.ShortenedTests.test_long_error_message_gets_a_visible_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_stage3f1_report_text.py", line 194, in test_long_error_message_gets_a_visible_marker
+    self.assertTrue(after["text"].startswith('" [shortened]'), after["text"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ".
+
+----------------------------------------------------------------------
+Ran 570 tests in 36.455s
+
+FAILED (failures=21, errors=8)

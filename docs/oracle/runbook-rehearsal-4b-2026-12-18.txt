@@ -1,0 +1,114 @@
+===== Scenario 4b
+--- step 1 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py init --case-id DEMO-P4Xr --examiner "Your name" --title "Program, file and stick" --authorized
+Case DEMO-P4Xr created at D:\ForensicsRE\cases\DEMO-P4Xr
+Authorization recorded in the custody log.
+
+--- step 2 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py evidence add lab\demo\windows\prefetch\NOTEPAD.EXE-C5670914.pf --case DEMO-P4Xr
+E001 added: D:\ForensicsRE\lab\demo\windows\prefetch\NOTEPAD.EXE-C5670914.pf
+  size   11750 bytes
+  sha256 5f6cc747b5a63696bd5ae2ae6e8129faaa6c43f8f9278f3c9673ba6211e68006
+  md5    1aec0a44ea77267a45ebf5f21a869b2e
+
+--- step 3 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py analyze --case DEMO-P4Xr --evidence E001 --addon windows_activity
+Analyzing E001 with Windows Activity v0.3.0 (static: the file is read, never run)...
+
+Windows recorded runs of a program: NOTEPAD.EXE, 5 runs, last 2026-12-18 10:03:10 UTC
+  touched at a start: \VOLUME{0000000000000000-1234abcd}\FORENSICSRE\DOCS\GAPS.MD
+  touched at a start: \VOLUME{01dd8e8716de3a93-0fedcba9}\USERS\LABUSER\DESKTOP\TEST.TXT
+  volume serial 1234-ABCD
+  volume serial 0FED-CBA9
+A Prefetch file does not say who started the program or what was done in it.
+
+Findings saved: F0001
+Full report:    D:\ForensicsRE\cases\DEMO-P4Xr\work\E001-windows_activity-001.json
+
+--- step 4 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py finding show --case DEMO-P4Xr F0001
+Id:           F0001
+Title:        Windows recorded runs of a program: NOTEPAD.EXE, 5 runs, last 2026-12-18 10:03:10 UTC
+Severity:     info
+Confidence:   high
+Source:       windows_activity
+Evidence:     E001
+Location:     D:\ForensicsRE\lab\demo\windows\prefetch\NOTEPAD.EXE-C5670914.pf
+Event time:   2026-12-18T10:03:10+00:00
+Recorded:     2026-12-17T21:57:44+00:00
+Tags:         prefetch, program-run
+
+Detail:
+Program: \VOLUME{01dd8e8716de3a93-0fedcba9}\WINDOWS\SYSTEM32\NOTEPAD.EXE
+Run count: 5; path hash in the file: C5670914; Prefetch version: 30
+Stored run times (Windows keeps up to 8): 2026-12-18 10:03:10 UTC, 2026-12-18 10:00:35 UTC, 2026-12-18 10:00:24 UTC, 2026-12-18 10:00:17 UTC, 2026-12-18 10:00:04 UTC
+Volume: serial 1234-ABCD, created not stored, \VOLUME{0000000000000000-1234abcd}
+Volume: serial 0FED-CBA9, created 2026-12-18 00:31:14 UTC, \VOLUME{01dd8e8716de3a93-0fedcba9}
+Files in user folders or on another volume that were touched at a start (without AppData and Windows' own desktop.ini files):
+  \VOLUME{0000000000000000-1234abcd}\FORENSICSRE\DOCS\GAPS.MD
+  \VOLUME{01dd8e8716de3a93-0fedcba9}\USERS\LABUSER\DESKTOP\TEST.TXT
+78 file names in all (work file). The list does not say at which start a file was touched.
+
+Not checked:
+  - who started the program: a Prefetch file does not name a person
+  - what was done in the program, and whether a listed file was read, changed or only looked up
+  - runs that Windows did not record: the file is written some seconds after a start, and recording can be switched off
+  - whether the program file is the one of that name; it was not examined here
+  - whether the computer's clock was right; all times come from that clock
+
+--- step 5 (0.3 s; runbook: 0.4 s): ok
+$ py -3.14 run.py evidence add lab\demo\windows\recent\GAPS.md.lnk --case DEMO-P4Xr
+E002 added: D:\ForensicsRE\lab\demo\windows\recent\GAPS.md.lnk
+  size   514 bytes
+  sha256 1e1cbd6a318581ef145f7b7f19717de991aa24ada393dec5bb71c2564359878b
+  md5    40805f25ab36891475f478827fa7227c
+
+--- step 6 (0.4 s; runbook: 0.5 s): ok
+$ py -3.14 run.py analyze --case DEMO-P4Xr --evidence E002 --addon windows_activity
+Analyzing E002 with Windows Activity v0.3.0 (static: the file is read, never run)...
+
+Shortcut points to a file: E:\forensicsre\docs\GAPS.md, removable drive LABSTICK, volume serial 1234-ABCD
+  target modified 2026-12-16 18:25:21 UTC, 127327 bytes
+The shortcut itself does not say when or by whom it was used.
+
+Findings saved: F0002
+Full report:    D:\ForensicsRE\cases\DEMO-P4Xr\work\E002-windows_activity-001.json
+
+--- step 7 (0.3 s; runbook: 0.4 s): ok
+$ py -3.14 run.py finding show --case DEMO-P4Xr F0002
+Id:           F0002
+Title:        Shortcut points to a file: E:\forensicsre\docs\GAPS.md, removable drive LABSTICK, volume serial 1234-ABCD
+Severity:     low
+Confidence:   high
+Source:       windows_activity
+Evidence:     E002
+Location:     D:\ForensicsRE\lab\demo\windows\recent\GAPS.md.lnk
+Event time:   not known
+Recorded:     2026-12-17T21:57:45+00:00
+Tags:         shortcut, removable-drive
+
+Detail:
+Target: E:\forensicsre\docs\GAPS.md
+Drive: removable; label: LABSTICK; volume serial: 1234-ABCD
+Target size: 127327 bytes
+Target created: 2026-12-17 02:06:32 UTC; modified: 2026-12-16 18:25:21 UTC; accessed: 2026-12-16 18:25:20 UTC
+Working folder: E:\forensicsre\docs
+
+Not checked:
+  - when the shortcut was made or used: that is in the file dates of the shortcut, not inside it
+  - who made it, and whether the target was opened; shortcuts in the folder Recent are normally made when a file is opened
+  - whether the target still exists or was changed since
+  - whether the computer's clock was right; the dates are those of the target when the shortcut was last written
+
+--- step 8 (0.4 s; runbook: 0.4 s): ok
+$ py -3.14 run.py evidence verify --case DEMO-P4Xr
+E001  OK        fingerprints match
+E002  OK        fingerprints match
+
+--- step 9 (0.3 s; runbook: 0.3 s): ok
+$ py -3.14 run.py custody verify --case DEMO-P4Xr
+OK: chain intact (10 entries)
+Final fingerprint of the log: 9b4b4725d8bd6177cf1c409620094df005f791b7a597d4e5403ff774fc1ba208
+
+Scenario 4b: 9 of 9 steps matched, total 3 s
+

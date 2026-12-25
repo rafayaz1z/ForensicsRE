@@ -1,0 +1,15 @@
+va-04 (2026-12-19): installed packages of the lab VM (Ubuntu 26.04.1, kernel 7.0.0-48-generic) against Canonical's lists of 2026-12-18.
+Second source: OpenSCAP 1.4.3 (oscap oval eval) in the VM with the same list (lab/oracle_installed.py). First run: 28 CVE entries only OpenSCAP had:
+packages that came with OpenSCAP itself (package list saved again) and names that other packages provide (perl holds libjson-pp-perl; added).
+
+850 entries, 1798 packages, 1 s, fits 22, with a repaired version 22, not decided 3
+OpenSCAP: 851 definitions, 22 true; equal lists: True
+ only ours: [] 
+ only OpenSCAP: []
+25059 entries, 1798 packages, 8 s, fits 3607, with a repaired version 96, not decided 0
+OpenSCAP: 25060 definitions, 3607 true; equal lists: True
+ only ours: [] 
+ only OpenSCAP: []
+
+Version order against dpkg --compare-versions in the VM: 1988 of 1988 pairs equal (600 random pairs, 1,400 small changes; 12 refused by dpkg left out).
+The notices (usn) are about repaired packages only. The CVE list also has entries "might be affected and may need fixing" without a repaired version.

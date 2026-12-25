@@ -1,0 +1,51 @@
+..FFF.
+======================================================================
+FAIL: test_header (tests.test_elf_kinds.MipsBigEndian.test_header)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_elf_kinds.py", line 23, in test_header
+    self.assertEqual((h["class"], h["endian"], h["machine"], h["type_name"]), ("ELF32", "big", 8, "EXEC"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('ELF32', 'big', 8, 'EXEC (executable)') != ('ELF32', 'big', 8, 'EXEC')
+
+First differing element 3:
+'EXEC (executable)'
+'EXEC'
+
+- ('ELF32', 'big', 8, 'EXEC (executable)')
+?                          -------------
+
++ ('ELF32', 'big', 8, 'EXEC')
+
+======================================================================
+FAIL: test_section_type_names_like_readelf (tests.test_elf_kinds.MipsBigEndian.test_section_type_names_like_readelf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_elf_kinds.py", line 28, in test_section_type_names_like_readelf
+    self.assertEqual(names[".MIPS.abiflags"], "MIPS_ABIFLAGS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '0x7000002a' != 'MIPS_ABIFLAGS'
+- 0x7000002a
++ MIPS_ABIFLAGS
+
+
+======================================================================
+FAIL: test_segment_type_names_like_readelf (tests.test_elf_kinds.MipsBigEndian.test_segment_type_names_like_readelf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ForensicsRE\tests\test_elf_kinds.py", line 33, in test_segment_type_names_like_readelf
+    self.assertEqual([s["type_name"] for s in self.r["segments"]][:2], ["ABIFLAGS", "REGINFO"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['0x70000003', '0x70000000'] != ['ABIFLAGS', 'REGINFO']
+
+First differing element 0:
+'0x70000003'
+'ABIFLAGS'
+
+- ['0x70000003', '0x70000000']
++ ['ABIFLAGS', 'REGINFO']
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+FAILED (failures=3)

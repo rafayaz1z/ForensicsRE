@@ -1,0 +1,16 @@
+{
+  "id": "web_activity",
+  "name": "Web Activity",
+  "description": "Browser history, downloads and search terms of Chrome and Edge (later: cookies, bookmarks)",
+  "level": "1-2",
+  "status": "partial",
+  "stage": 5,
+  "version": "0.1.0",
+  "entry": "analyze.py",
+  "note": "0.1.0 (2026-12-17): visits, downloads and search terms from a copy of the History file of Chrome or Edge, opened in memory only (gap G59). Not yet: cookies, bookmarks, cache, Firefox, History-wal, deleted entries",
+  "suggests_for": [
+    "windows_disk",
+    "browser_profile",
+    "browser_history"
+  ]
+}

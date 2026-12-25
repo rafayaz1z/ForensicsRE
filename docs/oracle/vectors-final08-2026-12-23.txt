@@ -1,0 +1,12 @@
+Pseudo-C of the last vector and floating-point forms; ARM reader (reva-final-08, gap G68), 2026-12-23
+Code: vectors_last.py, micromips_float.py, risc_last.py, neon_last.py and changes in the readers and helpers of forensicsre/engines/binary/. Lab: pseudo_last.c, oracle_pseudo_last.py, oracle_pseudo_neon.py.
+
+1. Rebuilt functions behave the same as the original (each compiled again and run with 1,500 inputs, Ubuntu VM, ARM under qemu 10.2.1):
+   ARM, last forms: 454 of 454 (AArch64 gcc -O2 and -O0 and clang, 134 each; ARM 32 bit and Thumb, 26 each). The older set: 4,510 of 4,510 still equal.
+   x86, last forms: 177 of 177. For 108 of them (XOP, AVX-512) the judge is plain C written after the manuals, because no processor here has them; 69 (3DNow!) ran under qemu.
+2. Reading of random words against GNU objdump:
+   AArch64: 224,661 the same, 0 different, 0 only ours, 15,558 only objdump. ARM 32 bit: 57,505 the same, 0 different, 0 only ours.
+   microMIPS floating point: POOL32F 126,311 and POOL32S 39,240 the same, 0 different.
+
+NOT done: memory tags, bfloat16, SME, 32-bit ARM numbers of half size, FP8 forms, coprocessor 2, DSP and MSA in microMIPS; SVE only in part (69.2 % of random words).
+Not compared: which bits a "not a number" holds; NaN and infinity in 3DNow!. XOP and AVX-512 were never run on a real processor.

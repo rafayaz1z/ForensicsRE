@@ -1,0 +1,11 @@
+{
+  "id": "threat_intelligence",
+  "name": "Threat Intelligence",
+  "description": "Looks up file hashes, IP addresses, domains and URLs at chosen outside sources and shows every source's answer",
+  "level": "2",
+  "status": "planned",
+  "stage": "3b",
+  "version": "0.0.0",
+  "suggests_for": [],
+  "note": "Design only, not built: one connector per source, every answer shown separately and never merged into one verdict; lookups off by default for each case and logged in custody; files never uploaded by default. Not found is an answer, not a clearance."
+}

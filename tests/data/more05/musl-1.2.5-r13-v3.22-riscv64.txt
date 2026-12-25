@@ -1,0 +1,310 @@
+10158 exit
+10178 main
+1030c _start
+10320 _start_c
+10344 cmp
+10354 run
+1037c opendir
+103b8 readdir
+10430 _init dummy
+10432 __init_ssp dummy1
+10434 __init_libc
+10576 __libc_start_init libc_start_init
+105ae libc_start_main_stage2
+105d8 __libc_start_main
+10612 ___errno_location __errno_location
+1061a __funcs_on_exit _fini dummy
+1061c __libc_exit_fini libc_exit_fini
+10654 open
+106c6 __syscall_ret
+106ea ptrace
+10734 allzerop
+10738 calloc
+107de __simple_malloc
+109ea __libc_malloc
+109ee default_malloc malloc
+109f2 pow
+10f28 fabs
+10f2e dummy
+10f30 __mmap mmap
+10fb4 accept
+10fda bind
+10ffc listen
+1101c system
+111a6 waitpid
+111cc tre_compare_lit
+111d8 tre_purge_regset
+11202 tre_make_trans
+11440 tre_ast_to_tnfa
+114f6 tre_stack_push
+1155e tre_match_empty
+1166e tre_new_lit
+116ca tre_set_union
+118d0 tre_ast_new_literal
+11934 tre_add_tag_left
+119c2 tre_add_tag_right
+11a50 tre_ast_new_iter
+11acc tre_ast_new_catenation.part.0
+11b2c tre_ast_new_union.part.0
+11b8e tre_copy_ast
+11e4a parse_bracket
+12228 parse_atom
+125c8 tre_add_tags
+131ca regfree
+132c0 regcomp
+143a4 tre_tag_order
+143da tre_fill_pmatch
+144fa tre_neg_char_classes_match
+14556 regexec
+155cc __tre_mem_new_impl
+155f6 __tre_mem_destroy
+15622 __tre_mem_alloc_impl
+156ec kill
+15704 __get_handler_set
+1570e __libc_sigaction
+1583a __sigaction sigaction
+158ba sigaddset
+158f2 sigemptyset
+158fa sigprocmask
+1591c __unlist_locked_file dummy
+1591e fclose
+159b6 fflush fflush_unlocked
+15ab8 fgets fgets_unlocked
+15bee fopen
+15c86 __ofl_lock
+15c9c __ofl_unlock
+15ca4 puts
+15d44 __isoc99_sscanf sscanf
+15d66 string_read
+15dcc __isoc99_vsscanf vsscanf
+15e10 wrapper_cmp
+15e12 qsort
+15e20 memchr
+15ec2 memcpy
+1626c memset
+1632e strchr
+16352 __strchrnul strchrnul
+163ec strlen
+16446 strncmp
+16478 strnlen
+1649e twoway_strstr
+166ca strstr
+1681c __lock
+168f0 __unlock
+1694a __syscall_cp_c sccp
+1695e __syscall_cp
+16962 __acquire_ptc __dl_thread_cleanup __do_orphaned_stdio_locks __membarrier_init __pthread_tsd_run_dtors __release_ptc dummy_0
+16964 __tl_lock
+169b8 __tl_unlock
+169fe __tl_sync
+16a4a __pthread_exit pthread_exit
+16bfc start
+16c62 start_c11
+16c70 __do_cleanup_push
+16c7e __do_cleanup_pop
+16c88 __pthread_create pthread_create
+170b6 dummy1
+170b8 __pthread_timedjoin_np pthread_timedjoin_np
+17194 __pthread_join pthread_join
+1719a __pthread_tryjoin_np pthread_tryjoin_np
+171ac __pthread_setcancelstate pthread_setcancelstate
+171d0 pthread_sigmask
+171fc __testcancel dummy
+171fe __pthread_testcancel pthread_testcancel
+17202 __unmapself
+17212 __clone
+1723a __vm_wait
+1726a __vm_lock
+1728c __vm_unlock
+172e6 localtime
+172ec __localtime_r localtime_r
+17354 week_num.isra.0
+17536 __strftime_l strftime_l
+177d6 __strftime_fmt_1
+17c7e strftime
+17c88 time
+17ca6 iswalnum
+17cc6 __iswalnum_l iswalnum_l
+17cca iswalpha
+17d12 __iswalpha_l iswalpha_l
+17d16 iswctype
+17d5a wctype
+17da0 __iswctype_l iswctype_l
+17da4 __wctype_l wctype_l
+17da8 iswgraph
+17dcc __iswgraph_l iswgraph_l
+17dd0 iswlower
+17dea __iswlower_l iswlower_l
+17dee iswprint
+17e54 __iswprint_l iswprint_l
+17e58 iswpunct
+17e92 __iswpunct_l iswpunct_l
+17e96 iswspace
+17eb8 __iswspace_l iswspace_l
+17ebc iswupper
+17ed6 __iswupper_l iswupper_l
+17eda iswxdigit
+17ef6 __iswxdigit_l iswxdigit_l
+17efa casemap
+1802a towlower
+18030 towupper
+18036 __towupper_l towupper_l
+1803a __towlower_l towlower_l
+1803e __init_tp
+18092 __copy_tls
+1811e __init_tls static_init_tls
+18242 _Exit
+18258 __nl_langinfo_l nl_langinfo_l
+18332 __nl_langinfo nl_langinfo
+1833c free
+1833e get_meta
+183f8 nontrivial_free
+186f2 __libc_free
+187b8 __malloc_atfork
+187dc __malloc_alloc_meta
+189e2 alloc_slot
+1912c __libc_malloc_impl
+194b6 __malloc_allzerop
+195b2 realloc
+195b6 __math_invalid
+195c0 __math_oflow
+195ca __math_uflow
+195d4 __math_xflow
+195ec __mprotect mprotect
+1961a dummy
+1961c __munmap munmap
+19648 mbtowc
+1973a child
+199f2 posix_spawn
+19b46 posix_spawnattr_destroy
+19b4a posix_spawnattr_init
+19b60 posix_spawnattr_setflags
+19b72 posix_spawnattr_setsigdefault
+19b9c posix_spawnattr_setsigmask
+19bc8 __block_all_sigs
+19be0 __block_app_sigs
+19bf8 __restore_sigs
+19c0a sigismember
+19c22 __fdopen fdopen
+19d50 __fmodeflags
+19dce __lockfile
+19e66 __unlockfile
+19eb2 __overflow
+19f10 __aio_close dummy
+19f12 __stdio_close
+19f30 __stdio_read
+19fcc __stdio_seek
+19fd2 __stdio_write
+1a086 __stdout_write
+1a0ca __towrite
+1a102 __towrite_needs_stdio_exit
+1a106 __uflow
+1a136 fputs fputs_unlocked
+1a16c __fwritex
+1a21a fwrite fwrite_unlocked
+1a290 __ofl_add
+1a2b4 snprintf
+1a2d4 arg_n
+1a2fa __isoc99_vfscanf vfscanf
+1ad04 sn_write
+1ad94 vsnprintf
+1adf0 cycle
+1ae6c sift
+1af5a trinkle
+1b162 __qsort_r qsort_r
+1b478 __strtoull_internal strtoull
+1b4ce __strtoll_internal strtoll
+1b526 __strtoul_internal strtoul
+1b57c __strtol_internal strtol
+1b5d4 __strtoimax_internal strtoimax
+1b5d8 __strtoumax_internal strtoumax
+1b5dc memcmp
+1b602 strcmp
+1b620 wcschr
+1b64c wcslen
+1b65e __timedwait_cp
+1b742 __timedwait
+1b78c __wait
+1b836 __set_thread_area
+1b83c __secs_to_tm
+1bad4 __tm_to_secs
+1bb66 getoff
+1bc56 getrule
+1bd64 getname
+1bdf0 rule_to_secs
+1bf18 do_tzset
+1c494 __secs_to_zone
+1c8d6 __tzset tzset
+1c8f2 __tm_to_tzname
+1c95a __year_to_secs
+1ca7e __clock_gettime clock_gettime
+1cac4 _exit
+1cacc dummy
+1cace close
+1cb02 __lseek lseek
+1cb0e pipe2
+1cba8 read
+1cbca iswblank
+1cbce __iswblank_l iswblank_l
+1cbd2 iswcntrl
+1cc04 __iswcntrl_l iswcntrl_l
+1cc08 getenv
+1cc74 scanexp
+1cdfc decfloat
+1d8aa __floatscan
+1e292 __intscan
+1e726 __shlim
+1e744 __shgetc
+1e7b0 __lctrans_impl dummy
+1e7b2 __lctrans
+1e7b6 __lctrans_cur
+1e7c2 __libc_realloc
+1eb12 copysignl
+1eb2a fabsl
+1eb3c fmodl
+1ed44 scalbn
+1edb4 scalbnl
+1ee94 dummy
+1ee96 __mremap mremap
+1eeee mbrtowc
+1efda mbsinit
+1efe8 execve
+1f000 close_file
+1f04c __stdio_exit __stdio_exit_needed
+1f086 __toread
+1f0e0 __toread_needs_stdio_exit
+1f0e4 pop_arg
+1f1aa pad.part.0
+1f222 fmt_fp
+20066 printf_core
+20966 vfprintf
+20a90 __map_file
+20b04 __month_to_secs
+20b28 pipe
+20b42 isblank
+20b56 __isblank_l isblank_l
+20b5a __strerror_l strerror_l
+20b8c strerror
+20b96 __fpclassifyl
+20bc2 __signbitl
+20bc8 frexpl frexpl.localalias
+20c4c wctomb
+20c64 __fstat fstat
+20c88 __fstatat fstatat
+20dbe __procfdname
+20eb0 wcrtomb
+20fa4 __addtf3
+22040 __divtf3
+22f1c __eqtf2 __netf2
+22ff0 __getf2 __gttf2
+230f4 __letf2 __lttf2
+231f8 __multf3
+23f30 __subtf3
+25104 __fixtfsi
+251f4 __fixunstfsi
+252b4 __floatsitf
+2534c __floatunsitf
+253d4 __extenddftf2
+2554c __trunctfsf2
+25a64 __trunctfdf2
+25fd8 __clzdi2

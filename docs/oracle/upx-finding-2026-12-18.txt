@@ -1,0 +1,29 @@
+UPX finding of the whole tool (run.py analyze path, programs_malware 0.7.0) against upx 4.2.4, Ubuntu VM, 2026-12-18.
+Made by lab/oracle_upx_finding.py. Order of the values: format, UPX header version, original size, method.
+Detection only: the tool does not unpack.
+
+files 24, as expected 24, different 0
+ok   elf32: expected no UPX finding, actual no UPX finding
+ok   elf64: expected no UPX finding, actual no UPX finding
+ok   pe32.exe: expected no UPX finding, actual no UPX finding
+ok   pe64.exe: expected no UPX finding, actual no UPX finding
+ok   upx--lzma-elf32: expected ['linux/i386', '14', '729456', 'LZMA'], actual ['linux/i386', '14', '729456', 'LZMA'], F0009 info
+ok   upx--lzma-elf64: expected ['linux/amd64', '14', '816840', 'LZMA'], actual ['linux/amd64', '14', '816840', 'LZMA'], F0009 info
+ok   upx--lzma-pe32.exe: expected ['win32/pe', '13', '252328', 'LZMA'], actual ['win32/pe', '13', '252328', 'LZMA'], F0011 info
+ok   upx--lzma-pe64.exe: expected ['win64/pe', '13', '265785', 'LZMA'], actual ['win64/pe', '13', '265785', 'LZMA'], F0011 info
+ok   upx--nrv2b-elf32: expected ['linux/i386', '14', '729456', 'NRV2B'], actual ['linux/i386', '14', '729456', 'NRV2B'], F0009 info
+ok   upx--nrv2b-elf64: expected ['linux/amd64', '14', '816840', 'NRV2B'], actual ['linux/amd64', '14', '816840', 'NRV2B'], F0009 info
+ok   upx--nrv2b-pe32.exe: expected ['win32/pe', '13', '252328', 'NRV2B'], actual ['win32/pe', '13', '252328', 'NRV2B'], F0011 info
+ok   upx--nrv2b-pe64.exe: expected ['win64/pe', '13', '265785', 'NRV2B'], actual ['win64/pe', '13', '265785', 'NRV2B'], F0011 info
+ok   upx--nrv2d-elf32: expected ['linux/i386', '14', '729456', 'NRV2D'], actual ['linux/i386', '14', '729456', 'NRV2D'], F0009 info
+ok   upx--nrv2d-elf64: expected ['linux/amd64', '14', '816840', 'NRV2D'], actual ['linux/amd64', '14', '816840', 'NRV2D'], F0009 info
+ok   upx--nrv2d-pe32.exe: expected ['win32/pe', '13', '252328', 'NRV2D'], actual ['win32/pe', '13', '252328', 'NRV2D'], F0011 info
+ok   upx--nrv2d-pe64.exe: expected ['win64/pe', '13', '265785', 'NRV2D'], actual ['win64/pe', '13', '265785', 'NRV2D'], F0011 info
+ok   upx--nrv2e-elf32: expected ['linux/i386', '14', '729456', 'NRV2E'], actual ['linux/i386', '14', '729456', 'NRV2E'], F0009 info
+ok   upx--nrv2e-elf64: expected ['linux/amd64', '14', '816840', 'NRV2E'], actual ['linux/amd64', '14', '816840', 'NRV2E'], F0009 info
+ok   upx--nrv2e-pe32.exe: expected ['win32/pe', '13', '252328', 'NRV2E'], actual ['win32/pe', '13', '252328', 'NRV2E'], F0011 info
+ok   upx--nrv2e-pe64.exe: expected ['win64/pe', '13', '265785', 'NRV2E'], actual ['win64/pe', '13', '265785', 'NRV2E'], F0011 info
+ok   upx-best-pe64.exe: expected ['win64/pe', '13', '265785', '(not known)'], actual ['win64/pe', '13', '265785', 'NRV2B'], F0011 info
+ok   restored-by-upx-d-pe64.exe: expected no UPX finding, actual no UPX finding
+ok   ls: expected no UPX finding, actual no UPX finding
+ok   upx: expected no UPX finding, actual no UPX finding

@@ -1,0 +1,15 @@
+re-23 (2026-12-19): packages around other files, our reader against the tools' own (lab/oracle_packages.py, Ubuntu VM).
+hello: our 3-line Python program, PyInstaller 6.22.3; hello-win.exe: the same package behind PyInstaller's own start program for Windows.
+The extra entry on our side is a start option, which PyInstaller's reader keeps in another list.
+
+hello b'\x7fE' Python 3.14 entries 32/31, same content 31, module names equal: True 131 []
+hello-win.exe b'MZ' Python 3.14 entries 32/31, same content 31, module names equal: True 131 []
+gzexe True
+makeself gzip names equal: True content equal: True 
+makeself xz names equal: True content equal: True 
+makeself nocomp names equal: True content equal: True 
+NSIS NSIS its header stands at byte 119296
+
+False alarm scan on the owner's PC (read only): 1,520 ordinary .exe files of System32 and Program Files: 4 recognised, all right by their names
+and folders: 2 Microsoft vc_redist (WiX), the uninstaller of Npcap (NSIS), an Intel updater service (PyInstaller, Python 3.14).
+Not seen on a real sample: Inno Setup, AutoIt. Python code inside was listed and its texts read; it was not decompiled.

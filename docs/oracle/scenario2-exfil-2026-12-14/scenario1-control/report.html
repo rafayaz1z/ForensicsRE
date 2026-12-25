@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForensicsRE case report</title>
+<style>
+body { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;
+       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }
+h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }
+h2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }
+h3 { font-size: 1.05em; margin-bottom: .2em; }
+h1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }
+p { margin: .25em 0; white-space: pre-wrap; }
+section.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }
+section.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }
+@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<section class="header">
+<h1>ForensicsRE case report</h1>
+<p>Tool: ForensicsRE 0.1.0</p>
+<p>Packs: capabilities-core 0.5.0, starter-guides 0.3.1</p>
+<p>Report time: 2026-12-14T18:22:32+00:00</p>
+<p>Report R0001</p>
+</section>
+</header>
+<main>
+<section class="case">
+<h2>Case</h2>
+<p>Case name: Demo scenario 1: insider cover-up</p>
+<p>Case ID: DEMO-A</p>
+<p>Examiner: Lab run (Claude Code)</p>
+<p>Case created: 2026-12-14T18:22:09+00:00</p>
+<p>Case folder: local path left out for sharing</p>
+<p>Authorization: confirmed by the examiner at 2026-12-14T18:22:09+00:00.</p>
+<p>Statement: I confirm that I am authorized to examine this evidence, and that I will use this tool only on systems and data I own or have written permission to examine.</p>
+</section>
+<section class="summary">
+<h2>Summary</h2>
+<p>2 evidence items, 18 findings (critical 0, high 0, medium 0, low 5, info 13), 0 warnings.</p>
+<p>Custody log: chain intact.</p>
+<p>Evidence E001: fingerprint unchanged since it was registered; 10 findings.</p>
+<p>Evidence E002: fingerprint unchanged since it was registered; 7 findings.</p>
+<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>
+</section>
+<section class="evidence">
+<h2>Evidence</h2>
+</section>
+<section class="evidence">
+<h3>Evidence E001</h3>
+<p>File name: scenario1.img</p>
+<p>Note: scenario 1 image built by lab/demo, synthetic</p>
+<p>Size: 2147483648 bytes. Registered: 2026-12-14T18:22:15+00:00.</p>
+<p>SHA-256: 3a3323bcce89948d57c21da08a2e307d712d68cf2cc972374b5b2d4751b8c761</p>
+<p>MD5: bb2667371a1aabc280caa71c0449db0f</p>
+<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>
+<p>Attention (finding F0001): low. These are warning signs to review, not proof.</p>
+</section>
+<section class="evidence">
+<h3>Evidence E002</h3>
+<p>File name: V1-0048.bin</p>
+<p>Note: site_photo.jpg extracted by the disk analysis of E001</p>
+<p>Size: 431 bytes. Registered: 2026-12-14T18:22:24+00:00.</p>
+<p>SHA-256: 67717fccee87a1a37e10e5b56b6aa5d756d2b470facb1e4dcbf15e8ffd3a374b</p>
+<p>MD5: f0276be3783e89935b338263ed2f9756</p>
+<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>
+<p>Attention (finding F0010): low. These are warning signs to review, not proof.</p>
+</section>
+<section class="findings">
+<h2>Findings in detail</h2>
+</section>
+<section class="finding">
+<h3>Unusual time stamps: 42 entries (partition MBR 2)</h3>
+<p>F0004 · Severity: low · Source: disk</p>
+<p>Each line states what the time fields show. A modification time before the creation time also happens when Windows copies a file (the copy keeps the modification time and gets a new creation time); a time after the analysis can come from a wrong clock. FAT cannot store a date before 1980.
+  &quot;/Falcon/falcon_costs_01.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/misc_5.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/old_notes_2.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_04.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/backup_8.pdf&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/x11.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/tmp_14.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_07.zip&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_10.pdf&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_13.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_16.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_17.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_19.zip&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_20.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_22.pdf&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_23.zip&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_25.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_26.pdf&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_28.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_29.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_31.zip&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_32.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_33.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_34.pdf&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_35.zip&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_36.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_37.csv&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_38.pdf&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_39.zip&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_40.txt&quot;: modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/?ALCON~1.PDF&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_08.txt&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_09.csv&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_11.zip&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_12.txt&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_14.pdf&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_15.zip&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_18.pdf&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_costs_21.csv&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_design_24.txt&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_archive_27.zip&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58
+  &quot;/Falcon/falcon_report_30.pdf&quot; (deleted): modified 2026-12-14 18:21:56 is before created 2026-12-14 18:21:58</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>the clock of the computer that wrote them</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_time_anomaly, timestamps</p>
+</section>
+<section class="finding">
+<h3>$STANDARD_INFORMATION and $FILE_NAME times disagree: 21 records (partition MBR 1)</h3>
+<p>F0006 · Severity: low · Source: disk</p>
+<p>NTFS keeps times in two places. Programs can set the $STANDARD_INFORMATION times directly; the $FILE_NAME times are normally set by the system. Earlier $STANDARD_INFORMATION times, or times with a zero fraction of a second, are an indicator worth a look. They also happen in ordinary use (files copied or unpacked with their original times, file systems that store whole seconds), so they show what the record holds, not what a person did:
+  record 1 &quot;/$MFTMirr&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 2 &quot;/$LogFile&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 3 &quot;/$Volume&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 4 &quot;/$AttrDef&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 6 &quot;/$Bitmap&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 7 &quot;/$Boot&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 8 &quot;/$BadClus&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 9 &quot;/$Secure&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 10 &quot;/$UpCase&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 11 &quot;/$Extend&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 24 &quot;/$Extend/$Quota&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 25 &quot;/$Extend/$ObjId&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 26 &quot;/$Extend/$Reparse&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 66 &quot;/Projects/Falcon/falcon_costs_01.csv&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8545685 UTC
+  record 69 &quot;/Projects/Falcon/falcon_design_04.txt&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8560985 UTC
+  record 72 &quot;/Projects/Falcon/falcon_archive_07.zip&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8572790 UTC
+  record 75 &quot;/Projects/Falcon/falcon_report_10.pdf&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8583163 UTC
+  record 78 &quot;/Projects/Falcon/falcon_costs_13.csv&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8593038 UTC
+  record 81 &quot;/Projects/Falcon/falcon_design_16.txt&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8603404 UTC
+  record 84 &quot;/Projects/Falcon/falcon_archive_19.zip&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8613409 UTC
+  record 87 &quot;/Projects/Falcon/falcon_report_22.pdf&quot;: $STANDARD_INFORMATION modified 2025-03-04 10:00:00.0000000 UTC is earlier than $FILE_NAME modified 2026-12-14 18:21:56.8625385 UTC</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>$UsnJrnl and $LogFile entries that would show when the times were written</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>Tags: disk, ntfs, ntfs_si_fn_times, timestamps</p>
+</section>
+<section class="finding">
+<h3>Possible exfiltration traces: 7 archives in a staging place, deleted or carved</h3>
+<p>F0008 · Severity: low · Source: disk</p>
+<p>Possible signs that data was gathered and sent away. This is not proof: archives, temporary folders and upload commands have many ordinary uses, and nothing here shows that data left the computer.
+Archives:
+  /Projects/Falcon/falcon_archive_39.zip (V1): zip, deleted, by name
+  /Falcon/falcon_archive_11.zip (V2): zip, 3,154 bytes, deleted, by name
+  /Falcon/falcon_archive_15.zip (V2): zip, 3,154 bytes, deleted, by name
+  /Falcon/falcon_archive_27.zip (V2): zip, 3,154 bytes, deleted, by name
+  carved at byte 1,470,316,544: zip, 3,154 bytes, carved
+  carved at byte 1,470,365,696: zip, 3,154 bytes, carved
+  carved at byte 1,470,414,848: zip, 3,154 bytes, carved</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: low</p>
+<p>Not checked:</p>
+<p>only files whose content was extracted were read for lines, and only their first 64 KiB</p>
+<p>deleted archives are judged by their name only; their content was not read</p>
+<p>the tool list is fixed (curl, rclone, scp, sftp, ftp, the word upload); other tools, cloud sync clients, browsers and e-mail are not checked</p>
+<p>whether anything actually left the computer (no network recording, no logs of the receiving side)</p>
+<p>archives in ordinary folders are not listed, even if they were copied away</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>Tags: disk, exfiltration, possible_exfiltration</p>
+</section>
+<section class="finding">
+<h3>Disk image summary: MBR, 2 partitions</h3>
+<p>F0001 · Severity: info · Source: disk</p>
+<p>Disk image: MBR, 2 partitions.
+Size: 2,147,483,648 bytes (4,194,304 sectors of 512 bytes).
+MBR boot signature: present; disk signature 96a9d438
+Partitions:
+  MBR 1: sectors 2048 to 2869247 (1,400.0 MiB), type 0x07 (NTFS / exFAT / HPFS)
+  MBR 2: sectors 2869248 to 4098047 (600.0 MiB), type 0x0C (FAT32 (LBA))
+Unpartitioned space of 1 MiB or more:
+  sectors 4098048 to 4194303 (47.0 MiB)
+Carving: 6 possible files in 12 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 2: FAT32, label &quot;USBSTICK&quot;, serial 3C4B-AE95; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (153258 free in the FAT that was read).
+  Files 30, folders 1, deleted entries 12, extracted 30; FAT copies: same.
+NTFS volume in partition MBR 1: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 6648DC0F1265C5AA.
+  MFT records read: 108 (the first 108 only); MFT data runs: 1; not in use with a name 2; fixup errors 0.
+  Folder paths (from $FILE_NAME parent references): 59 of 59 named records have a full path; the others list the reason in the work file (parent not read, reused or not a folder).
+  File contents ($DATA): 50 of 50 files read and hashed (deleted 2, with holes or uninitialized parts read as zeros 0); not read: compressed 0, encrypted 0, other 0; named streams not read 3; extracted 48.
+Exfiltration-traces check (extracted files, deleted names, carved files): 0 log or script files read; 7 archives and 0 lines; see the finding &quot;Possible exfiltration traces&quot;.
+Encrypted-file check (extracted files only): 59 checked, 19 under 512 bytes, 0 not extracted; high entropy without a known file header 0; known formats with high entropy 1; possible ransom notes 0; signs not enough for a finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: low</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)</p>
+<p>only 512-byte sectors are read; 4,096-byte-sector tables are only noticed</p>
+<p>the image was not compared with the original disk (only the image file was read)</p>
+<p>filesystems other than FAT, NTFS and ext2/3/4 were not read (exFAT and others later)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)</p>
+<p>times are FAT local times without a time zone; they were not compared with any other source</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>file contents: compressed and encrypted $DATA were not read, alternate data streams (named streams) were counted, not read; files whose $DATA continues in MFT records that were not read have no hash</p>
+<p>deleted files were hashed from the clusters their record still names; those clusters may have been reused, and free space was not compared with $Bitmap</p>
+<p>NTFS times are UTC; they were not compared with any other source</p>
+<p>Tags: summary, disk_image, disk, attention:low, limits-changed</p>
+</section>
+<section class="finding">
+<h3>Unpartitioned space: 47.0 MiB at sectors 4098048 to 4194303</h3>
+<p>F0002 · Severity: info · Source: disk</p>
+<p>No partition in the table covers this space. It can be empty, left over from a deleted or resized partition, or used outside any partition. It was not searched.</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the contents of this space</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>Tags: disk, unallocated_gap</p>
+</section>
+<section class="finding">
+<h3>Deleted directory entries: 12 (8 with a recovery guess) (partition MBR 2)</h3>
+<p>F0003 · Severity: info · Source: disk</p>
+<p>Entries whose first byte is 0xE5 (marked deleted). The first character of a deleted short name is lost and shown as &#x27;?&#x27;. A recovery guess assumes the file&#x27;s clusters were one after another from its first cluster and are still unallocated; its confidence is low: the data may be overwritten or the file may have been fragmented. Recovery guesses were not extracted.
+  &quot;/Falcon/?ALCON~1.PDF&quot;: 474 bytes, first cluster 5, modified 2026-12-14 18:21:56, recovery not possible
+  &quot;/Falcon/falcon_design_08.txt&quot;: 2744 bytes, first cluster 11, modified 2026-12-14 18:21:56, recovery not possible
+  &quot;/Falcon/falcon_costs_09.csv&quot;: 1817 bytes, first cluster 12, modified 2026-12-14 18:21:56, recovery possible (confidence low)
+  &quot;/Falcon/falcon_archive_11.zip&quot;: 3154 bytes, first cluster 14, modified 2026-12-14 18:21:56, recovery not possible
+  &quot;/Falcon/falcon_design_12.txt&quot;: 2752 bytes, first cluster 15, modified 2026-12-14 18:21:56, recovery possible (confidence low)
+  &quot;/Falcon/falcon_report_14.pdf&quot;: 475 bytes, first cluster 17, modified 2026-12-14 18:21:56, recovery not possible
+  &quot;/Falcon/falcon_archive_15.zip&quot;: 3154 bytes, first cluster 18, modified 2026-12-14 18:21:56, recovery possible (confidence low)
+  &quot;/Falcon/falcon_report_18.pdf&quot;: 475 bytes, first cluster 21, modified 2026-12-14 18:21:56, recovery possible (confidence low)
+  &quot;/Falcon/falcon_costs_21.csv&quot;: 1816 bytes, first cluster 24, modified 2026-12-14 18:21:56, recovery possible (confidence low)
+  &quot;/Falcon/falcon_design_24.txt&quot;: 2752 bytes, first cluster 27, modified 2026-12-14 18:21:56, recovery possible (confidence low)
+  &quot;/Falcon/falcon_archive_27.zip&quot;: 3154 bytes, first cluster 30, modified 2026-12-14 18:21:56, recovery possible (confidence low)
+  &quot;/Falcon/falcon_report_30.pdf&quot;: 475 bytes, first cluster 33, modified 2026-12-14 18:21:56, recovery possible (confidence low)</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the content of deleted files (only the entries and the guess were read)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_deleted, deleted_files</p>
+</section>
+<section class="finding">
+<h3>Files extracted to the case work folder: 30 (partition MBR 2)</h3>
+<p>F0005 · Severity: info · Source: disk</p>
+<p>Each file was copied from the image (read only) into the case&#x27;s work folder under a generated name, with its SHA-256. Files whose cluster chain does not fit their size were not extracted:
+  &quot;/Falcon/falcon_costs_01.csv&quot; -&gt; E001-disk-001-files/V2-0001.bin (1825 bytes, SHA-256 c24b6204c2fc2fd3a5fc6608c27261439dda135aa597f8990134cfcd6f5b2b91)
+  &quot;/Falcon/misc_5.csv&quot; -&gt; E001-disk-001-files/V2-0002.bin (1828 bytes, SHA-256 282a51adec048f8b6208ba001da9dd348dc37bfd84697a37afc7242245a08a24)
+  &quot;/Falcon/old_notes_2.txt&quot; -&gt; E001-disk-001-files/V2-0003.bin (474 bytes, SHA-256 6d46ac37c16d5e19ed19cc9156a08e4663e3906f9ae749188c221b3b49fef160)
+  &quot;/Falcon/falcon_design_04.txt&quot; -&gt; E001-disk-001-files/V2-0004.bin (2744 bytes, SHA-256 6e2bfa28e785094231ecbce08b5fcc9cd02845aec7277ea3d3ce77c80040eb73)
+  &quot;/Falcon/backup_8.pdf&quot; -&gt; E001-disk-001-files/V2-0005.bin (2744 bytes, SHA-256 01d5fb4065400dd0a6ce3d216291e828f83c83d83abda9870fa68de852399b5a)
+  &quot;/Falcon/x11.txt&quot; -&gt; E001-disk-001-files/V2-0006.bin (3154 bytes, SHA-256 6ef0258cb2eec66a4a3946233f46d9fc38935eaf243e781f4c14c3909bfde7aa)
+  &quot;/Falcon/tmp_14.csv&quot; -&gt; E001-disk-001-files/V2-0007.bin (475 bytes, SHA-256 dd9245073db1a49726ba561da4f328c8d419efca2835dd8aa6605e98b0134897)
+  &quot;/Falcon/falcon_archive_07.zip&quot; -&gt; E001-disk-001-files/V2-0008.bin (3154 bytes, SHA-256 b1a78cfed06d581bc000a079b5f5d230b42bf350825ff27595bb742a4bcd6515)
+  &quot;/Falcon/falcon_report_10.pdf&quot; -&gt; E001-disk-001-files/V2-0009.bin (475 bytes, SHA-256 f4180bfce3ea636e5cee024a76430f0230081d22000da45f2fdc9e154aa73c0e)
+  &quot;/Falcon/falcon_costs_13.csv&quot; -&gt; E001-disk-001-files/V2-0010.bin (1833 bytes, SHA-256 03b5a633d11f7a85170048611cbd3a1a1b9d6bece4574ccc5c3be13691e66b1f)
+  &quot;/Falcon/falcon_design_16.txt&quot; -&gt; E001-disk-001-files/V2-0011.bin (2752 bytes, SHA-256 47ea6b2f678d2f4aef735c54169c87acb62c341f48a18adbb95b144facb8d881)
+  &quot;/Falcon/falcon_costs_17.csv&quot; -&gt; E001-disk-001-files/V2-0012.bin (1820 bytes, SHA-256 5dc1df450768acc0c57e35a9b56ee2bbb8cb04fbf9e8273fa73f2ff37353797f)
+  &quot;/Falcon/falcon_archive_19.zip&quot; -&gt; E001-disk-001-files/V2-0013.bin (3154 bytes, SHA-256 3fa44f802aa0a2d9f26137564af4f71388156ab56af416878d090daa88dcade9)
+  &quot;/Falcon/falcon_design_20.txt&quot; -&gt; E001-disk-001-files/V2-0014.bin (2752 bytes, SHA-256 07e6e8f7b0aebe6ebf960aeeac626355089acc57a86cb97302cfc6e0a0b48dad)
+  &quot;/Falcon/falcon_report_22.pdf&quot; -&gt; E001-disk-001-files/V2-0015.bin (475 bytes, SHA-256 5fd98034a5f3515ec5da6ff0f1f942f17424c7ba26d27b345e99cb1248bc5e17)
+  &quot;/Falcon/falcon_archive_23.zip&quot; -&gt; E001-disk-001-files/V2-0016.bin (3154 bytes, SHA-256 07cc4ea409c7e5c11361e36b2bce4523c19cd3469a2b9dada1a2dee849b281a1)
+  &quot;/Falcon/falcon_costs_25.csv&quot; -&gt; E001-disk-001-files/V2-0017.bin (1816 bytes, SHA-256 77690d246b9d8295308018ce99c85f61671298596aec7f3de4935ba0c6a2fbc1)
+  &quot;/Falcon/falcon_report_26.pdf&quot; -&gt; E001-disk-001-files/V2-0018.bin (475 bytes, SHA-256 426200ed64fb9823d3cd1ce2c10715afb4416fbcdddadc5a22b617afcf9fea3f)
+  &quot;/Falcon/falcon_design_28.txt&quot; -&gt; E001-disk-001-files/V2-0019.bin (2752 bytes, SHA-256 c13127e4666f3a5226fb705da1f6bd750a2d429f95d4f9872707ce82c1380b8c)
+  &quot;/Falcon/falcon_costs_29.csv&quot; -&gt; E001-disk-001-files/V2-0020.bin (1824 bytes, SHA-256 2088cddab7294d812aad46984eaeff34b89b1b37be0ecd9c19b78ed7238f4c24)
+  &quot;/Falcon/falcon_archive_31.zip&quot; -&gt; E001-disk-001-files/V2-0021.bin (3154 bytes, SHA-256 75f6e597cf00487abe06027bda08197124ffc6e9c46fdd2a1dea5e7c718a4a0a)
+  &quot;/Falcon/falcon_design_32.txt&quot; -&gt; E001-disk-001-files/V2-0022.bin (2752 bytes, SHA-256 efd3772a95446dac0c39abed7db689468a0f29b8654c9cf490b1d4da0b8c9474)
+  &quot;/Falcon/falcon_costs_33.csv&quot; -&gt; E001-disk-001-files/V2-0023.bin (1826 bytes, SHA-256 7db9a9802cde7194c909205a5c5349f14cf84011cb97a06ae60f35476daa6821)
+  &quot;/Falcon/falcon_report_34.pdf&quot; -&gt; E001-disk-001-files/V2-0024.bin (475 bytes, SHA-256 0f2f1bf4f8709926d0d1638078edf95b0a380c4ceb0dc9ae0c0ad686317a1e68)
+  &quot;/Falcon/falcon_archive_35.zip&quot; -&gt; E001-disk-001-files/V2-0025.bin (3154 bytes, SHA-256 b7028ec398cc61418784cc45bf8b09aea88d811ef07566bf067503703f8b33b4)
+  &quot;/Falcon/falcon_design_36.txt&quot; -&gt; E001-disk-001-files/V2-0026.bin (2752 bytes, SHA-256 65e1fd9cc3df77304b9091169031c4f235b88a0e0bb7748af685dd843f0625fe)
+  &quot;/Falcon/falcon_costs_37.csv&quot; -&gt; E001-disk-001-files/V2-0027.bin (1823 bytes, SHA-256 649b94cbe2fa018c5e048b3871d43e0abe19f6758222bfd06b869089e3348750)
+  &quot;/Falcon/falcon_report_38.pdf&quot; -&gt; E001-disk-001-files/V2-0028.bin (475 bytes, SHA-256 15204ec42d4cde0abced765f0488bc8defeaad0dd6a7955e5a13fae72b4b9dca)
+  &quot;/Falcon/falcon_archive_39.zip&quot; -&gt; E001-disk-001-files/V2-0029.bin (3154 bytes, SHA-256 4c74bd23838a80bbb181bd10a45c940095941f3da12e6ad9027b1bcdbbf5cd98)
+  &quot;/Falcon/falcon_design_40.txt&quot; -&gt; E001-disk-001-files/V2-0030.bin (2752 bytes, SHA-256 b52880fe6e06b6921c75928a729006659338fd2efadebede2e39b578110439f7)</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the extracted files were not analyzed</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_extracted</p>
+</section>
+<section class="finding">
+<h3>MFT records marked not in use that still hold a name: 2 (partition MBR 1)</h3>
+<p>F0007 · Severity: info · Source: disk</p>
+<p>The in-use flag of these records is off; their names and sizes are still in the record. Where their data runs could be followed, the content was hashed (in the work file); those clusters may have been reused, so the content may not be the file&#x27;s own:
+  record 103 &quot;/Projects/Falcon/falcon_report_38.pdf&quot;: size 475 bytes
+  record 104 &quot;/Projects/Falcon/falcon_archive_39.zip&quot;: size 3154 bytes</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>whether the clusters of deleted files were reused ($Bitmap not read)</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>Tags: disk, ntfs, ntfs_deleted, deleted_files</p>
+</section>
+<section class="finding">
+<h3>Possible files found by carving: 6</h3>
+<p>F0009 · Severity: info · Source: disk</p>
+<p>Searched: 12 regions: free clusters of the FAT volume in partition MBR 2; unpartitioned space, sectors 4098048 to 4194303.
+Carving looks for files by their own structure in space that no listed file uses. Each line is a possible file, found where it starts and ends; the volume does not list it, and its name and times are not known:
+  zip at byte 1470316544, 3154 bytes, confidence high (central directory consistent and the CRC32 of all 3 members matches), SHA-256 e8bc61488f11bf11ca1ee0f12335583d755061cc9f5da4a7eb91ed6262840f19, stored as E001-disk-001-carved/C0001.zip, in free clusters of the FAT volume in partition MBR 2
+  pdf at byte 1470328832, 474 bytes, confidence medium (from %PDF- to the last %%EOF; startxref points at a cross-reference), SHA-256 ee78e529848608cf41bd1ad9f834bd611af8fd6b16324939155eff06545173bd, stored as E001-disk-001-carved/C0002.pdf, in free clusters of the FAT volume in partition MBR 2
+  zip at byte 1470365696, 3154 bytes, confidence high (central directory consistent and the CRC32 of all 3 members matches), SHA-256 daa9f69644e7c87373d969a7b7e1d5baf8601c6564edae98791651e99f3a509b, stored as E001-disk-001-carved/C0003.zip, in free clusters of the FAT volume in partition MBR 2
+  pdf at byte 1470377984, 475 bytes, confidence medium (from %PDF- to the last %%EOF; startxref points at a cross-reference), SHA-256 dffe18b5d698bde65694af836e8aee1230dbf1b993f8819b0b499515d2df7fd2, stored as E001-disk-001-carved/C0004.pdf, in free clusters of the FAT volume in partition MBR 2
+  zip at byte 1470414848, 3154 bytes, confidence high (central directory consistent and the CRC32 of all 3 members matches), SHA-256 e77325f66c76bf90aeb7b0f1a59dbe2b4894d8a1b043e72bc1a971e5d4a26f32, stored as E001-disk-001-carved/C0005.zip, in free clusters of the FAT volume in partition MBR 2
+  pdf at byte 1470427136, 475 bytes, confidence medium (from %PDF- to the last %%EOF; startxref points at a cross-reference), SHA-256 8c91bce6ea44cf4ae48c94ff43ab591bc4bd4483856b23195a1ad702fc4305ad, stored as E001-disk-001-carved/C0006.pdf, in free clusters of the FAT volume in partition MBR 2
+Confidence high means the format&#x27;s own checksums match end to end (PNG chunk CRCs, ZIP member CRCs); medium means the structure reaches its end marker but has no checksum; low means only a start and an end marker were found.
+Start markers inside a file already carved (not counted again): 6.
+NTFS and ext volumes were read, but their free space was not carved (their bitmaps are not read).</p>
+<p>Evidence: E001</p>
+<p>Location: scenario1.img</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>fragmented files are not handled: a file stored in pieces that are not next to each other is not joined</p>
+<p>only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched</p>
+<p>the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved</p>
+<p>carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)</p>
+<p>Tags: disk, carving, carved_files</p>
+</section>
+<section class="finding">
+<h3>Accuracy against planted truth: ForensicsRE found 79 of 81 planted items</h3>
+<p>F0018 · Severity: info · Source: accuracy_scoring</p>
+<p>ForensicsRE found 79 of 81 planted items. files: 69 of 69 found; 69 of 69 hashes equal; deleted files: 10 of 12 found; 2 of 2 hashes equal; carved files: 0 of 0 found; no hashes compared.
+Against Sleuth Kit: 78 of 78 files with the same path, 78 of 78 compared hashes equal; folders 5 of 5; deleted 14 of 14.
+Planted actions (indicators): 11 found, 0 missed, 0 wrong, of 11.
+Comparison sheet: work/E001-accuracy-001.md.</p>
+<p>Evidence: E001</p>
+<p>Location: E001-accuracy-001.md</p>
+<p>Recorded: 2026-12-14T18:22:25+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>only items listed in the ground truth were scored; other items a tool found were counted, not judged</p>
+<p>the other tools&#x27; results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name</p>
+<p>NTFS compressed or encrypted files are not read by ForensicsRE (gap G41), so their hashes are not compared</p>
+<p>deleted files on FAT and ext are not recovered by ForensicsRE (gaps G40, G47) and are matched by path only; deleted NTFS files are hashed from the clusters their record still names, which may have been reused</p>
+<p>Tags: accuracy_scoring, lab_comparison</p>
+</section>
+<section class="finding">
+<h3>Editing software named in the metadata: GIMP 2.10.38</h3>
+<p>F0012 · Severity: low · Source: pictures</p>
+<p>EXIF Software names editing software (gimp). Saving a picture in such a program writes this, even without any change to what the picture shows; it is a sign to look into, not proof of a change.</p>
+<p>Evidence: E002</p>
+<p>Location: V1-0048.bin</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)</p>
+<p>metadata can be copied, edited or removed; it was not compared with any outside source</p>
+<p>the file was not opened or displayed by a picture program</p>
+<p>Tags: picture-indicator, editing_software, image_edited, editing-software</p>
+</section>
+<section class="finding">
+<h3>The metadata&#x27;s modified date is later than the original date</h3>
+<p>F0013 · Severity: low · Source: pictures</p>
+<p>DateTime 2026:12:13 22:41:07 is 12 days, 13:26:07 after DateTimeOriginal 2026:12:01 09:15:00. Programs write a new DateTime when a picture is saved again; this is common and is a sign to compare with the story, not a sign of a change by itself.</p>
+<p>Evidence: E002</p>
+<p>Location: V1-0048.bin</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)</p>
+<p>metadata can be copied, edited or removed; it was not compared with any outside source</p>
+<p>the file was not opened or displayed by a picture program</p>
+<p>Tags: picture-indicator, dates_modified_later, dates</p>
+</section>
+<section class="finding">
+<h3>Picture summary: JPEG picture, 96x72</h3>
+<p>F0010 · Severity: info · Source: pictures</p>
+<p>Picture summary: JPEG picture, 96x72.
+Metadata: 1 EXIF block(s), 0 XMP packet(s), 1 comment(s), 0 text chunk(s).
+Indicators: 4 (0 medium or high).
+AI-image likelihood estimate: no indicators found (an estimate from metadata, not proof).
+Attention: low. These are signs in the metadata and structure to review, not proof of what happened to the picture.</p>
+<p>Evidence: E002</p>
+<p>Location: V1-0048.bin</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)</p>
+<p>metadata can be copied, edited or removed; it was not compared with any outside source</p>
+<p>the file was not opened or displayed by a picture program</p>
+<p>Tags: summary, picture, jpeg, attention:low</p>
+</section>
+<section class="finding">
+<h3>Camera named in the metadata: DemoCam DC-100</h3>
+<p>F0011 · Severity: info · Source: pictures</p>
+<p>The EXIF Make and Model fields name a camera or phone. They are text in the file and can be changed.</p>
+<p>Evidence: E002</p>
+<p>Location: V1-0048.bin</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)</p>
+<p>metadata can be copied, edited or removed; it was not compared with any outside source</p>
+<p>the file was not opened or displayed by a picture program</p>
+<p>Tags: picture-indicator, camera, camera</p>
+</section>
+<section class="finding">
+<h3>JPEG quantization: standard table at quality 50</h3>
+<p>F0014 · Severity: info · Source: pictures</p>
+<p>Compared with the standard IJG tables. Many cameras and programs use their own tables, so a non-standard table is common and says little by itself.</p>
+<p>Evidence: E002</p>
+<p>Location: V1-0048.bin</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: low</p>
+<p>Not checked:</p>
+<p>pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)</p>
+<p>metadata can be copied, edited or removed; it was not compared with any outside source</p>
+<p>the file was not opened or displayed by a picture program</p>
+<p>Tags: picture-indicator, jpeg_quality, jpeg-quality</p>
+</section>
+<section class="finding">
+<h3>AI-image likelihood estimate: no indicators found (from metadata, not proof)</h3>
+<p>F0015 · Severity: info · Source: pictures</p>
+<p>Indicators looked for (only these count): strong: a C2PA / JUMBF block naming a picture generator or trainedAlgorithmicMedia, the XMP DigitalSourceType trainedAlgorithmicMedia; weak: a generator name in the metadata, PNG text keys that generators write (parameters, prompt, workflow), an XMP DigitalSourceType for algorithmic or composite synthetic media. Level: weak = one weak indicator; moderate = one strong or two different weak indicators. Missing camera metadata never raises the level.
+Found:
+  - none of the indicators this module looks for
+
+This is an estimate from metadata only, not proof. A missing indicator does not mean the picture was not made with AI, and an indicator that is present can come from a program that only edited or converted the picture. Metadata can be copied, edited or removed. The pixels were not analyzed (gap G38).</p>
+<p>Evidence: E002</p>
+<p>Location: V1-0048.bin</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: low</p>
+<p>Not checked:</p>
+<p>a C2PA / JUMBF block, where present, was not verified or read in full</p>
+<p>no learned detector was used (planned as a model pack)</p>
+<p>pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)</p>
+<p>metadata can be copied, edited or removed; it was not compared with any outside source</p>
+<p>the file was not opened or displayed by a picture program</p>
+<p>Tags: ai-likelihood, ai-likelihood:no-indicators-found</p>
+</section>
+<section class="finding">
+<h3>Indicators extracted: 0 URLs, 0 e-mail addresses, 0 IPs, plus file hashes</h3>
+<p>F0016 · Severity: info · Source: pictures</p>
+<p>Read from comments, PNG text chunks, XMP and EXIF text. Saved for the Threat Intelligence add-on. Nothing was looked up.
+  sha256: 67717fccee87a1a37e10e5b56b6aa5d756d2b470facb1e4dcbf15e8ffd3a374b (evidence fingerprint)
+  md5: f0276be3783e89935b338263ed2f9756 (evidence fingerprint)</p>
+<p>Evidence: E002</p>
+<p>Location: V1-0048.bin</p>
+<p>Recorded: 2026-12-14T18:22:24+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>indicators were not checked against any threat-intelligence source</p>
+<p>addresses are pattern matches in text and can be wrong</p>
+<p>Tags: indicators</p>
+</section>
+<section class="finding">
+<h3>Timeline: 600 times from 4 work files</h3>
+<p>F0017 · Severity: info · Source: timeline</p>
+<p>600 times from 4 work files, sorted; full list in work/timeline-001.csv.
+Sources: EXIF tag 3; FAT folder entry 129; NTFS $FILE_NAME 236; NTFS $STANDARD_INFORMATION 232.
+Zones: UTC 468; local, no zone stored 132.
+Times marked &quot;local, no zone stored&quot; are sorted by their stored value; they may be hours away from the UTC times around them.
+First 40 lines:
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_archive_07.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_archive_07.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_archive_19.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_archive_19.zip  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_costs_01.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_costs_01.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_costs_13.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_costs_13.csv  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_design_04.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_design_04.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_design_16.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_design_16.txt  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_report_10.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_report_10.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  accessed      /Projects/Falcon/falcon_report_22.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2025-03-04 10:00:00  modified      /Projects/Falcon/falcon_report_22.pdf  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-01 09:15:00  EXIF DateTimeDigitized V1-0048.bin  [EXIF tag, local, no zone stored, E002]
+  2026-12-01 09:15:00  EXIF DateTimeOriginal V1-0048.bin  [EXIF tag, local, no zone stored, E002]
+  2026-12-13 22:41:07  EXIF DateTime V1-0048.bin  [EXIF tag, local, no zone stored, E002]
+  2026-12-14 00:00:00  accessed      /Falcon  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/?ALCON~1.PDF  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/backup_8.pdf  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_07.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_11.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_15.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_19.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_23.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_27.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_31.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_35.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_archive_39.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_01.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_09.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_13.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_17.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_21.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_25.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_29.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_33.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Falcon/falcon_costs_37.csv  [FAT folder entry, local, no zone stored, E001]</p>
+<p>Evidence: none (case-wide finding)</p>
+<p>Location: timeline-001.csv</p>
+<p>Recorded: 2026-12-14T18:22:25+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>times were copied from the work files of the analyses named in custody; the evidence was not read again</p>
+<p>local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount</p>
+<p>the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times</p>
+<p>only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl</p>
+<p>NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)</p>
+<p>Tags: timeline, timestamps</p>
+</section>
+<section class="not_checked">
+<h2>Not checked</h2>
+<p>What the modules and the examiner recorded as not checked, for the whole case:</p>
+<p>the clock of the computer that wrote them</p>
+<p>(from F0004)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>(from F0004, F0001, F0003, F0005)</p>
+<p>$UsnJrnl and $LogFile entries that would show when the times were written</p>
+<p>(from F0006)</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>(from F0006, F0001, F0007)</p>
+<p>only files whose content was extracted were read for lines, and only their first 64 KiB</p>
+<p>(from F0008)</p>
+<p>deleted archives are judged by their name only; their content was not read</p>
+<p>(from F0008)</p>
+<p>the tool list is fixed (curl, rclone, scp, sftp, ftp, the word upload); other tools, cloud sync clients, browsers and e-mail are not checked</p>
+<p>(from F0008)</p>
+<p>whether anything actually left the computer (no network recording, no logs of the receiving side)</p>
+<p>(from F0008)</p>
+<p>archives in ordinary folders are not listed, even if they were copied away</p>
+<p>(from F0008)</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>(from F0008, F0002)</p>
+<p>gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)</p>
+<p>(from F0001)</p>
+<p>only 512-byte sectors are read; 4,096-byte-sector tables are only noticed</p>
+<p>(from F0001)</p>
+<p>the image was not compared with the original disk (only the image file was read)</p>
+<p>(from F0001)</p>
+<p>filesystems other than FAT, NTFS and ext2/3/4 were not read (exFAT and others later)</p>
+<p>(from F0001)</p>
+<p>unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)</p>
+<p>(from F0001)</p>
+<p>times are FAT local times without a time zone; they were not compared with any other source</p>
+<p>(from F0001)</p>
+<p>file contents: compressed and encrypted $DATA were not read, alternate data streams (named streams) were counted, not read; files whose $DATA continues in MFT records that were not read have no hash</p>
+<p>(from F0001)</p>
+<p>deleted files were hashed from the clusters their record still names; those clusters may have been reused, and free space was not compared with $Bitmap</p>
+<p>(from F0001)</p>
+<p>NTFS times are UTC; they were not compared with any other source</p>
+<p>(from F0001)</p>
+<p>the contents of this space</p>
+<p>(from F0002)</p>
+<p>the content of deleted files (only the entries and the guess were read)</p>
+<p>(from F0003)</p>
+<p>the extracted files were not analyzed</p>
+<p>(from F0005)</p>
+<p>whether the clusters of deleted files were reused ($Bitmap not read)</p>
+<p>(from F0007)</p>
+<p>fragmented files are not handled: a file stored in pieces that are not next to each other is not joined</p>
+<p>(from F0009)</p>
+<p>only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched</p>
+<p>(from F0009)</p>
+<p>the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved</p>
+<p>(from F0009)</p>
+<p>carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)</p>
+<p>(from F0009)</p>
+<p>only items listed in the ground truth were scored; other items a tool found were counted, not judged</p>
+<p>(from F0018)</p>
+<p>the other tools&#x27; results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name</p>
+<p>(from F0018)</p>
+<p>NTFS compressed or encrypted files are not read by ForensicsRE (gap G41), so their hashes are not compared</p>
+<p>(from F0018)</p>
+<p>deleted files on FAT and ext are not recovered by ForensicsRE (gaps G40, G47) and are matched by path only; deleted NTFS files are hashed from the clusters their record still names, which may have been reused</p>
+<p>(from F0018)</p>
+<p>pixels were not analyzed (no error level analysis, noise or copy-move checks; gap G38)</p>
+<p>(from F0012, F0013, F0010, F0011, F0014, F0015)</p>
+<p>metadata can be copied, edited or removed; it was not compared with any outside source</p>
+<p>(from F0012, F0013, F0010, F0011, F0014, F0015)</p>
+<p>the file was not opened or displayed by a picture program</p>
+<p>(from F0012, F0013, F0010, F0011, F0014, F0015)</p>
+<p>a C2PA / JUMBF block, where present, was not verified or read in full</p>
+<p>(from F0015)</p>
+<p>no learned detector was used (planned as a model pack)</p>
+<p>(from F0015)</p>
+<p>indicators were not checked against any threat-intelligence source</p>
+<p>(from F0016)</p>
+<p>addresses are pattern matches in text and can be wrong</p>
+<p>(from F0016)</p>
+<p>times were copied from the work files of the analyses named in custody; the evidence was not read again</p>
+<p>(from F0017)</p>
+<p>local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount</p>
+<p>(from F0017)</p>
+<p>the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times</p>
+<p>(from F0017)</p>
+<p>only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl</p>
+<p>(from F0017)</p>
+<p>NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)</p>
+<p>(from F0017)</p>
+</section>
+<section class="limits">
+<h2>Limits of this report</h2>
+<p>This report only repeats what is recorded in this case (evidence register, findings, custody log and work files). The report maker does not analyze anything itself.</p>
+<p>Findings are indicators with a confidence level, not proof.</p>
+<p>&quot;Not checked&quot; lists come from the modules that wrote the findings. Where a finding has none, the report says &quot;not recorded&quot;; that does not mean everything was checked.</p>
+<p>No threat-intelligence lookup was made (that add-on is planned for Stage 3b of the build plan).</p>
+<p>The custody log is tamper-evident, not tamper-proof: it shows changes, it cannot prevent them.</p>
+<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;. A double quote inside a name from a disk image is shown as &#x27; in findings; the work-file listing keeps the exact name.</p>
+<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>
+<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>
+<p>The examiner name, case title and authorization statement are kept in this shared report.</p>
+</section>
+<section class="warnings">
+<h2>Warnings</h2>
+<p>Warnings: none</p>
+</section>
+<section class="custody">
+<h2>Chain of custody</h2>
+<p>Custody check: chain intact (13 lines, first entry 2026-12-14T18:22:09+00:00, last entry 2026-12-14T18:22:32+00:00).</p>
+<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: 3dcd7817a24090869a71309573cdc4b25e80944f70dc20407d864e4e8318b79f. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>
+<p>Analyses at custody line(s) 5, 8 used: capabilities-core 0.5.0, starter-guides 0.3.1</p>
+<p>The custody log is tamper-evident, not tamper-proof.</p>
+</section>
+<section class="work_files">
+<h2>Work files</h2>
+<p>&quot;E001-disk-001-fat-V2.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E001-disk-001-ntfs-V1.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E001-disk-001.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E002-pictures-001-indicators.json&quot; (evidence E002, custody line 8): fingerprint matches the custody log</p>
+<p>&quot;E002-pictures-001.json&quot; (evidence E002, custody line 8): fingerprint matches the custody log</p>
+</section>
+</main>
+</body>
+</html>

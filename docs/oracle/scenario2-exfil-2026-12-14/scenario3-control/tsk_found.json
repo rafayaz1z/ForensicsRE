@@ -1,0 +1,482 @@
+{
+ "format": "forensicsre-found/1",
+ "tool": {
+  "name": "The Sleuth Kit",
+  "version": "4.12.1"
+ },
+ "image_sha256": "1868cf0220e7ff9ed7e5e4c9456f2288cfb6f71ec23a352b23f5cd914bf2083e",
+ "items": [
+  {
+   "volume_start": 1048576,
+   "path": "/Projects",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/Falcon",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/Falcon/2024",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/Falcon/2024/Q4",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/Falcon/2024/Q4/plan.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 680,
+   "sha256": "599d5171a8b29f1c03c5007955d24b11edfa1f28a4468c08ac402e493b3a68fa"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/Falcon/2024/Q4/budget.csv",
+   "type": "file",
+   "deleted": true,
+   "size": 750,
+   "sha256": "42bc32acad8e64fa17e98191921438de207f00767a6a86b4572a74a028440b9a"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/Falcon/notes with spaces.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 135,
+   "sha256": "7b07d066aa746e29fa176ad6cbc47ed8727adf1bcf820b73d43a4937428b3bff"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/اردو",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Projects/اردو/فائل.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 80,
+   "sha256": "f3d52701b45e86d34108a697ea85c0f0458fa97f43bbf27dc058d80dba3c68b1"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Docs",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Docs/report.pdf",
+   "type": "file",
+   "deleted": true,
+   "size": 465,
+   "sha256": "938e0aa24c0019a410476e2f3c694e0915fc3771e490495a42d84cefd5d10bdc"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Docs/archive.zip",
+   "type": "file",
+   "deleted": false,
+   "size": 2854,
+   "sha256": "e49f7f3eaeedd8f5d72b992dd0204f031c53647ad937634705f70c8f5cc78b1d"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Docs/big.bin",
+   "type": "file",
+   "deleted": false,
+   "size": 6291456,
+   "sha256": "5952234eabaa545ad5b93960af4064a700191f2c5ee077aced6baecced41bc97"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Pictures",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Pictures/photo.jpg",
+   "type": "file",
+   "deleted": false,
+   "size": 211,
+   "sha256": "852471cca71be0df42daee9f555072a692918118811d056bb6aab292d8e47952"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Pictures/diagram.png",
+   "type": "file",
+   "deleted": true,
+   "size": 83,
+   "sha256": "c42ef93bfe0dd0d9898f89ec1254400d7d67f9e3fff6a13b0315a4d4d2579df0"
+  },
+  {
+   "volume_start": 1048576,
+   "path": "/Pictures/anim.gif",
+   "type": "file",
+   "deleted": false,
+   "size": 45,
+   "sha256": "36c230800b5533d26b4e7863f96ac3de543e45f60dcf782cf6a756b93a251512"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$AttrDef",
+   "type": "file",
+   "deleted": false,
+   "size": 2560,
+   "sha256": "d7de5b1b2f79f45f235ceb1adbc46908ed64eae174eb90ed66aefe5f25165da3"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$BadClus",
+   "type": "file",
+   "deleted": false,
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$Bitmap",
+   "type": "file",
+   "deleted": false,
+   "size": 25600,
+   "sha256": "d09fd4e7ea661a1971b973162f4ce6f12d57805eadd319433027b87b7cb6adc1"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$Boot",
+   "type": "file",
+   "deleted": false,
+   "size": 8192,
+   "sha256": "0b19c1a50dddee5f261b0f3974b978a4726865a0e098c737d6c4a3095731d557"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$Extend",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$LogFile",
+   "type": "file",
+   "deleted": false,
+   "size": 4190208,
+   "sha256": "f638c9506b8c8943bfb03ab8bf7ad2ecf24bfabb9d9761aeb260aef0fe0faa41"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$MFT",
+   "type": "file",
+   "deleted": false,
+   "size": 82944,
+   "sha256": "8747dbf44210e9bb13617b8b89120c6fb78aade54f14c0f3ba73c3c527a7c910"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$MFTMirr",
+   "type": "file",
+   "deleted": false,
+   "size": 4096,
+   "sha256": "bad268266cac01f13e976370f66c0fbc687c2c6d27040bf2c827f22469258d56"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$UpCase",
+   "type": "file",
+   "deleted": false,
+   "size": 131072,
+   "sha256": "41c26bc7a12bdaeb26025c93118697c7e3ef81ee048b00fe5cce2a472e0e0742"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/$Volume",
+   "type": "file",
+   "deleted": false,
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Docs",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Docs/archive.zip",
+   "type": "file",
+   "deleted": false,
+   "size": 2854,
+   "sha256": "e49f7f3eaeedd8f5d72b992dd0204f031c53647ad937634705f70c8f5cc78b1d"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Docs/big.bin",
+   "type": "file",
+   "deleted": false,
+   "size": 6291456,
+   "sha256": "97bd82b0a57f7d5f55b2d01df6f6adf3f49947d9420af26a31510da3f50b2cb2"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Docs/report.pdf",
+   "type": "file",
+   "deleted": true,
+   "size": 465,
+   "sha256": "6d888ee991153a3bb51d05fcc5c694fb4ad39883f3c47e05d86270ecfb685e6b"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Pictures",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Pictures/anim.gif",
+   "type": "file",
+   "deleted": false,
+   "size": 45,
+   "sha256": "5d79d1e27af103111b8807abd4f49ba19f0672e94913b4eb53f58b0d63da9af5"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Pictures/photo.jpg",
+   "type": "file",
+   "deleted": false,
+   "size": 211,
+   "sha256": "6844790d94b01d0c3d67ae92ee41e2c635c939c5ddf29ac0c85370e56eabdc11"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Pictures/diagram.png",
+   "type": "file",
+   "deleted": true,
+   "size": 83,
+   "sha256": "c42ef93bfe0dd0d9898f89ec1254400d7d67f9e3fff6a13b0315a4d4d2579df0"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/Falcon",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/Falcon/2024",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/Falcon/2024/Q4",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/Falcon/2024/Q4/plan.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 680,
+   "sha256": "82230e67c2f2473fa1d0378a086057b8cd88c64c0a1d4fba2f3af576ac68a1f3"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/Falcon/2024/Q4/budget.csv",
+   "type": "file",
+   "deleted": true,
+   "size": 750,
+   "sha256": "8de1be08819a691df9ebaf71fe6ab970d9b577305f6c9b3a28256b8b599afead"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/Falcon/notes with spaces.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 135,
+   "sha256": "2e0db480844a803f4ba20d2733338e3194303921e809bcf6ca2788f0a3132eca"
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/اردو",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 630194176,
+   "path": "/Projects/اردو/فائل.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 80,
+   "sha256": "b7fa15a21fac3cb17d3d3a1a24f29168546aac9224d5a717af6d960ec646add8"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/lost+found",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects/Falcon",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects/Falcon/2024",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects/Falcon/2024/Q4",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects/Falcon/2024/Q4/plan.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 680,
+   "sha256": "42f4ac9c0df4547442e172682c02a22f0c48f7eb942b1907fa17574a10cc3fc7"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects/Falcon/notes with spaces.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 135,
+   "sha256": "c87344a3908e7a32488368da56d9c10fe65cd75f8443e9b807ba7ca5aa38a9e4"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects/اردو",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Projects/اردو/فائل.txt",
+   "type": "file",
+   "deleted": false,
+   "size": 80,
+   "sha256": "0757d697953b0a943d52fe9ec75c926d3f4ccb285394ed049eb5078bb99f2036"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Docs",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Docs/archive.zip",
+   "type": "file",
+   "deleted": false,
+   "size": 2854,
+   "sha256": "e49f7f3eaeedd8f5d72b992dd0204f031c53647ad937634705f70c8f5cc78b1d"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Docs/big.bin",
+   "type": "file",
+   "deleted": false,
+   "size": 6291456,
+   "sha256": "7fe192c632899e55645d25a296ed793b4b2e3f76be24fef3812a699d5c20d005"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Pictures",
+   "type": "folder",
+   "deleted": false,
+   "size": null,
+   "sha256": null
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Pictures/photo.jpg",
+   "type": "file",
+   "deleted": false,
+   "size": 211,
+   "sha256": "848342a41a3a42d68a388d6f8a1e4df8819cff12d642d3168339d0cee78b8e31"
+  },
+  {
+   "volume_start": 1469054976,
+   "path": "/Pictures/anim.gif",
+   "type": "file",
+   "deleted": false,
+   "size": 45,
+   "sha256": "18ade30e2a09fdb658ff23889749c2fdd976525f0150e4a90d1f95539a5a22c4"
+  }
+ ]
+}

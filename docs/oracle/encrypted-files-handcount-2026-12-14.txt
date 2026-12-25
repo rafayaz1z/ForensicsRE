@@ -1,0 +1,20 @@
+== commit 52c5eac; Python 3.14.4
+{"high_no_header": 20, "top_extension": [".locked", 18], "appended": 18, "notes": 4, "known_format_high": 20, "small": 8}
+Authorization recorded in the custody log.
+  sha256 5a51aa3fcc706c664a6552e10efde97beae5ff9d919adb919d223b29c8264223
+Encrypted-file check (extracted files only): 70 checked, 8 under 512 bytes, 0 not extracted; high entropy without a known file header 20 (most common extension '.locked': 18); known formats with high entropy 20; possible ransom notes 4; see the encrypted-files finding.
+Attention: medium
+F0004  medium   disk       Possible encrypted files: 20 high-entropy files without a known header, 18 ending in .locked, 4 possible ransom notes
+equal  high_no_header: hand count 20, ForensicsRE 20
+equal  top_extension: hand count ['.locked', 18], ForensicsRE ['.locked', 18]
+equal  appended: hand count 18, ForensicsRE 18
+equal  notes: hand count 4, ForensicsRE 4
+equal  known_format_high: hand count 20, ForensicsRE 20
+equal  small: hand count 8, ForensicsRE 8
+finding made: True; not extracted (not checked): 0; checked: 70
+TOTAL: 6 of 6 counts equal
+== negative control: scenario 3 image (demo-c-final/compare.img)
+  sha256 655b873f17709b6a4739cd44d7872c8d1f7aee72e0fa8d34777b97df761137cc
+Encrypted-file check (extracted files only): 16 checked, 14 under 512 bytes, 0 not extracted; high entropy without a known file header 3 (most common extension '.bin': 3); known formats with high entropy 1; possible ransom notes 0; signs not enough for a finding.
+Attention: low
+encrypted-files findings: 0

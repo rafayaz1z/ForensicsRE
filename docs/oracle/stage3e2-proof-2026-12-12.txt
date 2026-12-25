@@ -1,0 +1,39 @@
+Stage 3e2 proof (review fixes), Windows 11, Python 3.14.6
+Sample folder (git-ignored, left in place): lab/out/overnight/3e2-20261212T065431Z
+
+1. HTML headings
+  CSS rule: h1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }
+  rules that cut text (text-overflow, overflow:hidden, nowrap, line-clamp): none
+
+2. The 4 samples, regenerated with the new code
+  synthetic: honesty ok=True, notes=0, PDF 2 page(s), 0 placeholder(s), /Producer 'ForensicsRE', 'cannot be trusted' lines 0, data unchanged True
+    case name line: ['Case name: Synthetic case']
+  clean-case: honesty ok=True, notes=2, PDF 5 page(s), 0 placeholder(s), /Producer 'ForensicsRE', 'cannot be trusted' lines 0, data unchanged True
+    clean case folder unchanged: True
+  broken-case: honesty ok=True, notes=1, PDF 5 page(s), 0 placeholder(s), /Producer 'ForensicsRE', 'cannot be trusted' lines 2, data unchanged True
+    | Custody log: the chain is NOT intact (see Warnings and Chain of custody).
+    | The custody log is NOT intact: "at line 3: content was changed after it was written (entry_hash does not match)". No final fingerprint is given for it.
+    | Custody check: the chain is NOT intact: "at line 3: content was changed after it was written (entry_hash does not match)". The log file was not changed.
+    | These pack versions are read from a custody log that failed verification, so they cannot be trusted.
+    | These work-file fingerprints are compared with a custody log that failed verification, so they cannot be trusted.
+    broken case folder unchanged: True
+  hostile-case: honesty ok=True, notes=0, PDF 23 page(s), 112 placeholder(s), /Producer 'ForensicsRE', 'cannot be trusted' lines 0, data unchanged True
+
+3. G28 point 1: listed words inside quoted values from evidence
+  warning text: Evidence E001 could not be read for the re-check: "[Errno 2] No such file or directory: 'D:\\ForensicsRE\\lab\\out\\overnight\\3e2-20261212T065431Z\\words\\safe\\clean\\malicious-proof.bin'".
+  parts: [('tool', 'Evidence E001 could not be read for the re-check: '), ('evidence', "[Errno 2] No such file or directory: 'D:\\\\Forensic"), ('tool', '".')]
+  words-case: honesty ok=True, notes=0, PDF 2 page(s), 0 placeholder(s), /Producer 'ForensicsRE', 'cannot be trusted' lines 0, data unchanged True
+  warning shown in the page: True
+  custody-words-case: honesty ok=True, notes=1, PDF 5 page(s), 0 placeholder(s), /Producer 'ForensicsRE', 'cannot be trusted' lines 2, data unchanged True
+  custody result line: Custody check: the chain is NOT intact: "at line 3: sequence number is 'clean safe proof', expected 3 (missing, added or reordered entry)". The log file was not changed.
+
+4. The strict check stays for the tool's own words
+  'The program is safe.': refused
+  'This proves the attack.': refused
+  'Use a clean install.': refused
+  'The log is tamper-proof.': refused
+  'The custody log is tamper-evident, not tamper-proof.': accepted
+  'Suggested add-on: Safe Run Box.': accepted
+  'for your safety, a safeguard, cleanup of the work folder': accepted
+  tool words around a quoted value ('The file is safe: "x"'): refused
+  broken case without the 'cannot be trusted' sentences: refused (2 problem(s))

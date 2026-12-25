@@ -1,0 +1,5 @@
+re-37 (2026-12-19), lab/oracle_wordhashes.py in the lab VM: own MurmurHash and xxHash (seed 0) against mmh3 5.3.2 and xxhash 4.1.0 (PyPI) and _Hash_bytes of libstdc++ 6.0.35 (64 bits: MurmurHash64A; 32 bits: MurmurHash2).
+14905 texts; equal: MurmurHash3 14905 xxHash 32 14905 xxHash 64 14905 MurmurHash64A 14905
+MurmurHash2 11905 of 11905
+base45: the examples of RFC 9285; base91: the example of its author and own texts (tests/test_hashes_encodings.py).
+False alarms (lab/falsealarm_rare.py 200 C:/Windows/System32 C:/Program Files): 200 programs; {} ; with 64-bit numbers: 0 ; 69 s

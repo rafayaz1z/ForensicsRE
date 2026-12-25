@@ -1,0 +1,303 @@
+suspect-ext4.img: needs_recovery is set (Journal start: 1)
+WARNING: Number of clusters for 32 bit FAT is less then suggested minimum.
+/home/labuser/forensicsre-6e3/bt-ec24cb1-menu/suspect-ntfs.img is not a block device.
+mkntfs forced anyway.
+The sector size was not specified for /home/labuser/forensicsre-6e3/bt-ec24cb1-menu/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 512 bytes.
+The partition start sector was not specified for /home/labuser/forensicsre-6e3/bt-ec24cb1-menu/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of sectors per track was not specified for /home/labuser/forensicsre-6e3/bt-ec24cb1-menu/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+The number of heads was not specified for /home/labuser/forensicsre-6e3/bt-ec24cb1-menu/suspect-ntfs.img and it could not be obtained automatically.  It has been set to 0.
+To boot from a device, Windows needs the 'partition start sector', the 'sectors per track' and the 'number of heads' to be set.
+Windows will not be able to boot from this device.
+e9b7977acfd5dfe706cd9a4eca03dca9ec958ceb34c185674b8ac1b10f3f8897  disk1.img
+6856e4b29a263f49c288ceafdf4a4507765beb38928e2ac321c6df89803ea294  disk2.img
+d944c6c5a426fe4debcabac96ca38a15cfeed44ba1755391a067c4c436a45fff  suspect-ext4.img
+fa82d82b7ead00221b1998a4e8c3a9c3c73326fbcd41bfcd0225acc4d5a06fee  suspect-fat.img
+8738b5940bc1aba8e0ce7677097dcc26de8c4191169034508f074592b6bfab93  suspect-ntfs.img
+/home/labuser/forensicsre-6e3/bt-ec24cb1-menu/win-p2.img: used log page at byte 25165824, volume marked dirty
+/home/labuser/forensicsre-6e3/bt-ec24cb1-menu/win-p3.img: pending log page at byte 25165824, volume marked dirty
+control: read-write mount changes the copy of partition 2 and is refused for partition 3
+devices: {'win': 'nvme0n1', 'ntfs': 'nvme0n1p2', 'pending': 'nvme0n1p3', 'bad': 'sdd', 'badpart': 'sdd1', 'out': 'sdf', 'outpart': 'sdf1', 'neighbour': 'sdf2'}
+---- screen: ntfs
+nvme0n1p2
+TARGET            SOURCE         FSTYPE OPTIONS
+/mnt/ro-nvme0n1p2 /dev/nvme0n1p2 ntfs3  ro,relatime,uid=0,gid=0,iocharset=utf8
+
+ForensicsRE live system  (commit=ec24cb1)
+All disks are read-only.
+Mounted: nvme0n1p2 (suspect, ro)
+This is a software guard, not a hardware write blocker.
+Case folder: not chosen yet (choose an output drive first)
+Suspect disks this session: nvme0n1 nvme0n1p2
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: pending
+nvme0n1p3
+TARGET            SOURCE         FSTYPE OPTIONS
+/mnt/ro-nvme0n1p3 /dev/nvme0n1p3 ntfs3  ro,relatime,uid=0,gid=0,iocharset=utf8
+
+ForensicsRE live system  (commit=ec24cb1)
+All disks are read-only.
+Mounted: nvme0n1p2 (suspect, ro), nvme0n1p3 (suspect, ro)
+This is a software guard, not a hardware write blocker.
+Case folder: not chosen yet (choose an output drive first)
+Suspect disks this session: nvme0n1 nvme0n1p2 nvme0n1p3
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: bad
+YES
+mount: /mnt/output-drive: wrong fs type, bad option, bad superblock on /dev/sdd1, missing codepage or helper program, or other error.
+       dmesg(1) may have more information after failed mount system call.
+The output drive could not be used. Unmounting it and making it read-only again.
+Case folder: not set (see the error above)
+
+ForensicsRE live system  (commit=ec24cb1)
+All disks are read-only.
+Mounted: nvme0n1p2 (suspect, ro), nvme0n1p3 (suspect, ro)
+This is a software guard, not a hardware write blocker.
+Case folder: not chosen yet (choose an output drive first)
+Suspect disks this session: nvme0n1 nvme0n1p2 nvme0n1p3
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: out
+YES
+WARNING: /dev/sdf1 was not properly unmounted the last time (dirty flag). Files on it may be damaged.
+         It is used as it is: nothing was checked or repaired. Check it later on another computer.
+NAME        MODEL          SERIAL          SIZE RO TYPE FSTYPE   LABEL          MOUNTPOINTS
+loop0                                      269M  1 loop squashfs                /run/live/rootfs/filesystem.squashfs
+sda         QEMU HARDDISK  FRESUSPECTEXT4   64M  1 disk ext4     SUSPECT-EXT4
+sdb         QEMU HARDDISK  FRESUSPECTFAT    32M  1 disk vfat     SUSFAT
+sdc         QEMU HARDDISK  FRESUSPECTNTFS   32M  1 disk ntfs     SUSNTFS
+sdd         QEMU HARDDISK  FREBAD           16M  1 disk
+└─sdd1                                       8M  1 part
+sde         QEMU HARDDISK  FRELIVE         334M  1 disk iso9660  FRE-EC24CB1
+├─sde1                                     334M  1 part iso9660  FRE-EC24CB1    /run/live/medium
+���─sde2                                     3.3M  1 part vfat
+sdf         QEMU HARDDISK  FREOUT          450M  0 disk
+├���sdf1                                     400M  0 part exfat    OUTDRIVE       /mnt/output-drive
+└���sdf2                                      40M  1 part vfat     NEIGHBOUR
+sr0         QEMU DVD-ROM   QM00003        1024M  1 rom
+vda                                         32M  1 disk ext4     FRE-TESTDISK-1
+vdb                                         16M  1 disk ext4     SUSPECT-2
+nvme0n1     QEMU NVMe Ctrl FREWIN          145M  1 disk
+├���nvme0n1p1                                 40M  1 part vfat     EFITEST
+�����nvme0n1p2                                 48M  1 part ntfs     WINTEST2       /mnt/ro-nvme0n1p2
+└��nvme0n1p3                                 48M  1 part ntfs     WINTEST3       /mnt/ro-nvme0n1p3
+Case folder: /mnt/output-drive/forensicsre
+
+ForensicsRE live system  (commit=ec24cb1)
+Writable: sdf sdf1 (output drive). Every other disk is read-only.
+Mounted: nvme0n1p2 (suspect, ro), nvme0n1p3 (suspect, ro), sdf1 (output, rw)
+This is a software guard, not a hardware write blocker.
+Case folder: /mnt/output-drive/forensicsre
+Suspect disks this session: nvme0n1 nvme0n1p2 nvme0n1p3
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: selftest
+7
+FRE-SELFTEST BEGIN
+FRE-SELFTEST MODE qemu (DMI: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996))
+NAME         SIZE RO TYPE TRAN   MODEL          LABEL          MOUNTPOINTS
+loop0        269M  1 loop                                      /run/live/rootfs/filesystem.squashfs
+sda           64M  1 disk usb    QEMU HARDDISK  SUSPECT-EXT4
+sdb           32M  1 disk usb    QEMU HARDDISK  SUSFAT
+sdc           32M  1 disk usb    QEMU HARDDISK  SUSNTFS
+sdd           16M  1 disk usb    QEMU HARDDISK
+���─sdd1         8M  1 part
+sde          334M  1 disk usb    QEMU HARDDISK  FRE-EC24CB1
+├─sde1       334M  1 part                       FRE-EC24CB1    /run/live/medium
+└─sde2       3.3M  1 part
+sdf          450M  0 disk usb    QEMU HARDDISK
+├─sdf1       400M  0 part                       OUTDRIVE       /mnt/output-drive
+└��sdf2        40M  1 part                       NEIGHBOUR
+sr0         1024M  1 rom  ata    QEMU DVD-ROM
+vda           32M  1 disk virtio                FRE-TESTDISK-1
+vdb           16M  1 disk virtio                SUSPECT-2
+nvme0n1      145M  1 disk nvme   QEMU NVMe Ctrl
+├��nvme0n1p1   40M  1 part nvme                  EFITEST
+├─nvme0n1p2   48M  1 part nvme                  WINTEST2       /mnt/ro-nvme0n1p2
+└─nvme0n1p3   48M  1 part nvme                  WINTEST3       /mnt/ro-nvme0n1p3
+FRE-CHECK release ok commit=ec24cb1 sha256=e8a13ddb086d392d8f6192d91194419008cd712decc6bcd1d9ed18aa45b52e52 built=20261216-232526
+live medium: /dev/sde1 (disk sde)
+output drive: sdf (/dev/sdf1, made writable by the examiner; not an evidence disk)
+FRE-CHECK ro ok sda ro=1
+FRE-CHECK ro ok sdb ro=1
+FRE-CHECK ro ok sdc ro=1
+FRE-CHECK ro ok sdd ro=1
+FRE-CHECK ro ok vda ro=1
+FRE-CHECK ro ok vdb ro=1
+FRE-CHECK ro ok nvme0n1 ro=1
+FRE-CHECK no-mount FAIL nvme0n1 at /mnt/ro-nvme0n1p2 /mnt/ro-nvme0n1p3
+FRE-CHECK write-refused ok vda (dd: error writing '/dev/vda': Operation not permitted )
+FRE-CHECK mount-ro ok vda options=ro,relatime,norecovery
+FRE-CHECK touch-refused ok vda
+total 224
+drwxr-xr-x 4 root     root       4096 Dec 16 18:32 .
+drwxr-xr-x 1 root     root        120 Dec 16 18:34 ..
+drwxrwxr-x 2 examiner examiner   4096 Dec 16 18:32 docs
+drwx------ 2 root     root      16384 Dec 16 18:32 lost+found
+-rw-rw-r-- 1 examiner examiner      1 Dec 16 18:32 one-byte
+-rw-rw-r-- 1 examiner examiner 200000 Dec 16 18:32 random.bin
+FRE-CHECK no-swap ok
+FRE-CHECK start ok ForensicsRE 0.1.0; python 3.13.5
+FRE-CHECK image-copy ok vda sha256=e9b7977acfd5dfe706cd9a4eca03dca9ec958ceb34c185674b8ac1b10f3f8897
+Case LIVE1 created at /tmp/fre/root/cases/LIVE1
+Authorization recorded in the custody log.
+E001 added: /tmp/fre/ev.img
+  size   33554432 bytes
+  sha256 e9b7977acfd5dfe706cd9a4eca03dca9ec958ceb34c185674b8ac1b10f3f8897
+  md5    67837b09070493a5feb8c6bdc73cd05b
+Analyzing E001 with Disk images v0.8.1 (static: the file is read, never run)...
+
+Disk image: no partition table found.
+Size: 33,554,432 bytes (65,536 sectors of 512 bytes).
+MBR boot signature: missing (0000)
+Carving: not run (off by default; run.py analyze --addon disk --carve searches unused space for possible files).
+ext4 volume in the whole image: block size 4096, 1 group (1 read), 8192 inodes, label "FRE-TESTDISK-1", UUID 6a4e0f1487e74eedb8e7a300b6f37c9c, state cleanly unmounted.
+  Features: has_journal, ext_attr, resize_inode, dir_index, orphan_file, filetype, extent, 64bit, flex_bg, metadata_csum_seed, sparse_super, large_file, huge_file, dir_nlink, extra_isize, metadata_csum.
+  Entries read: 6 (files 3, folders 3, symbolic links 0); extracted 3; files with holes or unwritten parts read as zeros 0; leftover folder entries 0.
+  Checksums: superblock matches; group descriptors 1 match, 0 do not; inodes 6 match, 0 do not.
+Exfiltration-traces check (extracted files, deleted names, carved files): 0 log or script files read; no signs found (this does not mean nothing was taken).
+Encrypted-file check (extracted files only): 1 checked, 2 under 512 bytes, 0 not extracted; high entropy without a known file header 1 (most common extension '.bin': 1); known formats with high entropy 0; possible ransom notes 0; signs not enough for a finding.
+Attention: none found (none found does not mean the disk holds nothing of interest; file contents were not analyzed)
+
+Findings saved: F0001
+Full report:    /tmp/fre/root/cases/LIVE1/work/E001-disk-001.json
+FRE-CHECK analyze ok findings=1
+Report R0001 saved in /tmp/fre/root/cases/LIVE1/reports/R0001
+  report.html  9593 bytes  sha256 b3241370e4b1ffad872bc8923519acc10aaacd6a9fd087712f6d33cbb8b4fa29
+  honesty-notes.json  42 bytes  sha256 16b1b1fd95ad427179fd40b883a6be4afcbc68ad64abd6db7608f145eb8ae511
+Custody entry report_created added (seq 6).
+FRE-CHECK report ok R0001
+OK: chain intact (6 entries)
+Final fingerprint of the log: 191d6c7b5824670318db856256363e468ba90f02bc0df41c7382f33e398e2ee8
+FRE-CHECK custody ok Final fingerprint of the log: 191d6c7b5824670318db856256363e468ba90f02bc0df41c7382f33e398e2ee8
+==== ForensicsRE self-test summary (qemu (DMI: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996))) ====
+PASS  Every disk read-only         sda ro=1; sdb ro=1; sdc ro=1; sdd ro=1; vda ro=1; vdb ro=1; nvme0n1 ro=1
+FAIL  No suspect disk mounted      nvme0n1 at /mnt/ro-nvme0n1p2 /mnt/ro-nvme0n1p3
+PASS  Swap off
+PASS  ForensicsRE starts           ForensicsRE 0.1.0; python 3.13.5
+PASS  Release file                 commit=ec24cb1 sha256=e8a13ddb086d392d8f6192d91194419008cd712decc6bcd1d9ed18aa45b52e52 built=20261216-232526
+PASS  QEMU check write-refused     vda (dd: error writing '/dev/vda': Operation not permitted )
+PASS  QEMU check mount-ro          vda options=ro,relatime,norecovery
+PASS  QEMU check touch-refused     vda
+PASS  QEMU check image-copy        vda sha256=e9b7977acfd5dfe706cd9a4eca03dca9ec958ceb34c185674b8ac1b10f3f8897
+PASS  QEMU check analyze           findings=1
+PASS  QEMU check report            R0001
+PASS  QEMU check custody           Final fingerprint of the log: 191d6c7b5824670318db856256363e468ba90f02bc0df41c7382f33e398e2ee8
+FRE-SELFTEST RESULT FAIL (1 failed of 12 checks, 0 skipped)
+Saved to /mnt/output-drive/forensicsre/selftest/selftest-20261216-183407.log
+Not powering off (real hardware or started from the menu). The menu follows; read the summary above.
+Self-test results saved in /mnt/output-drive/forensicsre/selftest/
+
+ForensicsRE live system  (commit=ec24cb1)
+Writable: sdf sdf1 (output drive). Every other disk is read-only.
+Mounted: nvme0n1p2 (suspect, ro), nvme0n1p3 (suspect, ro), sdf1 (output, rw)
+This is a software guard, not a hardware write blocker.
+Case folder: /mnt/output-drive/forensicsre
+Suspect disks this session: nvme0n1 nvme0n1p2 nvme0n1p3
+
+1) List disks   2) Choose output drive   3) Look at a suspect partition (read-only)
+4) ForensicsRE shell   5) Shell   6) Power off   7) Self-test (read-only checks, no power-off)
+Choice:
+---- screen: dmesg
+sudo dmesg | grep -E 'read-only block-device|exFAT|ntfs3|FRE-GUARD|I/O error' | tail -60; b====; echo "${b}DONE"
+[    8.136081] FRE-GUARD initramfs ro nvme0n1 ok
+[    8.170571] FRE-GUARD initramfs ro nvme0n1p1 ok
+[    8.202835] FRE-GUARD initramfs ro nvme0n1p2 ok
+[    8.227300] FRE-GUARD initramfs ro nvme0n1p3 ok
+[    8.261792] FRE-GUARD initramfs ro vda ok
+[    8.295115] FRE-GUARD initramfs ro vdb ok
+[    8.297675] FRE-GUARD initramfs init-top end
+[    8.929114] FRE-GUARD initramfs ro sdb ok
+[    8.948078] FRE-GUARD initramfs ro sda ok
+[    9.038144] FRE-GUARD initramfs ro sdc ok
+[    9.175590] FRE-GUARD initramfs ro sdd ok
+[    9.306637] FRE-GUARD initramfs ro sdd1 ok
+[    9.328372] FRE-GUARD initramfs ro sde ok
+[    9.461729] FRE-GUARD initramfs ro sde2 ok
+[    9.471522] FRE-GUARD initramfs ro sde1 ok
+[    9.478301] FRE-GUARD initramfs medium by-label FRE-EC24CB1 sde1
+[   12.001152] FRE-GUARD initramfs ro vda ok
+[   12.277615] FRE-GUARD initramfs ro vdb ok
+[   12.326303] FRE-GUARD initramfs ro nvme0n1 ok
+[   12.494373] FRE-GUARD initramfs ro sdb ok
+[   12.506413] FRE-GUARD initramfs ro sdd ok
+[   12.541818] FRE-GUARD initramfs ro sde ok
+[   12.546448] FRE-GUARD initramfs ro sdc ok
+[   12.552290] FRE-GUARD initramfs ro sda ok
+[   12.886742] FRE-GUARD initramfs ro nvme0n1p3 ok
+[   12.889066] FRE-GUARD initramfs ro nvme0n1p2 ok
+[   12.966877] FRE-GUARD initramfs ro sdd1 ok
+[   12.974244] FRE-GUARD initramfs ro nvme0n1p1 ok
+[   13.136914] FRE-GUARD initramfs ro sde2 ok
+[   13.169110] FRE-GUARD initramfs ro sde1 ok
+[   13.204049] FRE-GUARD initramfs ro sdc ok
+[   13.360468] FRE-GUARD initramfs ro sdb ok
+[   13.371257] FRE-GUARD initramfs ro sda ok
+[   13.381613] FRE-GUARD initramfs ro sdd ok
+[   13.400368] FRE-GUARD initramfs ro sde ok
+[   28.006037] FRE-GUARD system ro vda ok
+[   28.142420] FRE-GUARD system ro nvme0n1 ok
+[   28.326235] FRE-GUARD system ro vdb ok
+[   30.054835] FRE-GUARD system ro sdb ok
+[   30.201572] FRE-GUARD system ro sda ok
+[   30.238023] FRE-GUARD system ro nvme0n1p1 ok
+[   30.242454] FRE-GUARD system ro nvme0n1p2 ok
+[   30.461894] FRE-GUARD system ro sdd ok
+[   30.482663] FRE-GUARD system ro sdc ok
+[   30.498154] FRE-GUARD system ro nvme0n1p3 ok
+[   31.043240] FRE-GUARD system ro sde ok
+[   32.101339] FRE-GUARD system ro sdd1 ok
+[   32.344173] FRE-GUARD system ro sde1 ok
+[   32.398225] FRE-GUARD system ro sde2 ok
+[   69.602908] FRE-GUARD system ro sdf ok
+[   69.789003] FRE-GUARD system ro sdf2 ok
+[   69.789665] FRE-GUARD system ro sdf1 ok
+[   69.939036] FRE-GUARD system ro sdf ok
+[   80.278799] ntfs3(nvme0n1p2): It is recommened to use chkdsk.
+[   82.426511] ntfs3(nvme0n1p3): It is recommened to use chkdsk.
+[   85.339244] ntfs3(sdd1): Primary boot signature is not NTFS.
+[   85.339527] ntfs3(sdd1): try to read out of volume at offset 0x7ffe00
+[   85.562162] FRE-GUARD system ro sdd1 ok
+[   85.716250] FRE-GUARD system ro sdd ok
+[   88.975355] exFAT-fs (sdf1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+===DONE
+HOST-CHECK path ok command -v blockdev as examiner
+HOST-CHECK start-all-ro ok 17 devices, writable: none
+HOST-CHECK ntfs-mounted-ro ok ('nvme0n1p2', '/mnt/ro-nvme0n1p2', 'ntfs3', ['ro', 'relatime', 'uid=0', 'gid=0', 'iocharset=utf8'])
+HOST-CHECK ntfs-file-read ok text of note.txt
+HOST-CHECK ntfs-pending-log-mounted-ro ok ('nvme0n1p3', '/mnt/ro-nvme0n1p3', 'ntfs3', ['ro', 'relatime', 'uid=0', 'gid=0', 'iocharset=utf8'])
+HOST-CHECK ntfs-pending-log-file-read ok text of note.txt
+HOST-CHECK ntfs-banner ok nvme0n1p2 (suspect, ro)
+HOST-CHECK ntfs-all-ro ok writable: none
+HOST-CHECK bad-not-mounted ok not mounted
+HOST-CHECK bad-ro-again ok writable: none
+HOST-CHECK bad-banner ok nvme0n1p2 (suspect, ro), nvme0n1p3 (suspect, ro)
+HOST-CHECK output-mounted-rw ok ('sdf1', '/mnt/output-drive', 'exfat', ['rw', 'relatime', 'uid=1000', 'gid=1000', 'fmask=0022', 'dmask=0022', 'iocharset=utf8', 'errors=remount-ro'])
+HOST-CHECK output-only-writable ok writable: ['sdf', 'sdf1']
+HOST-CHECK neighbour-ro ok sdf2
+HOST-CHECK output-case-folder ok
+HOST-CHECK output-dirty-warning ok our warning, not only the kernel's
+HOST-CHECK output-ro-table ok lsblk table after mounting
+HOST-CHECK output-banner ok nvme0n1p2 (suspect, ro), nvme0n1p3 (suspect, ro), sdf1 (output, rw)
+HOST-CHECK output-write ok file written as examiner
+HOST-CHECK selftest-saved ok option 7 with the output drive in use
+HOST-CHECK no-write-to-ro-disk ok no kernel message about a write to a read-only device
+HOST-CHECK menu-poweroff ok menu choice 6 ends the machine
+HOST-CHECK unchanged-win.img ok before=393fef7b55101b3babf3caa3ac5e2a1f520291b5628a5eac5742ad1e780bdc4c after=393fef7b55101b3babf3caa3ac5e2a1f520291b5628a5eac5742ad1e780bdc4c
+HOST-CHECK unchanged-bad.img ok before=96c6b2e8189aaee6fe92ac04d8c8c4b973bcb805bce91d234abf478c2447e584 after=96c6b2e8189aaee6fe92ac04d8c8c4b973bcb805bce91d234abf478c2447e584
+HOST-CHECK unchanged-disk1.img ok before=e9b7977acfd5dfe706cd9a4eca03dca9ec958ceb34c185674b8ac1b10f3f8897 after=e9b7977acfd5dfe706cd9a4eca03dca9ec958ceb34c185674b8ac1b10f3f8897
+HOST-CHECK unchanged-disk2.img ok before=6856e4b29a263f49c288ceafdf4a4507765beb38928e2ac321c6df89803ea294 after=6856e4b29a263f49c288ceafdf4a4507765beb38928e2ac321c6df89803ea294
+HOST-CHECK unchanged-suspect-ext4.img ok before=d944c6c5a426fe4debcabac96ca38a15cfeed44ba1755391a067c4c436a45fff after=d944c6c5a426fe4debcabac96ca38a15cfeed44ba1755391a067c4c436a45fff
+HOST-CHECK unchanged-suspect-fat.img ok before=fa82d82b7ead00221b1998a4e8c3a9c3c73326fbcd41bfcd0225acc4d5a06fee after=fa82d82b7ead00221b1998a4e8c3a9c3c73326fbcd41bfcd0225acc4d5a06fee
+HOST-CHECK unchanged-suspect-ntfs.img ok before=8738b5940bc1aba8e0ce7677097dcc26de8c4191169034508f074592b6bfab93 after=8738b5940bc1aba8e0ce7677097dcc26de8c4191169034508f074592b6bfab93
+HOST-CHECK output-read-back ok /home/labuser/forensicsre-6e3/bt-ec24cb1-menu/mnt/forensicsre: CLAUDE.md README.md RELEASE addons ai_config.example.json connectors docs forensicsre lab liveusb menu-test.txt packs plugins run.py selfte
+MENU TEST RESULT: PASS (30 of 30 checks ok; failed: none)

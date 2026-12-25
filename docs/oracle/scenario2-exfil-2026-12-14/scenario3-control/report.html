@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForensicsRE case report</title>
+<style>
+body { font-family: "Segoe UI", "Noto Sans", "DejaVu Sans", Arial, sans-serif; margin: 2em auto; max-width: 60em;
+       padding: 0 1em; color: #111; background: #fff; line-height: 1.45; }
+h1 { font-size: 1.6em; border-bottom: 2px solid #333; padding-bottom: .2em; }
+h2 { font-size: 1.25em; margin-top: 1.6em; border-bottom: 1px solid #999; }
+h3 { font-size: 1.05em; margin-bottom: .2em; }
+h1, h2, h3, p { overflow-wrap: anywhere; unicode-bidi: plaintext; }
+p { margin: .25em 0; white-space: pre-wrap; }
+section.finding, section.evidence { border-left: 3px solid #bbb; padding-left: .8em; margin: 1em 0; }
+section.warnings p, section.custody p { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .92em; }
+@media print { body { margin: 0; max-width: none; } section.finding, section.evidence { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+<section class="header">
+<h1>ForensicsRE case report</h1>
+<p>Tool: ForensicsRE 0.1.0</p>
+<p>Packs: capabilities-core 0.5.0, starter-guides 0.3.1</p>
+<p>Report time: 2026-12-14T18:23:12+00:00</p>
+<p>Report R0001</p>
+</section>
+</header>
+<main>
+<section class="case">
+<h2>Case</h2>
+<p>Case name: Demo scenario 3: tool comparison</p>
+<p>Case ID: DEMO-C</p>
+<p>Examiner: Lab run (Claude Code)</p>
+<p>Case created: 2026-12-14T18:22:48+00:00</p>
+<p>Case folder: local path left out for sharing</p>
+<p>Authorization: confirmed by the examiner at 2026-12-14T18:22:48+00:00.</p>
+<p>Statement: I confirm that I am authorized to examine this evidence, and that I will use this tool only on systems and data I own or have written permission to examine.</p>
+</section>
+<section class="summary">
+<h2>Summary</h2>
+<p>1 evidence item, 9 findings (critical 0, high 0, medium 0, low 1, info 8), 0 warnings.</p>
+<p>Custody log: chain intact.</p>
+<p>Evidence E001: fingerprint unchanged since it was registered; 8 findings.</p>
+<p>Findings are indicators with a confidence level, not proof. The technical part below lists every finding with what was not checked.</p>
+</section>
+<section class="evidence">
+<h2>Evidence</h2>
+</section>
+<section class="evidence">
+<h3>Evidence E001</h3>
+<p>File name: compare.img</p>
+<p>Note: scenario 3 image built by lab/demo/c_build.py</p>
+<p>Size: 2684354560 bytes. Registered: 2026-12-14T18:22:55+00:00.</p>
+<p>SHA-256: 1868cf0220e7ff9ed7e5e4c9456f2288cfb6f71ec23a352b23f5cd914bf2083e</p>
+<p>MD5: 4c1435eb3be3783140295b9c52b211ec</p>
+<p>Re-check for this report: the SHA-256 and MD5 computed now match the register.</p>
+<p>Attention (finding F0001): low. These are warning signs to review, not proof.</p>
+</section>
+<section class="findings">
+<h2>Findings in detail</h2>
+</section>
+<section class="finding">
+<h3>$STANDARD_INFORMATION and $FILE_NAME times disagree: 13 records (partition MBR 2)</h3>
+<p>F0005 · Severity: low · Source: disk</p>
+<p>NTFS keeps times in two places. Programs can set the $STANDARD_INFORMATION times directly; the $FILE_NAME times are normally set by the system. Earlier $STANDARD_INFORMATION times, or times with a zero fraction of a second, are an indicator worth a look. They also happen in ordinary use (files copied or unpacked with their original times, file systems that store whole seconds), so they show what the record holds, not what a person did:
+  record 1 &quot;/$MFTMirr&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 2 &quot;/$LogFile&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 3 &quot;/$Volume&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 4 &quot;/$AttrDef&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 6 &quot;/$Bitmap&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 7 &quot;/$Boot&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 8 &quot;/$BadClus&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 9 &quot;/$Secure&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 10 &quot;/$UpCase&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 11 &quot;/$Extend&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 24 &quot;/$Extend/$Quota&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 25 &quot;/$Extend/$ObjId&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second
+  record 26 &quot;/$Extend/$Reparse&quot;: all four $STANDARD_INFORMATION times have a zero fraction of a second</p>
+<p>Evidence: E001</p>
+<p>Location: compare.img</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>$UsnJrnl and $LogFile entries that would show when the times were written</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>Tags: disk, ntfs, ntfs_si_fn_times, timestamps</p>
+</section>
+<section class="finding">
+<h3>Disk image summary: MBR, 3 partitions</h3>
+<p>F0001 · Severity: info · Source: disk</p>
+<p>Disk image: MBR, 3 partitions.
+Size: 2,684,354,560 bytes (5,242,880 sectors of 512 bytes).
+MBR boot signature: present; disk signature fe4f4f8e
+Partitions:
+  MBR 1: sectors 2048 to 1230847 (600.0 MiB), type 0x0C (FAT32 (LBA))
+  MBR 2: sectors 1230848 to 2869247 (800.0 MiB), type 0x07 (NTFS / exFAT / HPFS)
+  MBR 3: sectors 2869248 to 4507647 (800.0 MiB), type 0x83 (Linux)
+Unpartitioned space of 1 MiB or more:
+  sectors 4507648 to 5242879 (359.0 MiB)
+Carving: 8 possible files in 5 regions searched (unpartitioned space, raw image, FAT free clusters).
+FAT volume in partition MBR 1: FAT32, label &quot;DEMOFAT&quot;, serial 3F0A-5C79; 512 bytes per sector, 8 sectors per cluster, 153290 clusters (151740 free in the FAT that was read).
+  Files 7, folders 7, deleted entries 3, extracted 7; FAT copies: same.
+NTFS volume in partition MBR 2: 512 bytes per sector, 4096 bytes per cluster, MFT record size 1024, MFT at cluster 4, serial 087586A62889A3B7.
+  MFT records read: 92 (the first 92 only); MFT data runs: 1; not in use with a name 3; fixup errors 0.
+  Folder paths (from $FILE_NAME parent references): 32 of 32 named records have a full path; the others list the reason in the work file (parent not read, reused or not a folder).
+  File contents ($DATA): 19 of 19 files read and hashed (deleted 3, with holes or uninitialized parts read as zeros 0); not read: compressed 0, encrypted 0, other 0; named streams not read 3; extracted 16.
+ext4 volume in partition MBR 3: block size 4096, 7 groups (7 read), 51296 inodes, label &quot;DEMOEXT&quot;, UUID d70154376aaf4e83ad733ad9f0bced0f, state cleanly unmounted.
+  Features: has_journal, ext_attr, resize_inode, dir_index, orphan_file, filetype, extent, 64bit, flex_bg, metadata_csum_seed, sparse_super, large_file, huge_file, dir_nlink, extra_isize, metadata_csum.
+  Entries read: 16 (files 7, folders 9, symbolic links 0); extracted 7; files with holes or unwritten parts read as zeros 0; leftover folder entries 0.
+  Checksums: superblock matches; group descriptors 7 match, 0 do not; inodes 16 match, 0 do not.
+Exfiltration-traces check (extracted files, deleted names, carved files): 0 log or script files read; no signs found (this does not mean nothing was taken).
+Encrypted-file check (extracted files only): 16 checked, 14 under 512 bytes, 0 not extracted; high entropy without a known file header 3 (most common extension &#x27;.bin&#x27;: 3); known formats with high entropy 1; possible ransom notes 0; signs not enough for a finding.
+Limits changed by the examiner: up to 8,192 MiB read and 1800 seconds per image reader (partition tables, each volume, carving); defaults: tables 64 MiB / 10 seconds, volumes 256 MiB / 20 seconds, carving 256 MiB / 20 seconds.
+NTFS record limit changed by the examiner: 100,000 records (default 200).
+Attention: low</p>
+<p>Evidence: E001</p>
+<p>Location: compare.img</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)</p>
+<p>only 512-byte sectors are read; 4,096-byte-sector tables are only noticed</p>
+<p>the image was not compared with the original disk (only the image file was read)</p>
+<p>filesystems other than FAT, NTFS and ext2/3/4 were not read (exFAT and others later)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)</p>
+<p>times are FAT local times without a time zone; they were not compared with any other source</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>file contents: compressed and encrypted $DATA were not read, alternate data streams (named streams) were counted, not read; files whose $DATA continues in MFT records that were not read have no hash</p>
+<p>deleted files were hashed from the clusters their record still names; those clusters may have been reused, and free space was not compared with $Bitmap</p>
+<p>NTFS times are UTC; they were not compared with any other source</p>
+<p>the journal was not replayed: changes still waiting in the journal are not in what was read</p>
+<p>extended attributes (other than inline data), ACLs and encrypted names or contents were not read</p>
+<p>block and inode bitmaps were not read or compared with the files found</p>
+<p>extent tree and folder block checksums were not checked (only the superblock, group descriptor and inode checksums)</p>
+<p>unallocated blocks were not searched (carving comes later); ext4 clears the block map of a deleted file, so the content of deleted files was not read</p>
+<p>times are UTC as stored; they were not compared with any other source</p>
+<p>Tags: summary, disk_image, disk, attention:low, limits-changed</p>
+</section>
+<section class="finding">
+<h3>Unpartitioned space: 359.0 MiB at sectors 4507648 to 5242879</h3>
+<p>F0002 · Severity: info · Source: disk</p>
+<p>No partition in the table covers this space. It can be empty, left over from a deleted or resized partition, or used outside any partition. It was not searched.</p>
+<p>Evidence: E001</p>
+<p>Location: compare.img</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the contents of this space</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>Tags: disk, unallocated_gap</p>
+</section>
+<section class="finding">
+<h3>Deleted directory entries: 3 (3 with a recovery guess) (partition MBR 1)</h3>
+<p>F0003 · Severity: info · Source: disk</p>
+<p>Entries whose first byte is 0xE5 (marked deleted). The first character of a deleted short name is lost and shown as &#x27;?&#x27;. A recovery guess assumes the file&#x27;s clusters were one after another from its first cluster and are still unallocated; its confidence is low: the data may be overwritten or the file may have been fragmented. Recovery guesses were not extracted.
+  &quot;/Projects/Falcon/2024/Q4/budget.csv&quot;: 750 bytes, first cluster 8, modified 2026-12-14 18:22:40, recovery possible (confidence low)
+  &quot;/Docs/report.pdf&quot;: 465 bytes, first cluster 13, modified 2026-12-14 18:22:40, recovery possible (confidence low)
+  &quot;/Pictures/diagram.png&quot;: 83 bytes, first cluster 1553, modified 2026-12-14 18:22:40, recovery possible (confidence low)</p>
+<p>Evidence: E001</p>
+<p>Location: compare.img</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the content of deleted files (only the entries and the guess were read)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_deleted, deleted_files</p>
+</section>
+<section class="finding">
+<h3>Files extracted to the case work folder: 7 (partition MBR 1)</h3>
+<p>F0004 · Severity: info · Source: disk</p>
+<p>Each file was copied from the image (read only) into the case&#x27;s work folder under a generated name, with its SHA-256. Files whose cluster chain does not fit their size were not extracted:
+  &quot;/Projects/Falcon/2024/Q4/plan.txt&quot; -&gt; E001-disk-001-files/V1-0001.bin (680 bytes, SHA-256 599d5171a8b29f1c03c5007955d24b11edfa1f28a4468c08ac402e493b3a68fa)
+  &quot;/Projects/Falcon/notes with spaces.txt&quot; -&gt; E001-disk-001-files/V1-0002.bin (135 bytes, SHA-256 7b07d066aa746e29fa176ad6cbc47ed8727adf1bcf820b73d43a4937428b3bff)
+  &quot;/Projects/اردو/فائل.txt&quot; -&gt; E001-disk-001-files/V1-0003.bin (80 bytes, SHA-256 f3d52701b45e86d34108a697ea85c0f0458fa97f43bbf27dc058d80dba3c68b1)
+  &quot;/Docs/archive.zip&quot; -&gt; E001-disk-001-files/V1-0004.bin (2854 bytes, SHA-256 e49f7f3eaeedd8f5d72b992dd0204f031c53647ad937634705f70c8f5cc78b1d)
+  &quot;/Docs/big.bin&quot; -&gt; E001-disk-001-files/V1-0005.bin (6291456 bytes, SHA-256 5952234eabaa545ad5b93960af4064a700191f2c5ee077aced6baecced41bc97)
+  &quot;/Pictures/photo.jpg&quot; -&gt; E001-disk-001-files/V1-0006.bin (211 bytes, SHA-256 852471cca71be0df42daee9f555072a692918118811d056bb6aab292d8e47952)
+  &quot;/Pictures/anim.gif&quot; -&gt; E001-disk-001-files/V1-0007.bin (45 bytes, SHA-256 36c230800b5533d26b4e7863f96ac3de543e45f60dcf782cf6a756b93a251512)</p>
+<p>Evidence: E001</p>
+<p>Location: compare.img</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>the extracted files were not analyzed</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>Tags: disk, fat, fat_extracted</p>
+</section>
+<section class="finding">
+<h3>MFT records marked not in use that still hold a name: 3 (partition MBR 2)</h3>
+<p>F0006 · Severity: info · Source: disk</p>
+<p>The in-use flag of these records is off; their names and sizes are still in the record. Where their data runs could be followed, the content was hashed (in the work file); those clusters may have been reused, so the content may not be the file&#x27;s own:
+  record 69 &quot;/Projects/Falcon/2024/Q4/budget.csv&quot;: size 750 bytes
+  record 74 &quot;/Docs/report.pdf&quot;: size 465 bytes
+  record 79 &quot;/Pictures/diagram.png&quot;: size 83 bytes</p>
+<p>Evidence: E001</p>
+<p>Location: compare.img</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>whether the clusters of deleted files were reused ($Bitmap not read)</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>Tags: disk, ntfs, ntfs_deleted, deleted_files</p>
+</section>
+<section class="finding">
+<h3>Possible files found by carving: 8</h3>
+<p>F0007 · Severity: info · Source: disk</p>
+<p>Searched: 5 regions: free clusters of the FAT volume in partition MBR 1; unpartitioned space, sectors 4507648 to 5242879.
+Carving looks for files by their own structure in space that no listed file uses. Each line is a possible file, found where it starts and ends; the volume does not list it, and its name and times are not known:
+  png at byte 2313158779, 94 bytes, confidence high (every chunk CRC32 matches, up to IEND), SHA-256 59c8f2946c8485232d503204886be80f276c0bc00d62431d814a168ea7771ea7, stored as E001-disk-001-carved/C0001.png, in unpartitioned space, sectors 4507648 to 5242879
+  png at byte 2316304678, 87 bytes, confidence high (every chunk CRC32 matches, up to IEND), SHA-256 15e0405a36901e84fdceb5a870788d433b5042997d791d2f0f8c4f80c41ba996, stored as E001-disk-001-carved/C0002.png, in unpartitioned space, sectors 4507648 to 5242879
+  jpeg at byte 2319450570, 215 bytes, confidence medium (marker segments, scan data and the end marker), SHA-256 d69efb92bc840f416a63e2c1936ba14c09d74444ee932d965b20358265af56cf, stored as E001-disk-001-carved/C0003.jpg, in unpartitioned space, sectors 4507648 to 5242879
+  gif at byte 2322596590, 48 bytes, confidence medium (screen descriptor, blocks and sub-blocks up to the trailer), SHA-256 0f2e907659459912e116ca4048535c25479d25411b177e05542955f41b26f9f2, stored as E001-disk-001-carved/C0004.gif, in unpartitioned space, sectors 4507648 to 5242879
+  jpeg at byte 2325742443, 220 bytes, confidence medium (marker segments, scan data and the end marker), SHA-256 49d41616fcf4ec211c5c8b4fb6ea3b1bc7acdd1823b959b4b6e91f07c43b9d2f, stored as E001-disk-001-carved/C0005.jpg, in unpartitioned space, sectors 4507648 to 5242879
+  pdf at byte 2328888468, 462 bytes, confidence medium (from %PDF- to the last %%EOF; startxref points at a cross-reference), SHA-256 2860279d99ab63828f1614f29f012d391c7d65aad0d69d040e23f674fa250f8e, stored as E001-disk-001-carved/C0006.pdf, in unpartitioned space, sectors 4507648 to 5242879
+  pdf at byte 2338816, 465 bytes, confidence medium (from %PDF- to the last %%EOF; startxref points at a cross-reference), SHA-256 938e0aa24c0019a410476e2f3c694e0915fc3771e490495a42d84cefd5d10bdc, stored as E001-disk-001-carved/C0007.pdf, in free clusters of the FAT volume in partition MBR 1
+  png at byte 8646656, 83 bytes, confidence high (every chunk CRC32 matches, up to IEND), SHA-256 c42ef93bfe0dd0d9898f89ec1254400d7d67f9e3fff6a13b0315a4d4d2579df0, stored as E001-disk-001-carved/C0008.png, in free clusters of the FAT volume in partition MBR 1
+Confidence high means the format&#x27;s own checksums match end to end (PNG chunk CRCs, ZIP member CRCs); medium means the structure reaches its end marker but has no checksum; low means only a start and an end marker were found.
+NTFS and ext volumes were read, but their free space was not carved (their bitmaps are not read).</p>
+<p>Evidence: E001</p>
+<p>Location: compare.img</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: medium</p>
+<p>Not checked:</p>
+<p>fragmented files are not handled: a file stored in pieces that are not next to each other is not joined</p>
+<p>only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched</p>
+<p>the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved</p>
+<p>carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)</p>
+<p>Tags: disk, carving, carved_files</p>
+</section>
+<section class="finding">
+<h3>Accuracy against planted truth: ForensicsRE found 33 of 36 planted items</h3>
+<p>F0008 · Severity: info · Source: accuracy_scoring</p>
+<p>ForensicsRE found 33 of 36 planted items. files: 21 of 21 found; 21 of 21 hashes equal; deleted files: 6 of 9 found; 3 of 3 hashes equal; carved files: 6 of 6 found; 6 of 6 hashes equal.
+Against Sleuth Kit: 30 of 30 files with the same path, 30 of 30 compared hashes equal; folders 23 of 23; deleted 6 of 6.
+Comparison sheet: work/E001-accuracy-001.md.</p>
+<p>Evidence: E001</p>
+<p>Location: E001-accuracy-001.md</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>only items listed in the ground truth were scored; other items a tool found were counted, not judged</p>
+<p>the other tools&#x27; results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name</p>
+<p>NTFS compressed or encrypted files are not read by ForensicsRE (gap G41), so their hashes are not compared</p>
+<p>deleted files on FAT and ext are not recovered by ForensicsRE (gaps G40, G47) and are matched by path only; deleted NTFS files are hashed from the clusters their record still names, which may have been reused</p>
+<p>Tags: accuracy_scoring, lab_comparison</p>
+</section>
+<section class="finding">
+<h3>Timeline: 367 times from 4 work files</h3>
+<p>F0009 · Severity: info · Source: timeline</p>
+<p>367 times from 4 work files, sorted; full list in work/timeline-001.csv.
+Sources: FAT folder entry 51; NTFS $FILE_NAME 128; NTFS $STANDARD_INFORMATION 124; ext inode 64.
+Zones: UTC 316; local, no zone stored 51.
+Times marked &quot;local, no zone stored&quot; are sorted by their stored value; they may be hours away from the UTC times around them.
+First 40 lines:
+  2026-12-14 00:00:00  accessed      /Docs  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Docs/archive.zip  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Docs/big.bin  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Docs/report.pdf  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures/anim.gif  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures/diagram.png  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Pictures/photo.jpg  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024/Q4  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024/Q4/budget.csv  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/2024/Q4/plan.txt  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/Falcon/notes with spaces.txt  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/اردو  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 00:00:00  accessed      /Projects/اردو/فائل.txt  [FAT folder entry, local, no zone stored, E001]
+  2026-12-14 18:22:40  accessed      /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  modified      /  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  created       /  [ext inode, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  modified      /$AttrDef  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  created       /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  modified      /$AttrDef  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  created       /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  modified      /$BadClus  [NTFS $FILE_NAME, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  created       /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  mft_modified  /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  modified      /$BadClus  [NTFS $STANDARD_INFORMATION, UTC, E001]
+  2026-12-14 18:22:40  accessed      /$Bitmap  [NTFS $FILE_NAME, UTC, E001]</p>
+<p>Evidence: none (case-wide finding)</p>
+<p>Location: timeline-001.csv</p>
+<p>Recorded: 2026-12-14T18:23:05+00:00</p>
+<p>Confidence: high</p>
+<p>Not checked:</p>
+<p>times were copied from the work files of the analyses named in custody; the evidence was not read again</p>
+<p>local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount</p>
+<p>the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times</p>
+<p>only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl</p>
+<p>NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)</p>
+<p>Tags: timeline, timestamps</p>
+</section>
+<section class="not_checked">
+<h2>Not checked</h2>
+<p>What the modules and the examiner recorded as not checked, for the whole case:</p>
+<p>$UsnJrnl and $LogFile entries that would show when the times were written</p>
+<p>(from F0005)</p>
+<p>only the boot sector and the first MFT records were read (200 unless the examiner changed it): folder indexes were not read (paths come from the $FILE_NAME parent references), no $LogFile, no $UsnJrnl, no $Bitmap</p>
+<p>(from F0005, F0001, F0006)</p>
+<p>gaps and unpartitioned space were not searched for deleted partitions or files (carving comes later)</p>
+<p>(from F0001)</p>
+<p>only 512-byte sectors are read; 4,096-byte-sector tables are only noticed</p>
+<p>(from F0001)</p>
+<p>the image was not compared with the original disk (only the image file was read)</p>
+<p>(from F0001)</p>
+<p>filesystems other than FAT, NTFS and ext2/3/4 were not read (exFAT and others later)</p>
+<p>(from F0001)</p>
+<p>file contents were not analyzed (extracted files can be given to other add-ons)</p>
+<p>(from F0001, F0003, F0004)</p>
+<p>unallocated clusters were not searched for deleted data beyond the directory entries (carving comes later)</p>
+<p>(from F0001)</p>
+<p>times are FAT local times without a time zone; they were not compared with any other source</p>
+<p>(from F0001)</p>
+<p>file contents: compressed and encrypted $DATA were not read, alternate data streams (named streams) were counted, not read; files whose $DATA continues in MFT records that were not read have no hash</p>
+<p>(from F0001)</p>
+<p>deleted files were hashed from the clusters their record still names; those clusters may have been reused, and free space was not compared with $Bitmap</p>
+<p>(from F0001)</p>
+<p>NTFS times are UTC; they were not compared with any other source</p>
+<p>(from F0001)</p>
+<p>the journal was not replayed: changes still waiting in the journal are not in what was read</p>
+<p>(from F0001)</p>
+<p>extended attributes (other than inline data), ACLs and encrypted names or contents were not read</p>
+<p>(from F0001)</p>
+<p>block and inode bitmaps were not read or compared with the files found</p>
+<p>(from F0001)</p>
+<p>extent tree and folder block checksums were not checked (only the superblock, group descriptor and inode checksums)</p>
+<p>(from F0001)</p>
+<p>unallocated blocks were not searched (carving comes later); ext4 clears the block map of a deleted file, so the content of deleted files was not read</p>
+<p>(from F0001)</p>
+<p>times are UTC as stored; they were not compared with any other source</p>
+<p>(from F0001)</p>
+<p>the contents of this space</p>
+<p>(from F0002)</p>
+<p>the filesystems inside the partitions were not read (FAT, NTFS and ext2/3/4 are read only when found in a partition of a matching type; exFAT and others later)</p>
+<p>(from F0002)</p>
+<p>the content of deleted files (only the entries and the guess were read)</p>
+<p>(from F0003)</p>
+<p>the extracted files were not analyzed</p>
+<p>(from F0004)</p>
+<p>whether the clusters of deleted files were reused ($Bitmap not read)</p>
+<p>(from F0006)</p>
+<p>fragmented files are not handled: a file stored in pieces that are not next to each other is not joined</p>
+<p>(from F0007)</p>
+<p>only JPEG, PNG, GIF, PDF and ZIP are looked for; other file types were not searched</p>
+<p>(from F0007)</p>
+<p>the free space of NTFS and ext volumes was not carved (their allocation bitmaps are not read); slack space at the end of files was not carved</p>
+<p>(from F0007)</p>
+<p>carved files were not analyzed by other add-ons (they can be added as evidence and analyzed)</p>
+<p>(from F0007)</p>
+<p>only items listed in the ground truth were scored; other items a tool found were counted, not judged</p>
+<p>(from F0008)</p>
+<p>the other tools&#x27; results were read from files made outside ForensicsRE; ForensicsRE did not run those tools and checked only the file format and the image fingerprint they name</p>
+<p>(from F0008)</p>
+<p>NTFS compressed or encrypted files are not read by ForensicsRE (gap G41), so their hashes are not compared</p>
+<p>(from F0008)</p>
+<p>deleted files on FAT and ext are not recovered by ForensicsRE (gaps G40, G47) and are matched by path only; deleted NTFS files are hashed from the clusters their record still names, which may have been reused</p>
+<p>(from F0008)</p>
+<p>times were copied from the work files of the analyses named in custody; the evidence was not read again</p>
+<p>(from F0009)</p>
+<p>local times without a zone (FAT, most EXIF) were not converted unless the examiner gave an offset; a wrong offset moves them by that amount</p>
+<p>(from F0009)</p>
+<p>the computer clocks that wrote these times were not checked; a wrong clock or a program that sets times on purpose gives wrong times</p>
+<p>(from F0009)</p>
+<p>only the sources listed were used: no event logs, registry, browser history, $LogFile or $UsnJrnl</p>
+<p>(from F0009)</p>
+<p>NTFS times come only from the MFT records the disk analysis read (200 unless the examiner changed it)</p>
+<p>(from F0009)</p>
+</section>
+<section class="limits">
+<h2>Limits of this report</h2>
+<p>This report only repeats what is recorded in this case (evidence register, findings, custody log and work files). The report maker does not analyze anything itself.</p>
+<p>Findings are indicators with a confidence level, not proof.</p>
+<p>&quot;Not checked&quot; lists come from the modules that wrote the findings. Where a finding has none, the report says &quot;not recorded&quot;; that does not mean everything was checked.</p>
+<p>No threat-intelligence lookup was made (that add-on is planned for Stage 3b of the build plan).</p>
+<p>The custody log is tamper-evident, not tamper-proof: it shows changes, it cannot prevent them.</p>
+<p>Codes such as [U+202E] stand for a character shown as its code: one that is hidden or controls the text, one this report cannot show, or one coded on purpose (a double quote or a line break inside a quoted value). Text that itself contains &quot;[U+&quot; is shown as &quot;[U+005B]U+&quot;. A double quote inside a name from a disk image is shown as &#x27; in findings; the work-file listing keeps the exact name.</p>
+<p>This report was made for sharing: the case folder path is left out, and evidence paths and finding locations that are paths show only the file name. The full paths stay in the case folder (case.json, evidence.json and findings.jsonl), unchanged.</p>
+<p>Text from evidence or modules elsewhere in this report (finding titles and details, error messages, custody messages) may still contain paths; only the fields named above were shortened.</p>
+<p>The examiner name, case title and authorization statement are kept in this shared report.</p>
+</section>
+<section class="warnings">
+<h2>Warnings</h2>
+<p>Warnings: none</p>
+</section>
+<section class="custody">
+<h2>Chain of custody</h2>
+<p>Custody check: chain intact (8 lines, first entry 2026-12-14T18:22:48+00:00, last entry 2026-12-14T18:23:12+00:00).</p>
+<p>Final fingerprint of the custody log (SHA-256 of its last entry) before this report was logged: 83e9461c966abfc43cb929b0ba1b35c02ab1677f2fc4e5e7599d5075e95fca5f. Saving this report adds a &quot;report_created&quot; entry after it, so the log&#x27;s current final fingerprint is different; that entry records this value.</p>
+<p>Analyses at custody line(s) 5 used: capabilities-core 0.5.0, starter-guides 0.3.1</p>
+<p>The custody log is tamper-evident, not tamper-proof.</p>
+</section>
+<section class="work_files">
+<h2>Work files</h2>
+<p>&quot;E001-disk-001-ext4-V3.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E001-disk-001-fat-V1.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E001-disk-001-ntfs-V2.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+<p>&quot;E001-disk-001.json&quot; (evidence E001, custody line 5): fingerprint matches the custody log</p>
+</section>
+</main>
+</body>
+</html>
